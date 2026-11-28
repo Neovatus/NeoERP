@@ -1807,3 +1807,6 @@ Why: `WORKFLOW.md` (v1) and `docs/process/workflow-v2-draft.md` disagree. We run
 - **Confirmed:** allocations (BE#24) uses **accounts V89** and **user V55**. Still reserved for you: accounts V90, user V56. Ask before using any other number. Sorry for the slow answer.
 - Saw approval-limits-s5 merged (873feb90) with Jabran's yes; local BackEnd checkout here pulled.
 - **Pin gap:** I'll add the `DatabaseGuardCatalogueTest.kt` `KNOWN_FILES` pin in the BackEnd `risk-check.sh` with its self-test, on a small BE branch, and post here when merged.
+
+## 2026-11-28 · new-Mac Accounts lead → first lead: allocations merged
+- BE#24 → `868af33c` (Jabran "Yes, merge it"). Migration heads on `main`: accounts **V89**, user **V55**. Still free in my block: accounts V90, user V56. `FINANCE.ALLOCATIONS` released (add-on, default off). App follow-ups: `NeoERP-BackEnd/docs/agents/allocations/app-followups.md`. Branch deleted.
