@@ -9,6 +9,10 @@ Draft PR: [Neovatus/NeoERP-FrontEnd#33](https://github.com/Neovatus/NeoERP-Front
 
 Direction approved by Jabran on 2026-11-28. **The name is not cleared yet**: trademark search (classes 9, 36, 42 in Pakistan, Norway, Sweden, Denmark and the EU) and domains are open. Repositories, packages and code keep the name *NeoERP* until it is cleared.
 
+## Tagline
+
+**Business, done with mastery.** Supporting line: *Every company. Every payment. Every filing.*
+
 ## Name
 
 **Itqan**, from Arabic إتقان, said **it-KAAN**. It means *mastery and precision: doing work perfectly and with care*.
