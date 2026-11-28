@@ -617,6 +617,10 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **Phone page header stays pinned** and covers about a fifth of the iPhone SE screen (sim-4 F3, info); look at it with the top bar block change. Owner: core/design-system.
 
 
+- **iOS/Android test sources do not compile** (found 2026-11-28 by main-red-3): 22 commonTest files use coroutines-test, which is on the JVM test classpath only. Only jvmTest runs today, so nothing caught it. Fix: add coroutines-test to commonTest dependencies or move those tests to jvmTest. Owner: core (old Mac), before M1 moves test sets.
+- **small-phone-screen-debt.md** still lists the 17 baseline items main-red-3 removed; prune it. Owner: core/design-system.
+
+
 ## Forms re-test follow-ups (2026-11-28, App `docs/agents/core-design-system/forms-sim-results-2.md`)
 - **B1 Medium (BackEnd, core IAM):** inviting a seeded existing person (Rabia, Fatima) returns HTTP 500 "Invite identity does not match the existing user"; it should be a clear refusal or work, and it blocked the Reactivate refusal check (R1, unit-tested only). Also seed one demo person with a deactivated membership the invite path accepts. Owner: core (old Mac), BE.
 - **F10 Low:** the bell count digit is clipped at AX5. **F11 Low:** quick add footer shows Cancel + ⋯ + Save (brief: primary + ⋯). Owner: core/design-system.
