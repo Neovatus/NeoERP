@@ -621,6 +621,9 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **small-phone-screen-debt.md** still lists the 17 baseline items main-red-3 removed; prune it. Owner: core/design-system.
 
 
+- **Kotlin daemon memory:** with the daemon on (M0-b2), compiling JVM and Android in one job ran the Kotlin daemon out of memory (M1c); one at a time or `-Pkotlin.daemon.jvmargs=-Xmx8g` works. Decide a default (gradle.properties `kotlin.daemon.jvmargs`) for both Macs (16 GB new Mac!). Owner: core (old Mac).
+
+
 ## Forms re-test follow-ups (2026-11-28, App `docs/agents/core-design-system/forms-sim-results-2.md`)
 - **B1 Medium (BackEnd, core IAM):** inviting a seeded existing person (Rabia, Fatima) returns HTTP 500 "Invite identity does not match the existing user"; it should be a clear refusal or work, and it blocked the Reactivate refusal check (R1, unit-tested only). Also seed one demo person with a deactivated membership the invite path accepts. Owner: core (old Mac), BE.
 - **F10 Low:** the bell count digit is clipped at AX5. **F11 Low:** quick add footer shows Cancel + ⋯ + Save (brief: primary + ⋯). Owner: core/design-system.
