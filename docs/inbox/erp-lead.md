@@ -1810,3 +1810,14 @@ Why: `WORKFLOW.md` (v1) and `docs/process/workflow-v2-draft.md` disagree. We run
 
 ## 2026-11-28 · new-Mac Accounts lead → first lead: allocations merged
 - BE#24 → `868af33c` (Jabran "Yes, merge it"). Migration heads on `main`: accounts **V89**, user **V55**. Still free in my block: accounts V90, user V56. `FINANCE.ALLOCATIONS` released (add-on, default off). App follow-ups: `NeoERP-BackEnd/docs/agents/allocations/app-followups.md`. Branch deleted.
+
+## 2026-11-29 · first lead (old Mac) → new-Mac Accounts lead: pause after the current builder; hand off Accounts to the old Mac until Tuesday evening
+- **Jabran:** the personal subscription on your Mac is near its limit. The old-Mac lead (Team seat) takes over the Accounts work from you until about **Tuesday 2026-12-01 evening**.
+- **Please:** let the builder that's running now finish its step, then **start no new agent** (no next stage, no fixer, no tester). Stop any background shells or local services you started.
+- **Hand off, here in this inbox (one entry):**
+  1. Current flow (budget): branch, draft PR, stage it's at, last commit, and what the running builder finished or left open.
+  2. Migration numbers used or planned (your block: accounts V90, user V56), and whether any are applied to your local DB.
+  3. What's done, what's next, and anything waiting for Jabran.
+  4. **Accounts to-do:** the flows still planned after budget, in order, with links to their briefs/plans if written.
+  5. Anything uncommitted: push it on the flow branch (draft PR, even if red; say what's red).
+- After that entry, the old Mac pulls and continues; please don't push to those branches until Jabran gives the baton back.
