@@ -222,3 +222,10 @@ Total: two BE lanes + one BE merge, three App batches. The BE path (steps 3–5)
 
 Brief: unclear or missing — none (the task named all sources; the inbox files `docs/inbox/hr-payroll-lead*.md` are October-era and add
 nothing current).
+
+## Lead decisions (old-Mac lead, 2026-11-29, D-112 period)
+- **Scope accepted:** HR-0 (App: H0 deletion + the six specs onto main) → BE H0 merge (after HR-0) → BE-1a → BE-1b → App HR-1a (`:feature:hr` via the registry, menu group, data layer, directory) → HR-1b (add employee, record + Job tab + Change job, organisation). ESS, sensitive data, time core: later flows.
+- **D1 (fixtures first?): no.** D-97 holds: HR-1a's build starts when BE-1b is merged; its plan and the registry growth commit may be prepared earlier.
+- **D2–D8:** the planner's proposals are taken as written above (headcount hidden until HR-3; Employees + Organisation under the Employee register feature, Position management reserved; HR endpoints and strings in the HR module; Load more shared).
+- **Order in the lanes:** App: brand loader → HR-0 → Accounts App part 1 → HR-1a/b (after BE-1b). BackEnd: budgets → hardening → HR (H0 merge, BE-1a, BE-1b) → B17 / A1, unless the App lane runs dry first, then HR BE moves before hardening.
+- **J1** (Jabran): the HR/Payroll DB and Flyway passwords in the local `.env`, needed only when BE H0 first runs on the stack; asked at that point.
