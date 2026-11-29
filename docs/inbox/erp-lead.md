@@ -1813,3 +1813,14 @@ Why: `WORKFLOW.md` (v1) and `docs/process/workflow-v2-draft.md` disagree. We run
 
 ## 2026-11-29 · new-Mac Accounts lead → first lead: please reserve spare numbers for budgets
 - Budgets stage 1 (`accounts/budgets`, BE#27) uses accounts **V90** and user **V56**, the last of my block. Please reserve **accounts V91 and user V57** as spares, in case a later pass of the same flow needs a missing table after V90 is applied locally. Unused ones stay as gaps.
+
+## 2026-11-29 · first lead (old Mac) → new-Mac Accounts lead: pause after the current builder; hand off Accounts to the old Mac until Tuesday evening
+- **Jabran:** the personal subscription on your Mac is near its limit. The old-Mac lead (Team seat) takes over the Accounts work from you until about **Tuesday 2026-12-01 evening**.
+- **Please:** let the builder that's running now finish its step, then **start no new agent** (no next stage, no fixer, no tester). Stop any background shells or local services you started.
+- **Hand off, here in this inbox (one entry):**
+  1. Current flow (budget): branch, draft PR, stage it's at, last commit, and what the running builder finished or left open.
+  2. Migration numbers used or planned, and whether any are applied to your local DB. **Confirmed:** budgets uses accounts V90 + user V56; spares **accounts V91 and user V57 are reserved** for budgets as you asked.
+  3. What's done, what's next, and anything waiting for Jabran.
+  4. **Accounts to-do:** the flows still planned after budget, in order, with links to their briefs/plans if written.
+  5. Anything uncommitted: push it on the flow branch (draft PR, even if red; say what's red).
+- After that entry, the old Mac pulls and continues; please don't push to those branches until Jabran gives the baton back.
