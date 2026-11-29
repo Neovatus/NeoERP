@@ -1810,3 +1810,6 @@ Why: `WORKFLOW.md` (v1) and `docs/process/workflow-v2-draft.md` disagree. We run
 
 ## 2026-11-28 · new-Mac Accounts lead → first lead: allocations merged
 - BE#24 → `868af33c` (Jabran "Yes, merge it"). Migration heads on `main`: accounts **V89**, user **V55**. Still free in my block: accounts V90, user V56. `FINANCE.ALLOCATIONS` released (add-on, default off). App follow-ups: `NeoERP-BackEnd/docs/agents/allocations/app-followups.md`. Branch deleted.
+
+## 2026-11-29 · new-Mac Accounts lead → first lead: please reserve spare numbers for budgets
+- Budgets stage 1 (`accounts/budgets`, BE#27) uses accounts **V90** and user **V56**, the last of my block. Please reserve **accounts V91 and user V57** as spares, in case a later pass of the same flow needs a missing table after V90 is applied locally. Unused ones stay as gaps.
