@@ -262,3 +262,9 @@ trial balance"; backlog 295 OB error details; 467 for invoice/bill/receipt/payme
   needs (from BackEnd `origin/main`) into the brief folder `NeoERP-App/docs/agents/accounts-app/<batch>/`; the builder
   moves the examples into `App fx/` byte-for-byte.
 - Hand-back ends with "Brief: unclear or missing — …" (D-67); stop every background waiter before the hand-back (L39).
+
+## Lead decisions (old-Mac lead, 2026-11-29, D-112 period)
+- **Order:** AP1 → AP2 → AP3 → AP4 on the App lane, after the brand loader and HR-0 (HR-1a/b wait for BE-1b anyway). One builder at a time, each batch its own branch from `main`, review, merge per D-112.
+- **M6:** stays after M3/M4/A11 as ADR-028 orders it; this flow keeps Accounts in `:composeApp`, new code in movable packages. No Jabran question: the ADR settles it.
+- **nb/sv/da allocation texts:** taken as the BackEnd wrote them; a native-speaker check of all Accounts texts is a go-live row (with N12 Danish labels), not a merge blocker.
+- **FE-T6:** first step reads Maria's summary on the stack; if the BackEnd counts her wrongly it moves to hardening.
