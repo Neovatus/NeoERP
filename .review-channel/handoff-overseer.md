@@ -4,12 +4,12 @@ Active seat: team from 2026-11-26 until about Tuesday 2026-12-01 (Jabran: the pe
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
-## NOW (2026-11-29 ~21:30) — lanes (Jabran: "all handed to you, complete them")
-M2 merged (App #46 → 32731f8bd); no full App run after M2 (Jabran: small change; full run when modules/features complete, D-106). Accounts baton from the new Mac (inbox afabbb9); spares accounts V91 / user V57 reserved for budgets.
-- **BE lane:** B1 budgets BUD-2 copy fix + load (running, Opus engineer, Jabran's BE checkout on `accounts/budgets`) → B2 review + improver → B3 BUD-3 → B4 review + improver → B5 API test + merge readiness → Jabran's merge OK → B6 hardening build → B7 full accounts-service run → B8 A1 speed + audit lag. HR BE (if HR-1 needs it) between B5 and B6.
-- **App lane:** A1 brand loader build (running, Sonnet, App#47) → A2 HR-1 → A3 Accounts App part 1 (4 finished app-followups) → A4 part 2 (budgets screens + hardening fields B10–B12) → A5 final app run iOS/Android/desktop en+nb.
-- **Paper lane:** P1 hardening rules check (running) · P2 HR-1 plan check (running) · P3 Accounts App plan (next) · P4 workflow comparison D-100 vs v2 by Monday evening.
-- Leftover: worktree `NeoERP-worktrees/mod-m1` holds untracked `m1-checkpoint-run.md` + `shots/` (check shots for credentials before keeping or deleting).
+## NOW (2026-11-29 late) — lanes (Jabran: "all handed to you, complete them"; D-112 standing merge; lead decides with sources, Fable if unsure)
+Merged today after M2: App #47 brand loader (d2e1eb5a8), App #48 HR-0 (b2de91eac); App PR #15 closed (superseded). Accounts baton from the new Mac (inbox afabbb9).
+- **BE lane:** budgets BE#27: BUD-2 closed (review-2 FIX → improver → re-check ACCEPT 8c968797; copy 51 s on pre-fix jars). **BUD-3 engineer running** (incl. stack rebuild, seed ×2, acceptance, bud-load with 429 retry, D146 re-measure). Then BUD-3 review → improver → API test → take main in → merge (D-112). Then hardening (brief draft has lead decisions: J2/J3 user **V58**/B3 + occurredAt; J4 own flow later; C-23 reclass question parked for Jabran when J4 starts) → B17 → A1/outbox lag. HR BE (H0 merge after HR-0 ✓, BE-1a, BE-1b; user V59+) after hardening unless the App lane runs dry.
+- **App lane:** **AP1 approvals builder running** (worktree ap1, branch accounts/app-ap1-approvals) → review → AP2 → AP3 → AP4 → HR-1a/b (after BE-1b) → final app run.
+- **Paper:** P4 workflow comparison D-100 vs v2 due Monday evening.
+- **Known small items:** phase3 demo seed fails on a second day (draft invoice date replay) → hardening; `mod-m1` worktree holds untracked M1 checkpoint note + shots (check shots for credentials before deleting); J1 for Jabran: HR/Payroll DB + Flyway passwords in local .env before BE H0 runs on the stack.
 
 ## NOW (2026-11-29 ~19:00, before /compact) — Keep/Drop
 **Keep:**
