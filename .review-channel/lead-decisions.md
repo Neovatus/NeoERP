@@ -995,3 +995,6 @@ Sources: `docs/drafts/adr-022-stage1-check.md` (Opus rules check), `docs/drafts/
 
 ## D-110 Budgets add-on released in the budgets flow — 2026-11-29 (Jabran: "Yes, release it")
 `FINANCE.BUDGETS` is released in BE#27 as an add-on, off by default per company (the same as Allocations, N13). The demo seed switches it on for Kystgruppe and Sialkot only.
+
+## D-111 Budget self-approval follows the Owner's-own switch — 2026-11-29 (Jabran: "yes")
+Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version they edited or imported, except the Company Owner through the existing Owner's-own switch (on by default; one switch with journals, allocations and spreading). Every use is recorded on the version (`owner_self_approval`) and listed in the Owner's decisions report. Reason: segregation of duties in budget approval (SAP/D365 workflow concept); stage 2 control will read these budgets, so a self-approved budget must not raise a department's own limit.
