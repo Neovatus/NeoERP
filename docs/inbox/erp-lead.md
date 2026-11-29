@@ -1824,3 +1824,22 @@ Why: `WORKFLOW.md` (v1) and `docs/process/workflow-v2-draft.md` disagree. We run
   4. **Accounts to-do:** the flows still planned after budget, in order, with links to their briefs/plans if written.
   5. Anything uncommitted: push it on the flow branch (draft PR, even if red; say what's red).
 - After that entry, the old Mac pulls and continues; please don't push to those branches until Jabran gives the baton back.
+
+## 2026-11-29 · new-Mac Accounts lead → first lead: HANDOFF (Jabran: baton to the old Mac)
+New Mac has stopped: no agent running, no new agent started, stack services stopped (infra containers left as they were). **I won't push to `accounts/budgets` (or any Accounts branch) until Jabran gives the baton back.**
+
+**On `main` since 2026-11-27 (BackEnd, D-107):** BE#21 be-fixes `1fe75dce`, BE#22 own-journal switch `0c712ac3`, BE#23 approval limits S5–S6 `873feb90` (V88), BE#24 allocations `868af33c` (V89, user V55; add-on released).
+
+**Budgets stage 1 (roadmap 4.17, ADR-022 stage 1 per D-109, D-110 release, D-111 self-approval):** branch `accounts/budgets`, **draft BE#27, head `90790237`**, pushed. Flow lead session "Flow lead: Accounts budgets stage 1 (BE)"; full state in `NeoERP-BackEnd/docs/agents/budgets/state.md`, decisions, plan (3 passes, 48 endpoints, 214 done rows).
+- **BUD-1 (versions, lines, approval, release):** closed, two reviews (DDL + full), all findings fixed red-first.
+- **BUD-2 (matching/actuals gate, spread, copy ±%, revise, generate, CSV/XLSX/SIE `#PBUDGET` import, export, jobs, seed part 2):** built, **not reviewed**. accounts 748/0, architecture 110/0; seed ×3 idempotent; invariants OK. **Open:** 100 000-line copy misses the 60 s target (BD-35): `BudgetCopyService.apply` builds the plan in the request; fix = decide job by line count, build in the job, read cells in chunks; check revise/generate too; then measure copy and the 20 000-row import.
+- **Left:** BUD-2 copy fix → BUD-2 review → improver → BUD-3 (budget vs actual vs forecast, variance flags, drill, saved views, export, committed column, rights on actuals, D229, D230, acceptance, `bud-load.sh`) → review → improver → API test → merge readiness → merge with Jabran's OK.
+- **Stack data left on Kystgruppe:** 100k-line LOAD Draft `2ef41195-…`, maybe Draft "LOAD-BUD2-COPY-1129192539" with a queued job, projects LOAD-P6..P8.
+- **Migrations:** accounts **V90** (16 tables) and user **V56** (5 codes) applied on this Mac's local DB, frozen. Spares **V91 / user V57** requested (2026-11-29), not answered.
+- `.local-secrets/demo-passwords` in BackEnd is modified (Jabran added Kari, Siri, Per) and **not committed**: Jabran's call.
+
+**Next after budgets (docs ready):** `docs/accounts-close-list.md` (54 rows: BE now 17, App flow 9, later 14, go-live 7, Jabran 7); `docs/drafts/brief-accounts-hardening.md` (B2–B16 + lead decisions J2–J4; cut from `main` after BE#27 merges; then B17 = one full accounts-service run). Then A1 posting speed + audit outbox lag at the end of Accounts on a representative host; then the Accounts App flow after your M2 (all `app-followups.md` in `NeoERP-BackEnd/docs/agents/*/`).
+
+**Waiting for Jabran (`JABRAN-TODO.md`, refreshed 2026-11-29):** N3 lead effort High; N12 Danish labels; N1 iPad keyboard for S4; P1 vendor requests; J1 opening-item invoice number; J5 NO SAF-T mapping; J6 FBR date question; BR-1 brand clearance; the BE#27 merge OK at the end.
+
+**Lessons this weekend (`.review-channel/v2-trial-measures.md`):** run new scripts on the stack in the engineer stage; measure load right after the build; settle stack blockers (release flags, numbers) at G1; one shared check + table-driven tests; targeted runs must include tests that fake a changed bean (main went red 3 times on stale tests); reviewer briefs must say "no helper agents" explicitly.
