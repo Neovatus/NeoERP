@@ -1,0 +1,44 @@
+# Brief (draft, branch cut after budgets merges): Accounts hardening · `accounts/hardening` → `main` · BackEnd only (D-107)
+
+Status: drafted 2026-11-29 by the module lead; becomes `NeoERP-BackEnd/docs/agents/hardening/brief.md` when the branch is cut from `main` after BE#27 (budgets) merges. Source list: `docs/accounts-close-list.md` "BE now" B2–B16.
+
+Read first: `docs/PRINCIPLES.md`, `docs/templates/brief.md`, `docs/templates/done.md`, `docs/process/workflow-v2-draft.md` §5. Run **direct** (module lead runs the stages, as be-fixes): it is a fix batch, not a feature.
+
+**Migration numbers:** ask the old-Mac lead first (spares V91 / user V57 requested for budgets; this flow asks for its own).
+
+**Open questions:** decided rules and the industry standard (concepts, not copies) first; decide what's clear; Fable for judgement points. **Lead decides here (from the close list, no Jabran question):** J2 opening-items "Approve all" as a server-driven background run; J3 split `ACCOUNTS.DIMENSIONS.MANAGE` into project and definition rights (the spec wants accountants to create projects); J4 branch on clearing control lines and proportional dimension splitting of clearing lines (concept: SAP document splitting; AR/AP by branch must net to zero).
+
+## Goal
+Close every Accounts backend bug, gap and missing proof before leaving Accounts for Inventory, and give the coming App flow the contract fields it needs.
+
+## Scope (close-list rows; check each against today's code first, file:line + grep; already fixed → proof, no change)
+| # | Item |
+|---|---|
+| B2 | Bank-evidence uploads (supplier, customer) run `requireLive` inside the transaction: no 500 |
+| B3 | Audit outbox claim counts attempts and parks an event after N, with an alert line |
+| B4 | Allocation journals: lift the 1 000-line ceiling for this origin (engine limits per origin) |
+| B5 | Approval read "nobody can finish this approval" across steps (distinct people, contributors excluded) |
+| B6 | Spreading audit gaps: REVERSE row on the dimension fix re-insert; SKIP row for a move that starts skipped; `laterFiscalYear` on History POSTED_AGAIN |
+| B7 | Draft journal lines keep their id and `lineNo` across saves |
+| B8 | Missing tests and examples (BOOKS_NOT_LIVE hint order, `HAS_JOURNALS details.count`, invoice LINE_INCOMPLETE taxCode, OB_ACKNOWLEDGE_REQUIRED example, Add-account `dimensionRules` fixture, S0 REPEATABLE READ snapshot) |
+| B9 | Flaky `DimensionSetConcurrencyTest` |
+| B10 | Sales-invoice list rows carry `creditedTotal` |
+| B11 | Periods sent as ISO (year + number) beside the name, so the App words them per language |
+| B12 | Journal detail: the caller's roles on `actions.post` for the two-person banner |
+| B13 | Company default sales and purchase tax code (setting or pack flag), not the highest-rate rule |
+| B14 | `approval.periodNotice`: keep with an example, or drop (decide) |
+| B15 | Small tidy batch (report `branchId`/`costCentreId` params, free-value slot check, chart-preview journals count, company-deleted event, export-job lock eviction, demo data with overdue buckets) |
+| B16 | Docs: `db-design.md` Accounts sections V63–V90; contract headers "built"; go-live rows for A1 speed, audit lag, AR/AP alerts |
+| J2–J4 | as above (lead decisions, Fable where judgement is needed) |
+
+After merge: **B17**, one full accounts-service run + money invariants on `main` (Jabran: a full run when the module is complete).
+
+## Definition of Done
+Each row: fixed with a test red on the old code (or proof it was already fixed); contract additive with exact real examples; App needs written to `app-followups.md`; money-invariants green; targeted tests for touched areas + every test faking a changed bean; an API test on the local stack for B2, B3, B5, B10–B13 and J2–J4.
+
+## Lessons applied
+Settle stack blockers at G1; what exists first; new scripts run on the stack in the engineer stage; one shared check + one table-driven test; done means complete; one reviewer (Opus 5.5 high) with the money/rights angle; no worktrees; one Gradle job per repo; never `cat` or pipe a token file.
+
+## Never
+- `--no-verify`, force push, AI attribution, GitHub workflows; builders don't push, merge or rebase; never edit an applied migration.
+- Never open, print, grep the content of or copy `.env` files (incl. tracked `infra/.env`), `.local-secrets/**`, token/session files, `~/.gradle/gradle.properties` and other user-level `gradle.properties`, `~/.netrc`, `~/.npmrc`, `~/.aws/**`, or keys. Read one key only when needed (`grep -c '^key=' file`).

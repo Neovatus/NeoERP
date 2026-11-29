@@ -3,27 +3,37 @@
 What only Jabran can do or decide, with when it is needed. The lead keeps this list current (adds new items, ticks
 done ones with the date) every batch. Details and drafts are linked; nothing here holds a password or token.
 
-**Last updated:** 2026-11-22 (new-Mac lead).
+**Last updated:** 2026-11-29 (old-Mac lead, full check of every row against `PROJECT-STATE.md`, D-99..D-110, the Accounts close
+list, the backlog and the git log since 2026-11-22). Ids J1, J5, J6, J7 come from `docs/accounts-close-list.md` ("Jabran" bucket;
+J2, J3, J4 are the lead's to decide, so they are not here).
 
-## Now (waiting on you)
+## Needs you now
 | # | What | Why it waits on you | Details |
 |---|---|---|---|
-| N1 | S4 last step (simulator shut down 2026-11-21; boot it again when you want to run it): turn on the iPad simulator's hardware keyboard (the keyboard switch in the simulator panel of the Claude app; this Mac has no separate Simulator app), then the lead finishes S4 (S1–S3 passed) | The lead's tool cannot switch it | `NeoERP-App/docs/agents/fix-app-a/builder-report.md` "Needs a simulator" |
-| N4 | **Read the ARCH-1 gap map** (and the capacity model), then tell the lead to resume step 2 (the missing ADRs) | Step 2 is paused until you have read step 1 (your request 2026-11-21) | workspace branch `phase/4-b2-arch1`: `docs/agents/arch1/gap-map.md` (`9323add`), `capacity-model.md` (`1de5b7e`) |
-| N5 | App B1 questions: (a) "Saving…" while a menu pick waits — info toast (built) or a line in the editor footer? (b) mono tabular figures on **every** Amount field app-wide (built; Inter Tight's thin no-break space was invisible) or only the accrual panel? | Design choices only you make | `NeoERP-App` `docs/agents/fix-app-b1/builder-report.md` "Questions" |
-| N6 | Answer the old Mac's merge-rule question (`WORKFLOW.md:328`), and decide the two-Mac split (coding on the new Mac; full runs and merges on the old Mac, 34 GB) | Process rules are yours | handoff 2026-11-22 |
-| N8 | App B2a and B2b "As built" spec notes (design owner, no rush; B2b adds the general ledger on a phone: cost centre and project as labelled lines on each card): the Automatic reversals tab's status filter mapping (Posted includes "reversed by a person"), "Cancelled" shown with no name (the API has none), journal and RV numbers as plain text on reversal rows, and an extra Journals-notice sentence for reversals that could not post. Say OK or ask for a change | Design choices are yours; the lead accepted them for now (D-28) | `NeoERP-App` `docs/design/specs/accounts-a4.md` §3/§4.1 "As built" (after B2a fix round 1) |
-| N9 | ~~GATE-3 lane~~ **Approved by Jabran 2026-11-22** ("after what you're doing"): starts after RISK-NARROW-1 merges and the running lanes are handed back | done | `.review-channel/lead-decisions.md` D-45 |
-| N3 | Switch the **lead session to High effort** in the app (it still shows medium) | Only you can change the session setting | claims.md "New-Mac lead rules" 1 |
-| N12 | Native check of the Danish labels "Stornér" and "Fjern" (spreading change screens) | Needs a Danish speaker or translator | docs/backlog.md "Spreading flow 2 `change` leftovers" |
-| ~~N13~~ | ~~Decide when the Allocations add-on is released~~ **Done 2026-11-28:** "Yes, release it" (told the allocations flow lead): released in BE#24 as a paid add-on, off by default per company (allocations `decisions.md` 48cfe180). | — | BE `docs/agents/allocations/decisions.md` |
+| N3 | Switch the **new-Mac lead session to High effort** in the app (it still showed medium on 2026-11-22; not re-checked since) | Only you can change the session setting | claims.md "New-Mac lead rules" 1 |
+| N12 (= J7) | Native check of the Danish labels "Stornér" and "Fjern" (spreading change screens). Ask a Danish speaker or translator | Needs a Danish speaker | docs/backlog.md "Spreading flow 2 `change` leftovers" (line 576); close list J7 |
+| N1 | S4 last step: turn on the iPad simulator's hardware keyboard (the keyboard switch in the simulator panel of the Claude app; this Mac has no separate Simulator app), then the lead finishes S4 (S1–S3 passed). **When:** the next time you boot the iPad simulator | The lead's tool cannot switch it. Note: the later layouts-focus rounds used AXe key events on the iPad simulator and left the result unproven (`docs/backlog.md:610`) | `NeoERP-App/docs/agents/fix-app-a/builder-report.md` "S4 (Opus L10)" |
+| P1 | **Send the vendor requests**: Inexchange/Maventa (Peppol, partner test account and written offer), Storecove in parallel. **When:** now if you can; onboarding takes weeks and Norway e-invoicing is the first Phase 5 item | Only you can contact the vendors | `docs/agents/vendor-choices/requests.md` §1–2 |
 
-## Before Phase 5 starts (after the Phase 4 PR merges)
+## Before an App flow
+The new-Mac App work restarts when the old Mac says the App modules are ready, after M2 (D-107). These three should be answered before that flow is briefed, so it is built in the new layout once.
+| # | What | When | Details |
+|---|---|---|---|
+| N5 | App B1 questions: (a) "Saving…" while a menu pick waits: info toast (built) or a line in the editor footer? (b) mono tabular figures on **every** Amount field app-wide (built; Inter Tight's thin no-break space was invisible) or only the accrual panel? Both stay as built until you decide | Before the App flow that restarts after M2 (D-107) | `NeoERP-App` `docs/agents/fix-app-b1/builder-report.md` "Questions"; `.review-channel/lane-ready-fix-app-b1.md` |
+| N8 | App B2a and B2b "As built" spec notes (design owner, no rush; B2b adds the general ledger on a phone: cost centre and project as labelled lines on each card): the Automatic reversals tab's status filter mapping (Posted includes "reversed by a person"), "Cancelled" shown with no name (the API has none), journal and RV numbers as plain text on reversal rows, and an extra Journals-notice sentence for reversals that could not post. Say OK or ask for a change | Before the App flow that touches the Journals screens; the lead accepted them for now (D-28) | `NeoERP-App` `docs/design/specs/accounts-a4.md` §3/§4.1 "As built" (line 129) |
+| J1 | **Opening items:** can an opening item be hand-entered with its original invoice number and date (needs an opening-item editor), or are opening items import-only? Today only the import sets the original number; a hand-made opening draft has no such field | Before the App flow for the opening-items editor | `docs/backlog.md:436`; `docs/accounts-close-list.md` J1 |
+
+~~N4~~ ~~Read the ARCH-1 gap map, then tell the lead to resume step 2~~ **Done 2026-11-24:** ARCH-1 step 2 resumed; ADR-027 ("yes all ok") and ADR-028 accepted by Jabran (`docs/drafts/ADR-027-flow-endpoints-and-orchestration.md`, `ADR-028-app-modules.md`, commits `8f79a43`, `8d1c277`). The PROJECT-STATE.md ARCH-1 row still says "paused".
+~~N6~~ ~~Answer the old Mac's merge-rule question (`WORKFLOW.md:328`) and the two-Mac split~~ **Done 2026-11-27/28:** split answered "Yes" in D-107 (new Mac BackEnd now, App after the module split; old Mac integration); merges: D-106 (no full gate at merges to `main`) and D-100 addendum (the old Mac does not follow `WORKFLOW.md`). `.review-channel/lead-decisions.md` D-100, D-106, D-107.
+~~N9~~ ~~GATE-3 lane~~ **Approved by Jabran 2026-11-22** ("after what you're doing"): `.review-channel/lead-decisions.md` D-45.
+~~N13~~ ~~Decide when the Allocations add-on is released~~ **Done 2026-11-28:** "Yes, release it": released in BE#24 as a paid add-on, off by default per company (BE `docs/agents/allocations/decisions.md` 48cfe180). The same was decided for Budgets on 2026-11-29 (D-110).
+
+## Phase 5 (Phase 4 merged to `main` 2026-11-24)
 | # | What | When exactly | Details |
 |---|---|---|---|
-| P1 | **Send the vendor requests**: Inexchange/Maventa (Peppol, partner test account and written offer), Storecove in parallel | Now if you can: onboarding takes weeks and Norway e-invoicing is the first Phase 5 item | `docs/agents/vendor-choices/requests.md` §1–2 |
+| P1 | Send the vendor requests | **Moved up to "Needs you now"** | — |
 | P2 | Sign the **Visma (Maventa) agreement and DPA**; get the written confirmations (Iceland 0196, OIOUBL 2.1, MLS date, exit terms) | Before 5.2 (NO e-invoicing) starts | `peppol-access-point.md` |
-| P3 | Create the **Neovatus AWS account**, choose and register the **sending domain**, request **SES production access** | Before 5.1 (document output) is tested; SES access can take days to weeks, so early | `requests.md` §3, `email-provider.md` |
+| P3 | Create the **Neovatus AWS account**, choose and register the **sending domain**, request **SES production access** | Before 5.1 (document output) is tested; SES access can take days to weeks, so start early | `requests.md` §3, `email-provider.md` |
 | P4 | Decide **D-130**: does NeoERP register as a Danish bookkeeping system (MitID, opt-out notices)? | Before the DK e-invoicing work | `peppol-access-point.md` |
 
 ## Pakistan (start early: the longest lead time)
@@ -33,6 +43,7 @@ done ones with the date) every batch. Details and drafts are linked; nothing her
 | K2 | Choose the **Pakistan hosting region** and fix 1–3 static outgoing IPs (go-live H-6) | Before the sandbox application (K1) | go-live H-1, H-6 |
 | K3 | Get a **Pakistani tax lawyer's opinion**: SaaS vendor licence (r.150XE(1)), servers outside Pakistan, the 3 e-mail/data questions (ACC-R24) | Before the first Pakistani customer; ideally before 5.4 | `pk-fbr-route.md`, `email-provider.md` |
 | K4 | Name a NeoERP technical contact and a PRAL support-portal (DICRM) login | With K1 | `requests.md` §4 |
+| J6 | **FBR question for the accountant:** a document dated before the registration start but approved after it is NOT_REQUIRED (the contract says by document date). Confirm FBR decides on the document date, not the issue time | Before the FBR dispatcher is built (5.4) | `docs/backlog.md:278`; close list J6 |
 
 ## Before each country's first customer
 | # | What | When | Details |
@@ -40,6 +51,7 @@ done ones with the date) every batch. Details and drafts are linked; nothing her
 | C1 | **Accountant sign-off (ERP-Q1)** per country, after the AI double review: arrange the reviewer (a hired country accountant or the first customer's accountant); a few hours per country | 6 weeks before that country's first customer; order PK → NO → SE → DK → FI → IS | Accounts roadmap decision 13 |
 | C2 | Native-speaker read-through of the app per language (go-live L-7) | Before that country's first customer | go-live L-7 |
 | C3 | Iceland and Finland record-keeping arrangements (H-2: a copy in Iceland or a provider arrangement; H-4: inspectable from Finland) | Before the IS / FI launch | go-live H-2, H-4 |
+| J5 | **Norwegian chart, accountant or legal input:** map the 18 NO accounts that have no SAF-T standard account (1390, 1720, 1925, 1930, 1940, 2098, 2240, 4395, 4396, 6550, 7330, 7790, 7791, 7797, 7800, 8061, 8161, 8170; not to be invented), and decide the chart top-up for NO books made before V85 that lack account 1749. The Regnskap Norge licence is C4 | Before the first NO customer, with the NO accountant sign-off (C1) | `docs/backlog.md:509-510`; close list J5 |
 | C4 | **Norwegian standard account names licence:** the Regnskap Norge 4-digit list (via Skatteetaten SAF-T) may only be used for SAF-T mapping; shipping its names in our NO chart (e.g. 1749, 2965) needs an agreement with Regnskap Norge | Before the first NO customer | D-90 (spreading Q3) |
 
 ## Before the first production customer (hosted)
@@ -49,10 +61,15 @@ done ones with the date) every batch. Details and drafts are linked; nothing her
 | G2 | Decide the **agreement expiry grace period** (P-20) | Before the first paying customer | go-live P-20 |
 | G3 | Turn on **GitHub branch protection or CI** at go-live (today Actions are off in dev, your rule) | Before the first production customer | `docs/operations/verify.md` threat model |
 | G4 | App Store / Google Play accounts and readiness (P-18), Apple Developer account and Firebase project for push (ADR-025 Q3) | Before the first phone release / push | go-live P-18 |
+| BR-1 | **Brand name "Itqan" cleared:** trademark search (classes 9, 36, 42 in Pakistan, Norway, Sweden, Denmark and the EU) and domains; until then the name, logo and icons are dev-build only. If not cleared, rename what users see. BR-2 (final store IDs) is the lead's, after BR-1 | Before the first store release / first customer | `NeoERP-BackEnd/docs/operations/hosting-and-go-live-requirements.md` BR-1 (2026-11-29); `docs/brand/README.md` Status |
 
 ## Done
 | Date | What |
 |---|---|
+| 2026-11-29 | D-109: ADR-022 stage 1 (budgets in Accounts) accepted with the checked changes; D-110: Budgets released as an add-on |
+| 2026-11-28 | N13: Allocations released as an add-on; layouts-focus pilots (LF-7, LF-11: Journals and Bills); D-100 addendum (the old Mac does not follow `WORKFLOW.md`) |
+| 2026-11-27 | D-98 time and attendance (HR core); D-101 and D-106 (no full gate at merges to `main`); D-102, D-103, D-104, D-105, D-107 (new Mac BackEnd only until the App modules are ready), D-108 (phone top bar); D-90 Q2 changed |
+| 2026-11-24/26 | D-81 workflow v2 direction; ADR-027 and ADR-028 accepted (N4); D-85 three answers, D-91 G4, D-96 O2, D-97 the gated flow |
 | 2026-11-22 | R29b security decisions D-25 (four owner points): approved as recommended |
 | 2026-11-21 | QA guide: "scroll, then open search" every round, and an iOS look before a layout lane merges (L31) |
 | 2026-11-21 | QA guide: the five choices approved (desktop sizes, severity scale, Larger Text, DK/FI/IS by automated tests, test-steps location) |
