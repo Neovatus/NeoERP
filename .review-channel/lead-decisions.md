@@ -992,3 +992,6 @@ Sources: `docs/drafts/adr-022-stage1-check.md` (Opus rules check), `docs/drafts/
 - **Q2 (D5 narrowed):** SIE budget import takes account totals (`#PBUDGET`) now; SIE objects (`#DIM`/`#OBJEKT` → dimensions) come later as one shared SIE flow for journals and budgets. Excel/CSV import carries dimensions now.
 - **Also (Fable, told):** a version holding the official budget or current forecast role can't be reopened, only revised as a copy; separate official-budget and current-forecast flags; amounts keyed by period start date (rolling forecasts cross years); budget vs actual leaves out the year-end closing journal; a source tag on each line; one shared budget↔actual matching function; a "before allocations" report option. B1, B5, B8 stand as decided 2026-11-22; rights per cost centre → Accounts backlog.
 - **Next:** the budgets flow (roadmap 4.17), BackEnd only (D-107), with a flow lead; the ADR file is marked Accepted (stage 1) in that flow.
+
+## D-110 Budgets add-on released in the budgets flow — 2026-11-29 (Jabran: "Yes, release it")
+`FINANCE.BUDGETS` is released in BE#27 as an add-on, off by default per company (the same as Allocations, N13). The demo seed switches it on for Kystgruppe and Sialkot only.
