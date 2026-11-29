@@ -4,6 +4,13 @@ Active seat: team from 2026-11-26 until about Tuesday 2026-12-01 (Jabran: the pe
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-11-29 ~21:30) — lanes (Jabran: "all handed to you, complete them")
+M2 merged (App #46 → 32731f8bd); no full App run after M2 (Jabran: small change; full run when modules/features complete, D-106). Accounts baton from the new Mac (inbox afabbb9); spares accounts V91 / user V57 reserved for budgets.
+- **BE lane:** B1 budgets BUD-2 copy fix + load (running, Opus engineer, Jabran's BE checkout on `accounts/budgets`) → B2 review + improver → B3 BUD-3 → B4 review + improver → B5 API test + merge readiness → Jabran's merge OK → B6 hardening build → B7 full accounts-service run → B8 A1 speed + audit lag. HR BE (if HR-1 needs it) between B5 and B6.
+- **App lane:** A1 brand loader build (running, Sonnet, App#47) → A2 HR-1 → A3 Accounts App part 1 (4 finished app-followups) → A4 part 2 (budgets screens + hardening fields B10–B12) → A5 final app run iOS/Android/desktop en+nb.
+- **Paper lane:** P1 hardening rules check (running) · P2 HR-1 plan check (running) · P3 Accounts App plan (next) · P4 workflow comparison D-100 vs v2 by Monday evening.
+- Leftover: worktree `NeoERP-worktrees/mod-m1` holds untracked `m1-checkpoint-run.md` + `shots/` (check shots for credentials before keeping or deleting).
+
 ## NOW (2026-11-29 ~19:00, before /compact) — Keep/Drop
 **Keep:**
 - **Running:** M2 builder (Sonnet) on App `core/modules/m2-designsystem` (draft PR #46, worktree `NeoERP-worktrees/mod-m2`): brief `docs/agents/core-modules/m2-brief.md` + plan check `m2-plan-check.md` (154 main + 60 test files to `:designsystem`; helpers `NeoSelectTestSupport`/`isWhole` into `:core:testing`; 5 internal names public; risk-paths 16–17; self-test case update). Next: Opus review of M2 → Jabran's merge OK.
