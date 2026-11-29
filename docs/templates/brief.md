@@ -50,6 +50,7 @@ Each Gradle run pays its startup (a fresh daemon, configuration, compile) before
 1. Write all the tests for the step first.
 2. Run them in **one** Gradle call: several `--tests` filters (and the compile tasks) in the same command.
 3. Then run **only the failures** once more.
+4. **Heavy checks run once, after the last code commit (Jabran 2026-11-29):** the whole-branch checks (all size tests, i18n, `risk-check-test.sh`, the three compiles, iOS link, assembleDebug) run once, when all code and rule changes are committed, never between commits. A docs-only commit after them needs no re-run. M2 ran the 168-case risk self-test twice and the big builds between commits.
 
 Never run one test class per call, and never start a run while you are still editing the files it compiles. **App on the 16 GB Mac:** when one call compiles several targets (JVM, iOS, Android), add `--max-workers=2`; three compiles in parallel ran out of memory (2026-11-25). One Gradle job on the Mac at a time still applies.
 
