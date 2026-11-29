@@ -7,7 +7,9 @@
 #
 # Slot = one lock file + its own GRADLE_USER_HOME, so jobs in different slots never share a daemon, and the clean-up
 # (`gradlew --stop` on that home only) cannot stop anyone else's daemon or a running backend. The Kotlin compiler runs
-# in-process (no shared Kotlin daemon left behind). A new slot home starts as an APFS clone of /tmp/gradle-home's
+# in its daemon (incremental compile; M0-b2 measures: in-process ran out of memory at 4 GB and was no faster at 10 GB),
+# and the clean-up stops every process started from this slot's home, the Kotlin daemon included (its classpath is in
+# the home). A new slot home starts as an APFS clone of /tmp/gradle-home's
 # downloaded dependencies (copy-on-write: no extra disk until files change).
 #
 # Full verify.sh runs are not started through this script: they keep their own locks (WORKFLOW "Test scope").
@@ -46,6 +48,11 @@ cleanup() {
     left=$(pgrep -f "gradle-home-$repo-$slot" | wc -l | tr -d ' ')
     [[ "$left" == 0 ]] && break; sleep 1
   done
+  if [[ "$left" != 0 ]]; then   # the Kotlin daemon outlives `--stop`; it and anything else on this home are ours
+    pkill -TERM -f "gradle-home-$repo-$slot" 2>/dev/null; sleep 3
+    pkill -KILL -f "gradle-home-$repo-$slot" 2>/dev/null; sleep 1
+    left=$(pgrep -f "gradle-home-$repo-$slot" | wc -l | tr -d ' ')
+  fi
   echo "[gradle-job] $repo slot $slot: daemons stopped; processes left on this home: $left" >&2
 }
 trap cleanup EXIT
@@ -55,4 +62,4 @@ echo "[gradle-job] $repo slot $slot, home $home, in $dir" >&2
 cd "$dir" || exit 2
 JAVA_HOME="$java_home" GRADLE_USER_HOME="$home" ./gradlew \
   -Dorg.gradle.jvmargs="${NEOERP_GRADLE_JVMARGS:--Xmx6144M -XX:MaxMetaspaceSize=1g}" \
-  -Pkotlin.compiler.execution.strategy=in-process "$@"
+  -Pkotlin.compiler.execution.strategy=daemon "$@"
