@@ -617,7 +617,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **Phone page header stays pinned** and covers about a fifth of the iPhone SE screen (sim-4 F3, info); look at it with the top bar block change. Owner: core/design-system.
 
 
-- **iOS/Android test sources do not compile** (found 2026-11-28 by main-red-3): 22 commonTest files use coroutines-test, which is on the JVM test classpath only. Only jvmTest runs today, so nothing caught it. Fix: add coroutines-test to commonTest dependencies or move those tests to jvmTest. Owner: core (old Mac), before M1 moves test sets.
+- **iOS/Android test sources:** compile since App #40 (4e4b0205, 2026-11-29: coroutines-test in commonTest, 46 Native-illegal test names renamed). Still open: actually run iosSimulatorArm64Test / Android unit tests somewhere (only jvmTest runs). Owner: core (old Mac).
 - **small-phone-screen-debt.md** still lists the 17 baseline items main-red-3 removed; prune it. Owner: core/design-system.
 
 
