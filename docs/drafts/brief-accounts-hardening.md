@@ -42,3 +42,10 @@ Settle stack blockers at G1; what exists first; new scripts run on the stack in 
 ## Never
 - `--no-verify`, force push, AI attribution, GitHub workflows; builders don't push, merge or rebase; never edit an applied migration.
 - Never open, print, grep the content of or copy `.env` files (incl. tracked `infra/.env`), `.local-secrets/**`, token/session files, `~/.gradle/gradle.properties` and other user-level `gradle.properties`, `~/.netrc`, `~/.npmrc`, `~/.aws/**`, or keys. Read one key only when needed (`grep -c '^key=' file`).
+
+## Lead decisions after the rules check and Fable check (old-Mac lead, 2026-11-29)
+Sources: `docs/drafts/hardening-rules-check.md` (bd16e50), `docs/drafts/hardening-fable-check.md` (17fc026).
+- **Scope:** B13 and the fixed parts of B6/B8/B15 get proof only. B8 "S0 snapshot" and B15 "company-deleted event" move to an org-service backlog row. **J4 leaves this flow** and becomes its own flow after hardening (Fable's rounding rule: split by each part's remaining open amount, round down, leftover cents to the largest fractions; settle the clearing-line → item link at its G1).
+- **J2 (background approval):** yes, with Fable's changes: three outcomes (right → post; definite no → `PAUSED_NO_RIGHT`; user-service down → post nothing, stay `RUNNING`); only the starter resumes; the worker builds the caller from fresh codes (`platform = false`); the start call refuses platform / Enter-company sessions.
+- **J3:** `ACCOUNTS.PROJECTS.MANAGE` (Owner, Finance Manager, Accountant); **user-service migration V58** (assigned by the module lead; V57 stays budgets' spare).
+- **B3 (audit outbox):** count attempts at claim, no migration; park only when attempts ≥ 20 **and** the row is older than 72 h; a separate alert on the oldest pending age; `markPublished` accepts `PARKED`; fix the backoff off-by-one. **Also in B3:** an additive `occurredAt` from the sender, stored by audit-service (today it stamps the receive time, `AuditService.kt:57`), so delayed or replayed events keep their real time (audit trail: bokføringsforskriften §§ on documentation of changes; ISA audit-trail practice).
