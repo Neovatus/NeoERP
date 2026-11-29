@@ -1,0 +1,20 @@
+{
+  "loader-comparison.png": "2d3d9b98afd8471522b19340a5bbb73a035db7ad3a4ef39f4a73127a36efa89a",
+  "loader-final.png": "23f609774dc0df0bd24d83f60da58f2c38d6f6f01f56f8ab150965bd4ba14c50",
+  "loader-frames.png": "145330d8ea7b01ae9aebc3ed46ef4e0b4ff954760b9be01cab9698e24d16e5d5",
+  "logo-dark-128.png": "0b37dd3ea22248d48ccf31e48fdba84c6ed3b03b0cd62567297ba8e30411be9d",
+  "logo-dark-192.png": "6251e89a4714c55abe1fddd810710902f6bd41d633fd4f6cda0536900cf5600b",
+  "logo-dark-256.png": "bdbb9a6fbde6e14dabc74827bb46e8034b19bacb24efe4c60acac51eab26584a",
+  "logo-dark-384.png": "ccd8f2c37e0e60609c43a9321fb404ec9a59562c016d84b59de884c9d6aded05",
+  "logo-dark-96.png": "2c561480fe83c71ae482873d4043cf9d033fb24ce147c4ae6dd62d316e73e925",
+  "logo-light-128.png": "95a0796d612841f12ee56b0c64fa00ded6546f77fa9d1e5c861804a00d403e5f",
+  "logo-light-192.png": "13bb4115132cbdb3d12bf9a49e356b59ea81b455028c8a53949af3ff6c3331ea",
+  "logo-light-256.png": "902c65189b3ca1dab8bd951685cc5e12ef1e861805be64583478ec557fe0c231",
+  "logo-light-384.png": "a233c9e53740aa31342e52eca34c0779ce7e01909782417940c284f82f6e63c5",
+  "logo-light-96.png": "5cfb16a6f8aeb884a5b68c43192fef8f1b39939765b853ecd26e5916c9dc2518",
+  "logo-normalized.png": "100f4bd7d23843c0599bf5b42599ffb10b4c996e9fce84039fb4b0a5cd64cddc",
+  "logo-size-sheet.png": "cad9ae45475fd301b7188d585155122663b3f490ba95263eff76bb981b7c9a75",
+  "measurements.json": "167ed1ca002f84db39d117b94446167959b282f30dc759a21d4c5079cde0ff9e",
+  "render.cjs": "ada993aef59f3c3aa1ccd1da8a9f2bf592861b71d07c0a01e442718870b7e8e4",
+  "shipped-icon-sheet.png": "d3d0462a660367e8105c8a038f820cf37efd07700042bc2814ef8e327f003c19"
+}

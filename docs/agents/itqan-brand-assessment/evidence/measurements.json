@@ -1,0 +1,54 @@
+{
+  "sizes": [
+    {
+      "width": 96,
+      "xHeight": 13.328982901414122,
+      "guideStroke": 0.39986948704242364,
+      "iStemHeight": 39.986948704242366,
+      "gapIToT": 7.03103848049595
+    },
+    {
+      "width": 128,
+      "xHeight": 17.771977201885495,
+      "guideStroke": 0.5331593160565649,
+      "iStemHeight": 53.31593160565649,
+      "gapIToT": 9.3747179739946
+    },
+    {
+      "width": 192,
+      "xHeight": 26.657965802828244,
+      "guideStroke": 0.7997389740848473,
+      "iStemHeight": 79.97389740848473,
+      "gapIToT": 14.0620769609919
+    },
+    {
+      "width": 256,
+      "xHeight": 35.54395440377099,
+      "guideStroke": 1.0663186321131297,
+      "iStemHeight": 106.63186321131298,
+      "gapIToT": 18.7494359479892
+    },
+    {
+      "width": 384,
+      "xHeight": 53.31593160565649,
+      "guideStroke": 1.5994779481696946,
+      "iStemHeight": 159.94779481696946,
+      "gapIToT": 28.1241539219838
+    }
+  ],
+  "loopSeconds": 3.7,
+  "finishSeconds": 1.2333333333333334,
+  "sourceHashes": {
+    "itqan-logo.svg": "87ba6098f6cb00aa763e8a25bf5a9443553a44fb440f715e087edfc57e41dae5",
+    "itqan-logo-white.svg": "fe99b15c506c6b34a9596b1cca4f7e828b1b6dde3d1fbf2a9ff2a60a17ae55ea",
+    "itqan-icon-light.svg": "c57a9189048af3e093abb63a0d067fe459a824c5936fe4fc801e65c1f3f2cdaf",
+    "loader/itqan-loader-loop.json": "6f31fb348e86c39449b055331747df420b3c07e759d0334b13c9a06be36cacad",
+    "loader/itqan-loader-finish.json": "83858424c799a56b9ff4f47de9d739424f01a0c610436e2923334717ab62e42b"
+  },
+  "finalFrameDifference": {
+    "meanAbsoluteChannelError": 0.051824396306818184,
+    "pixelsDifferent": 1884,
+    "pixelsDifferenceAbove32": 115,
+    "totalPixels": 450560
+  }
+}
