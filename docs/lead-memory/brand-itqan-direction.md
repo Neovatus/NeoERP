@@ -1,0 +1,19 @@
+---
+name: brand-itqan-direction
+description: "Product rename candidate \"Itqan\" (إتقان) and the chosen logo, icon and loader direction (Jabran 2026-11-28; not final, trademark unchecked)"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: ff7e97fe-37bd-4559-99f8-79aa11029daf
+  modified: 2026-11-28T22:00:06.352Z
+---
+
+Jabran is exploring renaming NeoERP (not just ERP) and settled on **Itqan** (إتقان, "mastery, precision"; Quran 27:88, hadith on doing work with itqān; said it-KAAN). Neovatus stays the company; "Itqan by Neovatus". Not final: trademark (classes 9/36/42, PK/NO/SE/DK/EU), domains and optional mufti check still open. Code/repo names stay NeoERP until he decides.
+
+Logo direction chosen (2026-11-28):
+- Bold lowercase **i** with a **round dot on top**, drawn on a construction grid: orbit circle centred on the stem (top touches the dot guide line, bottom = baseline), small circle round the dot, guide lines (dot line, x-height, baseline, vertical axis), **no diagonal**. The mark is the first letter: lockup reads i·tqan with the grid running through the name.
+- Black on white; **inverted (white on black) for filled** backgrounds. Logo lines all overhang by r/2 (ends r/2 past the wordmark; axis r/2 above dot ring and below circle), lines run full through the name.
+- **App icon has its own measured lines (2026-11-28, option B):** all in r and r/2 — dot ON the circle, stem starts r/2 below it (1.5r tall), ring = dot r + stem/2; three guide lines each 2r long: top centred, middle (r/2 below centre) shifted r/2 left, bottom (baseline) shifted r/2 right; only the top line continues **dotted out to the circle width** (no dotted vertical — rejected). **Type-aligned (his precision rule):** "tqan" (Inter Tight 500) sized so x-height = r/2 → middle line = x-height, bottom line = baseline; + arm = ring radius + q descender → axis tip below the circle ends at the bottom of the q, top tip above the ring equal. Real Inter Tight Medium metrics (from composeApp/.../font/intertight_medium.ttf, embedded in the brand page and logo SVGs because the preview pane can't load Google Fonts): x-height 0.5459 em, q descender 0.2041 em → font 36.64 at r=40, arm 22.48, tips 7.48. Since 2026-11-28 (later) the **logo and loader use this same geometry**: logo = icon mark + "tqan" beside it (lines stay with the mark, not through the name); loader orbits ON the circle with the dot's solid + and stops at 12/4/6/8 o'clock, landing on the logo. **Approved loader motion (2026-11-28):** long legs (12→4, 8→12): + folds into dots on its ring, the two nearest slide to where the ring meets the orbit, the ring merges into the orbit as an arc between them, then reverses onto the next line; short legs (4→6→8): ring shrinks into the dot and hides, + only shrinks/grows; orbit trail behind the dot; even speed (eases only at the top), 3 s lap, pause at top with full mark; the morph depends on distance from the nearest line. No rotation (rejected). Files: NeoERP-App/docs/design/design-system/brand/ (uncommitted).
+- Loader (latest he approved): dot orbits smoothly with its own **dotted** + lines; guide lines hidden and grow on their turn — top line and baseline grow outward both ways, x-height grows **left when the dot is on the right** and right when on the left, axis grows up/down at top and bottom; each shrinks back into the dot. Each lap the dot eases into the **top for a short stop where the full mark appears**, then eases away. On finish the top stop stays, lines extend right and "tqan" fades in.
+
+**Why:** wants an Islamic/Quranic name meaning precision/modern, neutral to say in Urdu, Norwegian and English. **How to apply:** next step he was offered is a designer + motion brief; keep design-system monochrome and Inter Tight. Related: [[product-direction-large]].

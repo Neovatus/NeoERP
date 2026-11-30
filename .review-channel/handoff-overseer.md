@@ -1,15 +1,20 @@
 # Handoff: old-Mac lead (module + integration lead) · 2026-11-26 · handed to the Team seat
 
-Active seat: team from 2026-11-26 until about Tuesday 2026-12-01 (Jabran: the personal subscription goes to the new Mac, ~60 % used). Seats and baton: `docs/process/lead-seats.md`. First time back: `docs/process/lead-catch-up-2026-11-26.md`.
+Active seat: **free** since 2026-11-30 ~04:30 CET (Team seat paused at ~97 % weekly; weekly resets 13:00 CET). Team seat holds the baton until about Tuesday 2026-12-01 evening and resumes after the reset. Seats and baton: `docs/process/lead-seats.md`.
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
-## NOW (2026-11-30 ~03:30) — lanes (D-112 standing merge; lead decides with sources, Fable if unsure; stop + handoff at 99 % weekly)
-Merged since M2: App #47 brand loader, #48 HR-0, #49 AP1, #50 AP2, #51 AP3 (App main 86205fc73); BE #27 budgets (efddb04f), #28 hardening (07e426d5: user V58, audit V9). **B17 done:** full accounts-service run on main 3 502 tests / 0 failed (4 skipped), money invariants OK.
-- **BE lane:** **HR H0 → main running** (Opus builder merging main into `phase/hrp-v2`, BE #15; no stack: J1 = HR/Payroll DB + Flyway passwords in local .env, Jabran). Then BE-1a (contract amendment, codes, user V59+), BE-1b (hr V13, employees/org API, seed). A1 posting speed + audit outbox lag need a representative host → go-live rows (not this Mac).
-- **App lane:** **AP4 pass 1 (allocations read/run) running** (worktree ap4) → review → pass 2 (editor + keys) → Accounts App part 2 (budgets screens, hardening fields B10–B12, B13 default tax codes) → HR-1a/b after BE-1b → final app run iOS/Android/desktop en+nb.
-- **For Jabran:** workflow comparison decisions (4, `docs/process/workflow-comparison-2026-11-30.md`); J4 C-23 reclass question when J4 starts; demo-passwords file is tracked in git since af2e2c26 and resets to 644 on branch switches (chmod 600 needed; untrack = his call); extra usage $30 / $10 limit.
-- Small: `mod-m1` worktree holds untracked M1 checkpoint note + shots (check for credentials before deleting).
+## NOW (2026-11-30 ~04:30) — paused at the weekly limit; resume after 13:00 CET
+Rules in force: D-112 standing merge (gates per PR, report after); lead decides with sources, Fable if unsure, Jabran only critical; stop + handoff at 99 % weekly.
+**Merged since M2:** App #47 brand loader, #48 HR-0, #49 AP1, #50 AP2, #51 AP3, #52 AP4 allocations, #53 HF1 (App main **5f1926ba9**). BE #27 budgets, #28 hardening (BE main **07e426d5**; user V58, audit V9; user V57 burned). **B17 done** (3 502/0, invariants OK).
+**Open, in order:**
+1. **BE PR #15 HR H0 → main** (head 99b0c812 on `phase/hrp-v2`; main merged in, main-merge review ACCEPT + fixes, stack: hr V10/V11 + payroll V6/V7 applied, route check 31/0). **Blocked on Jabran:** `.local-secrets/demo-passwords` resets to 644 on branch switches (tracked in git since af2e2c26) → `chmod 600` (he allowed it once) and his call on untracking it (`git rm --cached` + .gitignore). Then: tokens, the 35 token route checks, `seed-demo-budgets.sh all` + `seed-demo-hardening.sh` (expect unchanged), invariants → merge (D-112). Jabran's BE checkout is on `phase/hrp-v2`.
+2. **HR BE-1a** (H1-B1 contract amendment, H1-B2 codes, H0 LOWs; user V59+) → **BE-1b** (hr V13 tables, employees/org API, gateway v2 routes, `seed-demo-hr.sh`) → **App HR-1a/b** (`:feature:hr` via registry). Plan: `docs/drafts/hr-1-plan-check.md`.
+3. **Accounts App part 2:** BP1 (budgets versions/approval/grid, two passes) → BP2 (tools/import/export/jobs) → BP3 (budget vs actual report home, views, drill). Plan: `docs/drafts/accounts-app-plan-part2.md` (Q1–Q18 decided).
+4. **Final app run** iOS/Android/desktop en+nb with the local BackEnd (seed DBs current), incl. simulator steps from AP1–AP4/HF1 done files, G25 company switch on an open report, reduced-motion readers, the 200 % "Credited" check.
+- **For Jabran:** the four workflow-comparison decisions (`docs/process/workflow-comparison-2026-11-30.md`); demo-passwords chmod/untrack; J4 C-23 reclass question when J4 starts; extra usage $30 / $10 limit.
+- **Stack:** stopped at handover (docker infra stays up). Restart from the branch you work on: `NEOERP_RUN_MODE=jar scripts/run-all-services.sh`.
+- Small: `mod-m1` worktree holds untracked M1 checkpoint note + shots (check shots for credentials before deleting).
 
 ## NOW (2026-11-29 ~19:00, before /compact) — Keep/Drop
 **Keep:**

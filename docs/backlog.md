@@ -690,3 +690,4 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **Local file-store key on the dev stack** so replayed export files stay readable after a restart (budgets stack note); go-live row for the real key. Owner: platform.
 - **Flaky `BillAdvanceDeductionTest`** (409 duplicate supplier invoice in a mixed run, green alone; seen in the hardening fix round 2026-11-30). Owner: Accounts.
 - **Budget summary endpoint** for the Accounts overview card ("% of cost used"; App part 2 Q-decision). Owner: Accounts.
+- **Opening-items approval run: starter id (or `isStarter`) in the run payload** so the paused title can tell the starter from others who may continue (App HF1 F4/H19). Owner: Accounts.
