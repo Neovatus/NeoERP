@@ -681,3 +681,10 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **One NOT_ALLOWED dimension check** for posting, spreading, allocations and budgets (budgets BD-8 added a fourth copy; `PostingValidator.kt:682-693`, `SpreadingChecks.kt:411-420`, `AllocationRuleChecks.kt:126-139`). Owner: Accounts.
 - **"By working days" spread profile** when Accounts can read a holiday calendar (budgets S-3; `WORKING_DAYS` already in the contract, refused). Owner: Accounts.
 - **Unit names in nb/sv/da in the units pack** (budgets F-5; the App supplies them until then). Owner: Accounts.
+- **Periods as ISO year + number everywhere** (hardening B11 rest, H-11: only the journal `period` object was done in BE#28). Owner: Accounts.
+- **`occurredAt` from org-service and auth outboxes** to audit-service (hardening B3 did Accounts; audit V9 stores it). Owner: Org / Auth.
+- **Org-service: S0 company snapshot and the company-deleted event** (moved out of hardening B8/B15). Owner: Org.
+- **GL filters by allocation origin and dimensions** (A2 contract change) so budget drill can carry "before allocations" / department / item (budgets E3-17/E3-20). Owner: Accounts.
+- **J4 clearing lines per branch and dimension** as its own flow (Fable rounding rule in `docs/drafts/hardening-fable-check.md`; C-23 reclass question for Jabran at its start). Owner: Accounts.
+- **Design system at 200 % / short heights** (from App AP3 review): sticky table heading over the record bar at 874×402 (ux §25), sidebar label split "Receivable/s", compact filter selects ending in "…". Owner: design system.
+- **Local file-store key on the dev stack** so replayed export files stay readable after a restart (budgets stack note); go-live row for the real key. Owner: platform.
