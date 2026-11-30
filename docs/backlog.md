@@ -688,3 +688,4 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **J4 clearing lines per branch and dimension** as its own flow (Fable rounding rule in `docs/drafts/hardening-fable-check.md`; C-23 reclass question for Jabran at its start). Owner: Accounts.
 - **Design system at 200 % / short heights** (from App AP3 review): sticky table heading over the record bar at 874×402 (ux §25), sidebar label split "Receivable/s", compact filter selects ending in "…". Owner: design system.
 - **Local file-store key on the dev stack** so replayed export files stay readable after a restart (budgets stack note); go-live row for the real key. Owner: platform.
+- **Flaky `BillAdvanceDeductionTest`** (409 duplicate supplier invoice in a mixed run, green alone; seen in the hardening fix round 2026-11-30). Owner: Accounts.
