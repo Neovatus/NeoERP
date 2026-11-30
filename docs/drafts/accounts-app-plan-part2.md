@@ -321,3 +321,6 @@ the sentence above the report. 7. Export PDF → exports list; iPhone: rows as c
 
 Everything else is decided above from the spec, the contract and the reviews; the lead's part-1 decisions (no M6, texts
 as the BackEnd wrote them, native check at go-live) carry over.
+
+## Lead decision (2026-11-30)
+- Overview Budget card ships without the "% of cost used" figure; a BackEnd budget summary endpoint is a backlog row (no full report call on every overview open).
