@@ -691,3 +691,5 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **Flaky `BillAdvanceDeductionTest`** (409 duplicate supplier invoice in a mixed run, green alone; seen in the hardening fix round 2026-11-30). Owner: Accounts.
 - **Budget summary endpoint** for the Accounts overview card ("% of cost used"; App part 2 Q-decision). Owner: Accounts.
 - **Opening-items approval run: starter id (or `isStarter`) in the run payload** so the paused title can tell the starter from others who may continue (App HF1 F4/H19). Owner: Accounts.
+- **`gateway-route-check.sh` reads the token files itself** (via the same path variables as the seeds) instead of needing `NEOERP_TOKEN` / `NEOERP_COMPANY_TOKEN` values in the environment; until then its 35 signed-in checks can't run under the secret-file rules (seen at the HR H0 merge, 2026-11-30). Owner: platform.
+- **`seed-demo-budgets.sh all` made 2 writes on a re-run after the HR H0 stack restart** (expected 0). Check which step isn't state-driven. Owner: Accounts.
