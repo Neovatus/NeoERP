@@ -4,12 +4,12 @@ Active seat: team from 2026-11-26 until about Tuesday 2026-12-01 (Jabran: the pe
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
-## NOW (2026-11-29 late) — lanes (Jabran: "all handed to you, complete them"; D-112 standing merge; lead decides with sources, Fable if unsure)
-Merged today after M2: App #47 brand loader (d2e1eb5a8), App #48 HR-0 (b2de91eac); App PR #15 closed (superseded). Accounts baton from the new Mac (inbox afabbb9).
-- **BE lane:** budgets BE#27: BUD-2 closed (review-2 FIX → improver → re-check ACCEPT 8c968797; copy 51 s on pre-fix jars). **BUD-3 engineer running** (incl. stack rebuild, seed ×2, acceptance, bud-load with 429 retry, D146 re-measure). Then BUD-3 review → improver → API test → take main in → merge (D-112). Then hardening (brief draft has lead decisions: J2/J3 user **V58**/B3 + occurredAt; J4 own flow later; C-23 reclass question parked for Jabran when J4 starts) → B17 → A1/outbox lag. HR BE (H0 merge after HR-0 ✓, BE-1a, BE-1b; user V59+) after hardening unless the App lane runs dry.
-- **App lane:** **AP1 approvals builder running** (worktree ap1, branch accounts/app-ap1-approvals) → review → AP2 → AP3 → AP4 → HR-1a/b (after BE-1b) → final app run.
-- **Paper:** P4 workflow comparison D-100 vs v2 due Monday evening.
-- **Known small items:** phase3 demo seed fails on a second day (draft invoice date replay) → hardening; `mod-m1` worktree holds untracked M1 checkpoint note + shots (check shots for credentials before deleting); J1 for Jabran: HR/Payroll DB + Flyway passwords in local .env before BE H0 runs on the stack.
+## NOW (2026-11-30 ~03:30) — lanes (D-112 standing merge; lead decides with sources, Fable if unsure; stop + handoff at 99 % weekly)
+Merged since M2: App #47 brand loader, #48 HR-0, #49 AP1, #50 AP2, #51 AP3 (App main 86205fc73); BE #27 budgets (efddb04f), #28 hardening (07e426d5: user V58, audit V9). **B17 done:** full accounts-service run on main 3 502 tests / 0 failed (4 skipped), money invariants OK.
+- **BE lane:** **HR H0 → main running** (Opus builder merging main into `phase/hrp-v2`, BE #15; no stack: J1 = HR/Payroll DB + Flyway passwords in local .env, Jabran). Then BE-1a (contract amendment, codes, user V59+), BE-1b (hr V13, employees/org API, seed). A1 posting speed + audit outbox lag need a representative host → go-live rows (not this Mac).
+- **App lane:** **AP4 pass 1 (allocations read/run) running** (worktree ap4) → review → pass 2 (editor + keys) → Accounts App part 2 (budgets screens, hardening fields B10–B12, B13 default tax codes) → HR-1a/b after BE-1b → final app run iOS/Android/desktop en+nb.
+- **For Jabran:** workflow comparison decisions (4, `docs/process/workflow-comparison-2026-11-30.md`); J4 C-23 reclass question when J4 starts; demo-passwords file is tracked in git since af2e2c26 and resets to 644 on branch switches (chmod 600 needed; untrack = his call); extra usage $30 / $10 limit.
+- Small: `mod-m1` worktree holds untracked M1 checkpoint note + shots (check for credentials before deleting).
 
 ## NOW (2026-11-29 ~19:00, before /compact) — Keep/Drop
 **Keep:**
