@@ -698,3 +698,5 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **HR list cursor key** `HR_LIST_CURSOR_KEY` must be set and shared by all hr-service instances (go-live row P-30). Owner: ops.
 - **Org branch list paging in the App** (HR-1a review F1 follow-up): Org's own branch screens ask with the default page of 20; check every Org list caller pages to the end. Owner: App Org.
 - **Enter company LOWs** (BE PR #31 review): the blocked-action reason for read-only support reads "missing permission" instead of TEAM_SCOPE; add a look-alike `X.ALL_TEAMS` test case. Owner: user-service.
+- **Budget account-number comparison is text order** (BP1 review L5): `BudgetLineChecks.requireBudgetable` / `BudgetAccounts.budgetable` compare account numbers as strings; the App matches with a parity test. Decide numeric/class order on the BE if charts with mixed-length numbers matter. Owner: Accounts BE.
+- **Budget account-group subtotals**: E13 sends no group totals; the App doesn't sum (BP1 D-list). Add group totals to E13 if the grid should show them. Owner: Accounts BE.

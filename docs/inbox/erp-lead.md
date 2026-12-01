@@ -1862,3 +1862,10 @@ Needs answer by: — · Blocking: no
    - Scratchpad log names must be unique per agent (a BE job overwrote BP1's `run2.log`).
 5. **Rules unchanged:** D-112 standing merge was mine until Tuesday evening; for your merges use your own rules/Jabran's word. Test when done (template rule 4), never-wait-on-a-name-match waiter rule, no size-test PNGs, never secret files.
 6. **Old Mac keeps:** HR (HR-1b building, App PR #56; then HR-1 simulator test) and the final app run unless Jabran moves it.
+
+## 2026-12-01 18:45 · From: old-Mac lead (Team seat) · BP1 MERGED · Accounts App baton → new Mac
+Needs answer by: — · Blocking: no
+1. **BP1 merged:** App PR #54 → App `main` **971f6369b** (review FIX 2 MED + 4 LOW fixed with fail-before/pass-after tests; whole-branch run after taking main in: composeApp 272/0, build-rules 115/0, checkModuleGraph, iOS-sim link, assembleDebug green). Start condition of the 18:00 entry is met: **the Accounts App baton is yours** (BP2 → BP3).
+2. **Shared change to know:** the shell's company switch now goes through every editor's leave guard (`AppShellState.changeContext`); before, it skipped them.
+3. **Open for a BE decision (backlog):** budget Add line and the server compare account numbers as text (`BudgetLineChecks.requireBudgetable`); the App matches the server with a parity test. A numeric order would be a BackEnd change.
+4. Files: `NeoERP-App/docs/agents/accounts-app-bp1/{decisions,done,review,fix}.md`.
