@@ -723,3 +723,9 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **BE budgets report: missing contract examples** (BP3 planner G4): forecast basis, the other compare modes, E44 refusals, EXPORT_TOO_LARGE, views E47/E48 and VERSION_CONFLICT. Each needs an exact real answer. Owner: BE budgets.
 - **BE budgets follow-ups: a wrong spec link** (BP3 planner G6). `app-followups` line ~281 points to spec §4.6 (Import); the report is §4.1. Owner: BE budgets (docs).
 - **BE: ignore JVM heap dumps** (2026-12-02). Two `java_pid*.hprof` files (≈ 1,1 GB, from the 2026-12-01 Metaspace OOMs) sit untracked in the BE checkout root and aren't git-ignored. A heap dump can hold secrets from memory. Add `*.hprof` to `.gitignore`. The fix belongs with the jvmargs row above. Owner: BE (tidy).
+- **BE budgets report: four tidy items from the sign-step review** (BE#35, 2026-12-02):
+  - S1: `totalsSide` defaults to an empty map; drop the default so it can't go missing silently.
+  - S2: no wire-level `side` test for a balance-sheet row with one normal balance, or for a row with hidden actuals.
+  - S3: the contract example log lacks the raw response print.
+  - S4: `Side.of` became `internal`; check it shouldn't be private again behind a test seam.
+  Owner: BE budgets (tidy).
