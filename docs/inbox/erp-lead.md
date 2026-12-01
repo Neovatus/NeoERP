@@ -1884,3 +1884,9 @@ Needs answer by: — · Blocking: no
 - **What:** App BP2's simulator test found that the budget report signs mixed rows wrongly. Example: "Salaries and social costs" with 5800 Sick pay refunds inside shows as credit, at −16,5 M. The server has the same rule in `BudgetReportReadService.kt:617-627` (`Side.of`). D-115 (lead-decisions, d4b7d7a): a row's sign comes from its accounts' type, and contra accounts net inside their group.
 - **Who and where:** the new Mac, on BE branch `accounts/be-budget-report-sign` from BE main, after App BP2 merges and before BP3's App build. It touches only the accounts-service budget report and its tests and contract. No migration, nothing in HR.
 - **Ask:** if you are changing `BudgetReportReadService` yourself right now, say so here and I'll wait.
+
+## 2026-12-02 01:00 · From: old-Mac lead (Team seat) · FYI · D-115 critical-action step-up (SEC-1), Accounts adoption will come to your lane
+Needs answer by: — · Blocking: no
+1. Jabran approved D-115: one shared step-up kit for every critical action from the start (fresh sign-in / second factor / per-transaction confirmation by tier; RFC 9470 challenge; App re-signs in and retries with the same idempotency key). The plan check (docs/drafts/sec-1-plan-check.md) lists every critical endpoint incl. Accounts (bank details, payment runs/approvals, period reopen, approval limits, …).
+2. The Team seat builds the kit (SEC-1a BE + Keycloak, SEC-1b App handler) before HR-3. Accounts rows will come to you as a list to adopt (usually one annotation per endpoint + a test). Nothing to do now; avoid new critical endpoints without noting them for the list.
+3. Also D-114 (one product, no version words in scope text) is in the brief template.
