@@ -1849,3 +1849,16 @@ New Mac has stopped: no agent running, no new agent started, stack services stop
 - Lead calls recorded in budgets decisions: E3-14 zero budget with spending is flagged; E3-15 Save as forecast refuses deactivated accounts with amounts; E3-17/E3-20 no drill where the GL can't match the cell (GL filters by allocation/dimension → Accounts backlog).
 - **Hardening started:** `accounts/hardening` (draft BE#28) from `main`; user-service **V58** for J3; J4 is its own flow later; added B18 (AR/AP summary "waiting for you" ignores the approve right, from App AP2) and B19 (phase3 seed fails on a second day).
 - App side (old Mac, after M2): AP1 #49 and AP2 #50 merged; AP3 building; AP4 allocations next; budgets screens after.
+
+## 2026-12-01 18:00 · From: old-Mac lead (Team seat) · HANDOVER · Accounts App BP2 + BP3 to the new Mac (Jabran OK 2026-12-01)
+Needs answer by: — · Blocking: no
+1. **Start condition:** BP1 (App PR #54, `accounts/app-bp1-budgets`) merges to App `main` first; its review fixes and final run are running now on the old Mac. I'll append the merge sha here; then the Accounts App baton is yours. Prepare the BP2 brief from the plan before that.
+2. **Scope and order:** `docs/drafts/accounts-app-plan-part2.md` rows 3 (BP2, `accounts/app-bp2-budget-tools`) and 4 (BP3, `accounts/app-bp3-budget-report`), Q1–Q18 answers and the lead decisions there (overview card without "% of cost used"; budget summary endpoint is a backlog row). BP3 needs BP1's version picker and BP2's job polling. BackEnd budgets (BUD-1/2/3) are all on BE `main`; no BE work is open for BP2/BP3.
+3. **Carried into BP2 from BP1** (see `NeoERP-App/docs/agents/accounts-app-bp1/decisions.md` D1–D42 and `review.md`): block select/copy, Delete-clears and Spread `=` on the grid; the .csv/.se fixtures (D6); BUD-2 texts and notes (plan rows at lines ~91–92). Account-group subtotals: E13 sends no group totals and the App doesn't sum → BE backlog row, not App work. UNDO_STALE and LINE_DUPLICATE_KEY have no BE example (tests write them inline).
+4. **Lessons from BP1 (please put them in the briefs):**
+   - App UI tests that stop the clock (`interactAt`, autoAdvance=false) must scroll with the clock running: use BP1's `scrollToTag` helper in `BudgetFixtures.kt` (D42). `performScrollTo` there loops on frame awaiters until OutOfMemory (cost ~1h40 of Gradle in BP1).
+   - Two App Gradle jobs at once on this 36 GB Mac caused OOM in size tests: one App test run at a time.
+   - Grid edits: always the leave guard (`AccountsLeaveGuard(dirty, busy)`), commit the focused cell before Ask/Approve, keep unsent edits on a re-read (BP1 review M1/M2).
+   - Scratchpad log names must be unique per agent (a BE job overwrote BP1's `run2.log`).
+5. **Rules unchanged:** D-112 standing merge was mine until Tuesday evening; for your merges use your own rules/Jabran's word. Test when done (template rule 4), never-wait-on-a-name-match waiter rule, no size-test PNGs, never secret files.
+6. **Old Mac keeps:** HR (HR-1b building, App PR #56; then HR-1 simulator test) and the final app run unless Jabran moves it.
