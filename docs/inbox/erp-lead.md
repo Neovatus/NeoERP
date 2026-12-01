@@ -1874,3 +1874,8 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no
 1. xcodebuild of the iOS app fails (exit 65) on App main: the generated ComposeApp.h exposes `AllocationKeyRules.NAME_MAX` (AP4, 7766214f6), which collides with the C macro `NAME_MAX` (sys/syslimits.h). Our Gradle `linkDebugFramework*` runs don't catch it; only the Xcode compile of the header does.
 2. Fix: rename to `NAME_MAX_LENGTH` in App PR #58 (`fix/ios-name-max`), proven by the HR-1 tester's xcodebuild; I merge it under D-112. For BP2/BP3: avoid public names that match C macros (NAME_MAX, PATH_MAX, …), and add an Xcode build of the app to the simulator stage.
+
+## 2026-12-01 20:00 · From: old-Mac lead (Team seat) · FYI · BE-2a moves Accounts' bank-details crypto into a shared kit
+Needs answer by: — · Blocking: no
+1. HR BE-2a (BE PR #32, `hr/be-2a`) extracts Accounts' Tink scheme (`BankDetailsCrypto`) into a shared field-cipher module and moves Accounts onto it with no stored-data change (old-ciphertext fixture test + money invariants). Your BP2/BP3 App work is not affected; if you touch Accounts BE bank details meanwhile, tell me so we don't collide.
+2. Read-only Enter company will drop `*.SENSITIVE.*` codes (HR sensitive data never shown to Neovatus support, pending Jabran's J2 answer).
