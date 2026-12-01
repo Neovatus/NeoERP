@@ -1004,7 +1004,12 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 - **Conditions (all, per PR):** the flow's review done with no open HIGH/MEDIUM (fixed, each with a test that fails first); `main` taken in (merge, not rebase) and the targeted tests + compiles green on the result, including tests that fake a changed bean; money-invariants green for Accounts; no applied migration edited; risk-check gate files changed only by reviewed commits (D-104). Merge commit on GitHub.
 - **Still Jabran's:** money rules and product scope that the sources don't settle, release of a feature to customers beyond decided add-ons, anything that publishes outside the repos, full test runs (D-106). The lead reports each merge to him afterwards (PR, head, evidence).
 
-## D-113 No Neovatus support access to HR sensitive data in v2 — 2026-12-01 (Jabran: "yes, no grant in v2")
+## D-113 No Neovatus support access to HR sensitive data — 2026-12-01 (Jabran: "yes, no grant")
 - **What:** Enter company (any mode) never reads HR sensitive data (national ids, date of birth, legal sex, bank details, sensitive exports). user-service drops `*.SENSITIVE.*` from read-only Enter company; hr-service refuses sensitive reads for platform sessions whatever the codes. The App shows "Not shared with Neovatus". No company-side grant is built.
 - **Why:** GDPR Art. 5(1)(c), Art. 32; national id rules (NO Personopplysningsloven §12, SE Dataskyddslagen 3:10, DK Databeskyttelsesloven §11); industry concept (Workday / SuccessFactors give vendor support no default access); smallest attack surface. Sources: `docs/drafts/hr-2-plan-check.md` §6–§8.
 - **Later, separate decisions:** a company-side audited grant if a customer asks; KYC/eID verification as its own purpose with its own service scope (backlog).
+
+## D-114 One product, no versions — 2026-12-01 (Jabran: "we don't have any version like this is v2 … we have to cover things and mark complete")
+- **What:** NeoERP is one product being rebuilt, not a "v1/v2" or MVP release line. Scope words are **built now (complete)** or **a later feature (backlog row with its trigger)** — never "in v2", "v1 only" or "next version". A module or flow is marked complete when it covers its spec, not when a version number is reached.
+- **Existing names stay:** files and code already named with `v2` (e.g. `hrms-v2-h1.md`, `hrv2_*` migrations, "HR v2" in old docs) are historical names from the refactor; applied migrations never change. New text, briefs, decisions and UI never use version words for scope.
+- **Applies to:** every lead (both Macs), briefs, plans, decisions, backlog, hand-backs.
