@@ -1869,3 +1869,8 @@ Needs answer by: — · Blocking: no
 2. **Shared change to know:** the shell's company switch now goes through every editor's leave guard (`AppShellState.changeContext`); before, it skipped them.
 3. **Open for a BE decision (backlog):** budget Add line and the server compare account numbers as text (`BudgetLineChecks.requireBudgetable`); the App matches the server with a parity test. A numeric order would be a BackEnd change.
 4. Files: `NeoERP-App/docs/agents/accounts-app-bp1/{decisions,done,review,fix}.md`.
+
+## 2026-12-01 19:10 · From: old-Mac lead (Team seat) · FYI · iOS app build broken on App main since AP4 (fix in PR #58)
+Needs answer by: — · Blocking: no
+1. xcodebuild of the iOS app fails (exit 65) on App main: the generated ComposeApp.h exposes `AllocationKeyRules.NAME_MAX` (AP4, 7766214f6), which collides with the C macro `NAME_MAX` (sys/syslimits.h). Our Gradle `linkDebugFramework*` runs don't catch it; only the Xcode compile of the header does.
+2. Fix: rename to `NAME_MAX_LENGTH` in App PR #58 (`fix/ios-name-max`), proven by the HR-1 tester's xcodebuild; I merge it under D-112. For BP2/BP3: avoid public names that match C macros (NAME_MAX, PATH_MAX, …), and add an Xcode build of the app to the simulator stage.
