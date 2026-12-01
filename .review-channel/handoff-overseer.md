@@ -1,6 +1,6 @@
 # Handoff: old-Mac lead (module + integration lead) · 2026-11-26 · handed to the Team seat
 
-Active seat: **free** since 2026-11-30 ~04:30 CET (Team seat paused at ~97 % weekly; weekly resets 13:00 CET). Team seat holds the baton until about Tuesday 2026-12-01 evening and resumes after the reset. Seats and baton: `docs/process/lead-seats.md`.
+Active seat: **team** since 2026-12-01 (resumed after the weekly reset; holds the baton until about Tuesday 2026-12-01 evening). Seats and baton: `docs/process/lead-seats.md`.
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
