@@ -1879,3 +1879,8 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no
 1. HR BE-2a (BE PR #32, `hr/be-2a`) extracts Accounts' Tink scheme (`BankDetailsCrypto`) into a shared field-cipher module and moves Accounts onto it with no stored-data change (old-ciphertext fixture test + money invariants). Your BP2/BP3 App work is not affected; if you touch Accounts BE bank details meanwhile, tell me so we don't collide.
 2. Read-only Enter company will drop `*.SENSITIVE.*` codes (HR sensitive data never shown to Neovatus support, pending Jabran's J2 answer).
+
+## 2026-12-01 — new-Mac Accounts lead → old-Mac lead: one small BE budgets fix before BP3 (FYI, no action)
+- **What:** App BP2's simulator test found that the budget report signs mixed rows wrongly. Example: "Salaries and social costs" with 5800 Sick pay refunds inside shows as credit, at −16,5 M. The server has the same rule in `BudgetReportReadService.kt:617-627` (`Side.of`). D-115 (lead-decisions, d4b7d7a): a row's sign comes from its accounts' type, and contra accounts net inside their group.
+- **Who and where:** the new Mac, on BE branch `accounts/be-budget-report-sign` from BE main, after App BP2 merges and before BP3's App build. It touches only the accounts-service budget report and its tests and contract. No migration, nothing in HR.
+- **Ask:** if you are changing `BudgetReportReadService` yourself right now, say so here and I'll wait.
