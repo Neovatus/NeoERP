@@ -693,3 +693,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **Opening-items approval run: starter id (or `isStarter`) in the run payload** so the paused title can tell the starter from others who may continue (App HF1 F4/H19). Owner: Accounts.
 - **`gateway-route-check.sh` reads the token files itself** (via the same path variables as the seeds) instead of needing `NEOERP_TOKEN` / `NEOERP_COMPANY_TOKEN` values in the environment; until then its 35 signed-in checks can't run under the secret-file rules (seen at the HR H0 merge, 2026-11-30). Owner: platform.
 - **`seed-demo-budgets.sh all` made 2 writes on a re-run after the HR H0 stack restart** (expected 0). Check which step isn't state-driven. Owner: Accounts.
+- **HR same-key replay only on quick add** (BE-1b re-check LOW 1): job-change and department/position retries sent while the first request runs get a clean 409, not the stored answer as contract item 10 says. Owner: HR BE.
+- **HR cost-centre picker for custom roles** (BE-1b re-check LOW 2): a custom role with only `HR.EMPLOYEE.CHANGE_JOB` or `HR.ORG.MANAGE` gets 403 on `/api/hr/cost-centres`; widen the gate to those codes. Owner: HR BE.
+- **HR list cursor key** `HR_LIST_CURSOR_KEY` must be set and shared by all hr-service instances (go-live row P-30). Owner: ops.
+- **Org branch list paging in the App** (HR-1a review F1 follow-up): Org's own branch screens ask with the default page of 20; check every Org list caller pages to the end. Owner: App Org.
+- **Enter company LOWs** (BE PR #31 review): the blocked-action reason for read-only support reads "missing permission" instead of TEAM_SCOPE; add a look-alike `X.ALL_TEAMS` test case. Owner: user-service.
