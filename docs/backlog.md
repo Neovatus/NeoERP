@@ -704,3 +704,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## Accounts App BP2 follow-ups for the BackEnd (2026-12-01, App `docs/agents/accounts-app-bp2/decisions.md`)
 - **Budget `actions.export` carries the real blocks:** it answers allowed while E41 refuses (feature off, platform, missing REPORT.EXPORT). Add `blockedBy` FEATURE/PLATFORM and the `needs` REPORT.EXPORT so the App never offers a refused export. Owner: Accounts budgets (BE).
 - **Budget import `report.csv` message column is English only:** send the code per row (the App words it in four languages) or localise by `Accept-Language`. Owner: Accounts budgets (BE).
+- **HR demo seed: the upcoming job change has no Reports-to part**, so the province/manager line of an upcoming change is never seen in tests (HR-1 simulator test 2026-12-01). Owner: HR BE (seed-demo-hr.sql).
+- **iOS: Xcode build in every simulator stage** (HR-1 test found main's iOS app unbuildable since AP4: `NAME_MAX` collided with the C macro in ComposeApp.h; Gradle link tasks don't catch it). Avoid public Kotlin names equal to object-like C macros. Owner: App leads.
+- **Desktop driver for testers**: no agent tool drives the desktop Compose window; desktop steps are manual (lead/Jabran) until one exists. Owner: App.
