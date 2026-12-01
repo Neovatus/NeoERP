@@ -333,3 +333,4 @@ Brief: unclear or missing — none. The task named all sources. The `hr-be-1b` b
 - **Order:** BE-2a → BE-2b → BE-2c → App plan refresh → HR-2a → HR-2b → real-stack test. Migrations reserved: hr V14, audit V10; user V60 only if needed.
 - **J1** asked when BE-2b reaches its API test. **J2** asked now (recommendation: no grant in v2).
 - **J2 answered (Jabran 2026-12-01): no grant.** Neovatus support (Enter company, any mode) never sees HR sensitive data; the App reads "Not shared with Neovatus". A company-side audited grant and KYC/eID verification are later, separate product decisions (backlog).
+- **Migration re-reservation (lead, 2026-12-01 22:55):** BE-2c takes hr **V15** (documents/file store/purge queue); **BE-3 moves to hr V16** (Flyway refuses an out-of-order lower number once a higher one is applied).
