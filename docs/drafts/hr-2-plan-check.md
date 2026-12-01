@@ -327,3 +327,8 @@ but not built before BE-2b merges (D-97).
 - J1 is a blocker step, not a question.
 
 Brief: unclear or missing — none. The task named all sources. The `hr-be-1b` brief already reserves "user V60 next free".
+
+## Lead decisions (Team seat, 2026-12-01, D-112 period)
+- **L1–L10 taken as recommended** (sources in §6): scope HR-2a/2b with ESS and change requests in HR-3; H4 approve/reject/withdraw/reveal in BE-2b with approval columns in V14; Tink key ring + AAD + separate fingerprint key; Enter-company refusal in hr-service with a test per endpoint **and** `*.SENSITIVE.*` excluded from read-only Enter company in user-service (explicit list); Activity from audit-service with codes; reveal 30 s / 60 per hour (config); Pakistan same controls; BE-2a/2b two review seats (Opus high + `/security-review`); bank UI pieces lifted to `:designsystem`; retention/erasure a go-live row.
+- **Order:** BE-2a → BE-2b → BE-2c → App plan refresh → HR-2a → HR-2b → real-stack test. Migrations reserved: hr V14, audit V10; user V60 only if needed.
+- **J1** asked when BE-2b reaches its API test. **J2** asked now (recommendation: no grant in v2).
