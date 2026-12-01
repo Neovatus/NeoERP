@@ -1,3 +1,19 @@
+# Handoff — 2026-12-01 evening (new Mac, Accounts module lead; supersedes 2026-11-27)
+
+## State
+- **Baton:** the new Mac holds the **Accounts App** baton since 2026-12-01 (inbox 18:00, 18:45; Jabran OK). The old Mac keeps HR (`hr/*`, never touch) and the final app run.
+- **On BackEnd `main`:** be-fixes (BE#21), own-journal switch (BE#22), approval limits S5–S6 (BE#23, V88), allocations (BE#24, V89 / user V55), budgets stage 1 (BE#27 `efddb04f`, V90 / user V56; old Mac finished BUD-2 review + BUD-3), hardening (BE#28, old Mac).
+- **On App `main`:** part 1 AP1–AP4, HF1, BP1 budgets core (App #54 → `971f6369b`).
+- **Running:** session "Flow lead: Accounts App BP2 + BP3 (budgets)" (`local_e6bba2e6-…`). BP2 on `accounts/app-bp2-budget-tools`, draft App PR #57: G1 passed (`27cf0131a`, plan revised against main, 78 test rows, O1–O5 Fable-checked), **engineer building**. Then review (with the 4 ZIP allow-list checks), fixes, simulator, "ready to merge" to me → **I merge on my rules or Jabran's word**. Then BP3 (`accounts/app-bp3-budget-report`) the same way; its planner revises plan §7, not a new plan.
+- **Plan:** workspace `docs/drafts/accounts-app-plan-part2.md` (draft label, but final in use; Q1–Q18 + lead decisions stand). Brief BP2: `NeoERP-App/docs/agents/accounts-app-bp2/brief.md` (four BP1 lessons: `scrollToTag` not `performScrollTo`; one heavy job at a time; grid leave guard/commit focused cell; unique log names).
+- Decisions D-99..D-111 in `.review-channel/lead-decisions.md`; Jabran's to-do refreshed 2026-11-29; close list `docs/accounts-close-list.md`.
+
+## How we work (memory has the details)
+- Planner revises the existing plan at App start (Jabran 2026-12-01), not a new plan.
+- Lead decides what sources settle; Fable for judgement; Jabran only critical. Concepts, not copies. Build bases from the start.
+- One reviewer covering money/rights; a test per finding, red first; targeted tests; done means complete; no worktrees; one heavy job at a time on this Mac.
+- Old Mac only via `docs/inbox/erp-lead.md`.
+
 # Handoff — 2026-11-27 evening (new Mac, Accounts module lead; supersedes 2026-11-25)
 
 ## State
