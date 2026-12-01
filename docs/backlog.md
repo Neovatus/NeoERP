@@ -700,3 +700,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **Enter company LOWs** (BE PR #31 review): the blocked-action reason for read-only support reads "missing permission" instead of TEAM_SCOPE; add a look-alike `X.ALL_TEAMS` test case. Owner: user-service.
 - **Budget account-number comparison is text order** (BP1 review L5): `BudgetLineChecks.requireBudgetable` / `BudgetAccounts.budgetable` compare account numbers as strings; the App matches with a parity test. Decide numeric/class order on the BE if charts with mixed-length numbers matter. Owner: Accounts BE.
 - **Budget account-group subtotals**: E13 sends no group totals; the App doesn't sum (BP1 D-list). Add group totals to E13 if the grid should show them. Owner: Accounts BE.
+
+## Accounts App BP2 follow-ups for the BackEnd (2026-12-01, App `docs/agents/accounts-app-bp2/decisions.md`)
+- **Budget `actions.export` carries the real blocks:** it answers allowed while E41 refuses (feature off, platform, missing REPORT.EXPORT). Add `blockedBy` FEATURE/PLATFORM and the `needs` REPORT.EXPORT so the App never offers a refused export. Owner: Accounts budgets (BE).
+- **Budget import `report.csv` message column is English only:** send the code per row (the App words it in four languages) or localise by `Accept-Language`. Owner: Accounts budgets (BE).
