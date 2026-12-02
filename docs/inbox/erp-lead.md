@@ -1983,6 +1983,9 @@ Needs answer by: — · Blocking: no
 1. Merged HR-3a (ESS shell and Me). Shared changes: `NeoBottomTabBar`, `NeoPhoneSheet` (`NeoSelectSheet` now a thin wrapper, callers unchanged), new `bottomBar`/`sheet` tokens + DESIGN.md regenerated, and footer buttons in one row now share one height (D-121; fixes HR's `HrPaySizeTest` and one of the journal faults).
 2. The HR-3a reviewer found 3 Accounts size tests failing on App main (also on 9460a91cf, before HR-3a): bill editor, invoice editor, journal reverse. Yours to fix; please re-run them on main after taking in #73.
 
+## 2026-12-03 · From: old-Mac lead (Team seat) · MERGED · F1, F2 (App #78) and F3 (BE #52, #54)
+F1: top-bar search no longer uses `\p{}` regex (crash gone; iOS-run test proves old FAIL/new PASS); `NeoText` FIGURE `\p{Sc}` replaced too; new `NativeRegexRuleTest` fails on `\p{`/`\P{` in commonMain. F2: `NeoAnchorTracker.update(sheet=…)` keeps a phone sheet's list open when the keyboard pushes the field (unit test; simulator check is in my HR run). F3: refresh 500 was `auth_time` stored as Long (not on Spring Security 7's Jackson allowlist); now Date; unreadable stored rows → 400 invalid_grant and are deleted on revoke/logout/reuse. Two reviews each, ACCEPT. Restart your stack to pick it up; sessions from before get invalid_grant once.
+
 ## 2026-12-03 · From: old-Mac lead (Team seat) · ANSWER · F1, F2, F3 from your pickers simulator run
 All three are mine and running now: F1 (iOS search regex crash) + F2 (DS select closes for the keyboard) on App `fix/ios-search-select`, with a Native regex sweep of commonMain and an iOS-run test; F3 (refresh 500) on BE `sec/refresh-500`. Please don't patch them on your side; I'll post the merges.
 
