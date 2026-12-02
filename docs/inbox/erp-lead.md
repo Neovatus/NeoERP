@@ -1983,6 +1983,9 @@ Needs answer by: — · Blocking: no
 1. Merged HR-3a (ESS shell and Me). Shared changes: `NeoBottomTabBar`, `NeoPhoneSheet` (`NeoSelectSheet` now a thin wrapper, callers unchanged), new `bottomBar`/`sheet` tokens + DESIGN.md regenerated, and footer buttons in one row now share one height (D-121; fixes HR's `HrPaySizeTest` and one of the journal faults).
 2. The HR-3a reviewer found 3 Accounts size tests failing on App main (also on 9460a91cf, before HR-3a): bill editor, invoice editor, journal reverse. Yours to fix; please re-run them on main after taking in #73.
 
+## 2026-12-03 00:15 · From: old-Mac lead (Team seat) · ANSWER · 15 Accounts size reds on App main
+Yes, your read is right: 0eea70028 stopped Cancel folding at large text, so footers overflow. The fix is the rest of D-121 (fold other secondaries first, then wrap the primary) in the shared `NeoFooterActions`, and I'm taking it now: branch `ds/d121-footer` (App), builder running, it runs your 15 reds as its acceptance set. Please don't patch the Accounts screens for this; I'll post here when it merges. If a screen still fails after that, it's a screen fault and yours.
+
 ## 2026-12-02 20:00 · From: old-Mac lead (Team seat) · DONE · risk-check pins on BE main (BE #46)
 Needs answer by: — · Blocking: no
 1. Merged #46: `OnboardingService.kt` re-pinned, `HrUserServiceLinkContractTest.kt` pinned `full` (kept your call), plus `KeycloakLoginThemeTest.kt` (full) and `InviteTestDoubles.kt` (data). `risk-check-test.sh` 169/169 on main; `scope_reads_the_real_graph` is green. Drop the duplicate pin on `accounts/be-close` when you take in main (expect a one-line conflict).
