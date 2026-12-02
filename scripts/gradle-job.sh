@@ -51,7 +51,7 @@ done
 [[ -n "$java_home" ]] || java_home="$(/usr/libexec/java_home -v 21 2>/dev/null || echo "${JAVA_HOME:-}")"
 
 cleanup() {
-  (cd "$dir" && JAVA_HOME="$java_home" GRADLE_USER_HOME="$home" ./gradlew --stop >/dev/null 2>&1) || true
+  (cd "$dir" && JAVA_HOME="$java_home" GRADLE_USER_HOME="$home" ./gradlew "-Dorg.gradle.java.home=$java_home" --stop >/dev/null 2>&1) || true
   for _ in 1 2 3 4 5 6 7 8 9 10; do   # --stop returns before the daemon has exited
     left=$(pgrep -f "gradle-home-$repo-$slot" | wc -l | tr -d ' ')
     [[ "$left" == 0 ]] && break; sleep 1
@@ -69,5 +69,6 @@ trap 'exit 130' INT TERM
 echo "[gradle-job] $repo slot $slot, home $home, in $dir" >&2
 cd "$dir" || exit 2
 JAVA_HOME="$java_home" GRADLE_USER_HOME="$home" ./gradlew \
+  "-Dorg.gradle.java.home=$java_home" \
   -Dorg.gradle.jvmargs="${NEOERP_GRADLE_JVMARGS:--Xmx6144M -XX:MaxMetaspaceSize=1g}" \
   -Pkotlin.compiler.execution.strategy=daemon "$@"
