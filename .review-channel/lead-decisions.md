@@ -1076,3 +1076,9 @@ Why: separation of duties (ISO 27001 A.5.3, SOX-style four-eyes) for large custo
 2. `GET /change-requests` keeps contract §6.1 CA-4: per-kind decide permission plus `sensitive`; the builder's `HR.EMPLOYEE.READ` is a bug, not a change.
 3. HR users get 403 `OWN_RECORD` on their own legal name, address and private contact via `PUT /employees/{id}/personal`, like pay details, sensitive and documents; they use ESS (request or T2) for themselves.
 4. audit-service keeps notice recipients in plain text: correct the "never written elsewhere" claim now; sealing and purge of recipient addresses joins go-live row HR-R1 (real delivery is simulated until then).
+
+## D-126 D-122 plan check answers — 2026-12-03 (lead; `NeoERP-BackEnd/docs/agents/sec-d122/plan.md` §9, all as the planner recommended)
+1. Q1: switching the setting **off** is itself a second-approver request (`SETTING_OFF`); switching on stays immediate. Without it one admin can switch off, grant, switch on, so D-122 would mean nothing (ISO 27001 A.5.3/A.8.32, SOX ITGC). Lead call, not Jabran's: it closes a bypass of a control he already approved.
+2. Q2 any eligible company-P3 approver may approve an Owner grant (independence, not rank). Q3 open Owner/admin invitations stay at switch-on and are listed for review. Q4 approvers drop to one: setting stays on, new grants refused (fail closed).
+3. Q5 platform callers (Super Admin, Enter company FULL) refused with 409 `PLATFORM_GRANT_NOT_ALLOWED` while on. Q6 platform standard-role edits exempt; backlog row for platform change control. Q7 person-wide activate refused, per-company path.
+4. Q8 `command` personal data nulled 90 days after decision. Q9 branch/location P3 grants covered. Q10 notifications + user-service list now; audit-service inbox item a follow-up. Q11 only the grantor cancels; approvers reject.
