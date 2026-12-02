@@ -729,3 +729,4 @@ Owner: core/design-system. All start after #16 lands (same components).
   - S3: the contract example log lacks the raw response print.
   - S4: `Side.of` became `internal`; check it shouldn't be private again behind a test seam.
   Owner: BE budgets (tidy).
+- **NeoERP mobile authenticator (later feature on SEC-1, Jabran 2026-12-02)**: the NeoERP phone app as a sign-in factor, like GitHub Mobile / Microsoft Authenticator: device-bound key (Secure Enclave / StrongBox, FIDO2 concept), push approval with biometrics and **number matching** (against MFA-fatigue attacks, NIST 800-63B out-of-band rules), and **T3 confirmation on the device** showing amount + payee (PSD2 dynamic-linking concept). Plugs into SEC-1 as another method for the same LoA levels; needs push (APNs/FCM), pairing and recovery flows, and a Keycloak extension or auth-service handling. Passkeys via phone (QR + Face ID) already come with SEC-1. Owner: SEC lane.
