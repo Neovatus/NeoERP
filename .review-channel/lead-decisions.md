@@ -1036,3 +1036,6 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 - **Direction (not final):** NeoID = Neovatus identity: single sign-on across Neovatus products, a phone authenticator (push approval with number matching, passkeys, T3 payment confirmation on the device), and verified identity / KYC (BankID, MitID, NADRA checks) later.
 - **Build now (after SEC-1):** the phone authenticator as a shared module usable in both a NeoID app and the NeoERP app, on the SEC-1 LoA levels; identifiers already Neovatus-wide (`https://id.neovatus.com/loa/…`).
 - **Next step:** a NeoID plan check (architecture: Keycloak extension vs own IdP, push infra, pairing/recovery, standards and law, KYC as a later separate purpose per D-113/backlog). Product decisions from it go to Jabran.
+
+## D-118 NeoID-1 answers — 2026-12-02 (Jabran: "NeoID questions approved all recommendations")
+- J-N1–J-N8 as recommended (details and sources: `docs/drafts/neoid-plan-check.md`, Decisions). NeoID-1a starts after SEC-1a/1b merge; two security review seats on 1a and 1b; a real-device run before go-live. Store accounts are Neovatus-owned (Jabran's step to open them when NeoID-1b nears the device test).

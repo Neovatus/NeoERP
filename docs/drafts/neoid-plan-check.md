@@ -417,3 +417,7 @@ Order (D-97 gated): SEC-1a → SEC-1b → **NeoID-1a** → App plan refresh → 
 
 **Brief:** clear. All sources named in the task were read. Gaps are marked (V). Rev 4 §3.2.3 (biometrics) and the full Apple and
 Google store texts were not read today.
+
+## Decisions (2026-12-02)
+- **Jabran: J-N1–J-N8 all as recommended** ("NeoID questions approved all recommendations"): authenticator in the NeoERP app first, separate NeoID app later (NeoID-1c); brand name decided at NeoID-1c; Neovatus-owned Apple developer (USD 99/yr) and Google Play (USD 25 once) accounts; direct APNs + FCM, wake-up only, no paid provider; sign-in city + country on the phone from a free geo database; HMS push only with a Pakistan-sales trigger (TOTP until then); phone approval offered first; support recovery by video call + photo ID + another admin's confirmation.
+- **Lead: L1–L12 as recommended**, incl. L4 two-digit typed number matching as a recorded deviation from NIST 800-63B rev 4's six-digit wording (proof = device-key signature unlocked by biometrics/PIN). Order: after SEC-1a/1b merge → NeoID-1a (BE) → NeoID-1b (App) → NeoID-1c optional → NeoID-2 SSO → NeoID-3 KYC.
