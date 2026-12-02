@@ -1059,3 +1059,9 @@ Why: Cancel is the way out of every form (MP-2 no dead ends); a hidden way out c
 2. When the company has only one eligible approver, the setting can't be switched on (the screen says why).
 3. Built in the SEC lane with the HR step-up adoption (user-service, next free user migration). Plan check before build.
 Why: separation of duties (ISO 27001 A.5.3, SOX-style four-eyes) for large customers without slowing small companies.
+
+## D-123 HR step-up adoption answers — 2026-12-02 (BE PR #43 plan; Q2 Jabran: "No sign-in for masked"; Q1, Q3–Q7 lead, all as the planner recommended)
+1. Q1: this adoption takes hr **V16** (`hr.security_step_up_challenges` with RLS and an HR store); HR-3 moves to **V17**.
+2. Q2 (Jabran): masked GET `/sensitive` and `/pay-details` need no step-up; reveals stay T1; edits stay T2. Changes SEC-1 plan check §6.5 row 382.
+3. Q3: contract, ID and bank document downloads at T1. Q4: legal name and private contact edits at T1; the employee's own edit of them in HR-3 at T2 (bank-change notices go to the private contact).
+4. Q5: Owner's own job change/cancel at T1. Q6: no "type your current account" check on the ESS bank change. Q7: no payroll cooling-off in HR now (J-S5 company setting, default off, backlog).
