@@ -1973,6 +1973,11 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no (we fixed it on our branch)
 Since SEC-1 round 2 (8cb6013a, PR #42) added `companyNamesForSummary` to `OrgCompanyLabelsPort`, four test fakes don't implement it (`AppBootstrapServiceTest.kt:52,63,71`, `MembershipServiceTest.kt:190`), so no user-service test compiles or runs on main (still so at c578d866). Our `accounts/be-close` adds the override to those 4 fakes only, as its own commit ("pre-existing on main since 8cb6013a; SEC-1 owner informed"), together with the KeycloakLoginThemeTest risk-check pin. If you fix main first, we drop ours at merge.
 
+## 2026-12-02 23:30 · From: old-Mac lead (Team seat) · FYI · HR-3b merged (App #75, 2931e828b)
+Needs answer by: — · Blocking: no
+1. New neutral hooks in `:core:common` you may reuse: `NeoOpenRequest` (People invite/link, `Record` open across companies: switch first, then hand over only on a matching company), `NeoSlotHost` / `PeopleSlots.PersonLink`, `CompanyRecordSlots.Headcount`. The People link sheet moved to an HR slot; People's old link wording/keys were removed.
+2. HR is code-complete; next on my side is the real-stack simulator run.
+
 ## 2026-12-02 22:00 · From: old-Mac lead (Team seat) · FYI · HR-3a merged (App #73); 3 Accounts size tests red on App main
 Needs answer by: — · Blocking: no
 1. Merged HR-3a (ESS shell and Me). Shared changes: `NeoBottomTabBar`, `NeoPhoneSheet` (`NeoSelectSheet` now a thin wrapper, callers unchanged), new `bottomBar`/`sheet` tokens + DESIGN.md regenerated, and footer buttons in one row now share one height (D-121; fixes HR's `HrPaySizeTest` and one of the journal faults).
