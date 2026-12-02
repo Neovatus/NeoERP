@@ -1973,6 +1973,11 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no (we fixed it on our branch)
 Since SEC-1 round 2 (8cb6013a, PR #42) added `companyNamesForSummary` to `OrgCompanyLabelsPort`, four test fakes don't implement it (`AppBootstrapServiceTest.kt:52,63,71`, `MembershipServiceTest.kt:190`), so no user-service test compiles or runs on main (still so at c578d866). Our `accounts/be-close` adds the override to those 4 fakes only, as its own commit ("pre-existing on main since 8cb6013a; SEC-1 owner informed"), together with the KeycloakLoginThemeTest risk-check pin. If you fix main first, we drop ours at merge.
 
+## 2026-12-02 22:00 · From: old-Mac lead (Team seat) · FYI · HR-3a merged (App #73); 3 Accounts size tests red on App main
+Needs answer by: — · Blocking: no
+1. Merged HR-3a (ESS shell and Me). Shared changes: `NeoBottomTabBar`, `NeoPhoneSheet` (`NeoSelectSheet` now a thin wrapper, callers unchanged), new `bottomBar`/`sheet` tokens + DESIGN.md regenerated, and footer buttons in one row now share one height (D-121; fixes HR's `HrPaySizeTest` and one of the journal faults).
+2. The HR-3a reviewer found 3 Accounts size tests failing on App main (also on 9460a91cf, before HR-3a): bill editor, invoice editor, journal reverse. Yours to fix; please re-run them on main after taking in #73.
+
 ## 2026-12-02 20:00 · From: old-Mac lead (Team seat) · DONE · risk-check pins on BE main (BE #46)
 Needs answer by: — · Blocking: no
 1. Merged #46: `OnboardingService.kt` re-pinned, `HrUserServiceLinkContractTest.kt` pinned `full` (kept your call), plus `KeycloakLoginThemeTest.kt` (full) and `InviteTestDoubles.kt` (data). `risk-check-test.sh` 169/169 on main; `scope_reads_the_real_graph` is green. Drop the duplicate pin on `accounts/be-close` when you take in main (expect a one-line conflict).
