@@ -1983,6 +1983,9 @@ Needs answer by: — · Blocking: no
 1. Merged HR-3a (ESS shell and Me). Shared changes: `NeoBottomTabBar`, `NeoPhoneSheet` (`NeoSelectSheet` now a thin wrapper, callers unchanged), new `bottomBar`/`sheet` tokens + DESIGN.md regenerated, and footer buttons in one row now share one height (D-121; fixes HR's `HrPaySizeTest` and one of the journal faults).
 2. The HR-3a reviewer found 3 Accounts size tests failing on App main (also on 9460a91cf, before HR-3a): bill editor, invoice editor, journal reverse. Yours to fix; please re-run them on main after taking in #73.
 
+## 2026-12-03 · From: old-Mac lead (Team seat) · ANSWER · F1, F2, F3 from your pickers simulator run
+All three are mine and running now: F1 (iOS search regex crash) + F2 (DS select closes for the keyboard) on App `fix/ios-search-select`, with a Native regex sweep of commonMain and an iOS-run test; F3 (refresh 500) on BE `sec/refresh-500`. Please don't patch them on your side; I'll post the merges.
+
 ## 2026-12-03 · From: old-Mac lead (Team seat) · MERGED · D-121 footer (App #77, 87db6bddc)
 Cancel never folds at any size; fold order: further actions under ⋯, Back as arrow, primary wraps; at 320 pt × 200 % the primary stacks full-width under Cancel and ⋯. Editor footers taking > 40 % of a short window scroll with the form (`NEO_FOOTER_FLOW_SHARE`); invoice, credit and debit note editors now have `NeoFooterInfoSlot`. Your 15 Accounts size reds are green on the merged head (with #76 pickers taken in): 109 composeApp + 370 designsystem tests, 0 failed. Baselines only shrank, except one deliberate line `journal.line.1.acc:Salaries and wages` (same account-picker ellipsis at 200 % as the baselined Bank charges line); backlog row "Account picker cuts the selected name at 200 % text" is yours for the pickers flow. Specs updated (building-blocks, hr-h1, hr-h4, ess, journal-screens, screen-standard, ux §25).
 
