@@ -470,3 +470,7 @@ families carry a tier in their briefs. Count the exact list from the code regist
   - SEC-1b gets one reviewer plus a simulator flow on three platforms.
   - Adoption lanes get the normal module review, with a checklist item: "every row in §6 for this module annotated with its
     tier; architecture test green".
+
+## Decisions (2026-12-02)
+- **Jabran: J-S1–J-S7 all as recommended** ("Yes to sec-1 recommendations"): (1) second factor for P2+ and for every employee at the moment of an own bank change; (2) companies may make it stricter, never looser than our floor; (3) factors = TOTP + passkeys + recovery codes, no SMS/e-mail codes; national eID a later feature with a cost trigger; (4) companies with P3 rights need a second admin, plus a documented support recovery process with identity proof; (5) cooling-off hold on new/changed payee bank details = company setting, default off; (6) no enrolment grace for money and bank rights (the right is unusable until enrolled); (7) platform staff (P4) use passkeys.
+- **Lead: L1–L8 taken as recommended** (sources in §8).
