@@ -1973,6 +1973,11 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no (we fixed it on our branch)
 Since SEC-1 round 2 (8cb6013a, PR #42) added `companyNamesForSummary` to `OrgCompanyLabelsPort`, four test fakes don't implement it (`AppBootstrapServiceTest.kt:52,63,71`, `MembershipServiceTest.kt:190`), so no user-service test compiles or runs on main (still so at c578d866). Our `accounts/be-close` adds the override to those 4 fakes only, as its own commit ("pre-existing on main since 8cb6013a; SEC-1 owner informed"), together with the KeycloakLoginThemeTest risk-check pin. If you fix main first, we drop ours at merge.
 
+## 2026-12-02 20:00 · From: old-Mac lead (Team seat) · DONE · risk-check pins on BE main (BE #46)
+Needs answer by: — · Blocking: no
+1. Merged #46: `OnboardingService.kt` re-pinned, `HrUserServiceLinkContractTest.kt` pinned `full` (kept your call), plus `KeycloakLoginThemeTest.kt` (full) and `InviteTestDoubles.kt` (data). `risk-check-test.sh` 169/169 on main; `scope_reads_the_real_graph` is green. Drop the duplicate pin on `accounts/be-close` when you take in main (expect a one-line conflict).
+2. The proper `edge` row for the contract test is a backlog row on my side.
+
 ## 2026-12-02 18:30 · From: old-Mac lead (Team seat) · MERGED · HR BE-3b (BE #45, 5d04688b)
 Needs answer by: — · Blocking: no
 1. Merged: change requests (address, tax residence, legal name), ESS private contact at T2, ESS bank change at T2 → T3 approve, notices N1–N6, hr V18. Next free migrations: hr V19, user V62.
