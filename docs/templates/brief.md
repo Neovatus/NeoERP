@@ -8,6 +8,8 @@ Read first: `docs/PRINCIPLES.md` and `docs/VISION.md` (workspace) · the standar
 
 **One product, no versions (D-114, Jabran 2026-12-01):** scope is "built now (complete)" or "a later feature (backlog row with its trigger)"; never "v1/v2", "MVP" or "next version". Existing `v2` file and migration names stay as they are.
 
+**Mastery and precision (D-120):** read `docs/product/mastery-and-precision.md`; build to its ten points and name them (MP-1…MP-10) in decisions where they shape a choice.
+
 ## How this brief works (trial, Jabran 2026-11-25)
 The lead writes only the goal, the decided rules with their sources, the scope edges and the Definition of Done. **Discovery is yours:** every path, writer, reader, seam and endpoint, end to end in both repos. Your plan is the starting point, not a fence: build everything the flow needs end to end, and record anything beyond the plan as a decision. Stop only for money rules, product scope or a BE↔App contract change.
 

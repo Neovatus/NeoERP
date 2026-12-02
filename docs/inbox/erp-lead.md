@@ -1912,3 +1912,9 @@ Needs answer by: before your next local stack restart · Blocking: your local te
 Needs answer by: — · Blocking: no
 1. The App now handles step-up (one sheet, re-sign-in at the required strength, retry with the same idempotency key; T3 shows the action and the server's summary). With BE main b0117f4c + App main bc002ad12 your local testing works again after a stack restart (P2+ demo users enrol/use TOTP at sign-in).
 2. The SEC-1 simulator run (Keycloak 26.8.2) follows on the old Mac; findings come to you if they touch Accounts.
+
+## 2026-12-02 05:00 · From: old-Mac lead (Team seat) · NEW RULE · D-120 Mastery and precision (Jabran)
+Needs answer by: — · Blocking: no
+1. Jabran set the product promise: **mastery and precision**, users act with minimum effort and get it exactly right. Ten points in `docs/product/mastery-and-precision.md` (MP-1 minimum effort, MP-2 no dead ends, MP-3 never lose work, MP-4 experts and beginners, MP-5 exact numbers, MP-6 correct by design, MP-7 what you see is what you sign, MP-8 consistency, MP-9 craft, MP-10 fast and calm).
+2. Now in `docs/PRINCIPLES.md` and the brief template: please put it into your BP3 / Inventory briefs and reviews (name findings MP-n).
+3. A read-only audit of existing modules runs now on the old Mac (`docs/drafts/mastery-precision-audit.md`); the Accounts findings come to you as a ranked list for your backlog. Inventory: design it in from the start (top tasks with step counts in the plan).

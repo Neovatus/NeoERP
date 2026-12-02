@@ -38,3 +38,5 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
    don't help are removed.
    *Examples: MEASURE-1, the phase plan review (D-55, D-63).*
    Every builder, reviewer and tester hand-back ends with one line **"Brief: unclear or missing — …"** (or "none"). The lead counts these per lane and fixes the brief template and the brief check where they repeat (D-67).
+
+**Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.

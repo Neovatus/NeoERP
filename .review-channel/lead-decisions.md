@@ -1045,3 +1045,6 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 ## D-119 Local demo TOTP code helper — 2026-12-02 (Jabran: "A")
 - **What:** a local-only dev script `scripts/demo-totp-code.sh <user>` in NeoERP-BackEnd reads the local demo TOTP secret itself and prints only the current 6-digit code (valid ~30 s), so simulator testers can sign in P2+ demo users. Exception to "never print demo sign-in values" for this short-lived local code only.
 - **Limits:** refuses anything but the local stack and local demo users; never prints or logs the secret; agents still never open `.local-secrets/**`. Passkey (P4) steps stay manual (lead/Jabran with a real browser passkey).
+
+## D-120 Mastery and precision as the product promise — 2026-12-02 (Jabran: "As we promise, mastery and precision… user should perform actions with minimum effort" → "Yes, also convey to new mac")
+- **What:** ten points in `docs/product/mastery-and-precision.md` (MP-1 minimum effort … MP-10 fast and calm) judge every screen and endpoint; linked from PRINCIPLES.md, the brief template and DESIGN.md's UX section; reviews name findings by point. A read-only audit of existing modules ranks improvements by module (HR to the Team seat, Accounts to the new Mac).
