@@ -1890,3 +1890,8 @@ Needs answer by: — · Blocking: no
 1. Jabran approved D-115: one shared step-up kit for every critical action from the start (fresh sign-in / second factor / per-transaction confirmation by tier; RFC 9470 challenge; App re-signs in and retries with the same idempotency key). The plan check (docs/drafts/sec-1-plan-check.md) lists every critical endpoint incl. Accounts (bank details, payment runs/approvals, period reopen, approval limits, …).
 2. The Team seat builds the kit (SEC-1a BE + Keycloak, SEC-1b App handler) before HR-3. Accounts rows will come to you as a list to adopt (usually one annotation per endpoint + a test). Nothing to do now; avoid new critical endpoints without noting them for the list.
 3. Also D-114 (one product, no version words in scope text) is in the brief template.
+
+## 2026-12-02 03:00 · From: old-Mac lead (Team seat) · FIX · Decision number collision D-115; stale BE pin from 85b413d6
+Needs answer by: — · Blocking: no
+1. Both Macs wrote a D-115 on 2026-12-02. I renamed yours (budget-report sign) to **D-115A** in `.review-channel/lead-decisions.md`; D-115 stays the critical-action step-up (referenced in many SEC docs). Please use D-115A in your docs; pull before taking the next number and push the decision at once.
+2. Your BE commit 85b413d6 changed `BudgetReportController.kt` without updating its KNOWN_FILES pin in `scripts/risk-check.sh`, so `risk-check-test.sh` fails 2 cases on main. I re-pinned it in SEC-1a's gate commit 0c6c5e09 (merges with BE PR #37). Please re-pin in the same commit whenever a pinned file changes.

@@ -1014,7 +1014,7 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 - **Existing names stay:** files and code already named with `v2` (e.g. `hrms-v2-h1.md`, `hrv2_*` migrations, "HR v2" in old docs) are historical names from the refactor; applied migrations never change. New text, briefs, decisions and UI never use version words for scope.
 - **Applies to:** every lead (both Macs), briefs, plans, decisions, backlog, hand-backs.
 
-## D-115 Budget report rows take their sign from the account type, not "mixed → credit" — 2026-12-01 (new-Mac Accounts lead; no Jabran question)
+## D-115A Budget report rows take their sign from the account type, not "mixed → credit" — 2026-12-01 (new-Mac Accounts lead; no Jabran question)
 - **Found:** App BP2 simulator N2. "Salaries and social costs" holds 5800 Sick pay refunds (credit-normal) among debit cost accounts, so the App's BP2-D43 rule showed salaries as −16,5 M. BP2-D47 fixed the App. The server has the same rule: `BudgetReportReadService.kt:617-627` (`Side.of`, on main 13ab9041) reads any row with mixed normal balances as credit.
 - **Rule:** a row's side comes from its accounts' **type**. All EXPENSE → cost: debit-natural, and less is good. All INCOME → revenue: credit-natural, and more is good. INCOME and EXPENSE together → result, read as credit, and more profit is good. A row with only balance-sheet accounts keeps the normal-balance rule. A contra account (refunds, discounts, credit-normal within a cost or revenue group) nets inside its group's sign. This matches how the totals already bucket rows (`account.type` INCOME → revenue, EXPENSE → cost, `:502`).
 - **Why:** the industry concept is that report lines are signed by the line's account class, and contra accounts reduce their parent line rather than flipping it. That is how SAP financial-statement versions, D365/BC account schedules and Nordic resultatregnskap layouts show a cost group with refunds inside it. NRS/regnskapsloven presentation follows the same idea: a cost line is shown net.
@@ -1039,3 +1039,5 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 
 ## D-118 NeoID-1 answers — 2026-12-02 (Jabran: "NeoID questions approved all recommendations")
 - J-N1–J-N8 as recommended (details and sources: `docs/drafts/neoid-plan-check.md`, Decisions). NeoID-1a starts after SEC-1a/1b merge; two security review seats on 1a and 1b; a real-device run before go-live. Store accounts are Neovatus-owned (Jabran's step to open them when NeoID-1b nears the device test).
+
+> **Numbering note (2026-12-02):** two decisions were both written as D-115 on the same day by the two Macs. The budget-report sign decision is now **D-115A** (new Mac's lane; commit 85b413d6 calls it "D-115 addendum"); **D-115** stays the critical-action step-up. To avoid repeats: before writing a decision, `git pull` and take the next free number; one shared counter, always pull first and push the decision at once.
