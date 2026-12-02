@@ -1031,3 +1031,8 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 
 ## D-116 SEC-1 step-up answers — 2026-12-02 (Jabran: "Yes to sec-1 recommendations")
 - J-S1 second factor for privilege class P2+ and for every employee at an own bank change; J-S2 company may be stricter, never looser; J-S3 TOTP + passkeys + recovery codes, no SMS/e-mail, national eID later (cost trigger); J-S4 a second admin required where P3 rights exist + documented identity-proofed support recovery; J-S5 payee bank cooling-off hold = company setting, default off; J-S6 no enrolment grace for money/bank rights; J-S7 platform staff use passkeys. Details and sources: `docs/drafts/sec-1-plan-check.md`.
+
+## D-117 NeoID direction and the phone authenticator — 2026-12-02 (Jabran: "I think we can implement that as well, as we had plan in the future to have NeoID"; "might be all three, for KYC, phone authenticator and SSO"; app home "might be both")
+- **Direction (not final):** NeoID = Neovatus identity: single sign-on across Neovatus products, a phone authenticator (push approval with number matching, passkeys, T3 payment confirmation on the device), and verified identity / KYC (BankID, MitID, NADRA checks) later.
+- **Build now (after SEC-1):** the phone authenticator as a shared module usable in both a NeoID app and the NeoERP app, on the SEC-1 LoA levels; identifiers already Neovatus-wide (`https://id.neovatus.com/loa/…`).
+- **Next step:** a NeoID plan check (architecture: Keycloak extension vs own IdP, push infra, pairing/recovery, standards and law, KYC as a later separate purpose per D-113/backlog). Product decisions from it go to Jabran.
