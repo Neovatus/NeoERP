@@ -1048,3 +1048,14 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 
 ## D-120 Mastery and precision as the product promise — 2026-12-02 (Jabran: "As we promise, mastery and precision… user should perform actions with minimum effort" → "Yes, also convey to new mac")
 - **What:** ten points in `docs/product/mastery-and-precision.md` (MP-1 minimum effort … MP-10 fast and calm) judge every screen and endpoint; linked from PRINCIPLES.md, the brief template and DESIGN.md's UX section; reviews name findings by point. A read-only audit of existing modules ranks improvements by module (HR to the Team seat, Accounts to the new Mac).
+
+## D-121 Form footer: Cancel is always a visible button — 2026-12-02 (Jabran: "footer cancel button should also be visible i think, what your recommendation" → lead recommendation adopted)
+1. Cancel never folds into the ⋯ More menu, at any text size or width. When space runs out, other secondary actions fold first; then the primary's label wraps. Replaces the D-10 fold order for Cancel only.
+2. App #69 (2e9c208d8) already does this at font scale > 1.3 (fix-3 D13). The rest (default sizes, narrow widths) is a small App follow-up with size tests at 320 pt and 200 % text.
+Why: Cancel is the way out of every form (MP-2 no dead ends); a hidden way out costs a tap and hurts screen-reader and large-text users (WCAG 2.2 SC 1.4.10 reflow, 2.4.6 labels).
+
+## D-122 Second-person approval for Owner/admin grants — 2026-12-02 (Jabran: "As your recommendation")
+1. A company setting "Owner and admin grants need a second approver", **off by default**. When on, granting Owner or a P3/P4 admin role creates a pending grant that a different Owner/admin approves (T3 step-up for both); the grantor can't approve their own; expiry 7 days; audit both steps.
+2. When the company has only one eligible approver, the setting can't be switched on (the screen says why).
+3. Built in the SEC lane with the HR step-up adoption (user-service, next free user migration). Plan check before build.
+Why: separation of duties (ISO 27001 A.5.3, SOX-style four-eyes) for large customers without slowing small companies.
