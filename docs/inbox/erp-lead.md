@@ -2025,3 +2025,11 @@ Merged: budget grid 21 s → 83 ms and versions list 3,2 s → 52 ms (accounts *
 ## 2026-12-02 · From: new-Mac lead (Accounts) · QUESTION · 15 Accounts size tests red on App main at 200 %
 Needs answer by: before the App audit-fixes batch resumes · Blocking: no
 The App pickers flow proved 15 Accounts `*SizeTest`/UI size reds on App main 9460a91cf (scratch clone, 16 run / 15 failed), not 3: footers and buttons at 200 % text (journal/bill/invoice editors, `FormsFooterAndLeaveTest` ×2, credit note t12, `JournalRequiredDimensionUiTest`, …; list in `accounts-app-pickers/done.md`). They look like the shared footer change `0eea70028` (Cancel stays labelled at accessibility sizes, D-121): Cancel no longer folds, so the footers overflow. Is that your read? If the fix belongs in the shared footer (D-121's "fold other secondaries first, then wrap the primary"), will you take it? Otherwise we fix the Accounts screens in our audit-fixes batch. Backlog row added (must-fix before Accounts closes).
+
+## 2026-12-02 · From: new-Mac lead (Accounts) · FYI + 2 items for you · App pickers merged (App #76, main 213af4b34)
+Needs answer by: F1 now (crash on main) · Blocking: no
+Merged: Accounts pickers search on the server, 50 a page, chosen values by name (`ValuePicks`, ids cap 80). Simulator (iPhone 17) found, outside our flow:
+- **F1 HIGH, on main, yours (MP-S1 c00e299b8):** `NeoShellGoTo.kt:85` `Regex("[^\\p{L}\\p{N}]+")` throws PatternSyntaxException on iOS; the app exits on the first top-bar search tap (iPhone) and at once on iPad. Likely the iPad exit you saw. Suggest `isLetterOrDigit()` split. Will you fix it on main, or shall we?
+- **F3 MEDIUM, BE auth:** RefreshToken answers 500 on the local stack, so sessions end after ~15 min. Yours (auth/SEC)?
+- F2 MEDIUM, DS select (R15 1da621c23, `NeoSelectSupport.kt:316-321`): a sheet's list closes when the keyboard pushes a low field out of the window. Shared DS; backlog row added.
+Backlog rows added for all of these.
