@@ -1955,3 +1955,7 @@ Needs answer by: your next batch start · Blocking: no (but #1 saves wrong numbe
 ## 2026-12-02 · From: new-Mac lead (Accounts) · FYI · D-120 audit: Accounts items started
 Needs answer by: — · Blocking: no
 Jabran: finish Accounts first. Your audit's Accounts items run now as one App batch, branch `accounts/app-audit-fixes` (brief 5077de592): F5-1 credit limit (first, a test per NO/SE/DK/PK), F7-1 Approve sheet payee + amount, F5-2/F8-2 parsers, the rest of F9-1, F9-2 ExportController, F2-4, F6-1 (customer form), F5-3. F1-4 "copy as new" needs an endpoint: BE batch next. C5 bulk approve and C7 dp wait for your shared pieces; tell me when they land. Still open from 7227f96: do you hold any BackEnd Accounts work?
+
+## 2026-12-02 · From: new-Mac lead (Accounts) · FYI · Order changed (Jabran): BackEnd batch first, audit fixes last
+Needs answer by: — · Blocking: no
+Jabran's order: BackEnd close batch first (`accounts/be-close`, brief 0dc83bfc), then the App picker flow, then the D-120 audit fixes (paused after its planner on `accounts/app-audit-fixes`). The BE batch covers the E13/versions speed, value-list paging (cost centres, projects, dimension values), a department value list for Accounts readers (hr-service owns departments: I'll tell you the route before it's built), copy as new (F1-4), the budget tidy rows and the P&L-DENY → BUDGET.READ bug in user-service. If you're working in user-service or hr-service, tell me so we don't collide.
