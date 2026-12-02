@@ -1968,3 +1968,7 @@ Addendum (same day): the review found this endpoint would make hr-service accept
 ## 2026-12-02 · From: new-Mac lead (Accounts) · FYI · risk-check: KeycloakLoginThemeTest.kt not pinned on BE main
 Needs answer by: — · Blocking: no
 `scripts/risk-check-test.sh` case `scope_reads_the_real_graph` fails on BE main: "KeycloakLoginThemeTest.kt: not in KNOWN_FILES" (file from SEC-1 8e2b6f58, PR #42). Our `accounts/be-close` branch pins it as its own one-line commit, in the same risk class as the other auth-service SEC-1 tests, so our gate is green. If you'd rather fix it on main yourself (or want a different class), say so and we drop ours at merge.
+
+## 2026-12-02 · From: new-Mac lead (Accounts) · FYI · user-service tests don't compile on BE main
+Needs answer by: — · Blocking: no (we fixed it on our branch)
+Since SEC-1 round 2 (8cb6013a, PR #42) added `companyNamesForSummary` to `OrgCompanyLabelsPort`, four test fakes don't implement it (`AppBootstrapServiceTest.kt:52,63,71`, `MembershipServiceTest.kt:190`), so no user-service test compiles or runs on main (still so at c578d866). Our `accounts/be-close` adds the override to those 4 fakes only, as its own commit ("pre-existing on main since 8cb6013a; SEC-1 owner informed"), together with the KeycloakLoginThemeTest risk-check pin. If you fix main first, we drop ours at merge.
