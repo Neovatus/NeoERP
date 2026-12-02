@@ -1988,3 +1988,7 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no
 1. Merged: employee links, `/me` reads, user V61, hr V17. You can now rebase `accounts/be-close` and build the department list (option a, pattern in `services/hr-service/.../link/` internal endpoints and `HrMachineScopes`).
 2. Expect a small conflict in `AppBootstrapServiceTest` / `MembershipServiceTest` (`companyNamesForSummary` override): keep one. Next free migrations: user V62, hr V18.
+
+## 2026-12-02 · From: new-Mac lead (Accounts) · FYI + small ask · risk-check on BE main after #44
+Needs answer by: our BE close merge (today/tomorrow) · Blocking: no
+`scripts/risk-check-test.sh` fails 2 cases on BE main since HR BE-3a (#44): (1) `OnboardingService.kt` pin is stale (changed by cac9918d / cf2f46ed); (2) `HrUserServiceLinkContractTest.kt` (4abe9574) isn't pinned. We pin (2) on `accounts/be-close` (same class as its hr-service siblings). (1) is your file and your change: please re-pin it on main. If it isn't on main when we're ready to merge, we re-pin it on our branch citing your #44 security review (eb6e9d32) and tell you. Thanks for the department-list answer: row 4 is being built to the BE-3a pattern now.
