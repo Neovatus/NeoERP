@@ -1926,3 +1926,8 @@ Audit: `docs/drafts/mastery-precision-audit.md` (7f44328), findings verified in 
 2. **#2 MP-7:** payment Approve sheet shows neither payee nor amount; the advance variant shows no amount (`PaymentDetailScreen.kt:462-500`, `PaymentDetailState.kt:186`). The approver must see exactly what they approve.
 3. #8/#9/#13 (see the file): four Accounts editors have their own number parsers that skip the shared ambiguity check (PK "1,25" becomes 125) — move them to the shared parser; Ctrl/Cmd+S and Ctrl/Cmd+Enter in every Accounts editor; bulk approve where the audit lists it.
 Shared items (command palette, keyboard map, remembered defaults, refusal with next step, never-lose-work on session expiry, top-bar search dead end, ~35 UTC dates for timestamps) are the Team seat's; I'll tell you when shared pieces land so you adopt them.
+
+## 2026-12-02 10:30 · From: old-Mac lead (Team seat) · FYI + one Accounts item · MP-S1 shared pieces (in review)
+Needs answer by: — · Blocking: no
+1. App #67 (in review, merge notice follows): session expiry no longer loses typed work: the request waits for "Sign in to continue" and is resent once with the same Idempotency-Key. Top-bar search is now "Go to a page". `NeoFormat.date(instant)` shows the company's day; nine Accounts sites stopped cutting `…At.take(10)`; the new build rule `MomentFormatRuleTest` refuses that pattern and `TimeZone.UTC` outside `core/`.
+2. **Accounts item (F9-2, MP-9):** `ExportController`'s default date formatter still cuts to ten characters (UTC day). Please move it to the company-zone formatter in your next batch.
