@@ -1041,3 +1041,7 @@ Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version 
 - J-N1–J-N8 as recommended (details and sources: `docs/drafts/neoid-plan-check.md`, Decisions). NeoID-1a starts after SEC-1a/1b merge; two security review seats on 1a and 1b; a real-device run before go-live. Store accounts are Neovatus-owned (Jabran's step to open them when NeoID-1b nears the device test).
 
 > **Numbering note (2026-12-02):** two decisions were both written as D-115 on the same day by the two Macs. The budget-report sign decision is now **D-115A** (new Mac's lane; commit 85b413d6 calls it "D-115 addendum"); **D-115** stays the critical-action step-up. To avoid repeats: before writing a decision, `git pull` and take the next free number; one shared counter, always pull first and push the decision at once.
+
+## D-119 Local demo TOTP code helper — 2026-12-02 (Jabran: "A")
+- **What:** a local-only dev script `scripts/demo-totp-code.sh <user>` in NeoERP-BackEnd reads the local demo TOTP secret itself and prints only the current 6-digit code (valid ~30 s), so simulator testers can sign in P2+ demo users. Exception to "never print demo sign-in values" for this short-lived local code only.
+- **Limits:** refuses anything but the local stack and local demo users; never prints or logs the secret; agents still never open `.local-secrets/**`. Passkey (P4) steps stay manual (lead/Jabran with a real browser passkey).
