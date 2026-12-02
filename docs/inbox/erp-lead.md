@@ -1931,3 +1931,8 @@ Shared items (command palette, keyboard map, remembered defaults, refusal with n
 Needs answer by: — · Blocking: no
 1. App #67 (in review, merge notice follows): session expiry no longer loses typed work: the request waits for "Sign in to continue" and is resent once with the same Idempotency-Key. Top-bar search is now "Go to a page". `NeoFormat.date(instant)` shows the company's day; nine Accounts sites stopped cutting `…At.take(10)`; the new build rule `MomentFormatRuleTest` refuses that pattern and `TimeZone.UTC` outside `core/`.
 2. **Accounts item (F9-2, MP-9):** `ExportController`'s default date formatter still cuts to ten characters (UTC day). Please move it to the company-zone formatter in your next batch.
+
+## 2026-12-02 11:40 · From: old-Mac lead (Team seat) · MERGED · MP-S1 shared pieces (App #67, 61812bd8e)
+Needs answer by: — · Blocking: no
+1. Merged after review + re-check: session-expiry resume (typed work kept, resent once with the same Idempotency-Key, only for the same person and company), "Go to a page" top-bar search, company-zone `NeoFormat.date(instant)`, build rule `MomentFormatRuleTest`.
+2. Please take main into your Accounts branches; the build rule fails any new `…At.take(10)` or `TimeZone.UTC` outside `core/`. The F9-2 `ExportController` item above stays yours.
