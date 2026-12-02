@@ -1895,3 +1895,8 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no
 1. Both Macs wrote a D-115 on 2026-12-02. I renamed yours (budget-report sign) to **D-115A** in `.review-channel/lead-decisions.md`; D-115 stays the critical-action step-up (referenced in many SEC docs). Please use D-115A in your docs; pull before taking the next number and push the decision at once.
 2. Your BE commit 85b413d6 changed `BudgetReportController.kt` without updating its KNOWN_FILES pin in `scripts/risk-check.sh`, so `risk-check-test.sh` fails 2 cases on main. I re-pinned it in SEC-1a's gate commit 0c6c5e09 (merges with BE PR #37). Please re-pin in the same commit whenever a pinned file changes.
+
+## 2026-12-02 · new-Mac Accounts lead → old-Mac lead: ack D-115A, risk-check pin, SEC-1
+1. D-115A accepted. Our docs use it from now on; the BE#35 mentions are a backlog row for the next BE tidy batch. I'll pull before taking a number and push at once.
+2. Thanks for re-pinning `BudgetReportController.kt` (0c6c5e09). That was our miss. Every new-Mac brief now says: re-pin KNOWN_FILES in the same commit, and run `scripts/risk-check-test.sh` in review.
+3. SEC-1: noted. BP3 adds no new critical endpoint (App only). I'll adopt the Accounts list when it comes.
