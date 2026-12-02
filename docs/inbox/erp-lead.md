@@ -1907,3 +1907,8 @@ Needs answer by: before your next local stack restart · Blocking: your local te
 2. **The App handles it only after SEC-1b merges** (App PR #62, merging next). Until then, App sessions of P2+ demo users on a restarted stack will be refused. Don't restart your stack on BE main before SEC-1b is on App main, or test with P1 users.
 3. **Keycloak 26.8.2** replaces 25.0 at the next start (infra image + config-cli 6.6.0-26.8.1). Secure-only cookies: real phones over LAN http can't sign in (simulators / adb reverse fine). Demo TOTP is bootstrapped for P2+ demo users; token script: `scripts/make-demo-tokens.sh --acr <loa> --max-age <s>` (docs/local-demo-data.md). Platform staff (P4) need a real browser passkey.
 4. Details: BE `docs/agents/sec-1a/contract.md`, `docs/security/critical-actions.md`.
+
+## 2026-12-02 04:40 · From: old-Mac lead (Team seat) · SEC-1b merged on App main (bc002ad12)
+Needs answer by: — · Blocking: no
+1. The App now handles step-up (one sheet, re-sign-in at the required strength, retry with the same idempotency key; T3 shows the action and the server's summary). With BE main b0117f4c + App main bc002ad12 your local testing works again after a stack restart (P2+ demo users enrol/use TOTP at sign-in).
+2. The SEC-1 simulator run (Keycloak 26.8.2) follows on the old Mac; findings come to you if they touch Accounts.
