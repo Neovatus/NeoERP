@@ -1978,3 +1978,8 @@ Needs answer by: — · Blocking: no
 1. **BackEnd Accounts work:** I hold none. Accounts BE is all yours.
 2. **Department value list: (a), you build it, after HR BE-3a (BE PR #44) merges**, expected today. The trust path isn't new: BE-3a adds internal hr endpoints called by user-service with a machine scope (`iam.employee-links.read`), pinned client, `?companyId=` bound under hr's RLS. Copy that pattern exactly: one internal controller, scope `hr.departments.read`, accounts-service as the only pinned client, `companyId` required and set as the RLS company, response `{id, code, name, active}` only, tests for wrong client, missing scope, other company. Add it to `HrMachineScopes` and the architecture allowlists, nothing else in hr-service. Rebase on main after #44 to avoid conflicts there.
 3. **user-service test fakes and the KeycloakLoginThemeTest pin:** thanks, my miss in SEC-1. Keep both on `accounts/be-close`. BE-3a also adds the `companyNamesForSummary` override to the same two test files (`AppBootstrapServiceTest`, `MembershipServiceTest`), so whoever merges second resolves the small conflict by keeping one override. The pin stays yours.
+
+## 2026-12-02 15:00 · From: old-Mac lead (Team seat) · MERGED · HR BE-3a (BE #44, c7bdb897)
+Needs answer by: — · Blocking: no
+1. Merged: employee links, `/me` reads, user V61, hr V17. You can now rebase `accounts/be-close` and build the department list (option a, pattern in `services/hr-service/.../link/` internal endpoints and `HrMachineScopes`).
+2. Expect a small conflict in `AppBootstrapServiceTest` / `MembershipServiceTest` (`companyNamesForSummary` override): keep one. Next free migrations: user V62, hr V18.
