@@ -106,3 +106,8 @@ Notes on timing. Do U0 this week (it is the Spring 4.0 OSS-end deadline). U1 nex
 - Maven Central metadata: https://repo1.maven.org/maven2/com/google/crypto/tink/tink/maven-metadata.xml ; .../org/apache/poi/poi-ooxml/maven-metadata.xml ; .../com/github/librepdf/openpdf/maven-metadata.xml ; .../org/apache/commons/commons-fileupload2-core/maven-metadata.xml ; .../org/springframework/cloud/spring-cloud-dependencies/maven-metadata.xml ; .../org/testcontainers/testcontainers-postgresql/maven-metadata.xml ; .../io/ktor/ktor-client-core/maven-metadata.xml ; .../org/jetbrains/compose/compose-gradle-plugin/maven-metadata.xml ; .../io/insert-koin/koin-core/maven-metadata.xml ; .../com/arkivanov/decompose/decompose/maven-metadata.xml ; .../org/flywaydb/flyway-core/maven-metadata.xml ; .../org/jetbrains/kotlin/kotlin-stdlib/maven-metadata.xml ; AGP: https://dl.google.com/android/maven2/com/android/tools/build/gradle/maven-metadata.xml
 - Compose Multiplatform 1.13: https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0
 - POI: https://poi.apache.org/changes.html ; https://osv.dev/vulnerability/OSV-2026-87
+
+## Lead decisions (2026-12-02)
+- **U1 Keycloak → 26.8.2 is folded into SEC-1a** (the realm work wasn't built yet; avoids doing the realm twice and brings passkeys for D-116 J-S7). Own commits for image, config-cli and forced changes.
+- **U0 (Spring Boot 4.0.10, Spring Cloud 2025.1.5, Tink 1.24, Testcontainers pins)** right after SEC-1a merges; whole BackEnd run on Jabran's word (D-106).
+- **U2/U3 (framework lines), Kotlin 2.4, Gradle 9, App A1–A3 (AGP 9, Compose 1.13)**: between flows; App lanes after the new Mac's BP2/BP3. Postgres production target (17 or 18): go-live gate row.
