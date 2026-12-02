@@ -1065,3 +1065,8 @@ Why: separation of duties (ISO 27001 A.5.3, SOX-style four-eyes) for large custo
 2. Q2 (Jabran): masked GET `/sensitive` and `/pay-details` need no step-up; reveals stay T1; edits stay T2. Changes SEC-1 plan check §6.5 row 382.
 3. Q3: contract, ID and bank document downloads at T1. Q4: legal name and private contact edits at T1; the employee's own edit of them in HR-3 at T2 (bank-change notices go to the private contact).
 4. Q5: Owner's own job change/cancel at T1. Q6: no "type your current account" check on the ESS bank change. Q7: no payroll cooling-off in HR now (J-S5 company setting, default off, backlog).
+
+## D-124 HR-3 plan check answers — 2026-12-02 (`docs/drafts/hr-3-plan-check.md`; J1 Jabran: "Second factor, no approval"; L1–L16 lead, all as recommended)
+1. J1 (Jabran, amends his 2026-10-30 answer): an employee still changes private phone and private e-mail in one step with no HR approval, but confirms with a second factor (T2), because bank-change notices go there.
+2. L1–L16 taken as the plan check recommends: slices BE-3a (links, `/me` reads, restores hr's internal link endpoints that user-service still calls) → BE-3b (change requests, ESS writes, bank change as a WAITING pay-details version on the existing approve path, notices N1–N7) → App plan refresh → HR-3a (ESS shell, Me) → HR-3b (HR-side cards, links); hr V17 for all HR-3 tables; HR edit of a field with a waiting request refused 409 with a way to open it; tax residence carries a from-date; no private contact → work e-mail with the channel shown on the card; ESS in `:feature:hr`; inbox opens the record; BE-3b gets Opus high + an independent `/security-review` seat.
+3. Go-live row HR-R1: real e-mail/SMS delivery (simulated now).

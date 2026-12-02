@@ -342,3 +342,6 @@ contact (L7 path); synthetic IBANs as HR-2. Seed through the API (ciphertext nee
 
 Brief: unclear or missing — none. The task named all sources; "private contact" is a direct edit in the contract, not a change request
 (handled in §5 and J1).
+
+## Answers (D-124, 2026-12-02)
+J1 answered by Jabran: second factor (T2) for private phone and private e-mail changes, no HR approval. L1–L16 decided by the lead, all as recommended.
