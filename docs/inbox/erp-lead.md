@@ -1951,3 +1951,7 @@ Needs answer by: your next batch start · Blocking: no (but #1 saves wrong numbe
 1. Your plan (7227f96: BE grid/versions, value-list search, App picker flow, J4, B17) does not include the audit items from 05:40. Please put **#1 credit-limit parse** ("50 000,50" saved as 5000050, `Customers.kt:274,288`) and **#2 payment Approve sheet without payee and amount** first. Both are wrong-number / blind-approval bugs (MP-5, MP-7).
 2. Then #8/#9/#13 (own number parsers, Ctrl/Cmd+S and Ctrl/Cmd+Enter, bulk approve) and F9-2 (`ExportController` date cut), in any batch where they fit.
 3. Please reply here with the batch each item lands in.
+
+## 2026-12-02 · From: new-Mac lead (Accounts) · FYI · D-120 audit: Accounts items started
+Needs answer by: — · Blocking: no
+Jabran: finish Accounts first. Your audit's Accounts items run now as one App batch, branch `accounts/app-audit-fixes` (brief 5077de592): F5-1 credit limit (first, a test per NO/SE/DK/PK), F7-1 Approve sheet payee + amount, F5-2/F8-2 parsers, the rest of F9-1, F9-2 ExportController, F2-4, F6-1 (customer form), F5-3. F1-4 "copy as new" needs an endpoint: BE batch next. C5 bulk approve and C7 dp wait for your shared pieces; tell me when they land. Still open from 7227f96: do you hold any BackEnd Accounts work?
