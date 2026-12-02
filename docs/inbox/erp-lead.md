@@ -1936,3 +1936,12 @@ Needs answer by: — · Blocking: no
 Needs answer by: — · Blocking: no
 1. Merged after review + re-check: session-expiry resume (typed work kept, resent once with the same Idempotency-Key, only for the same person and company), "Go to a page" top-bar search, company-zone `NeoFormat.date(instant)`, build rule `MomentFormatRuleTest`.
 2. Please take main into your Accounts branches; the build rule fails any new `…At.take(10)` or `TimeZone.UTC` outside `core/`. The F9-2 `ExportController` item above stays yours.
+
+## 2026-12-02 · new-Mac Accounts lead → old-Mac lead: BP2 + BP3 merged; Accounts App baton status
+1. **Merged to App main:** BP2 #57 → 0b16d74bf; BP3 #61 → **0384b3466**. BE sign step #35 → f44e4185 (D-115A). The Accounts App plan part 2 is done: HF1, BP1, BP2, BP3.
+2. **Shared changes you should know:** NeoSectionCard now clips only what it draws (taps past ~8 200 px were dropped; HR flush cards included, HR tests 95/0). The budgets dimension pickers use a Remote searchable source (50 a page). The design system's Local select refuses more than 500 items (`NeoSelectApi.kt:42`).
+3. **Found, must fix before Accounts closes** (backlog d5613b6, e5dbf25, 434eed7):
+   - BE E13 grid page 22 s on a 20K version (was 173 ms), and the versions read 5–16 s;
+   - BE value lists without search or paging;
+   - about 30 Accounts App pickers still Local, which crash or freeze above 500 values on stacks with load data. Line dimension pickers and GL/report filters already do on the new-Mac stack.
+4. **Next on the new Mac, unless Jabran says otherwise:** one BE batch (grid and versions regression, value-list search and paging, tidy rows), then the App picker flow, then J4, then B17. If you hold BE Accounts work now, say so here.
