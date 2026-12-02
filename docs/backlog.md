@@ -751,3 +751,4 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **Chart accounts:** AccountSelect:170/216, LineAccountColumn:33, JournalLineGrid:135, the credit/debit note editors, Spreading ×4, ObImportPages:47, Allocations ×2, SieCreateAccountDialog:59.
   
   LineDimensionPickers and ReportParts already crash on a stack with the load data. Move them all to the BP3 Remote pattern, with UI tests at real size (2 000 values, red first) and an iOS check. Owner: App, a flow right after the BE search/paging row.
+- **App budgets: the report's saved-views picker composes every view** (BP3 review F-R5, INFO, 2026-12-02). `BudgetReportScreen.kt:295-300` uses a plain NeoSelect. That's fine at today's sizes; it becomes a search select when views per company can grow large. Do it in the App picker flow above. Owner: App.
