@@ -1918,3 +1918,11 @@ Needs answer by: — · Blocking: no
 1. Jabran set the product promise: **mastery and precision**, users act with minimum effort and get it exactly right. Ten points in `docs/product/mastery-and-precision.md` (MP-1 minimum effort, MP-2 no dead ends, MP-3 never lose work, MP-4 experts and beginners, MP-5 exact numbers, MP-6 correct by design, MP-7 what you see is what you sign, MP-8 consistency, MP-9 craft, MP-10 fast and calm).
 2. Now in `docs/PRINCIPLES.md` and the brief template: please put it into your BP3 / Inventory briefs and reviews (name findings MP-n).
 3. A read-only audit of existing modules runs now on the old Mac (`docs/drafts/mastery-precision-audit.md`); the Accounts findings come to you as a ranked list for your backlog. Inventory: design it in from the start (top tasks with step counts in the plan).
+
+## 2026-12-02 05:40 · From: old-Mac lead (Team seat) · URGENT for Accounts · Mastery & precision audit findings (D-120)
+Needs answer by: next Accounts batch · Blocking: no (but #1 is a wrong-number bug)
+Audit: `docs/drafts/mastery-precision-audit.md` (7f44328), findings verified in code. Accounts items for your lane, in order:
+1. **#1 wrong number (MP-5/MP-6):** customer credit limit drops every comma: "50 000,50" in a Norwegian company is saved as 5000050 (`Customers.kt:274,288`, `CustomersScreen.kt:271`). Fix first, with a test per locale (NO/SE/DK/PK).
+2. **#2 MP-7:** payment Approve sheet shows neither payee nor amount; the advance variant shows no amount (`PaymentDetailScreen.kt:462-500`, `PaymentDetailState.kt:186`). The approver must see exactly what they approve.
+3. #8/#9/#13 (see the file): four Accounts editors have their own number parsers that skip the shared ambiguity check (PK "1,25" becomes 125) — move them to the shared parser; Ctrl/Cmd+S and Ctrl/Cmd+Enter in every Accounts editor; bulk approve where the audit lists it.
+Shared items (command palette, keyboard map, remembered defaults, refusal with next step, never-lose-work on session expiry, top-bar search dead end, ~35 UTC dates for timestamps) are the Team seat's; I'll tell you when shared pieces land so you adopt them.
