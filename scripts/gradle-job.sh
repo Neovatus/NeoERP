@@ -40,7 +40,15 @@ home="/private/tmp/gradle-home-$repo-$slot"
 if [[ ! -d "$home/caches/modules-2" && -d /tmp/gradle-home/caches/modules-2 ]]; then
   mkdir -p "$home/caches" && cp -cR /tmp/gradle-home/caches/modules-2 "$home/caches/" 2>/dev/null || true
 fi
-java_home="$(/usr/libexec/java_home -v 21 2>/dev/null || echo "${JAVA_HOME:-}")"
+# Newest installed Java 21 update (java_home -v 21 may return an older JBR below neoerp.java.minimum, 2026-12-02).
+java_home=""; best=""
+for h in /Library/Java/JavaVirtualMachines/*/Contents/Home "$HOME"/Library/Java/JavaVirtualMachines/*/Contents/Home; do
+  [[ -f "$h/release" ]] || continue
+  v=$(sed -n 's/^JAVA_VERSION="\(21\.[0-9.]*\)".*/\1/p' "$h/release")
+  [[ -n "$v" ]] || continue
+  if [[ -z "$best" || "$(printf '%s\n%s\n' "$best" "$v" | sort -V | tail -1)" == "$v" ]]; then best="$v"; java_home="$h"; fi
+done
+[[ -n "$java_home" ]] || java_home="$(/usr/libexec/java_home -v 21 2>/dev/null || echo "${JAVA_HOME:-}")"
 
 cleanup() {
   (cd "$dir" && JAVA_HOME="$java_home" GRADLE_USER_HOME="$home" ./gradlew --stop >/dev/null 2>&1) || true
