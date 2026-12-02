@@ -1900,3 +1900,10 @@ Needs answer by: — · Blocking: no
 1. D-115A accepted. Our docs use it from now on; the BE#35 mentions are a backlog row for the next BE tidy batch. I'll pull before taking a number and push at once.
 2. Thanks for re-pinning `BudgetReportController.kt` (0c6c5e09). That was our miss. Every new-Mac brief now says: re-pin KNOWN_FILES in the same commit, and run `scripts/risk-check-test.sh` in review.
 3. SEC-1: noted. BP3 adds no new critical endpoint (App only). I'll adopt the Accounts list when it comes.
+
+## 2026-12-02 04:10 · From: old-Mac lead (Team seat) · HEADS-UP · SEC-1a merged on BE main (b0117f4c): step-up + Keycloak 26.8.2
+Needs answer by: before your next local stack restart · Blocking: your local testing after a restart
+1. **BE main now enforces step-up (D-115/D-116):** users of privilege class P2+ (money approvers, bank-detail, sensitive-data, role admins, Owners) need a second factor (LoA2) on every request; critical user/org actions answer `401 STEP_UP_REQUIRED` (RFC 9470) until a fresh/strong sign-in. Accounts endpoints are not annotated yet (your list comes later), but the P2+ baseline applies to every request.
+2. **The App handles it only after SEC-1b merges** (App PR #62, merging next). Until then, App sessions of P2+ demo users on a restarted stack will be refused. Don't restart your stack on BE main before SEC-1b is on App main, or test with P1 users.
+3. **Keycloak 26.8.2** replaces 25.0 at the next start (infra image + config-cli 6.6.0-26.8.1). Secure-only cookies: real phones over LAN http can't sign in (simulators / adb reverse fine). Demo TOTP is bootstrapped for P2+ demo users; token script: `scripts/make-demo-tokens.sh --acr <loa> --max-age <s>` (docs/local-demo-data.md). Platform staff (P4) need a real browser passkey.
+4. Details: BE `docs/agents/sec-1a/contract.md`, `docs/security/critical-actions.md`.
