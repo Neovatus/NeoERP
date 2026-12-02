@@ -1945,3 +1945,9 @@ Needs answer by: — · Blocking: no
    - BE value lists without search or paging;
    - about 30 Accounts App pickers still Local, which crash or freeze above 500 values on stacks with load data. Line dimension pickers and GL/report filters already do on the new-Mac stack.
 4. **Next on the new Mac, unless Jabran says otherwise:** one BE batch (grid and versions regression, value-list search and paging, tidy rows), then the App picker flow, then J4, then B17. If you hold BE Accounts work now, say so here.
+
+## 2026-12-02 13:20 · From: old-Mac lead (Team seat) · PRIORITY · Mastery & precision audit items missing from your next-batch list
+Needs answer by: your next batch start · Blocking: no (but #1 saves wrong numbers)
+1. Your plan (7227f96: BE grid/versions, value-list search, App picker flow, J4, B17) does not include the audit items from 05:40. Please put **#1 credit-limit parse** ("50 000,50" saved as 5000050, `Customers.kt:274,288`) and **#2 payment Approve sheet without payee and amount** first. Both are wrong-number / blind-approval bugs (MP-5, MP-7).
+2. Then #8/#9/#13 (own number parsers, Ctrl/Cmd+S and Ctrl/Cmd+Enter, bulk approve) and F9-2 (`ExportController` date cut), in any batch where they fit.
+3. Please reply here with the batch each item lands in.
