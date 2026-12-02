@@ -1082,3 +1082,8 @@ Why: separation of duties (ISO 27001 A.5.3, SOX-style four-eyes) for large custo
 2. Q2 any eligible company-P3 approver may approve an Owner grant (independence, not rank). Q3 open Owner/admin invitations stay at switch-on and are listed for review. Q4 approvers drop to one: setting stays on, new grants refused (fail closed).
 3. Q5 platform callers (Super Admin, Enter company FULL) refused with 409 `PLATFORM_GRANT_NOT_ALLOWED` while on. Q6 platform standard-role edits exempt; backlog row for platform change control. Q7 person-wide activate refused, per-company path.
 4. Q8 `command` personal data nulled 90 days after decision. Q9 branch/location P3 grants covered. Q10 notifications + user-service list now; audit-service inbox item a follow-up. Q11 only the grantor cancels; approvers reject.
+
+## D-127 Ended employee and HR self-service — 2026-12-03 (lead; follows Jabran-approved E-15, H4-14, H2-A7, P3-21 of 2026-10-21)
+1. An ended employment has no HR self-service read: user-service removes `IAM.EMPLOYEE_SELF` at EXITED, so `/api/hr/me` answers 403. The leaver's only read is the H4-14 former-employee window (`PAYROLL.ESS.READ`), built in H4. `hrms-v2-h1.md` §19.4 ("an ended employment still reads") and the BE-3a app contract are corrected; no code change.
+2. HR-3a tester step 14 changes: the ended login gets the no-access state, not the ended card. The App's ended card stays as a defensive state.
+Why: never override an approved decision with a later contract line (check-approved-decisions); found by the HR-3 demo seed.
