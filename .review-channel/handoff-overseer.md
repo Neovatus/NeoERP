@@ -4,6 +4,17 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-03 ~22:00, Team seat, before /compact) — Keep/Drop
+**Keep:**
+- **HR declared COMPLETE (lead part)** — PROJECT-STATE row + `docs/hr-closeout.md` "Status now" (S1-S5). Merged today: BE #60/#61 (3f0f2087), **BE #64 F19 passkey (dbd8a922, whole suite 0 failed)**; App #91-#95, #74 brand logo; workspace brand concepts committed (0e984c8).
+- **Running:** (1) App reviewer (Opus 5.5) on **App PR #96** `hr/closeout-polish` (worktree `NeoERP-worktrees/hr-closeout-polish`, head ce037d41b; items 1-11: ESS bell removed, phone side-panel footer pinned, Unlink close, touch hint, invitations search, "No work areas", NeoBesideOrBelow, ESS Me reload, NeoGapStack empty-section-no-gap in shell + Home) → review file `docs/agents/hr-closeout-polish/review-opus.md`; on ACCEPT: App compile check, merge #96 (merge commit), remove worktree. (2) Design agent (Opus) on **page-anatomy** spec + rig (`NeoERP-worktrees/page-anatomy`, branch `design/page-anatomy`, brief `docs/agents/page-anatomy/brief.md`): survey.md, `docs/design/specs/page-anatomy.md` (PA-n rules, phone/tablet/desktop: page header+buttons, list toolbar **Concept A chosen by Jabran 2026-12-03**, card header, tables, action homes, spacing, reviewer checklist), rig `page-anatomy.jsx`. Then: publish rig for Jabran + open questions with recommendations; **no UI migration until he approves; then UI improvement in one sweep** (Jabran: "finalize all, then UI improvement at once").
+- **Draft BE PR #65** (critical-actions.md: ESS rows adopted; accounts sent) — merge with the next BE batch that runs the whole suite (light marker is phase-only).
+- **After #96 merges:** restart local stack on new main (`NEOERP_RUN_MODE=jar scripts/run-all-services.sh` from NeoERP/NeoERP-BackEnd; stack is STOPPED now, Docker up; local Keycloak has F19 realm and superadmin passkey required action seeded), then send Jabran ONE test list (test-steps format): Touch ID passkey + HR-3b step 24 / Enter company (superadmin, desktop app), HR-3a step 12 airplane mode, VoiceOver incl. tab selected trait, Android + desktop smoke. Jabran tests only after HR fully on main.
+- **Sent:** inbox `accounts-lead.md` 2026-12-03 ACTION: accounts-service has no step-up (SEC-1 §6.1-6.6) — check for reply. Payroll P0 builds step-up into pay-run approve/release.
+- Decisions today: D-b (already built BE #58/App #87), D-j (IAM backlog :788), D-k no; item 8 "10.5 MB" stays (FD-4 company number format).
+- Worktrees left: `seed-d16` (TOTP secrets; delete after Jabran's device session), `mod-m1`, `m1a-run` (other lanes, do not touch), plus the two running above.
+**Drop:** run 8/9/9b step details (in App `docs/agents/hr-3b/tester-results-2026-12-03-retest.md`), F19 review rounds (in BE `docs/agents/hr-f19-passkey/`).
+
 ## NOW (2026-11-30 ~04:30) — paused at the weekly limit; resume after 13:00 CET
 Rules in force: D-112 standing merge (gates per PR, report after); lead decides with sources, Fable if unsure, Jabran only critical; stop + handoff at 99 % weekly.
 **Merged since M2:** App #47 brand loader, #48 HR-0, #49 AP1, #50 AP2, #51 AP3, #52 AP4 allocations, #53 HF1 (App main **5f1926ba9**). BE #27 budgets, #28 hardening (BE main **07e426d5**; user V58, audit V9; user V57 burned). **B17 done** (3 502/0, invariants OK).
