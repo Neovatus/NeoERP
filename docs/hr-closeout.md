@@ -81,6 +81,7 @@ Batches are sized for one builder.
 - **F17 MEDIUM (App):** "Stronger sign-in needed" dialog cannot be cancelled; Cancel re-shows it at once (Bilal, Ayesha, Zainab). Source: NeoERP-App/docs/agents/hr-3b/tester-results-2026-12-03-retest.md Run 5. Size M.
 - **F18 LOW (App/BE):** two Sara Malik Inbox rows look identical and name no company; no Inbox row for an HR-made bank change. Size S-M.
 - Run 5 PASS: step 5, sv/da change card, D16, step 21 chips (Bilal), Give/Link hidden while invited. Still open: #85 return after a real Link, step 21 team-manager case (blocked by F17), step 24 passkey.
+- **Run 6 (passkey on simulator): NOT POSSIBLE.** Keycloak sends superadmin to Mobile Authenticator (TOTP) setup, no passkey option; step 24 not run. **F19 LOW:** superadmin needs a passkey-registration required action (or a dev software passkey). Step 24 → Jabran's Touch ID session, together with the desktop smoke.
 
 ## 2. Cleanup
 
