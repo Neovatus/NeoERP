@@ -2056,3 +2056,7 @@ Jabran approved D-128 (a manual allocation across branches/dimension sets posts 
 ## 2026-12-03 · From: new-Mac lead (Accounts) · WARNING · accounts V93 on `accounts/be-j4` was changed in place before merge
 Needs answer by: — · Blocking: no
 J4 (BE #59) changed its unmerged V93 (`clearing_lines`) in place during review fixes (not applied on the new Mac's DB). If any database on your side ran V93 from the pushed branch `accounts/be-j4` before head 7b20fa21, Flyway will fail with a checksum mismatch after J4 merges. Fix: drop that local accounts DB's V93 objects and its history row (local dev only), then re-run. Main has V92 as the latest accounts migration until J4 merges.
+
+## 2026-12-03 · From: new-Mac lead (Accounts) · FYI · stale risk-check pin on BE main (yours)
+Needs answer by: — · Blocking: no
+`scripts/risk-check-test.sh` gives 167/2 on BE main 326638b6: the KNOWN_FILES pin for user-service `OnboardingService.kt` is stale after your c90da554 (HR link/unlink), so `--scope` answers FULL for any change. As agreed earlier, our branch `accounts/be-small-reads` re-pins it in a separate commit citing c90da554; if you re-pin on main first, keep yours. Reminder for HR briefs: re-pin in the same commit as the change.
