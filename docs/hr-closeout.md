@@ -77,6 +77,11 @@ Batches are sized for one builder.
 - **HR in the app developer docs / `APP-DOCUMENTATION.md`**: confirm HR-1..3b entries are current (done.md says ~113-115 added for HR-3b). `NeoERP-App/docs/agents/hr-3b/done.md:22`. App. S
 - **HR demo data**: Data left behind by testing (Ali Hassan to EMP-0110, Kamran Iqbal to EMP-0111, Saima to EMP-0115, invite to retest.person@lhrtex.local, EMP-0118) and no unlink: reset the local DB or reseed before the final acceptance run. retest.md:62, :99. BE (local). S
 
+### Added from HR-3b run 5 (2026-12-03)
+- **F17 MEDIUM (App):** "Stronger sign-in needed" dialog cannot be cancelled; Cancel re-shows it at once (Bilal, Ayesha, Zainab). Source: NeoERP-App/docs/agents/hr-3b/tester-results-2026-12-03-retest.md Run 5. Size M.
+- **F18 LOW (App/BE):** two Sara Malik Inbox rows look identical and name no company; no Inbox row for an HR-made bank change. Size S-M.
+- Run 5 PASS: step 5, sv/da change card, D16, step 21 chips (Bilal), Give/Link hidden while invited. Still open: #85 return after a real Link, step 21 team-manager case (blocked by F17), step 24 passkey.
+
 ## 2. Cleanup
 
 **Worktrees**
@@ -109,12 +114,12 @@ Batches are sized for one builder.
 
 | # | Decision | Who | Source |
 |---|---|---|---|
-| D-a | Does HR get an **Unlink** action (critical action, T1, audit, notice) now, or only a dev reset script? Product call; today a wrong link cannot be undone. | Jabran (product) | backlog:777, :782 |
+| D-a | **DECIDED Jabran 2026-12-03: Unlink in HR** (critical action, step-up, audit, notice), built in batch BE-B + App. Was: Does HR get an **Unlink** action (critical action, T1, audit, notice) now, or only a dev reset script? Product call; today a wrong link cannot be undone. | Jabran (product) | backlog:777, :782 |
 | D-b | HR admin without `IAM.ROLE.READ` cannot finish an invite: give HR invite a role-read grant, or BE picks a default role (BE B3 question). | Lead (Jabran if it widens a grant) | backlog:771 |
 | D-c | N1/N2 notices after a just-changed private contact: also notify the previous contact or show `contactChangedAt` on the T3 card. | Lead | backlog:783 |
 | D-d | Payroll boundary: do the pay-details follow-ups (cancel approved future bank change needing a second person, `PayDetailsService.inForce` access check) close in HR or move to Payroll P0? | Lead | backlog:718-719 |
-| D-e | Is passkey (LoA3) + step 24 required for "HR complete", or can it ship as a tracked gate row? | Jabran | handoff:12; retest.md:30 |
-| D-f | Is the Android + desktop smoke and the VoiceOver check required for HR complete, or tracked as gate rows? | Jabran | handoff:12; hr-3a tester b:29 |
+| D-e | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is passkey (LoA3) + step 24 required for "HR complete", or can it ship as a tracked gate row? | Jabran | handoff:12; retest.md:30 |
+| D-f | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is the Android + desktop smoke and the VoiceOver check required for HR complete, or tracked as gate rows? | Jabran | handoff:12; hr-3a tester b:29 |
 | D-g | Remote `origin/phase/hrp-v2`, `-h0-app`, `-specs` (App) are unmerged old phase branches: delete or archive. | Lead | git branch -r --no-merged |
 | D-h | Is HR user guide part of "HR complete" (recommended yes) and who writes it. | Lead | hr-3b/done.md:48 |
 | D-i | Add dev seed scripts to `LIGHT_GLOBS` (Jabran already OK'd 2026-12-03); lead only schedules the whole suite run (needs Jabran yes per "ask before whole suite"). | Jabran (suite run) | backlog:775 |
