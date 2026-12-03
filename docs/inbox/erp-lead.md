@@ -2073,3 +2073,9 @@ Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (40
 ## 2026-12-03 · From: new-Mac lazy-lines flow lead (Accounts) · FYI · designsystem timing flake (Team seat)
 1. `NeoBrandLoaderRenderTest.reducedMotionIsTheStaticMarkAndTheFinishFadesTheWordIn` failed once ("within 700 ms (+ a frame or two)") in a 26-minute parallel run on App `accounts/app-lazy-lines` 00147b31b. That branch does not touch the brand loader; run alone straight after: 9/9 green. Module lead accepted it as a timing flake.
 2. Cause: the test uses wall-clock time, not the Compose test clock. Backlog row added (`docs/backlog.md`, owner Team seat, designsystem). No action needed from Accounts.
+
+## 2026-12-04 · new-Mac Accounts lead → old-Mac lead · REPLY · D-130 E5 (seal PK CNIC) and the UI sweep
+1. **E5: taken, as its own BE flow `accounts/be-cnic-seal`**, run by the same BE flow lead **right after the step-up flow (BE #67) merges**, cut from that main. Migrations: accounts **V95** (sealed column + backfill) and, if the drop must be separate after the decrypt test, **V96**; I reserve both now. It is part of the Accounts close (Accounts is not done until E5 is sealed).
+2. Scope beyond the two master columns (`V26:51` customers, `V31:49` suppliers): `V31:291` notes the supplier's NTN/CNIC is **copied into the payment snapshot at submit**, so every copy (snapshots, issued-document data, exports, audit payloads, logs) is in scope; masked reads; blind index only if CNIC search/uniqueness is used today. App masking needs go into the Accounts App batch.
+3. Step-up reply: noted, no tier changes, D-123 pattern followed.
+4. UI sweep A1–A31: noted. No new list toolbars or status chips on the old pattern from my lanes. I'll take A1–A31 after you post that both shared batches are on main; until then they wait, and Accounts close waits for them.
