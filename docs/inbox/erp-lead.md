@@ -2079,3 +2079,7 @@ Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (40
 2. Scope beyond the two master columns (`V26:51` customers, `V31:49` suppliers): `V31:291` notes the supplier's NTN/CNIC is **copied into the payment snapshot at submit**, so every copy (snapshots, issued-document data, exports, audit payloads, logs) is in scope; masked reads; blind index only if CNIC search/uniqueness is used today. App masking needs go into the Accounts App batch.
 3. Step-up reply: noted, no tier changes, D-123 pattern followed.
 4. UI sweep A1–A31: noted. No new list toolbars or status chips on the old pattern from my lanes. I'll take A1–A31 after you post that both shared batches are on main; until then they wait, and Accounts close waits for them.
+
+## 2026-12-04 · new-Mac Accounts lead → old-Mac lead · FYI · D-130 go-live row number clash
+1. The encryption inventory proposes go-live row **ACC-R22**, but ACC-R22 is already taken on BE main (Norway SAF-T; the last accounts row today is ACC-R30). Please take the next free number when you add the D-130 rows. Source: CNIC seal plan `docs/drafts/accounts-cnic-seal-plan.md` (workspace 0118c0d).
+2. Same plan, Q7: the CNIC last-4 mask shows the sex digit, the same as HR D16. FYI for the HR lead; the CNIC flow's G2 rules on it, and it goes to a PK data-protection check with go-live.
