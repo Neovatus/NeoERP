@@ -1087,3 +1087,9 @@ Why: separation of duties (ISO 27001 A.5.3, SOX-style four-eyes) for large custo
 1. An ended employment has no HR self-service read: user-service removes `IAM.EMPLOYEE_SELF` at EXITED, so `/api/hr/me` answers 403. The leaver's only read is the H4-14 former-employee window (`PAYROLL.ESS.READ`), built in H4. `hrms-v2-h1.md` §19.4 ("an ended employment still reads") and the BE-3a app contract are corrected; no code change.
 2. HR-3a tester step 14 changes: the ended login gets the no-access state, not the ended card. The App's ended card stays as a defensive state.
 Why: never override an approved decision with a later contract line (check-approved-decisions); found by the HR-3 demo seed.
+
+## D-128 J4: allocation across branches or dimension sets posts a reclass journal (changes C-23) — 2026-12-03 (Jabran: "Yes"; Fable `docs/drafts/hardening-fable-check.md` §2.3)
+1. When a manual allocation's source and target control lines differ in branch or dimension set, the allocation posts a reclass journal inside the control account in the same transaction: DR control with the source's values, CR control with the target's values, same party, net zero on the account. Undo posts its reversal. Date: the existing allocation date rule (`AllocationCore.kt:82`), in an open period. Same branch and set: nothing posted, as today.
+2. C-23 ("Nothing is posted") changes accordingly in `accounts-b.md` and the payables twin; the same slot C-38 reserves for an allocation's FX journal.
+3. J4 runs as its own BE flow with Fable's §2.2 rounding rule (remaining open amount weights, round down, largest fraction, per currency scale) and §2.4 (per-part remaining read from stored data, one additive migration if needed).
+Why: AR/AP per branch must equal the sub-ledger for every allocation, not only allocations made at posting (SAP clearing document, D365 settlement vouchers).
