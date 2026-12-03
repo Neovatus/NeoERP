@@ -10,8 +10,8 @@ Everything below this block is the original sweep and its history; many lines th
 
 | # | Open item | Who | State |
 |---|---|---|---|
-| S1 | HR-3a steps 11 + 18 (bank sheet cancel paths; nb at largest text) | Lead (simulator) | Omar's waiting bank change being declined as Bilal, then run |
-| S2 | HR-3a step 16 (Erik, Stockholm Handel, self-service off) | Lead (simulator) | after S1 |
+| S1 | HR-3a steps 11 + 18 (bank sheet cancel paths; nb at largest text) | Lead (simulator) | **DONE: PASS** (run 9b, App #95) |
+| S2 | HR-3a step 16 (Erik, Stockholm Handel, self-service off) | Lead (simulator) | **DONE: PASS** (run 9b, App #95) |
 | S3 | D-b: HR app-access invite with no roles gives Employee self-service | — | **DONE already**: BE #58 (`OnboardingService.kt:235`, `actions.chooseRoles`), App #87 (`PeopleViewModel.kt:1274`); builder check 2026-12-03 found nothing to build |
 | S4 | F19 passkey (BE PR #64, reviewed ACCEPT x2): Jabran registers a Touch ID passkey, runs HR-3b step 24 and Enter company; then one whole suite + merge | Jabran device, then lead | held for Jabran |
 | S5 | Device session: HR-3a step 12 (airplane mode), step 20 + tab selected trait (VoiceOver), Android + desktop smoke, App #85 Link return | Jabran | when he has time; tracked as one acceptance row after HR complete |
