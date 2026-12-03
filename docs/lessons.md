@@ -118,3 +118,6 @@ Every batch or QA round produces lessons. They are not rules straight away: each
 
 ## L45 A flow's final run covers every test of the screens it touched, not only the plan's list (App)
 **Status:** Proposed (module lead, App names-only #86, 2026-12-03). **Aims at:** ACC. **Seen:** names-only's rows 1–3 test list left out `JournalGridKeyboardTest`; the re-review found it. Also the out-of-memory hang (an App jvmTest idle at 0 % CPU for 3 h 45 min) and the J4 stack tester's `pgrep` pattern missing a `gradlew` launcher. **Try:** the final run takes every test class under the touched screens' packages (plus `*SizeTest`/a11y baselines) by package filter, not a hand list; long runs carry a time limit; `pgrep` matches `gradle-wrapper.jar|GradleWrapperMain` and checks CPU. **Check after 2 batches.**
+
+## L46 Any migration change runs the guard catalogue test (BE)
+**Status:** Proposed (module lead, B17, 2026-12-03). **Aims at:** ACC. **Seen:** J4 (#59) changed V93 in a fix round and added a trigger error code `ACCOUNTS_ALLOCATION_LINES`; its targeted runs left out `DatabaseGuardCatalogueTest`, so BE main went red and the old Mac's whole-suite run found it first. **Try:** a BE brief whose change touches `db/migration/**` lists `DatabaseGuardCatalogueTest` (and the architecture tests) in every targeted run, including fix rounds. **Check after 2 batches.**
