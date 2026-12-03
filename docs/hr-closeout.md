@@ -130,7 +130,7 @@ Batches are sized for one builder.
 | # | Decision | Who | Source |
 |---|---|---|---|
 | D-a | **DECIDED Jabran 2026-12-03: Unlink in HR** (critical action, step-up, audit, notice), built in batch BE-B + App. Was: Does HR get an **Unlink** action (critical action, T1, audit, notice) now, or only a dev reset script? Product call; today a wrong link cannot be undone. | Jabran (product) | backlog:777, :782 |
-| D-b | HR admin without `IAM.ROLE.READ` cannot finish an invite: give HR invite a role-read grant, or BE picks a default role (BE B3 question). | Lead (Jabran if it widens a grant) | backlog:771 |
+| D-b | **DECIDED lead 2026-12-03: BE gives the HR app-access invite with no roles Employee self-service only (no new grant); building on BE hr/invite-default-role, App follows the contract.** Was: HR admin without `IAM.ROLE.READ` cannot finish an invite: give HR invite a role-read grant, or BE picks a default role (BE B3 question). | Lead (Jabran if it widens a grant) | backlog:771 |
 | D-c | **DECIDED lead 2026-12-03: notify the previous contact too (changed in the last 14 days) and add `contactChangedAt` to the read; built in BE-C.** Was: N1/N2 notices after a just-changed private contact: also notify the previous contact or show `contactChangedAt` on the T3 card. | Lead | backlog:783 |
 | D-d | **DECIDED lead 2026-12-03: move to Payroll P0.** Was: Payroll boundary: do the pay-details follow-ups (cancel approved future bank change needing a second person, `PayDetailsService.inForce` access check) close in HR or move to Payroll P0? | Lead | backlog:718-719 |
 | D-e | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is passkey (LoA3) + step 24 required for "HR complete", or can it ship as a tracked gate row? | Jabran | handoff:12; retest.md:30 |
@@ -138,8 +138,8 @@ Batches are sized for one builder.
 | D-g | **DONE lead 2026-12-03: archived as tags, branches deleted.** Was: Remote `origin/phase/hrp-v2`, `-h0-app`, `-specs` (App) are unmerged old phase branches: delete or archive. | Lead | git branch -r --no-merged |
 | D-h | Is HR user guide part of "HR complete" (recommended yes) and who writes it. | Lead | hr-3b/done.md:48 |
 | D-i | Add dev seed scripts to `LIGHT_GLOBS` (Jabran already OK'd 2026-12-03); lead only schedules the whole suite run (needs Jabran yes per "ask before whole suite"). | Jabran (suite run) | backlog:775 |
-| D-j | Run the **D-122 App screens plan** before HR complete (handoff lists it between passkey and "HR complete"). | Lead | handoff:12 |
-| D-k | Whether to keep a "decider in two companies" demo user (Bilal as HR Admin at Sialkot) as permanent seed state after `--d16` (one-way). | Lead | backlog:774 |
+| D-j | **DECIDED lead 2026-12-03: not an HR item. D-122 is an IAM second-person approval for Owner/admin grants; stays an IAM backlog item (docs/backlog.md:788, App screens), does not block HR complete.** Was: Run the **D-122 App screens plan** before HR complete (handoff lists it between passkey and "HR complete"). | Lead | handoff:12 |
+| D-k | **DECIDED lead 2026-12-03: no. Demo data stays the standard seed; the `--d16` decider persona is not permanent seed state.** Was: Whether to keep a "decider in two companies" demo user (Bilal as HR Admin at Sialkot) as permanent seed state after `--d16` (one-way). | Lead | backlog:774 |
 
 ## 4. Later features (backlog, not blocking)
 - ESS bell count (R15); atomic reorder of emergency contacts (needs BE endpoint, R11); upcoming job changes on Me (H4-25, R5); employee documents in ESS; "seen" flag for answers. backlog:784
