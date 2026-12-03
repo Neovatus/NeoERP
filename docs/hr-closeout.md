@@ -12,12 +12,12 @@ Everything below this block is the original sweep and its history; many lines th
 |---|---|---|---|
 | S1 | HR-3a steps 11 + 18 (bank sheet cancel paths; nb at largest text) | Lead (simulator) | Omar's waiting bank change being declined as Bilal, then run |
 | S2 | HR-3a step 16 (Erik, Stockholm Handel, self-service off) | Lead (simulator) | after S1 |
-| S3 | D-b build: HR app-access invite with no roles gives Employee self-service (BE hr/invite-default-role), then App per contract | Lead (builders) | BE building |
+| S3 | D-b: HR app-access invite with no roles gives Employee self-service | — | **DONE already**: BE #58 (`OnboardingService.kt:235`, `actions.chooseRoles`), App #87 (`PeopleViewModel.kt:1274`); builder check 2026-12-03 found nothing to build |
 | S4 | F19 passkey (BE PR #64, reviewed ACCEPT x2): Jabran registers a Touch ID passkey, runs HR-3b step 24 and Enter company; then one whole suite + merge | Jabran device, then lead | held for Jabran |
 | S5 | Device session: HR-3a step 12 (airplane mode), step 20 + tab selected trait (VoiceOver), Android + desktop smoke, App #85 Link return | Jabran | when he has time; tracked as one acceptance row after HR complete |
 
 Decided today: D-b, D-d, D-j, D-k (section 3). Team-manager chips (1A item 4): accepted by rights (only Bilal-type rights see them). Merged today: BE #60/#61, App #92/#93/#94.
-**HR complete = S1-S3 done** (lead's part, Jabran 2026-12-03); S4 and S5 stay as one tracked acceptance row; Payroll waits for S4/S5.
+**HR complete = S1-S2 done** (lead's part, Jabran 2026-12-03); S4 and S5 stay as one tracked acceptance row; Payroll waits for S4/S5.
 
 ## 1. Must do before HR complete
 
@@ -145,7 +145,7 @@ Batches are sized for one builder.
 | # | Decision | Who | Source |
 |---|---|---|---|
 | D-a | **DECIDED Jabran 2026-12-03: Unlink in HR** (critical action, step-up, audit, notice), built in batch BE-B + App. Was: Does HR get an **Unlink** action (critical action, T1, audit, notice) now, or only a dev reset script? Product call; today a wrong link cannot be undone. | Jabran (product) | backlog:777, :782 |
-| D-b | **DECIDED lead 2026-12-03: BE gives the HR app-access invite with no roles Employee self-service only (no new grant); building on BE hr/invite-default-role, App follows the contract.** Was: HR admin without `IAM.ROLE.READ` cannot finish an invite: give HR invite a role-read grant, or BE picks a default role (BE B3 question). | Lead (Jabran if it widens a grant) | backlog:771 |
+| D-b | **DECIDED lead 2026-12-03: BE gives the HR app-access invite with no roles Employee self-service only (no new grant); already built in BE #58 + App #87 (checked 2026-12-03).** Was: HR admin without `IAM.ROLE.READ` cannot finish an invite: give HR invite a role-read grant, or BE picks a default role (BE B3 question). | Lead (Jabran if it widens a grant) | backlog:771 |
 | D-c | **DECIDED lead 2026-12-03: notify the previous contact too (changed in the last 14 days) and add `contactChangedAt` to the read; built in BE-C.** Was: N1/N2 notices after a just-changed private contact: also notify the previous contact or show `contactChangedAt` on the T3 card. | Lead | backlog:783 |
 | D-d | **DECIDED lead 2026-12-03: move to Payroll P0.** Was: Payroll boundary: do the pay-details follow-ups (cancel approved future bank change needing a second person, `PayDetailsService.inForce` access check) close in HR or move to Payroll P0? | Lead | backlog:718-719 |
 | D-e | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is passkey (LoA3) + step 24 required for "HR complete", or can it ship as a tracked gate row? | Jabran | handoff:12; retest.md:30 |
