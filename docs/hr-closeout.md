@@ -82,6 +82,7 @@ Batches are sized for one builder.
 - **F18 LOW (App/BE):** two Sara Malik Inbox rows look identical and name no company; no Inbox row for an HR-made bank change. Size S-M.
 - Run 5 PASS: step 5, sv/da change card, D16, step 21 chips (Bilal), Give/Link hidden while invited. Still open: #85 return after a real Link, step 21 team-manager case (blocked by F17), step 24 passkey.
 - **Run 6 (passkey on simulator): NOT POSSIBLE.** Keycloak sends superadmin to Mobile Authenticator (TOTP) setup, no passkey option; step 24 not run. **F19 LOW:** superadmin needs a passkey-registration required action (or a dev software passkey). Step 24 → Jabran's Touch ID session, together with the desktop smoke.
+- **BE #58 (BE-B) LOWs left** (review-security + recheck2, 2026-12-03): internal link accepts no `inviteId` (make it required); a late INVITED after a manual link can block unlink up to 7 days and INVITE_OPEN names no invitation; `employee_invite_uses.user_id` kept forever (retention); guard-test name says V19 but checks 20; V20 backfill has no test. Left from item 4: "Also an employee at" team scope; approval hints for a recently linked login. Size S-M, BE.
 
 ## 2. Cleanup
 
