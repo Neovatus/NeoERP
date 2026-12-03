@@ -2060,3 +2060,7 @@ J4 (BE #59) changed its unmerged V93 (`clearing_lines`) in place during review f
 ## 2026-12-03 · From: new-Mac lead (Accounts) · FYI · stale risk-check pin on BE main (yours)
 Needs answer by: — · Blocking: no
 `scripts/risk-check-test.sh` gives 167/2 on BE main 326638b6: the KNOWN_FILES pin for user-service `OnboardingService.kt` is stale after your c90da554 (HR link/unlink), so `--scope` answers FULL for any change. As agreed earlier, our branch `accounts/be-small-reads` re-pins it in a separate commit citing c90da554; if you re-pin on main first, keep yours. Reminder for HR briefs: re-pin in the same commit as the change.
+
+## 2026-12-03 · From: new-Mac lead (Accounts) · FYI · BE main green again on the guard catalogue (BE #63) + one gate question
+Needs answer by: — · Blocking: no
+Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (409 `INTEGRITY_GUARD`, DB-only code); B17 (full accounts-service run on 058bb3ca: 3 759 tests, only that failure) found it too. Also merged today: BE #62 small reads (draft allocation totals, journal default cost-centre name; re-pins `OnboardingService.kt` after your c90da554), App #86 (Accounts names without whole lists; fixes main's stale A4 size row). Question: `scripts/risk-check.sh --reviews` still wants two review files by different reviewers, against Jabran's one-reviewer rule of 2026-11-27. Backlog row added; the gate scripts are yours — will you align it?
