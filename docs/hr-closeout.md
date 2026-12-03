@@ -32,7 +32,7 @@ Batches are sized for one builder.
 - HR demo seed: the upcoming job change has no Reports-to part (seed-demo-hr.sql). `docs/backlog.md:707`. BE. S
 - Add `scripts/seed-demo-*.sh` and `scripts/make-demo-tokens.sh` to `LIGHT_GLOBS` in `scripts/risk-check.sh` (Jabran OK given; gate change: builder + review + one whole suite, ship with the next BE batch that needs a suite run). `docs/backlog.md:775`. BE. S
 
-**Batch BE-B: HR link/invite correctness (M, 1 BE builder)**
+**Batch BE-B: HR link/invite correctness: DONE, BE #58 merged 2026-12-03 (f4b447a0); App side in App #87**
 - Push link and invite state at save time (outbox kick) instead of 5 s / 30 s polling (`EmployeeLinkDispatcher.kt:52`). `docs/backlog.md:772`. BE. M
 - Two open invitations for one employee under different e-mails: refuse the second or key the hr projection per invitation. `docs/backlog.md:788`; `NeoERP-BackEnd/docs/agents/hr-be3a/review-opus.md:80`. BE. S
 - HR cannot undo a wrong link (only PUT `/api/hr/employees/{id}/user`); Saima to EMP-0115 left over from testing. Decide (see section 3), then build Unlink (T1, audit, notice, END push) or a dev-only reset. `docs/backlog.md:777, :782`; `hr-be3a/done.md:32`. BE+App. M
