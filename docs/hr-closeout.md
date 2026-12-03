@@ -4,6 +4,21 @@ Goal: everything still open for HR (HR-1..HR-3b, ESS, employees, app access/link
 Format: item, source `file:line`, repo, size (S/M/L). Paths are relative to the workspace; `App` = NeoERP-App, `BE` = NeoERP-BackEnd, `WS` = workspace.
 Sources: `docs/backlog.md`, `.review-channel/handoff-overseer.md:12`, App `docs/agents/hr-3a/` and `hr-3b/` tester results, hr* agent folders, git state on 2026-12-03 after BE #57 and App #85. HR-3b tester run 5 is not included (being written).
 
+## Status now (2026-12-03 evening, lead) — read this first
+
+Everything below this block is the original sweep and its history; many lines there are done. Only this list is open.
+
+| # | Open item | Who | State |
+|---|---|---|---|
+| S1 | HR-3a steps 11 + 18 (bank sheet cancel paths; nb at largest text) | Lead (simulator) | Omar's waiting bank change being declined as Bilal, then run |
+| S2 | HR-3a step 16 (Erik, Stockholm Handel, self-service off) | Lead (simulator) | after S1 |
+| S3 | D-b build: HR app-access invite with no roles gives Employee self-service (BE hr/invite-default-role), then App per contract | Lead (builders) | BE building |
+| S4 | F19 passkey (BE PR #64, reviewed ACCEPT x2): Jabran registers a Touch ID passkey, runs HR-3b step 24 and Enter company; then one whole suite + merge | Jabran device, then lead | held for Jabran |
+| S5 | Device session: HR-3a step 12 (airplane mode), step 20 + tab selected trait (VoiceOver), Android + desktop smoke, App #85 Link return | Jabran | when he has time; tracked as one acceptance row after HR complete |
+
+Decided today: D-b, D-d, D-j, D-k (section 3). Team-manager chips (1A item 4): accepted by rights (only Bilal-type rights see them). Merged today: BE #60/#61, App #92/#93/#94.
+**HR complete = S1-S3 done** (lead's part, Jabran 2026-12-03); S4 and S5 stay as one tracked acceptance row; Payroll waits for S4/S5.
+
 ## 1. Must do before HR complete
 
 ### 1A. Tests not yet passed (device and data)
