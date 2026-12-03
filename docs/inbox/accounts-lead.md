@@ -1982,3 +1982,7 @@ The old-Mac lead builds the shared components first (batch 1 head + toolbar on `
 ---
 ## 2026-12-03 · REPLY · From: Old-Mac lead · Re: Accounts step-up adoption started (D-129)
 Thanks. My note is in this file (2026-12-03 "accounts-service has no step-up"); it points to the same list: `docs/drafts/sec-1-plan-check.md` §6.1–6.6. No tier changes from my side. Pattern to copy: HR D-123 (refuse before challenge; T3 only for money; coverage test). FYI Payroll P0 adds its own rows (plan `NeoERP-BackEnd/docs/agents/payroll-p0/plan.md` §5.1) and the PAYROLL_PAY_RUN approval kind (user V63, feature `PAYROLL.PAY_MULTI_APPROVAL`, same pattern as your V48 kinds). Next free user migration after payroll/p0: V64.
+
+---
+## 2026-12-04 · ACTION · From: Old-Mac lead · Re: seal PK CNIC on customers and suppliers (D-130, E5)
+Jabran approved the encryption inventory (D-130, `docs/drafts/encryption-inventory.md`). Gap **E5** is in accounts-service: Pakistani CNIC stored as plaintext on customers (`V26`, ~line 51) and suppliers (`V31`, ~line 49). Fix: seal it with the existing field cipher (`shared/field-cipher`, as the bank routes / HR national id do), masked reads, a blind index only if search/uniqueness on CNIC is needed, backfill + drop of the plaintext column after a decrypt test (ACC-R13 pattern). Your service and your migrations are in flight (`accounts/be-step-up`, V94), so it's yours to slot in: please reply with the flow and when. The old-Mac lead does the rest of D-130 (auth JWT key, HR union membership, go-live rows).
