@@ -1,6 +1,6 @@
 # NeoERP project state: active-workstream index
 
-**Updated 2026-11-27** (old-Mac block below; older rows from 2026-11-22 not yet re-checked). This is the one current state file. `PROJECT-STATE.claude.md` and
+**Updated 2026-12-03 (HR-1 row)**; 2026-11-27 (old-Mac block below; older rows from 2026-11-22 not yet re-checked). This is the one current state file. `PROJECT-STATE.claude.md` and
 `PROJECT-STATE.codex.md` are deprecated (history only).
 Format: [WORKFLOW.md](WORKFLOW.md) "One owner per record". Links, not history; detail lives in the owning plan.
 Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
@@ -21,7 +21,7 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | --- | --- | --- | --- | --- | --- |
 | CORE-DS | `core/design-system`: feature on `main` (App#13 `0f2ce756`); next form-a11y + DS-2 component parts, layouts-focus (LF-1..6) + G3 / small-phone footer, DS-2 rest; new KPI with the first real dashboard | App `docs/agents/core-design-system/`; `docs/drafts/ds-1-brief.md`, `docs/drafts/layouts-focus-decisions.md`; backlog | Old-Mac lead | #13 main-merge review | Merge #13, then form-a11y + DS-2 parts |
 | CORE-MOD | App modules (ADR-028): M0-a done; M0-c registry, M0-b gate change (+ wrapper Kotlin daemon), A-core → M1 → M2 in one quiet window; new Mac App restarts after M2 (D-107) | `docs/drafts/ADR-028-app-modules.md` (spike results section); App `docs/agents/core-modules/` | Old-Mac lead | design-system on `main` first | M0-c after form-a11y/DS-2 parts |
-| HR-1 | HR starts as `:feature:hr` after M2 + M0-c (D-105); HR backend may prepare earlier | ADR-035 draft, D-98 | Old-Mac lead | M2 | BE groundwork when the App queue allows |
+| HR-1 | **HR module (HR-1..HR-3b + close-out)**: employees, org, change requests, pay details, documents, app access (link, invite, Unlink), step-up, ESS. Built on `main`: App #79-#89 (Unlink #87, App-A #88, App-B #89), BE #49-#58. Close-out list: [docs/hr-closeout.md](docs/hr-closeout.md). | [hr-closeout.md](docs/hr-closeout.md); App `docs/agents/hr-*`; BE `docs/agents/hr-*` | Old-Mac lead (Team seat) | **Close-out 2026-12-03:** BE #60 (BE-A) + #61 (BE-C) reviewed, wait for one whole BE suite run (Jabran); HR user guide App #91 in review; device steps 3-8 wait for TOTP access; passkey/step 24 + Android/desktop smoke = Jabran session. | Declare HR complete, then Payroll P0 (pay-details follow-ups moved there, D-d). Next free migrations: hr V23, user V63, audit V13. |
 
 Integration owner for every row: **Jabran** (decides scope, approves). The lead runs the work.
 
