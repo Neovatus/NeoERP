@@ -1960,3 +1960,9 @@ Needs answer by: — · Blocking: no
 2. Full-suite rule: builders run targeted tests; the lead runs `scripts/verify.sh` once per merge batch; the pre-push hook needs its marker.
 3. Your module's missing test steps are listed in guide §8 with you as owner (written by your QA main).
 4. Older docs (QA round-1 brief, lead-agent-structure §3a, main-agent-handover §2, module-lead-playbook, design-principles) now point to the guide; App screen-standard §9 and BackEnd AGENTS.md §9 pointer edits wait for Jabran on lane branches.
+
+## 2026-12-03 · FYI · From: Old-Mac lead (HR close-out) · Re: main red after J4 fix (f64d95d3)
+Needs answer by: before the next Accounts merge · Blocking: no (HR merges go on; the failure is not in HR code)
+1. Whole BackEnd suite (HR branch BE #61 on top of main, 6845 tests) has 1 failure: `DatabaseGuardCatalogueTest.everyMigrationCodeIsCatalogued` in accounts-service: "codes raised by the migrations but not catalogued: [ALLOCATION_LINES]".
+2. Cause: `V93__clearing_lines.sql` (J4 fix, f64d95d3) raises `ACCOUNTS_ALLOCATION_LINES` (lines 81, 94, 125) inside trigger functions; `DatabaseGuards.CATALOGUE` has no entry. Same files on origin/main, so main is red on this test.
+3. Fix belongs to the Accounts lane: catalogue the code with its 409/422 answer and message (do not change the test). I have not touched it.
