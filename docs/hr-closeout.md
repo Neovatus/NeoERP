@@ -125,8 +125,8 @@ Batches are sized for one builder.
 |---|---|---|---|
 | D-a | **DECIDED Jabran 2026-12-03: Unlink in HR** (critical action, step-up, audit, notice), built in batch BE-B + App. Was: Does HR get an **Unlink** action (critical action, T1, audit, notice) now, or only a dev reset script? Product call; today a wrong link cannot be undone. | Jabran (product) | backlog:777, :782 |
 | D-b | HR admin without `IAM.ROLE.READ` cannot finish an invite: give HR invite a role-read grant, or BE picks a default role (BE B3 question). | Lead (Jabran if it widens a grant) | backlog:771 |
-| D-c | N1/N2 notices after a just-changed private contact: also notify the previous contact or show `contactChangedAt` on the T3 card. | Lead | backlog:783 |
-| D-d | Payroll boundary: do the pay-details follow-ups (cancel approved future bank change needing a second person, `PayDetailsService.inForce` access check) close in HR or move to Payroll P0? | Lead | backlog:718-719 |
+| D-c | **DECIDED lead 2026-12-03: notify the previous contact too (changed in the last 14 days) and add `contactChangedAt` to the read; built in BE-C.** Was: N1/N2 notices after a just-changed private contact: also notify the previous contact or show `contactChangedAt` on the T3 card. | Lead | backlog:783 |
+| D-d | **DECIDED lead 2026-12-03: move to Payroll P0.** Was: Payroll boundary: do the pay-details follow-ups (cancel approved future bank change needing a second person, `PayDetailsService.inForce` access check) close in HR or move to Payroll P0? | Lead | backlog:718-719 |
 | D-e | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is passkey (LoA3) + step 24 required for "HR complete", or can it ship as a tracked gate row? | Jabran | handoff:12; retest.md:30 |
 | D-f | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is the Android + desktop smoke and the VoiceOver check required for HR complete, or tracked as gate rows? | Jabran | handoff:12; hr-3a tester b:29 |
 | D-g | Remote `origin/phase/hrp-v2`, `-h0-app`, `-specs` (App) are unmerged old phase branches: delete or archive. | Lead | git branch -r --no-merged |
