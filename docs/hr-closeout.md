@@ -62,6 +62,9 @@ Batches are sized for one builder.
 - SEC-1 round-3 leftovers with HR step-up adoption: LOW-A Keycloak re-auth page "Not you?" link (BE), LOW-B login_hint subject match, LOW-C Cancel squeeze at large text, LOW-D raw ids in unlabelled T3 summary keys. `docs/backlog.md:759`. BE+App. M
 - HR export with sensitive columns needs an App T2 path test when that option is added (not needed while App sends `includeSensitive=false`). `docs/backlog.md:781`. App. S (later if no option is added)
 
+- **App #87 security review LOWs** (2026-12-03, `NeoERP-App/docs/agents/hr-unlink-app/review-security.md`): L1 `NeoStepUp.kt:394` `declinedGeneration = generation` races `cancelAll` (use `asked`); L2 chooseRoles defaults `true` fail open (`NeoOpenRequest.kt:19`, `HrRecordHost.kt:198, :245`; server still refuses); L3 pending People request not dropped on company switch (`NeoSmartContentArea.kt:207`, pre-existing); L4 cross-company record checked against current company pages, can stay parked (pre-existing, same as the #75 item above); L5 link() and unlink() can cancel each other's job and leave tab buttons disabled. App. S
+- App #87 merged 2026-12-03 (16fab5a7c): Unlink UI, chooseRoles, Withdraw on EMPLOYEE_ALREADY_INVITED, F17 Cancel, F18 Inbox company, #85 LOWs (selectDestinationNow, LinkLoginSheet Back), view-model leftovers, F8 test, ESS host LOWs. Device retest pending.
+
 **Batch App-B: HR design-system and string housekeeping (S, 1 App builder)**
 - `NeoTabs` per-tab tags; `NeoFilePickerField` chosen-name cut at 200 % on 320 phone; shrink the baselines (HR-2a/2b). `docs/backlog.md:735`. App. S
 - Move HR-2a/2b strings into core (`strings_core_req_hr2a.xml`, `strings_core_req_hr2b.xml`). `docs/backlog.md:736`. App. S
