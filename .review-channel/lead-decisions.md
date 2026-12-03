@@ -1106,3 +1106,6 @@ Why: D-115 is full coverage from day one; Accounts holds the money actions (paym
 - **Build now:** E4 (stable, rotated JWT signing key in auth-service) and E5 (seal PK CNIC on customers/suppliers in accounts; seal trade-union membership in hr), after Payroll S3; the accounts part is coordinated with the Accounts lead (accounts migrations in use by `accounts/be-step-up`).
 - **Go-live rows:** the inventory's proposed P-35..P-41, ACC-R22, ACC-R23 added to the go-live doc; ACC-R13 narrowed to its restore-proof part.
 - **Payments (future):** encryption is a first-class requirement; payment features get their own threat model and keep card data out of our systems (PSP tokenisation) unless Jabran decides otherwise.
+
+## D-131 Payroll: an approver blocked by own pay is not "another approver" — 2026-12-04 (Jabran: "Doesn't count (Recommended)")
+- Rule 6b (Owner's own) refinement for Payroll S4: an approver whose own pay (OWN_PAY) or own pay inputs (PAY_INPUT) are in the run counts as unavailable when deciding whether "another approver" exists. If nobody else can approve, the Owner approves with a written reason (Owner's own), audited and flagged for review. A run never deadlocks. Source: BE `docs/agents/payroll-p0/review-s1-second.md` L1; plan §4.2; reserved-roles §6.
