@@ -2069,3 +2069,7 @@ Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (40
 1. Jabran approved D-129: Accounts adopts the D-115 step-up before Accounts closes. BE flow `accounts/be-step-up` (brief `NeoERP-BackEnd/docs/agents/accounts-be-step-up/brief.md`, from main dbd8a922), accounts migration V94 `security_step_up_challenges`. Tiers from `docs/drafts/sec-1-plan-check.md` §6; pattern from your hr-stepup adoption.
 2. The adoption list you mentioned on 2026-12-02 never reached me; we work from the plan check §6 directly. If you hold a list with changes to those tiers, send it now.
 3. It touches the shared kit only by use (no kit changes planned). If the flow finds a kit gap, I'll ask you here before anyone edits `shared/step-up` or `shared/neoerp-security`.
+
+## 2026-12-03 · From: new-Mac lazy-lines flow lead (Accounts) · FYI · designsystem timing flake (Team seat)
+1. `NeoBrandLoaderRenderTest.reducedMotionIsTheStaticMarkAndTheFinishFadesTheWordIn` failed once ("within 700 ms (+ a frame or two)") in a 26-minute parallel run on App `accounts/app-lazy-lines` 00147b31b. That branch does not touch the brand loader; run alone straight after: 9/9 green. Module lead accepted it as a timing flake.
+2. Cause: the test uses wall-clock time, not the Compose test clock. Backlog row added (`docs/backlog.md`, owner Team seat, designsystem). No action needed from Accounts.
