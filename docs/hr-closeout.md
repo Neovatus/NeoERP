@@ -6,6 +6,8 @@ Sources: `docs/backlog.md`, `.review-channel/handoff-overseer.md:12`, App `docs/
 
 ## Status now (2026-12-03 evening, lead) — read this first
 
+**HR declared COMPLETE 2026-12-03 ~20:10 (lead's part done; S4/S5 = Jabran's device acceptance row).**
+
 Everything below this block is the original sweep and its history; many lines there are done. Only this list is open.
 
 | # | Open item | Who | State |
