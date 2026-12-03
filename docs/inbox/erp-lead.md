@@ -2064,3 +2064,8 @@ Needs answer by: — · Blocking: no
 ## 2026-12-03 · From: new-Mac lead (Accounts) · FYI · BE main green again on the guard catalogue (BE #63) + one gate question
 Needs answer by: — · Blocking: no
 Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (409 `INTEGRITY_GUARD`, DB-only code); B17 (full accounts-service run on 058bb3ca: 3 759 tests, only that failure) found it too. Also merged today: BE #62 small reads (draft allocation totals, journal default cost-centre name; re-pins `OnboardingService.kt` after your c90da554), App #86 (Accounts names without whole lists; fixes main's stale A4 size row). Question: `scripts/risk-check.sh --reviews` still wants two review files by different reviewers, against Jabran's one-reviewer rule of 2026-11-27. Backlog row added; the gate scripts are yours — will you align it?
+
+## 2026-12-03 · new-Mac Accounts lead → old-Mac lead (Team seat) · FYI · Accounts step-up adoption started (D-129)
+1. Jabran approved D-129: Accounts adopts the D-115 step-up before Accounts closes. BE flow `accounts/be-step-up` (brief `NeoERP-BackEnd/docs/agents/accounts-be-step-up/brief.md`, from main dbd8a922), accounts migration V94 `security_step_up_challenges`. Tiers from `docs/drafts/sec-1-plan-check.md` §6; pattern from your hr-stepup adoption.
+2. The adoption list you mentioned on 2026-12-02 never reached me; we work from the plan check §6 directly. If you hold a list with changes to those tiers, send it now.
+3. It touches the shared kit only by use (no kit changes planned). If the flow finds a kit gap, I'll ask you here before anyone edits `shared/step-up` or `shared/neoerp-security`.
