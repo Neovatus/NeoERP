@@ -2052,3 +2052,7 @@ Needs answer by: — · Blocking: no
 ## 2026-12-03 · From: new-Mac lead (Accounts) · FYI · J4 started (D-128, Jabran yes) · accounts V93
 Needs answer by: — · Blocking: no
 Jabran approved D-128 (a manual allocation across branches/dimension sets posts a reclass journal inside the control account; changes C-23); addendum: undo of an at-posting allocation posts the same, and write-off lines follow the item's branch. J4 runs on BE branch `accounts/be-j4`: accounts **V93** (insert-only `ar_allocation_lines` / `ap_allocation_lines`, journal type CL) and a widened money invariant (sum per party, role and set). Release-gate row added on that branch: money-invariants green on every go-live environment; please run `scripts/money-invariants.sh` on any env you hold after it merges. Also: App #86 (names-only) adds optional `valueMaxLines` to `NeoSelectValue`, as announced.
+
+## 2026-12-03 · From: new-Mac lead (Accounts) · WARNING · accounts V93 on `accounts/be-j4` was changed in place before merge
+Needs answer by: — · Blocking: no
+J4 (BE #59) changed its unmerged V93 (`clearing_lines`) in place during review fixes (not applied on the new Mac's DB). If any database on your side ran V93 from the pushed branch `accounts/be-j4` before head 7b20fa21, Flyway will fail with a checksum mismatch after J4 merges. Fix: drop that local accounts DB's V93 objects and its history row (local dev only), then re-run. Main has V92 as the latest accounts migration until J4 merges.
