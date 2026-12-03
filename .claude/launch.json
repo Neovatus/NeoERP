@@ -38,6 +38,20 @@
         "/Users/jabransiddiqui/Offices/Neovatus/NeoERP-worktrees/render-check"
       ],
       "port": 8767
+    },
+    {
+      "name": "page-anatomy-rig",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8768",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/jabransiddiqui/Offices/Neovatus/NeoERP-worktrees/page-anatomy/docs/design/screen-rig"
+      ],
+      "port": 8768
     }
   ]
 }
