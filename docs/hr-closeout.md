@@ -97,6 +97,8 @@ Batches are sized for one builder.
 
 ## 2. Cleanup
 
+**Done 2026-12-03:** merged HR/sec branches deleted (App local 2 + remote 14; BE local 7 + remote 19); App `phase/hrp-v2`, `-h0-app`, `-specs` (unmerged) archived as tags `archive/phase-hrp-v2*` then deleted (D-g); tester result files committed via App #90 (screenshots stay local). Left: `seed-d16` worktree (keep until the device retest is done, it holds the demo TOTP secrets); non-HR branches (accounts/*, mp/*, ds/*, fix/*, dev/*) belong to the new Mac and were left.
+
 **Worktrees**
 - `NeoERP-worktrees/seed-d16` (BE branch `hr/seed-d16-two-company`, merged as BE #57 `5cab2fcd`): remove worktree and delete local + remote branch. Its `.local-secrets/demo-passwords` shows modified (not opened): drop or discard with the worktree. `git -C NeoERP-BackEnd worktree list`. BE. S
 - `NeoERP-worktrees/mod-m1` (App, detached HEAD `d06147da8`): not HR; check merged and remove. App. S
@@ -133,7 +135,7 @@ Batches are sized for one builder.
 | D-d | **DECIDED lead 2026-12-03: move to Payroll P0.** Was: Payroll boundary: do the pay-details follow-ups (cancel approved future bank change needing a second person, `PayDetailsService.inForce` access check) close in HR or move to Payroll P0? | Lead | backlog:718-719 |
 | D-e | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is passkey (LoA3) + step 24 required for "HR complete", or can it ship as a tracked gate row? | Jabran | handoff:12; retest.md:30 |
 | D-f | **DECIDED Jabran 2026-12-03: required for HR complete.** Was: Is the Android + desktop smoke and the VoiceOver check required for HR complete, or tracked as gate rows? | Jabran | handoff:12; hr-3a tester b:29 |
-| D-g | Remote `origin/phase/hrp-v2`, `-h0-app`, `-specs` (App) are unmerged old phase branches: delete or archive. | Lead | git branch -r --no-merged |
+| D-g | **DONE lead 2026-12-03: archived as tags, branches deleted.** Was: Remote `origin/phase/hrp-v2`, `-h0-app`, `-specs` (App) are unmerged old phase branches: delete or archive. | Lead | git branch -r --no-merged |
 | D-h | Is HR user guide part of "HR complete" (recommended yes) and who writes it. | Lead | hr-3b/done.md:48 |
 | D-i | Add dev seed scripts to `LIGHT_GLOBS` (Jabran already OK'd 2026-12-03); lead only schedules the whole suite run (needs Jabran yes per "ask before whole suite"). | Jabran (suite run) | backlog:775 |
 | D-j | Run the **D-122 App screens plan** before HR complete (handoff lists it between passkey and "HR complete"). | Lead | handoff:12 |
