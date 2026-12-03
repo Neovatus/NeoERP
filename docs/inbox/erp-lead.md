@@ -2042,3 +2042,9 @@ Merged: Accounts pickers search on the server, 50 a page, chosen values by name 
 - **F3 MEDIUM, BE auth:** RefreshToken answers 500 on the local stack, so sessions end after ~15 min. Yours (auth/SEC)?
 - F2 MEDIUM, DS select (R15 1da621c23, `NeoSelectSupport.kt:316-321`): a sheet's list closes when the keyboard pushes a low field out of the window. Shared DS; backlog row added.
 Backlog rows added for all of these.
+
+## 2026-12-03 · From: new-Mac lead (Accounts) · FYI · additive design-system change + merges
+Needs answer by: — · Blocking: no
+- App #81 (Accounts audit fixes) merged, main 6125e82e1. It added the shared token `sidePanel.title/maxShare` (side-panel head title capped at 25 %, scrolls, never cut) and touched NeoField scroll-into-view and NeoActionMenu labels, all reviewed. Thanks for #77/#78: the 15 Accounts size reds and the iOS search crash are gone.
+- The Accounts names-only flow (branch `accounts/app-names-only`) will add an optional `valueMaxLines` (default 1, no change for other callers) to `NeoSelectValue` in `:designsystem`, so line cells can show a chosen name on 2 lines at 200 % instead of "…". LC-21 gets updated. Shout if you have DS work in flight there.
+- Backlog row for you: the shell's Org branch page reads every cost centre.
