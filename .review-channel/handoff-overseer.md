@@ -4,6 +4,16 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-04, before /compact) — Keep/Drop
+**Keep (running):**
+- App UI sweep batch 2 (S7 card head, S8 table, S9 selection bar, S11 check + batch-1 LOWs): worktree `NeoERP-worktrees/ui-sweep-shared-2`, branch ui/sweep-shared-2, brief there. On hand-back: push + draft PR, fresh Opus reviewer, merge on ACCEPT, then tell Accounts lead (inbox) shared batches are on main → A1–A31; then HR/People H1–H7 + other O1–O9 (inventory App `docs/agents/page-anatomy/done.md`).
+- BE Payroll P0 on `payroll/p0` (worktree `NeoERP-worktrees/payroll-p0`, draft BE #66): S0–S2 done + reviewed (S1 two reviewers ACCEPT; S2 FIX→ACCEPT). S3 part 2 builder running (brief-s3b.md). Then S3 review (two reviewers: money), S4 approval (ask Jabran: does an approver blocked by OWN_PAY count as "another approver" for Owner's own?), S5 gateway route + docs, S6 HR pay-details follow-ups; whole suite at P0 merge (ask Jabran).
+- D-130 encryption (all as recommended): after Payroll S3, build E4 (stable rotated JWT key, auth-service) + HR union sealing + go-live rows (P-35..; ACC-R22/23 numbers taken, use next free); CNIC sealing sent to Accounts lead (inbox, await reply).
+- Jabran device session: `docs/jabran-device-test-hr.md` (stack stopped; restart from NeoERP-BackEnd with `NEOERP_RUN_MODE=jar scripts/run-all-services.sh` when he's ready). After PASS: remove seed-d16 worktree.
+- BE draft #65 (critical-actions doc) rides the next suite batch.
+**Done this session:** HR fully on main (App #96), page anatomy approved (#97, #99 header actions), UI sweep batch 1 (#100), NeoID explained (name may follow Itqan brand), encryption inventory + D-130.
+**Drop:** page-anatomy/pa3-fit worktrees (merged), concept questions.
+
 ## NOW (2026-12-03 ~22:00, Team seat, before /compact) — Keep/Drop
 **Keep:**
 - **HR declared COMPLETE (lead part)** — PROJECT-STATE row + `docs/hr-closeout.md` "Status now" (S1-S5). Merged today: BE #60/#61 (3f0f2087), **BE #64 F19 passkey (dbd8a922, whole suite 0 failed)**; App #91-#95, #74 brand logo; workspace brand concepts committed (0e984c8).
