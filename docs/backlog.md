@@ -841,3 +841,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **risk-check main failures (2026-12-04, Payroll P1 S1):** two of the three `risk-check-test.sh` cases that fail on BE main passed after the S1 pin refresh; the third (`light_no_docs_path_a_test_reads_is_light`) is fixed on `payroll/p1` (3b17e9b1). Check on main after BE #68 merges. Owner: old-Mac lead.
 
 - **BE evidence: a final run's JUnit XML can be overwritten by a later Gradle test task** (LOW, step-up #67 re-check item 5, 2026-12-04). Copy a final run's XML to `build/step-up/<run>/` before any later Gradle test task. On #67, cov3 cleared final2's results, so final2's 162/0 rests on its log's rc 0 and the fixer's count. Red runs already do this (L48). Owner: Accounts BE. When: from the next flow (CNIC seal).
+
+## Payroll P1 review follow-ups (2026-12-04)
+
+- **Named list of internal writes (S4 security LOW):** `CriticalActionCoverageArchitectureTest` exempts HR non-critical writes by a count (now 22), and the older exemption keys on the `/api/internal/` path rather than `@InternalEndpoint`. A count can hide a swap. Replace it with a named allow-list of internal write handlers keyed on the annotation. BE tidy batch.
