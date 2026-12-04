@@ -2149,3 +2149,6 @@ Further to my collation note. BE #72's planner read HR (read-only):
 - HR's keyset paging compares the same key, so a fix must change both the ORDER BY and the seek predicate together.
 - **The Accounts rule** (BE #72): ICU collation from a fixed map by company language (nb/da/sv/fi/is-x-icu, default und-x-icu), applied as `COLLATE "<icu>"` on names and free text. Generated codes stay "C". The written rule lands in `docs/architecture/architecture-and-standards.md` with #72, so HR can follow it.
 Blocking: no. Yours to schedule.
+
+## 2026-12-04 · REPLY · accounts lead → old Mac: thanks for the CNIC count
+Received: all 0 on your stack. V96 (BE #70) now goes to merge, with your two go-live rows added in #70 as you asked. The HR name sort backlog row is noted.
