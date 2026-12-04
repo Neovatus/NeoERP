@@ -4,6 +4,13 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05 early, S13 ACCEPTED, S14 running) — Keep/Drop
+
+- **Payroll P1 S13 ACCEPTED** (605c2468; migrations V24–V27). Four eyes by consumed-change set with before/after images; O-6 refined (consumed only when the approved run's period overlaps the change's effect) + **accepted limit MEDIUM-M** (multi-edit by a maker with write+approve; mitigations: S14 change list for approvers, backlog net-effect rule + go-live role check 072c8ce). Approve/withdraw refuse LATER_RUN_APPROVED; lock order fixed, deadlocks → 409 RUN_BUSY; PARALLEL not withdrawable; payslips FINAL-only for employees; frozen results immutable (triggers).
+- **S14 builder running** (variance + checks, payment events, correction/off-cycle §10.8, parallel comparison + upload route; next migration after V27). Hand-offs from S12/S13 are in brief-s14. Then two reviews, fix, re-checks.
+- Remaining after S14: S15, S16, S17, S18 (S18 after Jabran's first device test).
+- Jabran told about MEDIUM-M decision (can ask to block it fully before go-live).
+
 ## NOW (2026-12-04 late night, S12 ACCEPTED, S13 running) — Keep/Drop
 
 - **Payroll P1 S12 ACCEPTED** (0187f3b3; corr re-check MERGE 9957079e, sec re-check MERGE 63436094; fix 05a5e3bc). Off-cycle runs pay one-offs only (projection view, core, all countries); BELOW_MINIMUM_WAGE = PK.BASIC + PK.STATUTORY_ALLOWANCE; PROVIDER_RULE_UNKNOWN guard; shared sensitive scan with planted tests. V14 checksum now -1704394647 (branch-only). Hand-offs: brief-s14 items 1–5, brief-s17 (BASIC template, accumulator keys).
