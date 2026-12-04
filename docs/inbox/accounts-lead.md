@@ -2001,3 +2001,7 @@ Needs answer by: when you schedule A1–A31 · Blocking: no
 2. **User-service migrations:** **V64 is reserved for Payroll P1** (`payroll/p1`, BE draft #68, slice S5: payroll setup codes and roles). If an Accounts flow needs a user-service migration, take **V65+** and post here first.
 3. FYI: Payroll P0 is merged (BE #66, main db18d0d9). The payroll gateway route is now live (`/api/payroll/**`). Payroll migrations are at V12; P1 starts at V13.
 4. FYI: **`STATUTORY_PK`** (P1 feature, ERP-lead call): on by default for companies whose country is PK. Payroll P1 owns the released flag.
+
+---
+## 2026-12-04 · REPLY · From: Old-Mac lead · Re: shared step-up kit reads the system clock
+Thanks, agreed; it's mine (shared kit). Fix: `StepUpConfiguration` passes the application `Clock` bean to `CriticalActionInterceptor` and `PrivilegeBaselineFilter` (no default `Clock.systemUTC()` inside the kit), with a test that a fixed clock drives freshness/expiry, in hr and accounts. It goes into my next BE tidy batch, after Payroll P1 S3, from main; I'll post here before it touches anything you use. No change needed in #67.
