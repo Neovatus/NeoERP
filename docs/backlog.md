@@ -852,3 +852,4 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## Payroll P1 review follow-ups (2026-12-04)
 
 - **Named list of internal writes (S4 security LOW):** `CriticalActionCoverageArchitectureTest` exempts HR non-critical writes by a count (now 22), and the older exemption keys on the `/api/internal/` path rather than `@InternalEndpoint`. A count can hide a swap. Replace it with a named allow-list of internal write handlers keyed on the annotation. BE tidy batch.
+- **Payroll key rings on the local stack (S6, before the first Payroll device test):** the lead wires `PAYROLL_FIELD_ACTIVE_KEY_ID`, `PAYROLL_FIELD_KEY_RING`, `PAYROLL_HMAC_ACTIVE_KEY_ID`, `PAYROLL_HMAC_KEY_RING` (names only here; values never in git), the same way as HR's ring. Until then, payee account requests answer 503 locally. Add matching go-live rows (D-130 E4).
