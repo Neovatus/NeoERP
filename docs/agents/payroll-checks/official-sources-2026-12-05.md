@@ -76,3 +76,16 @@ PDFs downloaded with Jabran's OK and read in the session's scratch folder (not i
 - **TY2027 salary slabs: CONFIRMED.** The same circular, item 8: 0 % to 600,000; 1 %; 6,000 + 11 %; 116,000 + 20 %; 316,000 + 25 %; 541,000 + 29 %; 976,000 + 32 %; 1,424,000 + 35 % above 7,000,000. This matches `brackets.csv` rows 2026-07-01..2027-06-30 exactly.
 - **ITO s.12(1): CONFIRMED.** Income Tax Ordinance 2001 (FBR edition, amended up to 30 Jun 2026), s.12(1): "Any salary received by an employee in a tax year … shall be chargeable to tax in that year". The pay-date tax year (P1-A2 item 9) stands. s.12(7): when arrears push an employee into higher rates, the employee may elect, by notice to the Commissioner, to be taxed at the rates of the year the services were rendered. s.12(8) says the election is due by the return date. Payroll's `ARREARS_PRIOR_YEAR_RATES` (S8) supports this.
 - **SWIFT IBAN Registry and SBP IBAN Guidelines 2012:** both return 403 to scripts. The SWIFT PDF opened a save dialog in the browser pane. It was not saved and not retried. The SBP check is running in the browser pane. Status: still UNVERIFIED.
+
+## SBP pages read in the browser pane (2026-12-05)
+- PSD Circular No. 02 of 2012 (15 May 2012) introduced IBAN in Pakistan for domestic and cross-border payments: "decided to implement International Bank Account Number (IBAN) standard in Pakistan". https://www.sbp.org.pk/circulars/psd-circular-no-02-of-2012 . The timelines and the format are only in the PDF annex, which SBP refuses to scripts (403).
+- IBAN is compulsory by name only for PRI home remittances: PSD CL 05 of 2016 (30 Jun 2016), deadline 31 Dec 2016. https://www.sbp.org.pk/circulars/psd-circular-letter-no-05-of-2016
+- Raast P2P accepts "either their International Bank Account Number (IBAN) or their Raast ID". DI&SD Circular 1 of 2022 (3 Feb 2022).
+- No HTML page states the BBAN character set. The SWIFT registry and the SBP 2012 PDF remain unread.
+
+**Lead decision (corrected wording).** Payroll payee accounts in PK stay IBAN-only as OUR product rule, not because SBP requires it for every transfer. The reasons:
+- every Pakistani bank account has had an IBAN since the 2012 rollout;
+- the IBAN carries a mod-97 checksum, so a mistyped account is caught;
+- an IBAN is accepted for interbank and Raast payments.
+
+"SBP made IBAN mandatory for all transfers" is **UNVERIFIED** and must not be cited. The BBAN character set (`[A-Z0-9]{16}`) is **UNVERIFIED** at SWIFT; mod-97 still guards each value. Jabran's to-do: open the SWIFT IBAN Registry (PK entry) in his own browser and confirm `16!c` or `16!n`.
