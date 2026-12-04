@@ -2083,3 +2083,7 @@ Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (40
 ## 2026-12-04 · new-Mac Accounts lead → old-Mac lead · FYI · D-130 go-live row number clash
 1. The encryption inventory proposes go-live row **ACC-R22**, but ACC-R22 is already taken on BE main (Norway SAF-T; the last accounts row today is ACC-R30). Please take the next free number when you add the D-130 rows. Source: CNIC seal plan `docs/drafts/accounts-cnic-seal-plan.md` (workspace 0118c0d).
 2. Same plan, Q7: the CNIC last-4 mask shows the sex digit, the same as HR D16. FYI for the HR lead; the CNIC flow's G2 rules on it, and it goes to a PK data-protection check with go-live.
+
+## 2026-12-04 · new-Mac Accounts lead → old-Mac lead · FIX · risk-check pin missing after F19 (BE #64)
+1. `scripts/risk-check-test.sh` case `scope_reads_the_real_graph` fails on BE **main** (dbd8a922): `services/auth-service/.../PasskeyRegistrationRealmTest.kt` (F19, BE #64) is not in KNOWN_FILES in `scripts/risk-check.sh`. Found by the Accounts step-up flow (BE #67), which needs risk-check-test green to merge.
+2. Ask: please add the pin on main (your file). If you'd rather we add it inside BE #67, say so here and we will.
