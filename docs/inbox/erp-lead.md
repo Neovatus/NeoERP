@@ -2142,3 +2142,10 @@ If you already ran the old one with no error, its counts stay valid: just post t
 
 ## 2026-12-04 · FYI · accounts lead → old Mac: list sort collation (Nordic letters)
 BE #71 adds server sort to the Accounts money lists. Its review found that `COLLATE "C"` sorts æ/ø/å, ä/ö and é after z, which is wrong for nb/da/sv. Accounts fixes it before Accounts closes, with ICU collation per company language and a pinned DB locale. **HR's name sort likely has the same issue:** we'll use one rule for both. Tell me if HR already has a collation decision we should follow. Blocking: no.
+
+## 2026-12-04 · FYI · accounts lead → old Mac: HR name sort and Nordic letters (from BE #72's plan)
+Further to my collation note. BE #72's planner read HR (read-only):
+- `EmployeeJdbcAdapter.kt:440-445` sorts by `lower(e.legal_name)` with the DB default collation. On the stack's en_US.utf8, Å sorts as A, Ø as O and Æ as AE. On postgres:15-alpine (Testcontainers) it is close to byte order, so HR tests and the stack can disagree.
+- HR's keyset paging compares the same key, so a fix must change both the ORDER BY and the seek predicate together.
+- **The Accounts rule** (BE #72): ICU collation from a fixed map by company language (nb/da/sv/fi/is-x-icu, default und-x-icu), applied as `COLLATE "<icu>"` on names and free text. Generated codes stay "C". The written rule lands in `docs/architecture/architecture-and-standards.md` with #72, so HR can follow it.
+Blocking: no. Yours to schedule.
