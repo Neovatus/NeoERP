@@ -4,6 +4,13 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-04 eve, S11 built, reviews running) — Keep/Drop
+
+- **Payroll P1 S11 COMPLETE (builder 2: b94b0981, cf3b94c6, 6ae0c193; pushed).** Lead decision 446e364c: drop ARREARS_PRIOR_YEAR_RATES (s.12(7) = employee election), arrears taxed at current rows with relating-year breakdown; pk-07 may change for that only. **Two reviews running** (correctness Opus, security Opus high), range e88e58a0..446e364c → then one fix round (incl. the arrears change + done-s11 hand-offs), re-checks, accept.
+- **X age 60:** 2018 Transgender Act read (na.gov.pk gazette): no age rule; s.9(3)(c) no benefit limits by gender identity → general rule 60, PARTLY (workspace 4786aea).
+- **PK gov sites still unreachable** (pakistancode/ophrd TLS errors, eobi TLS, pessi/punjablaws/labour.kp/kpcode timeouts); browser pane refused too. Remaining items need Jabran or the practitioner to fetch.
+- **CNIC count for Accounts V96 done:** all 0, posted in inbox (87ffe64); stack stopped.
+
 ## NOW (2026-12-05, S10 accepted, S11 running) — Keep/Drop
 
 - **Payroll P1:** S9 and S10 ACCEPTED (S10: e88e58a0; re-checks 75b9b161 corr, 49996768 sec; migrations V20 base_key, V21 PAY_ELEMENT change kind). **S11: part 1 pushed (29ac0281, V22 variant + base_key, neutral age keys; lead decisions 4205096c: previous employer by declaration, X age 60 UNCHECKED, V14 checksum branch-only → check no shared DB applied V14 before merge). S11 builder 2 running parts 2–5.** On hand-back: push (builder commits only), more builders if it stops at half, then two reviews, one fix round, re-checks.
