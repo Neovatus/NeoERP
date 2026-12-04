@@ -141,3 +141,6 @@ Every batch or QA round produces lessons. They are not rules straight away: each
 - A PDF needs Jabran's OK before it is downloaded.
 - A fact with no official source is marked UNVERIFIED.
 - Briefs and fixer prompts that rest on such a fact cite the source.
+
+## L50 A feature is done only when its backend and App halves are both merged: vertical slices, not an "App later" batch (lead)
+**Status:** Proposed (module lead, 2026-12-04/05; Jabran: "we have not covered those when developing their terms?"). **Aims at:** time, ACC. **Seen:** in the Accounts close, every backend flow (step-up #67, CNIC #69/#70, sort #71, collation #72, #73, #74) ended with an `app-followups.md` and no App code. Review LOWs marked "App batch" piled up there too. The last App batch (App #105) grew to 89 needs and ~21 builder turns, about 1½ days at the end, while the backend was finished in one day. **Rule:** from Inventory on, each feature runs as a vertical slice. Its BE flow and its App flow run back to back (one repo each, in parallel where independent). The feature counts as done only when both are merged and checked together on the stack. Small review findings are fixed in that feature's own fix round, or within a day, not parked for a later batch.
