@@ -89,3 +89,11 @@ PDFs downloaded with Jabran's OK and read in the session's scratch folder (not i
 - an IBAN is accepted for interbank and Raast payments.
 
 "SBP made IBAN mandatory for all transfers" is **UNVERIFIED** and must not be cited. The BBAN character set (`[A-Z0-9]{16}`) is **UNVERIFIED** at SWIFT; mod-97 still guards each value. Jabran's to-do: open the SWIFT IBAN Registry (PK entry) in his own browser and confirm `16!c` or `16!n`.
+
+## SWIFT IBAN Registry, PK entry: CONFIRMED (Jabran supplied the PDF, 2026-12-05)
+The SWIFT IBAN Registry, Release 103 (Sep 2026), §2.64 PK – Pakistan, page 71 (PK entry last updated Oct-25):
+- BBAN structure `4!a16!c`, BBAN length 20; IBAN structure `PK2!n4!a16!c`, IBAN length 24; effective date Dec-12.
+- Official examples: IBAN `PK36SCBL0000001123456702`, BBAN `SCBL0000001123456702`, bank identifier `SCBL`.
+- `16!c` means 16 alphanumeric characters, so letters are allowed. Our check `^PK[0-9]{2}[A-Z]{4}[A-Z0-9]{16}$` with mod-97 MATCHES the registry. No code change is needed.
+- Follow-up: add the official example `PK36SCBL0000001123456702` as a test vector in the S9 fix round (payroll S6 payee test).
+- The registry names the State Bank of Pakistan, Payment Systems, as the PK contact.
