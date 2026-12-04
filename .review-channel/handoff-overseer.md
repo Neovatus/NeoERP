@@ -4,6 +4,13 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, S10 accepted, S11 running) — Keep/Drop
+
+- **Payroll P1:** S9 and S10 ACCEPTED (S10: e88e58a0; re-checks 75b9b161 corr, 49996768 sec; migrations V20 base_key, V21 PAY_ELEMENT change kind). **S11 builder running** (PK provider + pk-01..13). On hand-back: push (builder commits only), more builders if it stops at half, then two reviews, one fix round, re-checks.
+- **Official checks copied into BE repo** for builders: docs/agents/payroll-p1/official-checks/ (ac4dc10e). Workspace originals: docs/agents/payroll-checks/ (P8/P15/P16 findings 9a18bdd, FBR WHT card 8838dc3).
+- **Decisions in briefs:** S11 Zakat not deducted by employer until practitioner (fail closed); bonus default FULL_IN_MONTH (P1-A2; stale SPREAD line fixed 885dac95); publicTraceKeys per provider; JOB_SEGMENT_MISSING/FTE_MISSING/OVERLAP fail closed.
+- **Jabran:** has the 9-question practitioner list; sites EOBI/PESSI/Punjab/KP/PakistanCode unreachable from here (curl 000) — practitioner must supply those notifications. Downloads done with OK: P8, P15, P16, FBR TY2027 WHT card.
+
 ## NOW (2026-12-05, after S9) — Keep/Drop
 
 - **Payroll P1:** S9 ACCEPTED (6ee4bbb4; correctness re-check MERGE e679d924, security re-check 2 MERGE ded528b2). **S10 builder running** (brief-s10 incl. all S9 hand-offs); on hand-back: push, two reviews (correctness + security), one fix round, re-checks.
