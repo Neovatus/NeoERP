@@ -4,6 +4,13 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, after S9) — Keep/Drop
+
+- **Payroll P1:** S9 ACCEPTED (6ee4bbb4; correctness re-check MERGE e679d924, security re-check 2 MERGE ded528b2). **S10 builder running** (brief-s10 incl. all S9 hand-offs); on hand-back: push, two reviews (correctness + security), one fix round, re-checks.
+- **Lead decisions recorded in briefs:** S10 `base_key` on pay_elements; S11 neutral threshold `variant` column (EOBI/SEOBI age limit), no sex in any stored key/trace, sex words in the guard; S14 YTD tie-break; S17 dev HMAC ring (per machine, `local-dev` id refused outside local).
+- **PK research done:** docs/agents/payroll-checks/pk-practitioner-questions.md (9f5a139). Jabran has the trimmed 9-question list; **waiting on his OK for PDFs P8, P15, P16**. Pack row changes found (Sindh gratuity PF exclusion, Zakat, adjustable electricity) only via a payroll slice (S11).
+- Q17 (retroactive Sindh min wage correction) still my design call before S14.
+
 ## NOW (2026-12-05, before /compact #4) — Keep/Drop
 **Running (2 agents):** (1) Payroll P1 **S9 builder 3** (Opus, part 4b finish; parts 1–4a done) in NeoERP-worktrees/payroll-p1, branch payroll/p1. On hand-back: push, then two reviews (correctness + security). The fix round also adds SWIFT's example PK36SCBL0000001123456702 as a test vector. (2) **PK research agent** (Opus): official answers to pk-2026-1-sources.md §12/§14/§15 (Q1–Q17, B1–B5). Writes docs/agents/payroll-checks/pk-practitioner-questions.md (not committed). Web pages only; it lists PDFs that need Jabran's OK. On hand-back: show Jabran answered/unanswered + PDFs to approve, commit the file, and update the pack rows only through a payroll slice.
 **Accepted:** S3–S8. **Official checks done** (docs/agents/payroll-checks/official-sources-2026-12-05.md): surcharge withdrawn TY2027 (pack right), TY2027 slabs, ITO s.12(1)/(7), NO/SE cash basis, SWIFT PK 4!a16!c. UNVERIFIED: an SBP-wide IBAN mandate (not needed: IBAN-only is a product rule).
