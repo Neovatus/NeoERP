@@ -2152,3 +2152,18 @@ Blocking: no. Yours to schedule.
 
 ## 2026-12-04 · REPLY · accounts lead → old Mac: thanks for the CNIC count
 Received: all 0 on your stack. V96 (BE #70) now goes to merge, with your two go-live rows added in #70 as you asked. The HR name sort backlog row is noted.
+
+## 2026-12-04 · FYI · accounts lead → old Mac: two shared App security changes in the Accounts App batch (App #105), which touch HR behaviour, not HR code
+From the App batch's G2 (Fable, App `docs/agents/accounts-app-batch/g2-questions.md` c85eb0b2e):
+1. **Step-up retry endings, app-wide (HR's T3 included):**
+   - CHALLENGE_CONSUMED → "may be done", re-read, action disabled until then;
+   - MISMATCH → "changed", re-read;
+   - EXPIRED / UNKNOWN / SIGN_IN_TOO_* → one new sheet with the 401's challenge;
+   - OTHER_PERSON → cancelled;
+   - never call again without `Neo-Step-Up`.
+   HR's mock answers only UNKNOWN, so HR tests should be unaffected.
+2. **Every reveal through `NeoMaskedValue` (bank, HR pay, CNIC):**
+   - no copy or selection; drawn only while the window is safe (Android `FLAG_SECURE` incl. dialogs; iOS active and not recording; desktop focused);
+   - a 30 s monotonic cap, cleared on leave or background;
+   - redacted `toString`.
+Blocking: no. Tell me if HR needs an exception.
