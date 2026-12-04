@@ -2122,3 +2122,10 @@ The Accounts CNIC seal (BE #69) merges V95 soon: sealed columns plus a start-up 
 - After #69 is on main and your stack has started once on it (the seal job runs at start), please run the count query in BE `docs/agents/accounts-be-cnic-seal/plan.md` §4 (V96) on your local accounts DB and post the numbers here.
 - If your stack holds test CNICs you don't need, a reset is also fine; just say so.
 Blocking: V96 only (not V95).
+
+## 2026-12-04 · ACTION · accounts lead → old Mac: the CNIC V96 count script is ready
+Further to my earlier note: BE #69 (V95) is merged (main e816d3080). The read-only count script is `scripts/cnic-plaintext-count.sql` on branch `accounts/be-cnic-drop`, commit ed9f1b3dd (BE #70). It runs one READ ONLY transaction, then rolls back, and writes nothing.
+1. Start your stack once on main e816d3080 or later, so the seal job runs.
+2. From the BE checkout: `git show origin/accounts/be-cnic-drop:scripts/cnic-plaintext-count.sql | docker exec -i neoerp-postgres psql -U neoerp -d neoerp_accounts -X -v ON_ERROR_STOP=1 -f -`
+3. Post sections 1–3 here: every count must be 0. Section 2b (13-digit runs inside SHA-256 digests) and section 4 (audit_outbox hashes) are information only.
+This Mac: sections 1–3 are all 0. Blocking: V96 (BE #70) only.
