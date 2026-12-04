@@ -134,3 +134,10 @@ Every batch or QA round produces lessons. They are not rules straight away: each
 
 ## L50 A fix that changes a guard's list runs that guard's test class (old-Mac lead)
 **Status:** Proposed (old-Mac lead, 2026-12-04). **Aims at:** quality, time. **Seen:** the Payroll P1 S6 fix round added `field_key_checks` to `PayrollRlsPolicies.GRANTS` but ran only the payee, RLS-contract and step-up classes. `PayrollRunSchemaTest.everyTableOnThePolicyListHasItsGrants` broke silently and was found only by the S7 builder. **Change:** every brief and fixer prompt says that a change to a guard's source list (RLS policies, GRANTS, step-up inventory, tenant repositories, critical actions) runs the test classes that read that list, named in the brief. It is still targeted, never the whole suite.
+
+## L51 Official source before a legal or format decision (old-Mac lead)
+**Status:** Convention (Jabran 2026-12-05: "Before assuming or checking in memory, check on the official sites as well, then we can take decisions"). **Aims at:** correctness. **Seen:** on 2026-12-04 the lead gave three facts from memory to the S5/S6 fixers: the PK IBAN BBAN format, the SBP IBAN mandate and ITO s.12(1) "received". The code was built on them before any official check. **Change:**
+- Every legal, tax, bank or format fact behind a lead decision is checked on the official source first, and recorded with its URL, a quote of 15 words or fewer, and the date.
+- A PDF needs Jabran's OK before it is downloaded.
+- A fact with no official source is marked UNVERIFIED.
+- Briefs and fixer prompts that rest on such a fact cite the source.
