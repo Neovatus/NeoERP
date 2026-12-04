@@ -3,13 +3,16 @@
 What only Jabran can do or decide, with when it is needed. The lead keeps this list current (adds new items, ticks
 done ones with the date) every batch. Details and drafts are linked; nothing here holds a password or token.
 
-**Last updated:** 2026-11-29 (old-Mac lead, full check of every row against `PROJECT-STATE.md`, D-99..D-110, the Accounts close
+**Last updated:** 2026-12-05 (HR-DEV, PAY-PK, BE-65 added; other rows not re-checked since 2026-11-29) (old-Mac lead, full check of every row against `PROJECT-STATE.md`, D-99..D-110, the Accounts close
 list, the backlog and the git log since 2026-11-22). Ids J1, J5, J6, J7 come from `docs/accounts-close-list.md` ("Jabran" bucket;
 J2, J3, J4 are the lead's to decide, so they are not here).
 
 ## Needs you now
 | # | What | Why it waits on you | Details |
 |---|---|---|---|
+| HR-DEV | **HR device session**: Touch ID passkey + Enter company, airplane mode, VoiceOver, App #85 Link return, Android/desktop smoke | HR's last acceptance row; needs your devices | `docs/jabran-device-test-hr.md`; tell the lead when ready (stack restart) |
+| PAY-PK | **Engage a Pakistani payroll practitioner** (two rounds: questions §14, contested points §12, blockers B1–B5 now; golden cases after S12). Production payroll stays parallel-only until sign-off | Only you can hire or contact them; S11 needs round 1 | BE `docs/agents/payroll-p1/pk-2026-1-sources.md` §12, §14, §15; the lead prepares the question pack on request |
+| BE-65 | **OK a whole-suite run** so BE #65 (critical-actions doc) can merge | Whole suite only on your yes | PROJECT-STATE HR-1 |
 | N3 | Switch the **new-Mac lead session to High effort** in the app (it still showed medium on 2026-11-22; not re-checked since) | Only you can change the session setting | claims.md "New-Mac lead rules" 1 |
 | N12 (= J7) | Native check of the Danish labels "Stornér" and "Fjern" (spreading change screens). Ask a Danish speaker or translator | Needs a Danish speaker | docs/backlog.md "Spreading flow 2 `change` leftovers" (line 576); close list J7 |
 | N1 | S4 last step: turn on the iPad simulator's hardware keyboard (the keyboard switch in the simulator panel of the Claude app; this Mac has no separate Simulator app), then the lead finishes S4 (S1–S3 passed). **When:** the next time you boot the iPad simulator | The lead's tool cannot switch it. Note: the later layouts-focus rounds used AXe key events on the iPad simulator and left the result unproven (`docs/backlog.md:610`) | `NeoERP-App/docs/agents/fix-app-a/builder-report.md` "S4 (Opus L10)" |
