@@ -4,6 +4,12 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-04 night, S11 ACCEPTED, S12 running) — Keep/Drop
+
+- **Payroll P1 S11 ACCEPTED** (eddc4a2f; corr re-check 2 MERGE 6aac896a, sec re-check MERGE e40e6aca; fixes 6a8fd50a…37c524ca, V23). §7.2a built (gratuity 13(iii)/(iv), medical 139(a)); vehicle/loans fail closed; s.235 never credited; EOBI size ≥1 + warning; arrears at current rows. Hand-offs in brief-s12. **S12 builder running** (pk-14…26, determinism, sensitive scan) → push, two reviews, fix, re-checks.
+- Practitioner list (11 items) given to Jabran in chat; add: gratuity opening clause 13(iii)/(iv) before go-live.
+- V14 checksum changed again (branch-only) → reset branch DBs; check no shared DB before merge.
+
 ## NOW (2026-12-04 eve, S11 built, reviews running) — Keep/Drop
 
 - **Payroll P1 S11 COMPLETE (builder 2: b94b0981, cf3b94c6, 6ae0c193; pushed).** Lead decision 446e364c: drop ARREARS_PRIOR_YEAR_RATES (s.12(7) = employee election), arrears taxed at current rows with relating-year breakdown; pk-07 may change for that only. **Two reviews running** (correctness Opus, security Opus high), range e88e58a0..446e364c → then one fix round (incl. the arrears change + done-s11 hand-offs), re-checks, accept.
