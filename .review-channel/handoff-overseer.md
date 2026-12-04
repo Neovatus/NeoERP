@@ -4,6 +4,12 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05 early, update) — Keep/Drop
+**Running:** Payroll P1 **S9** builder (Opus, engine core, V19 reserved; told to commit in 4 parts and hand back at ~50 % with done-s9 "where I stopped"; a second builder continues). Branch payroll/p1 head f9e1fd04 + S9 commits (unpushed until hand-back).
+**Accepted since the last block:** S7 (one fix round), S8 (two fix rounds: national ids in every free text; Zakat/declared items: holders-only flag, identical answers/audit/outbox with or without items, uniform T1 open; go-live year fallback; OPENING_NOT_FOR_NEW_JOINER; one-off currency).
+**Lead decisions:** exclusions write no pay_input_changes row (excluder is a PREPARED contributor, barred by PC-11; S13 keeps excludedCount in the digest); employee list sort via HR facts in S15; brief-s13 GO_LIVE_YEAR_MISMATCH at approve.
+**Reviewer agents** (resume by SendMessage for re-checks only within this session): new reviewers per slice.
+
 ## NOW (2026-12-04 night, before /compact #3) — Keep/Drop
 **Running:** Payroll P1 **S8** builder (Opus, employee pay B, V18 reserved); branch payroll/p1 head 4402408f (+ S8 commits, unpushed until hand-back). No other agents.
 **Accepted today (each: build → correctness + security review → one fix round → re-checks; done/fix/review files in BE docs/agents/payroll-p1/):** S3, S4, S5, S6, S7.
