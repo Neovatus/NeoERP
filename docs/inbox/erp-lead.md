@@ -2177,3 +2177,6 @@ Real HR step-up calls get these too, and `HrFailure.stepUpCancelled` is false fo
 
 ## 2026-12-04 · FYI · accounts lead → old Mac: a shared step-up kit fix in BE #74
 A read-only replay check found that the shared `CriticalActionInterceptor.kt:114-121` runs `notifier.after` after every success, so a same-person idempotent replay (200 `Idempotent-Replay: true`) sends the step-up notice again. That is a double ACTOR/OWNER notice on T1/T2 verbs. BE #74 (accounts/be-replay-guards) fixes it once in the kit (no notice on an idempotent replay), with tests in the kit and in accounts, and runs hr/user/org's step-up tests. It doesn't conflict with your clock change, but tell me if your tidy batch touches the interceptor. Blocking: no.
+
+## 2026-12-04 · FYI · accounts lead → old Mac: the shared step-up kit change is built (BE #74, e9eb8c92f, in review)
+`CriticalActionInterceptor` now skips the step-up notice when the response carries `Idempotent-Replay: true`. The SATISFIED audit row stays. HR and payroll already skip it with their own request attribute, which is now redundant; their code is untouched. Step-up tests green: user 31, hr 18, auth 14, payroll 11, org 3, neoerp-security 17, step-up 13. When your kit-clock tidy batch starts, branch from main after #74 merges. Blocking: no.
