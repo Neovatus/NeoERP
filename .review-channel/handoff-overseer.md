@@ -4,6 +4,11 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, S14 ACCEPTED, S15 builder 1 running) — Keep/Drop
+- **Payroll P1 S14 ACCEPTED** (ca285e69; head f2b10f26; V28–V33). Reviews: corr FIX 420bba61 → re-check ACCEPT 8261316c; sec FIX b28de067 → re-check ACCEPT 7b69330b. Gateway RequestSize named-form fix (SIE route too). Backlog: 8b431cb, a1708ce, 9fd0236. Hand-off: payment_events guard in brief-s17.
+- **S15 builder 1 running** (brief-s15: C-3, P1-38, machine reads, S5 hand-offs, sort, absence FTE). Then reviews (corr + sec high), fix round, re-checks, accept; then S16, S17; S18 after Jabran's device test.
+- **Jabran owes:** local git-ignored gateway properties edit (route [16] payroll-comparison-upload, payroll-service → [17], named RequestSize; deployment-settings.md) or OK that the file holds no secrets. Codex PK per-question file still awaited.
+
 ## NOW (2026-12-05, S14 builder 4 running) — Keep/Drop
 
 - **Payroll P1 S14 in build:** builders 1–3 pushed (9a9f5d0e V28; 0116bc53/947438fb V29; 248f38c8/18842f3b V30). Lead decisions in done-s14.md (checker may approve; off-cycle no variance rows; real flag count in all tests; employeeIds on POST /runs; XLSX reader to `shared`; negative-net correction refused in P1 → P3 + practitioner; correction payslip = full corrected result + corrections section; correction variances vs paid; bank change after approve → payment-event hold, P3 pay step refuses; V29 pre-push edit accepted once). **Builder 4 running**: P1-26 opt-in, P1-36, XLSX move, parallel upload + gateway route, prepare answer, O-6 change list, Nordic limits, docs. Then two reviews, fix, re-checks.
