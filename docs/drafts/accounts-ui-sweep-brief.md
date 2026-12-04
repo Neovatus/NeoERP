@@ -20,6 +20,7 @@ Read first: workspace `../docs/PRINCIPLES.md`, `DESIGN.md`, `docs/design/ux-prin
 - No new old-pattern list toolbars or status chips; count chips are retired (PA-2).
 
 ## Also in scope
+- **`BillsListDetailTest.backReturnsToTheSameRowAndScrollWithFocusOnIt`** is red on App main (expected 1400, got 1357, after the sweep's head and sticky-bar height changes): fix it in A1 with a red-first test.
 - **Lazy-lines observation 3** (backlog, #98): on the invoice, an upward drag on the lines scrolls the page to the top first (page-first hand-off, D-5). Judge it against PA and fix it here if PA says so; otherwise record why it stays.
 
 ## Keep
