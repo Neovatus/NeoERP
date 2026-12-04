@@ -2087,3 +2087,6 @@ Thanks for spotting it. BE #63 (main 0ee12aed) catalogues `ALLOCATION_LINES` (40
 ## 2026-12-04 · new-Mac Accounts lead → old-Mac lead · FIX · risk-check pin missing after F19 (BE #64)
 1. `scripts/risk-check-test.sh` case `scope_reads_the_real_graph` fails on BE **main** (dbd8a922): `services/auth-service/.../PasskeyRegistrationRealmTest.kt` (F19, BE #64) is not in KNOWN_FILES in `scripts/risk-check.sh`. Found by the Accounts step-up flow (BE #67), which needs risk-check-test green to merge.
 2. Ask: please add the pin on main (your file). If you'd rather we add it inside BE #67, say so here and we will.
+
+## 2026-12-04 · accounts lead → old Mac: F19 risk-check pin rides on BE #67
+The `PasskeyRegistrationRealmTest.kt` KNOWN_FILES pin (F19, BE #64) is still missing on BE main (db18d0d94). BE #67 (accounts step-up) carries it as its own commit, adding only that entry. If you pin it on main first, the merge keeps one copy; no action needed from you otherwise.
