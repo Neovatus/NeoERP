@@ -1109,3 +1109,19 @@ Why: D-115 is full coverage from day one; Accounts holds the money actions (paym
 
 ## D-131 Payroll: an approver blocked by own pay is not "another approver" — 2026-12-04 (Jabran: "Doesn't count (Recommended)")
 - Rule 6b (Owner's own) refinement for Payroll S4: an approver whose own pay (OWN_PAY) or own pay inputs (PAY_INPUT) are in the run counts as unavailable when deciding whether "another approver" exists. If nobody else can approve, the Owner approves with a written reason (Owner's own), audited and flagged for review. A run never deadlocks. Source: BE `docs/agents/payroll-p0/review-s1-second.md` L1; plan §4.2; reserved-roles §6.
+
+## D-132 — Accounts close: fewer loops; flow 2 folds into the App batch; a lighter UI sweep — 2026-12-04 (Jabran: "yes, if we had not to run multiple loops, and they are efficient")
+- **Why:** 63 % of the week's usage was spent while step-up #67 and lazy-lines #98 were still open. The causes were wide test runs (L48), extra fix rounds (L49), mid-flow re-plans, and serial waiting.
+- **Order:** close #67 and #98 first, with no new rounds. Then the BE CNIC seal flow and the App UI sweep A1–A31 run in parallel (one per repo), then one App batch.
+- **Lazy-lines flow 2 folds into the App batch:** one plan, one G2, one review.
+- **UI sweep A1–A31 runs a lighter flow:**
+  - Sonnet builders from the approved page-anatomy spec;
+  - no G2 plan check unless the plan has an open question;
+  - batches by screen group;
+  - one Opus reviewer per batch, covering money and rights where a screen touches them;
+  - one fix round.
+- **Every flow:**
+  - the scope is complete in plan r1 (no mid-flow re-plans unless a HIGH demands it);
+  - targeted tests only (L48);
+  - one fix round per review (L49);
+  - the lead watches stage times and steps in at 50 % over.
