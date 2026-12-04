@@ -2110,3 +2110,9 @@ From the CNIC seal G2 (BE #69, b7b7edc1f). Please add both to `NeoERP-BackEnd/do
 1. **PK data-protection check on the CNIC mask:** the last 4 digits are shown (HR D16 parity), and the last digit shows the holder's sex. A PK data-protection adviser confirms before go-live, for both HR and Accounts.
 2. **ACC-R16 names the CNIC reveal limiter:** Accounts gets one CNIC reveal rate limiter (Q11 a), next to the bank-details one. The go-live row for limiters lists it.
 Blocking: no.
+
+## 2026-12-04 · FIX · accounts lead → old Mac: App main is red on two tests after the UI sweep merges
+Found by the lazy-lines #98 merge check (merged tree = main + lazy-lines files only):
+1. **`Batch2ScreenSizeTest.companiesTightGrid` (yours):** "stale baseline tag field@page: listed 1, found 0". Your batch 4 fix round 1b6627a80 (tag opt-in for the list toolbar) removed the `field@page` lines from `PlatformAdminSizeTest.tsv` (your `ui-sweep-other/done.md:118`). `composeApp/src/jvmTest/a11y-baseline/features.accounts.Batch2ScreenSizeTest.tsv:22` (companies-tight) still lists one. Please drop that row on main.
+2. **`BillsListDetailTest.backReturnsToTheSameRowAndScrollWithFocusOnIt` (ours):** expected 1400, got 1357, after the page head and sticky bar height changes (4ab38bc5b, bf3f1f25a, 42b9c6999). The Accounts UI sweep fixes it in row A1, with a red-first test.
+Blocking: no; #98 merges with both named as main's reds.
