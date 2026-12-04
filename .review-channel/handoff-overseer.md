@@ -4,6 +4,13 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-04 late night, S12 ACCEPTED, S13 running) — Keep/Drop
+
+- **Payroll P1 S12 ACCEPTED** (0187f3b3; corr re-check MERGE 9957079e, sec re-check MERGE 63436094; fix 05a5e3bc). Off-cycle runs pay one-offs only (projection view, core, all countries); BELOW_MINIMUM_WAGE = PK.BASIC + PK.STATUTORY_ALLOWANCE; PROVIDER_RULE_UNKNOWN guard; shared sensitive scan with planted tests. V14 checksum now -1704394647 (branch-only). Hand-offs: brief-s14 items 1–5, brief-s17 (BASIC template, accumulator keys).
+- **S13 builder running** (approve gate, payslips, YTD freeze, four-eyes; next migration after V23). On hand-back: push, more builders if half, two reviews, fix, re-checks.
+- Practitioner list now 12 + gratuity-opening clause (Q12 = D5 strict reading of minimum-wage allowances).
+- Jabran asked: P1 = foundation (S0–S10, S13–S18, country-neutral) + Pakistan (S11, S12 provider/pack).
+
 ## NOW (2026-12-04 night, S11 ACCEPTED, S12 running) — Keep/Drop
 
 - **Payroll P1 S11 ACCEPTED** (eddc4a2f; corr re-check 2 MERGE 6aac896a, sec re-check MERGE e40e6aca; fixes 6a8fd50a…37c524ca, V23). §7.2a built (gratuity 13(iii)/(iv), medical 139(a)); vehicle/loans fail closed; s.235 never credited; EOBI size ≥1 + warning; arrears at current rows. Hand-offs in brief-s12. **S12 builder running** (pk-14…26, determinism, sensitive scan) → push, two reviews, fix, re-checks.
