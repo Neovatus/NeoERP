@@ -4,6 +4,12 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, S14 builder 4 running) — Keep/Drop
+
+- **Payroll P1 S14 in build:** builders 1–3 pushed (9a9f5d0e V28; 0116bc53/947438fb V29; 248f38c8/18842f3b V30). Lead decisions in done-s14.md (checker may approve; off-cycle no variance rows; real flag count in all tests; employeeIds on POST /runs; XLSX reader to `shared`; negative-net correction refused in P1 → P3 + practitioner; correction payslip = full corrected result + corrections section; correction variances vs paid; bank change after approve → payment-event hold, P3 pay step refuses; V29 pre-push edit accepted once). **Builder 4 running**: P1-26 opt-in, P1-36, XLSX move, parallel upload + gateway route, prepare answer, O-6 change list, Nordic limits, docs. Then two reviews, fix, re-checks.
+- **Codex PK research:** only a checkpoint (docs/agents/pakistan-payroll-official-check/plan.md, uncommitted, Codex-owned). Asked Jabran for per-question answers in docs/agents/payroll-checks/pk-official-check-codex-2026-12-04.md; then I re-verify on official links, trim practitioner list, feed rules via a slice. Unresolved: Zakat (#2), CNIC X (#10); FBR 2026 consolidated PDFs not accessed.
+- Remaining: S15, S16, S17, S18 (after device test).
+
 ## NOW (2026-12-05 early, S13 ACCEPTED, S14 running) — Keep/Drop
 
 - **Payroll P1 S13 ACCEPTED** (605c2468; migrations V24–V27). Four eyes by consumed-change set with before/after images; O-6 refined (consumed only when the approved run's period overlaps the change's effect) + **accepted limit MEDIUM-M** (multi-edit by a maker with write+approve; mitigations: S14 change list for approvers, backlog net-effect rule + go-live role check 072c8ce). Approve/withdraw refuse LATER_RUN_APPROVED; lock order fixed, deadlocks → 409 RUN_BUSY; PARALLEL not withdrawable; payslips FINAL-only for employees; frozen results immutable (triggers).
