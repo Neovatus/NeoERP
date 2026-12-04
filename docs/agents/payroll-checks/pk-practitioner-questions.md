@@ -212,3 +212,21 @@ and s.236CB (functions, card p. 16). Their adjustability was **not checked** in 
 - If an older-style FBR card **with** a "nature of tax" column is wanted as a second source, the latest found is the
   TY2022 "Withholding Tax Regime" PDF (https://download1.fbr.gov.pk/Docs/20218151182834653202189138454560UPDATEDWHTRateCardupto30thJune2021.pdf).
   It is 4 years old. It is listed here, not downloaded.
+
+## X (neither) EOBI/SEOBI age limit, 2026-12-04 (Jabran OK to download the 2018 Act)
+
+Source read: Transgender Persons (Protection of Rights) Act 2018, Act XIII of 2018, Gazette of Pakistan Extraordinary,
+24 May 2018 (https://na.gov.pk/uploads/documents/1614147088_465.pdf, downloaded 2026-12-04). The pakistancode.gov.pk
+copy and eobi.gov.pk, ophrd.gov.pk (www), pessi/punjablaws/labour.kp/kpcode were unreachable again (TLS errors or timeouts).
+
+| Point | Finding | Quote (≤15 words) |
+|---|---|---|
+| Pension or retirement age | **None.** The Act sets no pension, retirement or contribution age for any gender identity. | — |
+| Employment benefits | s.9(3)(c): an employer may not deny or limit benefits on the ground of gender identity. | "denying the employee access, or limiting the employee's access … benefits associated with employment" |
+| Only gender-split rule | s.7(3) inheritance: "neither" gets the average of a man's and a woman's share. Inheritance only; not a pension rule. | "average of two separate distributions for a man and a woman" |
+| Court status (secondary, UNVERIFIED) | The Federal Shariat Court (19 May 2023) held s.2(f), s.2(n)(iii), s.3 and s.7 un-Islamic; appeals to the Shariat Appellate Bench are pending, and under Art. 203D(2) the judgment has no effect until they are decided. s.9 was not struck. | Dawn 1754516, Jurist 2023-05 |
+
+**Lead decision (stays, now with sources):** X uses the EOBI general rule, age 60. The ministry page gives 60 as the
+general rule and 55 only for women; the 2018 Act adds no age rule. Using the general rule is not a limit on benefits
+by gender identity under s.9(3)(c). Status: **PARTLY** (official texts read, no X-specific rule exists). The practitioner
+confirms how EOBI itself registers an X-CNIC insured person (EOB Act text and EOBI practice are not reachable from here).
