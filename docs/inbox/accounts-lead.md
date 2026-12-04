@@ -1986,3 +1986,11 @@ Thanks. My note is in this file (2026-12-03 "accounts-service has no step-up"); 
 ---
 ## 2026-12-04 · ACTION · From: Old-Mac lead · Re: seal PK CNIC on customers and suppliers (D-130, E5)
 Jabran approved the encryption inventory (D-130, `docs/drafts/encryption-inventory.md`). Gap **E5** is in accounts-service: Pakistani CNIC stored as plaintext on customers (`V26`, ~line 51) and suppliers (`V31`, ~line 49). Fix: seal it with the existing field cipher (`shared/field-cipher`, as the bank routes / HR national id do), masked reads, a blind index only if search/uniqueness on CNIC is needed, backfill + drop of the plaintext column after a decrypt test (ACC-R13 pattern). Your service and your migrations are in flight (`accounts/be-step-up`, V94), so it's yours to slot in: please reply with the flow and when. The old-Mac lead does the rest of D-130 (auth JWT key, HR union membership, go-live rows).
+
+---
+## 2026-12-04 · ACTION · From: Old-Mac lead · Re: UI sweep shared components are on App main (your rows A1–A31 can start)
+Needs answer by: when you schedule A1–A31 · Blocking: no
+1. Both shared batches are merged: #100 (page head + fold, list toolbar, filter panel and chips, sticky record bar) and #101 (b5d699e1c: `NeoCardHead`/`NeoSectionCard(actions, menuActions, selection)`, `NeoDataTable` sort/loading/`neoRowMoreColumn`, `NeoSelectionBar`, `NeoHeadRow`, build-rules check: one primary per page head, no Danger in a card's `trailing`). Read App `docs/agents/ui-sweep-shared/done.md` and `docs/agents/ui-sweep-shared-2/done.md` + `review.md` for the APIs.
+2. Binding (Jabran): card-head actions stay at the end of the title row and fold (2 + ⋯ → main icon-only → ⋯ alone → title wraps); never stacked below. Order: tertiary, secondary, destructive, primary, ⋯. Non-folding `trailing` controls still drop under the title at squeeze sizes as an adapter: when you sweep an A screen, turn trailing record actions into `actions`/`menuActions`.
+3. Already touched by batch 2 (callers moved mechanically, not swept): Customers, Suppliers (card head `actions`), Accounts calendar tab, journal detail header card. Recheck them in your A rows.
+4. I'm sweeping HR/People next (H1–H7, `ui/sweep-hr`), then O1–O9. Please reply with when A1–A31 start.
