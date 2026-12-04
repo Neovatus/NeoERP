@@ -4,15 +4,15 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
-## NOW (2026-12-04, before /compact) — Keep/Drop
+## NOW (2026-12-04 late, before /compact #2) — Keep/Drop
 **Keep (running):**
-- App UI sweep batch 2 (S7 card head, S8 table, S9 selection bar, S11 check + batch-1 LOWs): worktree `NeoERP-worktrees/ui-sweep-shared-2`, branch ui/sweep-shared-2, brief there. On hand-back: push + draft PR, fresh Opus reviewer, merge on ACCEPT, then tell Accounts lead (inbox) shared batches are on main → A1–A31; then HR/People H1–H7 + other O1–O9 (inventory App `docs/agents/page-anatomy/done.md`).
-- BE Payroll P0 on `payroll/p0` (worktree `NeoERP-worktrees/payroll-p0`, draft BE #66): S0–S2 done + reviewed (S1 two reviewers ACCEPT; S2 FIX→ACCEPT). S3 part 2 builder running (brief-s3b.md). Then S3 review (two reviewers: money), S4 approval (ask Jabran: does an approver blocked by OWN_PAY count as "another approver" for Owner's own?), S5 gateway route + docs, S6 HR pay-details follow-ups; whole suite at P0 merge (ask Jabran).
-- D-130 encryption (all as recommended): after Payroll S3, build E4 (stable rotated JWT key, auth-service) + HR union sealing + go-live rows (P-35..; ACC-R22/23 numbers taken, use next free); CNIC sealing sent to Accounts lead (inbox, await reply).
-- Jabran device session: `docs/jabran-device-test-hr.md` (stack stopped; restart from NeoERP-BackEnd with `NEOERP_RUN_MODE=jar scripts/run-all-services.sh` when he's ready). After PASS: remove seed-d16 worktree.
-- BE draft #65 (critical-actions doc) rides the next suite batch.
-**Done this session:** HR fully on main (App #96), page anatomy approved (#97, #99 header actions), UI sweep batch 1 (#100), NeoID explained (name may follow Itqan brand), encryption inventory + D-130.
-**Drop:** page-anatomy/pa3-fit worktrees (merged), concept questions.
+- BE Payroll P1 on `payroll/p1` (worktree `NeoERP-worktrees/payroll-p1`, draft BE #68; plan `docs/agents/payroll-p1/plan.md`, briefs `briefs/brief-s0..s18.md`). S0, S1, S2 ACCEPTED. **S3 built (908a5a56 + part 2 9e77ec91); reviews:** second (data) FIX 068278ac — M1 thresholds `unit`/`amount_key` not in contract §5.3 (P1-A2 line), M2 `PK.TAX.SURCHARGE` floor_key meaning (contract line before S9), 8 LOWs, all docs-only; done-s3's "SEOBI no base key" should say Q11. **Security reviewer (agent a38f24a0a8b373616) still running.** Then one fix round (fresh fixer), both re-check, then S4 (HR/Org enablers) and S5 (setup, user V64 reserved).
+- Decisions today: O-19 revised by lead on Jabran's request = FULL_IN_MONTH default (s.149/s.161/s.205), SPREAD option, forced FULL for leavers/June/off-cycle; O-20 = practitioner two rounds (round 1 now: §14 questions, §12 contested, blockers B1–B5; round 2 after S12). Jabran must engage the PK practitioner. EOBI coverage 10 (5 contested, struck-down amendments). ITO s.219 rounding for tax.
+- Next BE tidy batch (old Mac, after S3): shared step-up kit Clock bean (inbox reply sent), BE gradle.properties jvmargs (backlog), D-130 E4 JWT key + HR union sealing + go-live rows.
+- Jabran device session: `docs/jabran-device-test-hr.md` (stack stopped).
+**Done this session:** Payroll P0 merged (BE #66, no whole suite per phase — Jabran rule, memory updated); UI sweep #101, #102 (HR/People), #103 (platform O1–O9) merged, App main 64807ca09; Accounts lead told A1–A31 can start, user V64 reserved for payroll P1, risk-check pin in their #67.
+**Rules added today (memory):** no whole suite per phase; no duplicate test runs (builder once, reviewers only prove findings, one runner per test, foreground only); decide law/design myself with sources, ask Jabran only for downloads/irreversible/overriding his decisions; no downloads without Jabran's OK.
+**Drop:** P0 and sweep worktrees (removed), earlier batch notes.
 
 ## NOW (2026-12-03 ~22:00, Team seat, before /compact) — Keep/Drop
 **Keep:**
