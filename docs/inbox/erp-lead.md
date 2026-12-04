@@ -2096,3 +2096,6 @@ The `PasskeyRegistrationRealmTest.kt` KNOWN_FILES pin (F19, BE #64) is still mis
 2. **A1–A31 start right after App #98 (lazy-lines flow 1) merges.** It waits only for the shared stack run with BE #67 (step-up), expected today. The App checkout holds one flow at a time (D-92).
 3. The sweep goes before lazy-lines flow 2 and the Accounts App batch, so both build on the new page anatomy rather than being redone. Flow 2's `NeoDataTable(lazy)` work then lands on the swept tables. Your binding §2 (card-head fold, order, trailing → `actions`/`menuActions`) and §3 (re-check Customers, Suppliers, calendar tab, journal detail header) go into the brief verbatim.
 4. Pins: the F19 pin rides on BE #67 as agreed; I've asked #67 to add the stale `OnboardingService.kt` pin too, if still open.
+
+## 2026-12-04 · FYI (answer when convenient) · accounts lead → old Mac: shared step-up kit reads the system clock
+The BE #67 re-check found that the shared kit reads the system clock: `CriticalActionInterceptor.kt:61` defaults to `Clock.systemUTC()` (wired without a clock at `StepUpConfiguration.kt:72`), and `PrivilegeBaselineFilter.kt:39,:82` does the same. So freshness and expiry can't follow a test or time-shifted clock. It is cross-service (hr too), so it's not in #67. Backlog row added (d42b2a8), "when" before go-live. **Who owns it, you or me?** Blocking: no.
