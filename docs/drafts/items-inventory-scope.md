@@ -1149,3 +1149,10 @@ its screens at the QA sizes (§4.4) before build, as the module loop asks (`modu
 | Fable: decision 21, size confirmed and decoder chosen in INV-6 design | §10 | c23837d |
 | Fable: flags 9-11, new decisions 22 (manual-journal lock), 23 (tax class), 24 (back-dated moves), 25 (locations with stock) | §10 | c23837d |
 | Fable: flags 7-8 and catalogue gaps, X5 Later with PK FED fact, X8 Annex-J / H1, X9, S17-S20, L10, P13-P15, R11-R15 | §3, §3.9, §6, §9.1 | 5e6c126 |
+
+## POS: digital receipts through our own membership (Jabran 2026-12-04)
+- **Decided (Jabran):** NeoERP issues and delivers digital receipts itself, through its own **user membership**, not through a receipt network. A shopper who is a member (identified at the till by app, phone or a linked card) gets the receipt in their NeoERP account. A company buyer that runs NeoERP gets it straight into expense claims and card reconciliation, system to system.
+- **Built from our own engines:** the receipt carries the item lines, VAT per line and payment from Sales/POS and the tax engine, so the VAT is right by construction.
+- **Legal parts for POS from day one:** Norway's cash-register rules (kassasystemforskriften: product declaration, SAF-T Cash Register export, the receipt's required content); Pakistan's real-time FBR link for Tier-1 retailers; whether a digital receipt alone is valid bookkeeping documentation (bokføringsforskriften, an accountant to confirm per country).
+- **Limit to plan for:** membership reaches shoppers who identify themselves at a till running our POS. Receipts for card payments by non-members, or from shops on other tills, would need a card or bank link. Receipt networks such as Zeipt (bank/card issuers) and X-Receipts/receipts.no (POS to bank/ERP over Peppol) cover that, as optional partners later, not a dependency.
+- **Membership also carries:** loyalty, returns and exchanges against the receipt (no paper needed), and warranty lookups.
