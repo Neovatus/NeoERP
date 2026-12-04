@@ -24,7 +24,7 @@ Status key: ANSWERED-OFFICIAL / PARTLY / UNVERIFIED / NOT FOUND / NEEDS PDF.
 | Q1 | Should payroll always use the salaried table (Div. I para (2)), or must it know the employee's other income? | ANSWERED-OFFICIAL (statutory reading; practitioner to confirm) | s.149(2) computes the average rate as if the estimated **salary** were the employee's whole taxable income ("A is the tax … if … B were the employee's taxable income"). Salary is then 100 % of that income, above the 75 % test, so para (2) always applies to the s.149 deduction. Para (1) matters only at assessment. | D1 s.149(2), p. 315: "if the amount referred to in component B were the employee's taxable income"; para (2), p. 506: "exceeds seventy-five per cent of his taxable income" (2026-12-04) | No. It supports the shipped `PK.TAX.SALARY` (para 2) reading. |
 | Q3 | May or must the employer count a previous employer's salary and tax in the s.149 estimate? | PARTLY | Tax side: s.149(1)(i) adjusts for "tax withheld from the employee under this Ordinance during the tax year", which is not limited to this employer, so previous-employer tax is covered "after obtaining documentary evidence". Income side: the estimate is "income … chargeable under the head 'Salary' for the tax year", also not limited to this employer, but the text does not say "must". Neither the ITR nor the FBR circulars (C2 2026-27, C1 2025-26) mention a previous employer. | D1 s.149(1), pp. 314–315: "tax withheld from the employee under this Ordinance during the tax year" (2026-12-04) | No change to the fields. The practitioner should confirm whether the declaration is mandatory (MUST) or optional (MAY). |
 | Q4 | May the employer deduct Zakat in the s.149 estimate? | PARTLY | s.149(1) names only the "tax credit admissible under section 61 and 63". The Finance Act 2022 narrowed this from "62, 63 and 64" (footnote 9), and s.60 was never listed. s.60 is a deductible allowance under s.9, applied when computing taxable income. s.151 (profit on debt) states a Zakat reduction expressly, and s.149 does not. On the text, reading 2 (Zakat is claimed in the return only) is the stronger one. No FBR statement either way was found. | D1 s.149(1), p. 314: "tax credit admissible under section 61 [and 63]"; s.60(1), p. 118: "deductible allowance for the amount of any Zakat paid" (2026-12-04) | Possibly the `ZAKAT` tax-card row: if the pack applies reading 1 (the employer deducts), the statute text leans against it. The practitioner decides. |
-| Q5 | Which adjustable withholding taxes the employee paid elsewhere (vehicle, electricity, phone) can the employer credit under s.149(1)? | PARTLY | The ITO decides adjustability section by section. s.231B(5) (vehicle): "shall be adjustable". s.235(4) (electricity, non-company): tax on a bill up to Rs 360,000 a year is minimum tax with no refund, and only tax on the monthly bill above Rs 30,000 is adjustable. s.236 (telephone/internet): no adjustability clause was located in the extracted text. No FBR list for payroll use was found. | D1 s.231B(5): "The advance tax collected under this section shall be adjustable"; s.235(4)(b): "tax collected on monthly bill over and above thirty thousand rupees … adjustable" (2026-12-04) | Yes, possibly. `WHT_ADJUSTABLE` may need a sub-type, or a note that electricity WHT is only partly creditable for individuals. The practitioner confirms the list. |
+| Q5 | Which adjustable withholding taxes the employee paid elsewhere (vehicle, electricity, phone) can the employer credit under s.149(1)? | ANSWERED-OFFICIAL (statute; FBR TY2027 card silent, 2026-12-05) | Adjustable for an individual: s.236 (telephone/internet, by s.168(2); not final under s.168(3)), s.231B, s.234, s.236K, s.231AB, and s.236C unless the property was bought and sold in the same tax year (then minimum tax). s.235 electricity (non-company): tax on bills up to Rs 360,000 a year is minimum tax with no refund; only tax on the monthly bill above Rs 30,000 is adjustable. ATL domestic consumers are not charged under s.235. The FBR TY2027 WHT card has no adjustable/minimum/final column. See "FBR withholding card findings (Q5)". | D1 s.231B(5): "The advance tax collected under this section shall be adjustable"; s.235(4)(b): "tax collected on monthly bill over and above thirty thousand rupees … adjustable" (2026-12-04); s.168(2), s.234(5), s.236C(2), s.236K(2), s.231AB(1) (2026-12-05) | Yes. `WHT_ADJUSTABLE` needs a per-section list, the electricity rule (above Rs 30,000 a month only, individuals) and the s.236C same-year exclusion. |
 | Q6 | Does s.219 rounding apply to each monthly deduction or only to the annual tax, and how are contributions rounded? | PARTLY (tax) / NOT FOUND (contributions) | s.219 applies "in the determination of any amount of tax … payable under this Ordinance". On its words this covers each s.149 deduction, not only the annual figure: under 50 paisa is dropped, 50 paisa or more counts as one rupee. No rounding rule was found in the EOBI, SEOBI or SESSI texts read (D8–D11, D13). | D1 s.219, p. 471: "fractions of a rupee less than fifty paisa shall be disregarded" (2026-12-04) | No for tax: the shipped ANNUAL and LINE rows both fit, but LINE (each deduction) has the textual support. Contributions stay a design row. |
 | Q9 | s.165 statements need each payee's CNIC/NTN. Where does P4 get it? | ANSWERED-OFFICIAL (legal part); design for storage | s.165(1)(a) requires "name, Computerized National Identity Card Number, National Tax Number and address" of each payee, in a quarterly statement. s.165(2) due dates: 20 Apr, 20 Jul, 20 Oct, 20 Jan. A statement is due even when no tax was deducted (first proviso). Where to store the ID is a NeoERP design question (HR sensitive block), not a legal one. | D1 s.165(1)(a), p. 349: "Computerized National Identity Card Number, National Tax Number"; s.165(2)(a): "on or before the 20th day of April" (2026-12-04) | Partly. It confirms the s.165 cadence row (quarterly, 20th). The "return cadence" row can be filled from s.165(2). P4 needs a CNIC/NTN source; P1 tax cards stay ID-free (L7). |
 | Q15 | Can the employer withhold arrears at prior-year rates (s.12(7)), or is that only the employee's election? | ANSWERED-OFFICIAL | Only the employee's election. "The employee may, by notice in writing to the Commissioner, elect …". s.12(8) sets the deadline: the due date of the return "or employer certificate". The employer has no power to apply prior-year rates. | D1 s.12(7), p. 51: "the employee may, by notice in writing to the Commissioner, elect" (2026-12-04) | No. It confirms the pk-07 reading (arrears election is informational). |
@@ -65,8 +65,9 @@ Status key: ANSWERED-OFFICIAL / PARTLY / UNVERIFIED / NOT FOUND / NEEDS PDF.
 2. **Q4 Zakat.** The text leans to "return only". Confirm before any employer deduction ships.
 3. **Q3 previous employer.** The text allows the credit with evidence. Is counting a previous employer's salary
    mandatory, or only on declaration?
-4. **Q5 adjustable WHT list.** Electricity is partly adjustable for individuals (above Rs 30,000 a month). Confirm s.236
-   and the others that FBR accepts at payroll.
+4. **Q5 adjustable WHT (narrowed, 2026-12-05).** The statute settles the list (see the Q5 card findings). Left to
+   confirm: practice for s.235 between the annual Rs 360,000 and the monthly Rs 30,000 tests, and what evidence
+   employers accept for s.236 mobile/internet tax.
 5. **Q6 rounding.** s.219 reads per deduction. Confirm the practice, and give a rule for contributions (none found).
 6. **Q11 SEOBI vs EOBI** for Sindh employers, and the SEOBI base notification (§12.9).
 7. **Q12 Punjab PESSI rate**, and confirmation of the 2026 ceiling notification and the Rs 40,000 minimum wages.
@@ -162,3 +163,52 @@ Pack rows a payroll slice could now fill (official, from P8):
 - `PK.BESSI` (structure only, from P16): employer-only, base floor = minimum wage, overtime/bonus/gratuity excluded,
   ceiling exists, no drop-out once covered. Rate, ceiling amount and due date must stay "not read".
 - No row can be filled from P15 (no amount).
+
+## FBR withholding card findings (Q5), 2026-12-05
+
+Jabran approved this one download. The PDF was read with the Read tool only; nothing in its folder was run.
+
+- Card page (official, read 2026-12-05): https://fbr.gov.pk/withholding-taxes-rate-card/174298/174301 lists it as the
+  current card, "Withholding Tax Rate Card for Tax Year 2027", updated up to 30-06-2026 as per Finance Act 2026.
+- PDF: https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf (18 pages). It covers
+  **tax year 2027 (FY 2026-27)**. Header: "UPDATED UP TO JUNE 30, 2026 AS PER FINANCE ACT, 2026" (p. 1).
+- The page also offers an XLSX of the same card (not downloaded):
+  https://download1.fbr.gov.pk/Docs/2026811148258398WithholdingTaxRatesCard2027.xlsx
+
+**Main finding: the TY2027 card does not answer Q5 by itself.** Its columns are Section, Ancillary Information A/B,
+ATL rate, Non-ATL rate and Reference for Rates. Unlike older FBR "Withholding Tax Regime" cards, it has **no
+"nature of tax" (adjustable / minimum / final) column**. Its own disclaimer says the statute prevails (every page).
+So the adjustability column below comes from the **ITO 2001 text (D1, amended up to 30 June 2026)**, already
+extracted locally, and the card gives only the TY2027 rates and who is charged. ITO pages are the printed page numbers
+(the same numbering as the earlier rows: s.149(1) = p. 314).
+
+General rule (ITO): s.168(2) gives a tax credit for any tax collected under Chapter XII (which holds ss.231AB–236Z),
+unless s.168(3) lists it as final tax. s.168(3) lists only s.152(1E), s.152A(2), s.154A(2), s.156(3), s.156A(2) and
+s.236Z(7). None of the sections below is on that list (pp. 357–359). s.149(1) lets the employer adjust "tax withheld
+from employee under other heads … after obtaining documentary evidence" (p. 314).
+
+| Section | Card TY2027 (rate, page) | Adjustable for an individual / salaried person? | Threshold or condition | ITO page + quote (≤15 words) |
+|---|---|---|---|---|
+| s.235 electricity (domestic) | Non-ATL domestic: Rs 0 if monthly bill < Rs 25,000; **7.5 %** if ≥ Rs 25,000 (card pp. 15–16). No ATL domestic row. | **Partly.** Tax up to Rs 360,000 of bills a year is **minimum tax, no refund**; only tax on the monthly bill **above Rs 30,000** is adjustable. Companies: fully adjustable. | **ATL domestic consumers are not charged at all** (s.235(1) proviso, p. 479), so for an ATL employee there is normally nothing to credit. Commercial/industrial bills (card p. 15) follow the same s.235(4). | p. 480: "monthly bill over and above thirty thousand rupees per month shall be adjustable"; p. 479: "shall not apply to a domestic consumer … on the Active Taxpayers' List" |
+| s.236 telephone / mobile / internet | Landline: 10 % of the bill above Rs 1,000; mobile, internet, prepaid cards: **15 %** of the bill or price; no ATL/non-ATL split (card p. 16) | **Yes, adjustable** by the general rule: s.236 has no adjustability or final-tax clause of its own, and it is not in s.168(3). | None in the section. Evidence: bills or the operator's certificate. | p. 481 (s.236 has no such clause); p. 357, s.168(2): "the person shall be allowed a tax credit for that tax" |
+| s.231B motor vehicle registration / purchase / transfer | (1),(3): 0.5 %–12 % of value ATL, 1.5 %–36 % non-ATL by cc; (2) transfer: Rs 5,000–62,500 ATL; (2A) pre-registration resale: Rs 100,000–400,000 ATL (card pp. 11–13, endnotes p. 18) | **Yes, adjustable.** | (2) not collected after 5 years from first registration; (2) amount falls 10 % a year (endnote 2, card p. 18). | p. 474: "The advance tax collected under this section shall be adjustable" |
+| s.234 motor vehicle token tax (private cars) | By engine cc: Rs 800 (≤1000 cc) to Rs 10,000 (≥2000 cc) ATL; lump sum Rs 10,000–120,000 ATL; non-ATL double (card pp. 13–15) | **Yes, adjustable.** (The old "final tax" rule for goods-transport owners was replaced in 2013.) | Private cars: not collected after 10 years in Pakistan (s.234(2A)). | p. 478: "Advance tax collected under this section shall be adjustable." |
+| s.236C property sale / transfer (seller) | **2.75 %** ATL, 11.5 % non-ATL, all value bands (card p. 16) | **Yes, adjustable**, except **minimum tax** if the property was bought and sold in the same tax year. | Same-year acquisition and disposal turns it into minimum tax. | p. 484: "shall be adjustable"; proviso: "acquired and disposed of within the same tax year … minimum tax" |
+| s.236K property purchase (buyer) | **1.25 %** ATL; non-ATL 10.5 % / 14.5 % / 18.5 % by fair market value (card p. 17) | **Yes, adjustable.** | Non-resident POC/NICOP holders via FCVA/NRVA: special treatment (proviso). | p. 488: "The advance tax collected under sub-section (1) shall be adjustable" |
+| s.231AB cash withdrawal | **Non-ATL only, 0.8 %**; ATL "-" (card p. 10) | **Yes, adjustable** ("advance adjustable tax"). | Charged only to persons not on the ATL. | p. 472: "deduct advance adjustable tax at the rate of 0.8% of the cash withdrawal" |
+
+Other card rows a salaried person may meet: s.236Y (remittance abroad by card, 0.5 % ATL / 1 % non-ATL, card p. 17)
+and s.236CB (functions, card p. 16). Their adjustability was **not checked** in the ITO text in this pass.
+
+### Effect on Q5 and the pack (no pack or code edited)
+
+- **Q5 status: ANSWERED-OFFICIAL (statute; the FBR card is silent on adjustability).** Adjustable for an individual:
+  s.236, s.231B, s.234, s.236K, s.231AB, s.236C (except same-year buy-and-sell). Electricity s.235 is only partly
+  adjustable for individuals (above Rs 30,000 a month), and ATL domestic consumers are not charged.
+- **Pack row affected: `WHT_ADJUSTABLE`.** One flag per WHT type is not enough. It needs at least: a per-section list
+  (235, 236, 231B, 234, 236C, 236K, 231AB); an electricity rule "only tax on the monthly bill above Rs 30,000 counts"
+  (individual, s.235(4)(b)); and a s.236C exclusion when the property was bought and sold in the same tax year.
+  Evidence must be on file before the credit is used (s.149(1)).
+- If an older-style FBR card **with** a "nature of tax" column is wanted as a second source, the latest found is the
+  TY2022 "Withholding Tax Regime" PDF (https://download1.fbr.gov.pk/Docs/20218151182834653202189138454560UPDATEDWHTRateCardupto30thJune2021.pdf).
+  It is 4 years old. It is listed here, not downloaded.
