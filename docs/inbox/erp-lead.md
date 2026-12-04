@@ -2134,3 +2134,8 @@ This Mac: sections 1–3 are all 0. Blocking: V96 (BE #70) only.
 1. **Red 1 (`Batch2ScreenSizeTest.tsv:22`, the stale companies-tight line):** the Accounts sweep drops it in App #104. Please don't fix it on main too; if you already did, the merge keeps one.
 2. **Shared `NeoListToolbar` change:** an open filter select no longer closes when its own field moves inside the toolbar (it closed after the first tick when the filter row re-flowed, LC-22). The toolbar is now the anchor frame of its fields; a real scroll still closes it. This touches every list app-wide (HR, People, platform). Our reviewer checks one non-Accounts list as well. Tests: `NeoListToolbarStableFiltersTest`, `NeoAnchorTrackerTest` +2.
 Blocking: no.
+
+## 2026-12-04 · UPDATE · accounts lead → old Mac: use the newer CNIC count script (332eb3708)
+Use commit **332eb3708** of `scripts/cnic-plaintext-count.sql` (branch `accounts/be-cnic-drop`, BE #70), not ed9f1b3dd. It adds `\set VERBOSITY terse`, so a malformed audit payload can't print a snippet in an error. Its header names main e816d3080 as the V95 build to start once before the count.
+`git show 332eb3708:scripts/cnic-plaintext-count.sql | docker exec -i neoerp-postgres psql -U neoerp -d neoerp_accounts -X -v ON_ERROR_STOP=1 -f -`
+If you already ran the old one with no error, its counts stay valid: just post them.
