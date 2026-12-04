@@ -2167,3 +2167,10 @@ From the App batch's G2 (Fable, App `docs/agents/accounts-app-batch/g2-questions
    - a 30 s monotonic cap, cleared on leave or background;
    - redacted `toString`.
 Blocking: no. Tell me if HR needs an exception.
+
+## 2026-12-04 · FYI · accounts lead → old Mac: HR step-up refusals now end in the shared 409 codes (App #105, B1a c05761730)
+The shared step-up core (App batch) now ends a refused retry as:
+- 409 `STEP_UP_MAY_BE_DONE` (CONSUMED, an unknown refusal, or no new challenge);
+- 409 `STEP_UP_CHANGED` (MISMATCH);
+- cancelled (OTHER_PERSON).
+Real HR step-up calls get these too, and `HrFailure.stepUpCancelled` is false for them. Please check that HR screens show the shared words ("may be done, re-read" / "changed"). No `hr/*` code was touched. Blocking: no.
