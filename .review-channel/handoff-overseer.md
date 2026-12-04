@@ -4,22 +4,12 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
-## NOW (2026-12-05 early, update) — Keep/Drop
-**Running:** Payroll P1 **S9** builder (Opus, engine core, V19 reserved; told to commit in 4 parts and hand back at ~50 % with done-s9 "where I stopped"; a second builder continues). Branch payroll/p1 head f9e1fd04 + S9 commits (unpushed until hand-back).
-**Accepted since the last block:** S7 (one fix round), S8 (two fix rounds: national ids in every free text; Zakat/declared items: holders-only flag, identical answers/audit/outbox with or without items, uniform T1 open; go-live year fallback; OPENING_NOT_FOR_NEW_JOINER; one-off currency).
-**Lead decisions:** exclusions write no pay_input_changes row (excluder is a PREPARED contributor, barred by PC-11; S13 keeps excludedCount in the digest); employee list sort via HR facts in S15; brief-s13 GO_LIVE_YEAR_MISMATCH at approve.
-**Reviewer agents** (resume by SendMessage for re-checks only within this session): new reviewers per slice.
-
-## NOW (2026-12-04 night, before /compact #3) — Keep/Drop
-**Running:** Payroll P1 **S8** builder (Opus, employee pay B, V18 reserved); branch payroll/p1 head 4402408f (+ S8 commits, unpushed until hand-back). No other agents.
-**Accepted today (each: build → correctness + security review → one fix round → re-checks; done/fix/review files in BE docs/agents/payroll-p1/):** S3, S4, S5, S6, S7.
-**Lead decisions today (in contract P1-A2 / plan / briefs):** tax year by PAY DATE (ITO s.12(1)); PK payee accounts IBAN-only, BBAN `[A-Z0-9]{16}` + mod-97; pair match: one employee per request + 3 misses/employee/24 h (hr.idempotency_keys); employee facts carry bankDetailsChangedBy + bankDetailsRequestedBy, S13 counts both; probes NOT_YET only 404 or named not-granted scopes, else UNAVAILABLE; employee list sort code/name in S15 (HR facts gains sort); reveal limit per-instance in dev (backlog for go-live); NO_RLS_TABLES = {field_key_checks}.
-**Jabran 2026-12-04:** keep two reviews (correctness + security) on money/security slices (memory money-security-guardrails updated); only S17 gets one.
-**Lesson L50:** a change to a guard's list runs the guard's test classes.
-**After S8:** the same cycle for S9 (engine core; brief-s9 carries many hand-off lines: C-6 loader, limit units, tax year, both HR stamps, preview → engine). 
-**Waiting on Jabran:** PK practitioner engagement (round-1 pack to prepare on request); HR device session (restart stack with NEOERP_RUN_MODE=jar); offered a PROJECT-STATE stale-row refresh (no answer yet).
-**Backlog rows added today:** named internal-write list; payroll key rings on local stack (4 env names); payee documents; key check before listening; shared reveal limit; audit viewer confidential reasons.
-**Keep:** rules in memory (no suite per phase, no duplicate runs, lead decides with sources, downloads need OK). **Drop:** S3–S7 review details (in files).
+## NOW (2026-12-05, before /compact #4) — Keep/Drop
+**Running (2 agents):** (1) Payroll P1 **S9 builder 3** (Opus, part 4b finish; parts 1–4a done) in NeoERP-worktrees/payroll-p1, branch payroll/p1. On hand-back: push, then two reviews (correctness + security). The fix round also adds SWIFT's example PK36SCBL0000001123456702 as a test vector. (2) **PK research agent** (Opus): official answers to pk-2026-1-sources.md §12/§14/§15 (Q1–Q17, B1–B5). Writes docs/agents/payroll-checks/pk-practitioner-questions.md (not committed). Web pages only; it lists PDFs that need Jabran's OK. On hand-back: show Jabran answered/unanswered + PDFs to approve, commit the file, and update the pack rows only through a payroll slice.
+**Accepted:** S3–S8. **Official checks done** (docs/agents/payroll-checks/official-sources-2026-12-05.md): surcharge withdrawn TY2027 (pack right), TY2027 slabs, ITO s.12(1)/(7), NO/SE cash basis, SWIFT PK 4!a16!c. UNVERIFIED: an SBP-wide IBAN mandate (not needed: IBAN-only is a product rule).
+**Jabran 2026-12-05:** check OFFICIAL sources before any legal/format decision (memory lead-decides-with-sources, lesson L51). Q17 (Sindh retroactive minimum wage correction) = lead's design call.
+**Next:** S9 review cycle → S10–S18. **Waiting on Jabran:** PK practitioner (list shrinks after research), HR device session, whole-suite OK for BE #65, PROJECT-STATE refresh offer.
+**Keep:** rules in memory; the two running agents. **Drop:** S3–S8 review details (in files), earlier Q&A on reviewers and the engine/provider model.
 
 ## NOW (2026-12-04 late, before /compact #2) — Keep/Drop
 **Keep (running):**
