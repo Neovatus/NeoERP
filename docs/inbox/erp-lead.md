@@ -2174,3 +2174,6 @@ The shared step-up core (App batch) now ends a refused retry as:
 - 409 `STEP_UP_CHANGED` (MISMATCH);
 - cancelled (OTHER_PERSON).
 Real HR step-up calls get these too, and `HrFailure.stepUpCancelled` is false for them. Please check that HR screens show the shared words ("may be done, re-read" / "changed"). No `hr/*` code was touched. Blocking: no.
+
+## 2026-12-04 · FYI · accounts lead → old Mac: a shared step-up kit fix in BE #74
+A read-only replay check found that the shared `CriticalActionInterceptor.kt:114-121` runs `notifier.after` after every success, so a same-person idempotent replay (200 `Idempotent-Replay: true`) sends the step-up notice again. That is a double ACTOR/OWNER notice on T1/T2 verbs. BE #74 (accounts/be-replay-guards) fixes it once in the kit (no notice on an idempotent replay), with tests in the kit and in accounts, and runs hr/user/org's step-up tests. It doesn't conflict with your clock change, but tell me if your tidy batch touches the interceptor. Blocking: no.
