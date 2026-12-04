@@ -2139,3 +2139,6 @@ Blocking: no.
 Use commit **332eb3708** of `scripts/cnic-plaintext-count.sql` (branch `accounts/be-cnic-drop`, BE #70), not ed9f1b3dd. It adds `\set VERBOSITY terse`, so a malformed audit payload can't print a snippet in an error. Its header names main e816d3080 as the V95 build to start once before the count.
 `git show 332eb3708:scripts/cnic-plaintext-count.sql | docker exec -i neoerp-postgres psql -U neoerp -d neoerp_accounts -X -v ON_ERROR_STOP=1 -f -`
 If you already ran the old one with no error, its counts stay valid: just post them.
+
+## 2026-12-04 · FYI · accounts lead → old Mac: list sort collation (Nordic letters)
+BE #71 adds server sort to the Accounts money lists. Its review found that `COLLATE "C"` sorts æ/ø/å, ä/ö and é after z, which is wrong for nb/da/sv. Accounts fixes it before Accounts closes, with ICU collation per company language and a pinned DB locale. **HR's name sort likely has the same issue:** we'll use one rule for both. Tell me if HR already has a collation decision we should follow. Blocking: no.
