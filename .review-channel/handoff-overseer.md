@@ -6,7 +6,7 @@ Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/p
 
 ## NOW (2026-12-05, S10 accepted, S11 running) — Keep/Drop
 
-- **Payroll P1:** S9 and S10 ACCEPTED (S10: e88e58a0; re-checks 75b9b161 corr, 49996768 sec; migrations V20 base_key, V21 PAY_ELEMENT change kind). **S11 builder running** (PK provider + pk-01..13). On hand-back: push (builder commits only), more builders if it stops at half, then two reviews, one fix round, re-checks.
+- **Payroll P1:** S9 and S10 ACCEPTED (S10: e88e58a0; re-checks 75b9b161 corr, 49996768 sec; migrations V20 base_key, V21 PAY_ELEMENT change kind). **S11: part 1 pushed (29ac0281, V22 variant + base_key, neutral age keys; lead decisions 4205096c: previous employer by declaration, X age 60 UNCHECKED, V14 checksum branch-only → check no shared DB applied V14 before merge). S11 builder 2 running parts 2–5.** On hand-back: push (builder commits only), more builders if it stops at half, then two reviews, one fix round, re-checks.
 - **Official checks copied into BE repo** for builders: docs/agents/payroll-p1/official-checks/ (ac4dc10e). Workspace originals: docs/agents/payroll-checks/ (P8/P15/P16 findings 9a18bdd, FBR WHT card 8838dc3).
 - **Decisions in briefs:** S11 Zakat not deducted by employer until practitioner (fail closed); bonus default FULL_IN_MONTH (P1-A2; stale SPREAD line fixed 885dac95); publicTraceKeys per provider; JOB_SEGMENT_MISSING/FTE_MISSING/OVERLAP fail closed.
 - **Jabran:** has the 9-question practitioner list; sites EOBI/PESSI/Punjab/KP/PakistanCode unreachable from here (curl 000) — practitioner must supply those notifications. Downloads done with OK: P8, P15, P16, FBR TY2027 WHT card.
