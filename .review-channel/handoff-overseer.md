@@ -4,6 +4,17 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-04 night, before /compact #3) — Keep/Drop
+**Running:** Payroll P1 **S8** builder (Opus, employee pay B, V18 reserved); branch payroll/p1 head 4402408f (+ S8 commits, unpushed until hand-back). No other agents.
+**Accepted today (each: build → correctness + security review → one fix round → re-checks; done/fix/review files in BE docs/agents/payroll-p1/):** S3, S4, S5, S6, S7.
+**Lead decisions today (in contract P1-A2 / plan / briefs):** tax year by PAY DATE (ITO s.12(1)); PK payee accounts IBAN-only, BBAN `[A-Z0-9]{16}` + mod-97; pair match: one employee per request + 3 misses/employee/24 h (hr.idempotency_keys); employee facts carry bankDetailsChangedBy + bankDetailsRequestedBy, S13 counts both; probes NOT_YET only 404 or named not-granted scopes, else UNAVAILABLE; employee list sort code/name in S15 (HR facts gains sort); reveal limit per-instance in dev (backlog for go-live); NO_RLS_TABLES = {field_key_checks}.
+**Jabran 2026-12-04:** keep two reviews (correctness + security) on money/security slices (memory money-security-guardrails updated); only S17 gets one.
+**Lesson L50:** a change to a guard's list runs the guard's test classes.
+**After S8:** the same cycle for S9 (engine core; brief-s9 carries many hand-off lines: C-6 loader, limit units, tax year, both HR stamps, preview → engine). 
+**Waiting on Jabran:** PK practitioner engagement (round-1 pack to prepare on request); HR device session (restart stack with NEOERP_RUN_MODE=jar); offered a PROJECT-STATE stale-row refresh (no answer yet).
+**Backlog rows added today:** named internal-write list; payroll key rings on local stack (4 env names); payee documents; key check before listening; shared reveal limit; audit viewer confidential reasons.
+**Keep:** rules in memory (no suite per phase, no duplicate runs, lead decides with sources, downloads need OK). **Drop:** S3–S7 review details (in files).
+
 ## NOW (2026-12-04 late, before /compact #2) — Keep/Drop
 **Keep (running):**
 - BE Payroll P1 on `payroll/p1` (worktree `NeoERP-worktrees/payroll-p1`, draft BE #68; plan `docs/agents/payroll-p1/plan.md`, briefs `briefs/brief-s0..s18.md`). S0, S1, S2 ACCEPTED. **S3 built (908a5a56 + part 2 9e77ec91); reviews:** second (data) FIX 068278ac — M1 thresholds `unit`/`amount_key` not in contract §5.3 (P1-A2 line), M2 `PK.TAX.SURCHARGE` floor_key meaning (contract line before S9), 8 LOWs, all docs-only; done-s3's "SEOBI no base key" should say Q11. **Security reviewer (agent a38f24a0a8b373616) still running.** Then one fix round (fresh fixer), both re-check, then S4 (HR/Org enablers) and S5 (setup, user V64 reserved).
