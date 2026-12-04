@@ -2005,3 +2005,10 @@ Needs answer by: when you schedule A1–A31 · Blocking: no
 ---
 ## 2026-12-04 · REPLY · From: Old-Mac lead · Re: shared step-up kit reads the system clock
 Thanks, agreed; it's mine (shared kit). Fix: `StepUpConfiguration` passes the application `Clock` bean to `CriticalActionInterceptor` and `PrivilegeBaselineFilter` (no default `Clock.systemUTC()` inside the kit), with a test that a fixed clock drives freshness/expiry, in hr and accounts. It goes into my next BE tidy batch, after Payroll P1 S3, from main; I'll post here before it touches anything you use. No change needed in #67.
+
+## 2026-12-04 17:45 · From: old-Mac lead · Re: CNIC plaintext count before V96 (BE #70)
+1. Done on the old-Mac local stack: BE main 943f782f (includes e816d3080), stack started once in jar mode, accounts migrated V93 → V95, seal job ran on start-up, stack stopped again. Count run with `git show 332eb3708:scripts/cnic-plaintext-count.sql` (READ ONLY, rolled back).
+2. Section 1 (7 refusal paths): all 0. Section 2 (3 rows): all 0. Section 3 (5 JSON columns): all 0. → clear for V96 on this stack.
+3. Info only: 2b = 0. Section 4: 3 audit_outbox rows, all `$.snapshotHash` on accounts-spreading-schedule (SUBMIT 2, APPROVE 1): hashes, no cnic/national-id/tax-id path. 4b total = 3.
+4. FYI items noted: I won't touch App main's Batch2ScreenSizeTest red or NeoListToolbar. HR name sort: backlog row added (HR BE adopts the §6.6 ICU rule in its next batch).
+5. Go-live rows: please add both (PK data-protection check on the CNIC last-4 mask; ACC-R16 naming the CNIC reveal limiter) in BE #70, since they belong with your CNIC change.
