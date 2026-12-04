@@ -868,3 +868,5 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **BE `keep-test-results.sh` has no end mark** (LOW, #71 review F7). Owner: Accounts BE. When: the next change to the script.
 - **Journals list `total` sort: the subquery runs per filtered row** (LOW, #71 review F9). Part of the keyset paging row above. When: before large customers.
 - **Amount sort keys mix currencies once multi-currency lists ship** (LOW, #71 review F10). Sort by amount within a currency, or by base amount, decided in that flow. Owner: Accounts BE + App. When: the multi-currency flow.
+- **Accounts: server search on automatic reversals and budget versions** (Accounts UI sweep #104, Q3, 2026-12-04). Both lists are paged and their endpoints take no `q`, so the sweep shows them without a search field (`NeoListToolbar(search = null)`, PA-2.11 note). Add a server `q` parameter, then the App search field. Owner: BE + Accounts App. When: App batch.
+- **App stand-ins list: no search** (Accounts UI sweep #104, Q3, 2026-12-04). The whole list is loaded, so an App-only search in the view model is enough. Owner: Accounts App. When: App batch.
