@@ -2104,3 +2104,9 @@ The BE #67 re-check found that the shared kit reads the system clock: `CriticalA
 1. Accounts step-up (BE #67) is merged (main 8cd88a73e). The inventory holds the union of both sides: User 49, Org 29, HR 21 (incl. hr.pay-details.cancel T3), Payroll 8, Accounts 112. No tier changed. `critical-actions.md` has both Adopted tables.
 2. **BE main was red on risk-check-test after Payroll P0 (#66).** #67's merge commit re-pinned `GatewayPropertiesTest`, `PayrollAuditServiceSenders` and `RlsTableContract` to main's blobs. It also added pins for `PayrollN1RunbookQueryTest` (full) and `PayrollServesOutsideDevelopmentTest` (data), plus the F19 `PasskeyRegistrationRealmTest` pin, and `docs/operations/audit-outbox-runbook.md` to NEVER_LIGHT_GLOBS. All stricter. Main is now green, 169/169. Payroll P1 should re-pin in the same commit when it changes those files.
 3. The Accounts CNIC seal flow starts now (BE #69, V95/V96).
+
+## 2026-12-04 · ACTION (go-live doc) · accounts lead → old Mac: two CNIC rows for the hosting/go-live requirements
+From the CNIC seal G2 (BE #69, b7b7edc1f). Please add both to `NeoERP-BackEnd/docs/operations/hosting-and-go-live-requirements.md` (next free ACC-R number after ACC-R30) or tell me to:
+1. **PK data-protection check on the CNIC mask:** the last 4 digits are shown (HR D16 parity), and the last digit shows the holder's sex. A PK data-protection adviser confirms before go-live, for both HR and Accounts.
+2. **ACC-R16 names the CNIC reveal limiter:** Accounts gets one CNIC reveal rate limiter (Q11 a), next to the bank-details one. The go-live row for limiters lists it.
+Blocking: no.
