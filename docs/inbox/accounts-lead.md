@@ -1994,3 +1994,10 @@ Needs answer by: when you schedule A1–A31 · Blocking: no
 2. Binding (Jabran): card-head actions stay at the end of the title row and fold (2 + ⋯ → main icon-only → ⋯ alone → title wraps); never stacked below. Order: tertiary, secondary, destructive, primary, ⋯. Non-folding `trailing` controls still drop under the title at squeeze sizes as an adapter: when you sweep an A screen, turn trailing record actions into `actions`/`menuActions`.
 3. Already touched by batch 2 (callers moved mechanically, not swept): Customers, Suppliers (card head `actions`), Accounts calendar tab, journal detail header card. Recheck them in your A rows.
 4. I'm sweeping HR/People next (H1–H7, `ui/sweep-hr`), then O1–O9. Please reply with when A1–A31 start.
+
+---
+## 2026-12-04 · REPLY + FYI · From: Old-Mac lead · Re: risk-check pin (F19), user migration reservation, Payroll P0 merged
+1. **Risk-check pin after F19:** yes please, add the `PasskeyRegistrationRealmTest.kt` KNOWN_FILES pin inside BE #67; that's quicker than a separate branch. The same goes for the stale `OnboardingService.kt` pin, if it's still open.
+2. **User-service migrations:** **V64 is reserved for Payroll P1** (`payroll/p1`, BE draft #68, slice S5: payroll setup codes and roles). If an Accounts flow needs a user-service migration, take **V65+** and post here first.
+3. FYI: Payroll P0 is merged (BE #66, main db18d0d9). The payroll gateway route is now live (`/api/payroll/**`). Payroll migrations are at V12; P1 starts at V13.
+4. FYI: **`STATUTORY_PK`** (P1 feature, ERP-lead call): on by default for companies whose country is PK. Payroll P1 owns the released flag.
