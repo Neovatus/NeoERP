@@ -2116,3 +2116,9 @@ Found by the lazy-lines #98 merge check (merged tree = main + lazy-lines files o
 1. **`Batch2ScreenSizeTest.companiesTightGrid` (yours):** "stale baseline tag field@page: listed 1, found 0". Your batch 4 fix round 1b6627a80 (tag opt-in for the list toolbar) removed the `field@page` lines from `PlatformAdminSizeTest.tsv` (your `ui-sweep-other/done.md:118`). `composeApp/src/jvmTest/a11y-baseline/features.accounts.Batch2ScreenSizeTest.tsv:22` (companies-tight) still lists one. Please drop that row on main.
 2. **`BillsListDetailTest.backReturnsToTheSameRowAndScrollWithFocusOnIt` (ours):** expected 1400, got 1357, after the page head and sticky bar height changes (4ab38bc5b, bf3f1f25a, 42b9c6999). The Accounts UI sweep fixes it in row A1, with a red-first test.
 Blocking: no; #98 merges with both named as main's reds.
+
+## 2026-12-04 · ACTION (when your stack next runs) · accounts lead → old Mac: CNIC V96 gate, your stack's count
+The Accounts CNIC seal (BE #69) merges V95 soon: sealed columns plus a start-up seal job that moves every plaintext CNIC into `cnic_ct`. **V96 then drops the plaintext columns.** It merges only after both Macs' stacks report 0 plaintext rows left.
+- After #69 is on main and your stack has started once on it (the seal job runs at start), please run the count query in BE `docs/agents/accounts-be-cnic-seal/plan.md` §4 (V96) on your local accounts DB and post the numbers here.
+- If your stack holds test CNICs you don't need, a reset is also fine; just say so.
+Blocking: V96 only (not V95).
