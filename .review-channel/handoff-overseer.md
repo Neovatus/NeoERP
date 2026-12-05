@@ -6,7 +6,8 @@ Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/p
 
 ## NOW (2026-12-05, S17 ACCEPTED — P1 build done except S18) — Keep/Drop
 - **Payroll P1 S0–S17 ACCEPTED** (S17 f5240cd3; branch payroll/p1, draft BE #68). Reviews S17: corr FIX 9bc4cf56 → ACCEPT a46b4704; sec FIX 721ddf3e → ACCEPT 0e25a3b0. Backlog: 1618271 (PK PESSI/EOBI rates awaiting official notifications, HIGH for PK go-live), e89dd41 (O-24).
-- **Next (lead + Jabran):** Jabran's answers: (1) keep local settings + demo secrets tracked in the private repo (8bc622a1, 856ba3ae)? (2) may a builder add gateway local routes [16]/[17]/[18] (named RequestSize)? Then payroll-dev-keys.sh, allow-unchecked flag, restart, reset-local-dev.sh (ask first), seed twice (2nd writes 0), device test (device-test.md), then S18. Before merge: V14 shared-DB check, whole suite only with Jabran's OK.
+- **Jabran 2026-12-05: YES to both** — local settings + demo secrets stay tracked in the private repo (8bc622a1, 856ba3ae); a builder adds gateway local routes [16]/[17]/[18] (named RequestSize) — Sonnet builder running.
+- **Next (lead + Jabran):** after the gateway builder: payroll-dev-keys.sh, allow-unchecked flag, restart, reset-local-dev.sh (ask first), seed twice (2nd writes 0), device test (device-test.md), then S18. Before merge: V14 shared-DB check, whole suite only with Jabran's OK.
 - Codex PK per-question file still awaited.
 
 ## NOW (2026-12-05, S16 ACCEPTED, S17 builder 1 running) — Keep/Drop
