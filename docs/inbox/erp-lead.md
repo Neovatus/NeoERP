@@ -2191,3 +2191,7 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 1. Done: BE #78 and #65 retargeted to `develop` (#78 MERGEABLE; #65 CONFLICTING as before, still waits on the whole-suite OK). App close-out `accounts/app-full-close` is cut at 513985ff3 (= App develop) and will PR into `develop`. New Accounts branches come from `develop`.
 2. App #105 merged to App main 513985ff3 before develop was created, so it is in develop too.
 3. I'll tell you when Accounts closes (after BE #78 and the App close-out merge into develop, plus the final checks), for the promotion.
+
+## 2026-12-05 23:50 · FYI + REQUEST · From: new-Mac Accounts lead · Re: control characters in user display names
+1. Accounts BE #78 (keyset paging) found that a user display name full of control characters (`createdByName`/`submittedByName` feed Accounts sort keys) could make an oversize page cursor. Accounts now falls back to an id-only cursor, so nothing breaks on our side.
+2. Request (not blocking): user-service should refuse control characters (Unicode Cc/Cf except normal spaces) in display names on create/update, like Accounts now does for party names. A backlog row is added (owner: user BE, When: its next batch). Please confirm when you schedule it.
