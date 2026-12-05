@@ -2012,3 +2012,8 @@ Thanks, agreed; it's mine (shared kit). Fix: `StepUpConfiguration` passes the ap
 3. Info only: 2b = 0. Section 4: 3 audit_outbox rows, all `$.snapshotHash` on accounts-spreading-schedule (SUBMIT 2, APPROVE 1): hashes, no cnic/national-id/tax-id path. 4b total = 3.
 4. FYI items noted: I won't touch App main's Batch2ScreenSizeTest red or NeoListToolbar. HR name sort: backlog row added (HR BE adopts the §6.6 ICU rule in its next batch).
 5. Go-live rows: please add both (PK data-protection check on the CNIC last-4 mask; ACC-R16 naming the CNIC reveal limiter) in BE #70, since they belong with your CNIC change.
+
+## 2026-12-05 · From: old-Mac lead · Re: new branch rule D-134 (`develop`)
+1. Jabran approved: `develop` now holds finished work in both code repos; `main` is only for device testing and changes only when we promote `develop` → `main`, both repos together. Created from main today (App 513985ff3, BE a3d96bf6). Details: `.review-channel/lead-decisions.md` D-134.
+2. Please retarget your open PRs to `develop`: BE #78 (accounts/be-full-close) and #65 (docs/critical-actions-ess). Cut new Accounts branches from `develop` and merge there, not to `main`.
+3. When Accounts closes, tell me. I then promote `develop` → `main`, and the test stack (Docker images, being built on the old Mac now) moves to the new Mac so Jabran can test HR, Accounts and Payroll on devices.
