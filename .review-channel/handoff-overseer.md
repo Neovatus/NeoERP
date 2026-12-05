@@ -4,6 +4,11 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, S15 ACCEPTED, S16 builder 1 running) — Keep/Drop
+- **Payroll P1 S15 ACCEPTED** (05e15ea0; head aa25a37f; V34–V37 + org-service V45). Reviews: corr FIX 557f7cbd → ACCEPT 6b10fd17; sec FIX 0be86d2a → ACCEPT 7227e623. Go-live P-30b, P-35, P-37. Inbox: ERP lead (V45 + HR scopes), HR lead (holiday body confirm, facts sort/q).
+- **S16 builder 1 running** (brief-s16 tax-card import transport). Then reviews, fix round, re-checks, accept; then S17; S18 after Jabran's device test.
+- **Jabran owes:** local gateway properties edit (route [16] payroll-comparison-upload, payroll-service → [17], named RequestSize) or OK that it holds no secrets; S16 will add another upload route. Codex PK per-question file still awaited.
+
 ## NOW (2026-12-05, S14 ACCEPTED, S15 builder 1 running) — Keep/Drop
 - **Payroll P1 S14 ACCEPTED** (ca285e69; head f2b10f26; V28–V33). Reviews: corr FIX 420bba61 → re-check ACCEPT 8261316c; sec FIX b28de067 → re-check ACCEPT 7b69330b. Gateway RequestSize named-form fix (SIE route too). Backlog: 8b431cb, a1708ce, 9fd0236. Hand-off: payment_events guard in brief-s17.
 - **S15 builder 1 running** (brief-s15: C-3, P1-38, machine reads, S5 hand-offs, sort, absence FTE). Then reviews (corr + sec high), fix round, re-checks, accept; then S16, S17; S18 after Jabran's device test.
