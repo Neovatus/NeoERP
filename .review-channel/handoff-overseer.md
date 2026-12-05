@@ -4,6 +4,11 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, S17 ACCEPTED — P1 build done except S18) — Keep/Drop
+- **Payroll P1 S0–S17 ACCEPTED** (S17 f5240cd3; branch payroll/p1, draft BE #68). Reviews S17: corr FIX 9bc4cf56 → ACCEPT a46b4704; sec FIX 721ddf3e → ACCEPT 0e25a3b0. Backlog: 1618271 (PK PESSI/EOBI rates awaiting official notifications, HIGH for PK go-live), e89dd41 (O-24).
+- **Next (lead + Jabran):** Jabran's answers: (1) keep local settings + demo secrets tracked in the private repo (8bc622a1, 856ba3ae)? (2) may a builder add gateway local routes [16]/[17]/[18] (named RequestSize)? Then payroll-dev-keys.sh, allow-unchecked flag, restart, reset-local-dev.sh (ask first), seed twice (2nd writes 0), device test (device-test.md), then S18. Before merge: V14 shared-DB check, whole suite only with Jabran's OK.
+- Codex PK per-question file still awaited.
+
 ## NOW (2026-12-05, S16 ACCEPTED, S17 builder 1 running) — Keep/Drop
 - **Payroll P1 S16 ACCEPTED** (67dc899b; head c78fdab0; V38–V39, gateway routes[17]). Reviews: corr FIX 07914152 → ACCEPT 2c16915f; sec FIX 1d355929 → ACCEPT 0c114460. Backlog edebae8 (import >10 000 rows), 3706eac (preview sweep).
 - **S17 builder 1 running** (brief-s17 + lead changes: writes the seed but does not run it or reset the stack; no local properties/secrets edits; operator steps in local-demo-data.md). Then reviews, fix round, accept. Then the lead + Jabran: local gateway lines, dev HMAC ring + allow-unchecked flag via operator script, reset + seed twice with real step-up sign-ins; then S18 after Jabran's device test.
