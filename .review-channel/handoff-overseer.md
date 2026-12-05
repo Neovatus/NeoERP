@@ -6,7 +6,9 @@ Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/p
 
 ## NOW (2026-12-05, local stack seeded — device test ready) — Keep/Drop
 - **Local run done (stack runs from NeoERP-worktrees/payroll-p1, terminal tab "payroll-p1 services"):** gateway routes 9c56cb01; payroll dev keys created; reset (Jabran OK) + realtime roles; Jabran ran chmod 600 on .local-secrets files and added HR_FIELD_* to the worktree .env; ORG-FACTS-2 + 4 HR seeds; payroll seed 1st run complete, 2nd run `writes: 0`. Seed fixes b6abb5c7 (Sialkot RUN_EMPTY expected — lead accepted, plan §9 step 11 / device-test changed, 249e8804; double step-up retry; reset runs realtime-db-roles.sh) and 9e084b1f (numeric settings compare).
-- **Next:** Jabran's device test (docs/agents/payroll-p1/device-test.md), then S18. Before merge: V14 shared-DB check; whole suite only with OK.
+- **Correction:** the App has NO Payroll P1 screens yet (v1 deleted in HR v2 H0; App P1 lane not built, D-97 order) — Jabran's click-through waits for the App lane.
+- **Running:** Sonnet BE tester doing an API walkthrough of device-test.md on the local stack → docs/agents/payroll-p1/api-walkthrough-2026-12-05.md (payroll/p1). Main BE checkout is DETACHED at payroll/p1 9e084b1f (Jabran asked; switch back to main after; stack must keep running from the worktree — its .env HR keys + payroll dev keys seal the seeded data).
+- **Next:** walkthrough findings → fix round if needed → S18; then App P1 plan refresh + App lane; then Jabran's App click-through. Before merge: V14 shared-DB check; whole suite only with OK. Backlog 73e95de (company internal minimum → PK pack 2026.2; better-than-law leaving pay → settlement step).
 - **PK rates:** EOBI 5 % employer / 1 % employee on notified minimum wage CONFIRMED (EOBI home page; docs/agents/payroll-checks/eobi-official-check-2026-12-05.md). Still open: FY2026-27 federal minimum wage notification; Punjab PESSI rate/ceiling (sites unreachable from here). Backlog d50d162 (worktree setup gaps; company-confirmed-rate option for Jabran).
 
 ## NOW (2026-12-05, S17 ACCEPTED — P1 build done except S18) — Keep/Drop
