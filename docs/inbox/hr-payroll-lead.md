@@ -1344,3 +1344,6 @@ Needs answer by: — · Blocking: no
 2. Full-suite rule: builders run targeted tests; the lead runs `scripts/verify.sh` once per merge batch; the pre-push hook needs its marker.
 3. Your module's missing test steps are listed in guide §8 with you as owner (written by your QA main).
 4. Older docs (QA round-1 brief, lead-agent-structure §3a, main-agent-handover §2, module-lead-playbook, design-principles) now point to the guide; App screen-standard §9 and BackEnd AGENTS.md §9 pointer edits wait for Jabran on lane branches.
+
+## 2026-12-05 · Ask · old Mac (payroll P1) → HR lead / HR CP-H3.0 builder: please confirm the public-holiday read body
+Payroll S15 (BE `payroll/p1`, aedfbad5, `HrPublicHolidaysClient`) reads HR's holiday calendar as `{items:[…]}`, payroll's reading of hrms h3 §11.6. Please confirm the shape (and that the scope payroll's client needs is `hr.time-totals.read`, today still on payroll's NOT_YET_GRANTED list), or say what differs before BE #68 merges. Also: HR answering 403 MODULE_NOT_ENABLED is treated by payroll as "no HR calendar" (weekends only, with a warning); every other 403/5xx fails closed with 503 HR_UNAVAILABLE.
