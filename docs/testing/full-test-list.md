@@ -12,7 +12,7 @@ How to use it: work top to bottom. Tick the box when a test passes. If a step do
 2. [How to report a finding](#how-to-report-a-finding)
 3. [Setup and sign-in](#setup-and-sign-in) (SET-1 to SET-5)
 4. [HR](#hr) (HR-1 to HR-30)
-5. [Accounts](#accounts) (ACC-1 to ACC-16)
+5. [Accounts](#accounts) (ACC-1 to ACC-75)
 6. [Payroll](#payroll) (PAY-1 to PAY-24, slice order S1 to S8)
 7. [Inbox and approvals](#inbox-and-approvals) (APR-1 to APR-5, Payroll slice S9)
 8. [Coming (not built yet)](#coming-not-built-yet)
@@ -418,14 +418,16 @@ Sources: `docs/jabran-device-test-hr.md`, `docs/hr-closeout.md`, `NeoERP-App/doc
 
 Status. Done and merged to App main (PR #105, "Accounts App batch"): step-up retry and sign-in sheets, PK CNIC field and Reveal,
 secure-window checks, budgets (BP1 to BP3), approval limits, allocations, spreading, journals, receivables, payables, reports,
-lazy-line editors, UI sweep. In progress (new Mac, "Accounts final checks"): a list of small leftover fixes in `docs/backlog.md`
-(step-up wording, budget grid totals after Load more, bank-details history button, allocation run dialog guard, and others), the
-timing re-check on a Release build, and two device checks that agents could not do (CNIC reveal and iOS secure window, tests
-ACC-5 to ACC-10). Only the written click lists below exist; for the other Accounts pages (journals list, customers and
-suppliers, invoices and bills, payments, reports, dimensions, period close, spreading, allocations) there is no written click
-list yet. Do those after the new Mac hands over its finished list. Do not make steps up.
+lazy-line editors, UI sweep. Click lists now exist for every one of those pages: ACC-1 to ACC-16 (sign-in, step-up, CNIC, secure
+window, budgets) and ACC-17 to ACC-75 (set-up, chart, tax codes, dimensions, period close, journals, receivables, payables,
+allocations, approval limits, opening balances, SIE, reports, year-end, sorting, look and feel). Not on main yet (the paused
+"Accounts final checks" work): keyset paging for very large lists, the bank-verification setting screen, the inactive-group
+refusal for dimension values, and about 20 small polish items from `docs/backlog.md`. Do not test those yet: see "Known, don't
+report" at the end of this section.
+Every step in ACC-17 to ACC-75 comes from the App user guide (`NeoERP-App/docs/user-guide/accounts/`) and the demo data
+(`NeoERP-BackEnd/docs/local-demo-data.md`). Where the guide gives no label or number, the step says "any" and names no number.
 Sources: `NeoERP-App/docs/agents/accounts-app-batch/jabran-steps.md` (App batch #105 sign-in steps), the budget plans
-(`accounts-app-bp2`, `accounts-app-bp3`) and their simulator runs.
+(`accounts-app-bp2`, `accounts-app-bp3`) and their simulator runs, and the user-guide pages named in each area below.
 
 ### Before you start
 
@@ -542,6 +544,621 @@ Sources: `NeoERP-App/docs/agents/accounts-app-batch/jabran-steps.md` (App batch 
   1. Sign in as Tone. Expected: Budgets and the grid open and can be edited, but the report's actual figures are hidden.
   2. Note: a person with the P&L report right removed lost the whole Budgets menu in an earlier run (finding F4). If you test that,
      note what you see.
+
+
+### More before you start (ACC-17 to ACC-75)
+
+- Same companies and users as above. Extra people used below: Siri Dahl (Accountant with the reverse right, read-only on
+  allocations), Per Holm (Accountant with no Spreading), Omar Farooq (Owner, Sialkot) and Hina Rauf (Finance Manager, Sialkot),
+  Sadia Malik (Finance Manager, Lahore Textiles, whose books are READY but not live), Sara Lind (Owner) and Erik Berg
+  (Accountant) at Stockholm Handel (Sweden). Sign-in uses the demo password and, where asked, the second code.
+- Data: the demo seeds listed in BackEnd `docs/local-demo-data.md` (A0, A1 journals, Phase 3 story, branch defaults and dimension
+  step data, A4 recurring and import, approval limits, spreading, allocations). If a seed was never run on your stack, a test that
+  needs it says so. Where an item is missing, note that and skip the step. Do not make a substitute up.
+- Posted rows are permanent. Where a step would make something you cannot undo (close a month, lock a month, close a year), the
+  step says "Cancel" on purpose. Do the real close or lock only if you want it, and then do it last.
+- "Waiting for you" and "Only mine to post" show only what the signed-in person can decide. A person who wrote or submitted
+  an item can never post it, so sign in as another person where a step says so.
+
+### Set-up and go-live
+
+- [ ] **ACC-17 · Review and go live (refusal only)**
+  Demo user: Sadia Malik (Finance Manager, Lahore Textiles). Do NOT finish going live: Lahore must stay READY for the
+  opening-balance tests.
+  1. Switch to **Lahore Textiles**, then Accounts, **Overview**. Expected: "Books ready to go live" lists the chart, the accounts,
+     Used for, the tax codes and the first fiscal year. The Chart of accounts, Used for, Fiscal calendar and Tax codes tabs open but
+     are read-only.
+  2. Click **Review and go live**. Expected: the country chart under **From Org**, **Used for** says "20 of 20 required linked", a
+     go-live date that is the first day of a month, and an unticked "We have checked the chart and tax codes for our company".
+  3. Click **Go live** with the box unticked. Expected: "Tick the box to confirm you have checked the chart and tax codes." (If a
+     sign-in sheet comes first, sign in and look again.) Leave the screen without going live.
+  4. Sign in as Ola Nordmann (Accounts Viewer at Lahore Textiles) and open the same screen. Expected: it is read-only, with no
+     **Go live** button.
+
+### Chart of accounts and Used for
+
+- [ ] **ACC-18 · Chart: search, filters and the account panel**
+  Demo user: Kari Hansen. Company: Kystgruppe Nordic.
+  1. Accounts, **Chart of accounts**. Expected: a tree of classes 1 to 8 with groups and accounts; each class and group collapses.
+  2. Search for **1921**. Expected: only the matching account shows. Add the filter **Used for**, **Has a Used for**. Expected: each
+     filter shows as a chip with a ×. **Clear filters** removes them all.
+  3. Search for a word that matches nothing. Expected: "No accounts match. Try a different search or clear filters." with
+     **Clear filters**.
+  4. Click an account row. Expected: a panel with number, name, local name, type, normal balance, its Used for item, the tags allowed
+     on lines and its status.
+
+- [ ] **ACC-19 · Add an account: number taken, and a rights check**
+  Demo users: Bjorn Eriksson, then Anna Lindh.
+  1. Bjorn: Chart of accounts, **Add account**. Pick the group **19 Bank deposits and cash**, type the last two digits of a number
+     that already exists (for example the digits of 1921). Expected: a refusal saying the number is already used by that account.
+  2. Type digits nobody uses, choose the **Normal balance**, type a name, **Add account**. Expected: "Account NNNN added", and the
+     account shows an **Added** tag. (Accounts cannot be deleted; do this once.)
+  3. Anna: open the Chart of accounts. Expected: no **Add account** button.
+
+- [ ] **ACC-20 · Used for: open the Change dialog, short reason refused**
+  Demo user: Bjorn Eriksson. Company: Kystgruppe Nordic.
+  1. Accounts, **Used for**. Expected: items grouped by area (Sales, Purchases, Bank and cash, Tax and so on).
+  2. Choose the filter **Not linked**, then **Required**. Expected: chips with ×; **Clear filters** resets the search and filter.
+  3. Search **Main bank account** and click its row (there is no separate Change button). Expected: a Change dialog that lists only
+     accounts that fit.
+  4. Pick an account and write the reason "abc". Expected: "Add a reason of at least 6 characters." Cancel without saving.
+
+- [ ] **ACC-21 · Account rules: matrix and range rule**
+  Demo users: Bjorn Eriksson, then Anna Lindh. Company: Kystgruppe Nordic.
+  1. Bjorn: Accounts, **Dimensions**, **Open account rules**. Expected: a matrix of accounts and dimensions. The range 6000 to 6999
+     shows **Required R** for Cost centre, and account 6705 shows **Optional A** (its own rule wins).
+  2. Click **Add range rule**, choose Cost centre, Required, from 6000 to 6999. Expected: the dialog says how many accounts it
+     applies to and that one has its own rule. Cancel.
+  3. Anna: open Account rules. Expected: read-only, with no write buttons.
+
+### Tax codes
+
+- [ ] **ACC-22 · Tax codes: list, panel and the default**
+  Demo user: Kari Hansen. Company: Kystgruppe Nordic.
+  1. Accounts, **Tax codes**, search **NO-MVA-25**. Expected: "Output VAT, standard rate", **Charged on sales**, 25 %, posts to
+     account 2700. Verified rows show **Checked**; others show **Not yet checked against source**.
+  2. Click the row. Expected: the panel shows "Tax charged goes to", its **Source** and its **Versions** (rate, from, by, reason).
+  3. If the row says **Default for sales**: click **Deactivate** and write a reason. Expected: "NO-MVA-25 is the default for new
+     sales lines. Make another code the default first." Cancel.
+
+- [ ] **ACC-23 · Change a rate: date too early. Pakistan authority filter**
+  Demo users: Kari Hansen, then Hina Rauf (Sialkot, Pakistan).
+  1. Kari: open any code with a rate, **Change rate**. Enter a rate and a **From** date that is not after the latest version's
+     date, write a reason. Expected: "The date must be after the latest version's date." Cancel.
+  2. Hina: Accounts, Tax codes. Choose **All authorities** and tick **Federal (FBR)**. Expected: a chip with a ×, only FBR codes
+     show. **Clear filters** brings the list back.
+
+### Dimensions and branch defaults
+
+- [ ] **ACC-24 · Dimension lists**
+  Demo user: Kari Hansen. Company: Kystgruppe Nordic.
+  1. Accounts, **Dimensions**, **Cost centres**. Expected: a table with OSL-OPS and BRG-OPS (the demo seeds). A long list shows
+     "Showing 50 of N" with **Show more**.
+  2. Search part of a code. Expected: matching rows only; capitals and accents do not matter. **Clear filters** goes back.
+  3. Open the Projects list and the company dimension **CHANNEL**. Expected: HARBOUR-26 under Projects; DIRECT and PARTNER under
+     CHANNEL.
+
+- [ ] **ACC-25 · Branch defaults: change gate, and the default on a new line**
+  Demo user: Bjorn Eriksson. Company: Kystgruppe Nordic.
+  1. Accounts, Dimensions, Cost centres, the **Branch defaults** card. Expected: each active branch has a row; Oslo HQ shows
+     OSL-OPS.
+  2. In one row choose another cost centre. Expected: a reason gate saying "{branch} ... New lines from {branch} use it. Saved lines
+     don't change." A reason shorter than 6 characters is not accepted. **Cancel**: the row keeps the old value.
+  3. Search in the picker. Expected: a group-only cost centre shows "Group only" and an ended one "Ended" or "Starts ...", and
+     neither can be picked.
+  4. Journals, **New journal**, default branch Oslo HQ, add a line on an account that takes a cost centre. Expected: the cost
+     centre is filled and says "From branch ...". Choose **None** and save: it stays None.
+
+### Fiscal calendar and period close
+
+- [ ] **ACC-26 · Fiscal calendar**
+  Demo user: Kari Hansen. Company: Kystgruppe Nordic.
+  1. Accounts, **Fiscal calendar**. Expected: one card per year, newest first. The table has 12 months and **Year-end
+     adjustments**, with **From**, **To** and **Status**.
+  2. Find a **Closed** or **Locked** month and hover the status. Expected: who closed or locked it, when, and the reason. Months
+     before go-live say **Before go-live**.
+  3. If FY2027 does not exist yet, click **Create FY2027**. Expected: a confirmation with the dates. Cancel. (If it exists the
+     calendar shows it; note that.)
+
+- [ ] **ACC-27 · Close blocked by a waiting journal**
+  Demo user: Bjorn Eriksson. Needs a journal that waits to post in an open month (the A1 demo "Demo submitted - waiting for
+  posting").
+  1. Accounts, **Period close**. Expected: each month is a row. The month holding the waiting journal says "n waiting to post".
+  2. Click **Close** on that month. Expected: the close button stays off and says "Post or reject the waiting journals first."
+     **Open Waiting to post** goes to the Journals list.
+  3. Cancel. Nothing is closed.
+
+- [ ] **ACC-28 · Close, reopen, and the Lock sheet**
+  Demo user: Bjorn Eriksson. Use a month your other tests do not need, or do this test last.
+  1. Click **Close** on an open month with no waiting journal. If warnings show, tick "I've read the warnings and close {month}
+     anyway". Write a reason and **Close {month}**. Expected: the row shows **Closed** with your name; the history keeps the reason.
+  2. On that row open **⋯, Reopen**, write a reason, **Reopen**. Expected: the month is open again; journals can be dated in it.
+  3. Close it again, then click **Lock**. Expected: **Lock {month}** stays off until you tick "I understand {month} can never be
+     reopened." and write a reason. **Cancel** unless you really want it final.
+  4. Sign in as Anna Lindh. Expected: she sees the table and checklists but no Close, Reopen or Lock buttons.
+
+### Journals
+
+- [ ] **ACC-29 · Journals list: status filter and Only mine to post**
+  Demo user: Bjorn Eriksson.
+  1. Accounts, **Journals**. Expected: every journal, newest first, each with its status and what it needs from you (**Waiting for
+     you**, **You wrote it**, **Posted**, **Reversed by RV-...**, **Reversal of JV-...**).
+  2. Open **All statuses**, tick **Waiting to post**. Expected: only those, with a chip you can remove with its ×.
+  3. Click **Only mine to post**. Expected: only the ones you may decide. Click it again: every waiting journal.
+  4. Type a word from a memo in the search. Expected: matching rows. **Clear filters** clears status, search and every chip.
+
+- [ ] **ACC-30 · Write and submit a journal; a required cost centre**
+  Demo user: Anna Lindh.
+  1. **New journal**. Type a **Date** in your country's format (for Norway 09.10.2026), or use the calendar. Expected: a line under
+     it such as "Period: Oct 2026 · Open".
+  2. Write two lines: a debit on a cost account (6000 to 6999) and a credit on bank account 1921, same amount, no cost centre.
+     Fill the **Memo**, **Document reference** and **Document date**. Expected: the footer says **Balanced**.
+  3. Click **Submit for posting**. Expected: refused. The cell has a red border and the footer says "Line 1 needs a cost centre."
+     (Account 6705 may not need one: use another cost account.)
+  4. Choose a cost centre (or the header's **Default cost centre**) and submit again. Expected: the journal moves to **Waiting
+     to post**. Leave the memo empty on a second draft: Expected: "Add a memo before you submit: what this journal is for."
+
+- [ ] **ACC-31 · Four eyes: another person posts**
+  Demo users: Anna Lindh (wrote it), then Bjorn Eriksson.
+  1. Anna opens the journal she submitted in ACC-30. Expected: no **Post**; the page or list says someone else must post it
+     ("You wrote it").
+  2. Bjorn opens it from **Waiting for you**, clicks **Post**, writes "Checked against the bank statement" and confirms. Expected:
+     it gets a number (JV-...) and shows as **Posted**.
+  3. Sign in as Ola Nordmann (Owner) and open a draft or waiting journal that Ola wrote. Expected: the button reads **Post my own
+     journal** and asks you to tick "I am posting my own journal as the Company Owner." Do not post.
+
+- [ ] **ACC-32 · Reverse a posted journal**
+  Demo user: Bjorn Eriksson.
+  1. Open a posted JV (not an automatic reversal or an opening balance), click **Reverse**. Expected: a dialog with a **Reversal
+     date** (default: the original date if its month is open) and a reason.
+  2. Type a date before the original. Expected: refused. Use the default, write a reason, confirm.
+  3. Expected: the original says "Reversed by RV-..." and the new journal says "Reversal of JV-...", linked both ways.
+  4. Open the RV. Expected: it cannot be reversed again (no Reverse button, or a refusal; note which).
+
+- [ ] **ACC-33 · Long journal from the keyboard [desktop]**
+  Demo user: Anna Lindh. Mac desktop with a keyboard.
+  1. **New journal** and add about 30 lines (**Enter** in the last line adds one). Expected: the lines scroll in their own window
+     with the column heads staying in place.
+  2. **Tab** moves across a line; **Enter** goes to the same column on the next line. In an empty Debit cell press **=**.
+     Expected: the amount that balances the journal fills in.
+  3. Press **Ctrl+Backspace** (Cmd on a Mac) on a line, then **Undo**. Expected: the line goes and comes back. **Ctrl+S** saves
+     the draft.
+  4. Scroll up, click the Document reference, press **Tab**. Expected: focus enters the lines at the first line on screen, and
+     **Shift+Tab** from below enters at the last line on screen. The page does not jump far away.
+
+- [ ] **ACC-34 · Journal on a phone: number keyboard and leaving [simulator or device]**
+  Demo user: Anna Lindh. iPhone size.
+  1. **New journal**, tap an amount field. Expected: the number keyboard opens. The footer steps aside while you type.
+  2. Type 25000 and tap **Done**. Expected: the keyboard closes and the amount shows as 25 000,00 (a Norway company).
+  3. With unsaved changes, leave from the side menu. Expected: **Leave without saving?**
+  4. Turn the phone to landscape. Expected: the page title scrolls away with the journal and the totals are at the end (tap the grey
+     **Submit for posting** to go there).
+
+- [ ] **ACC-35 · Recurring journals**
+  Demo user: Anna Lindh. Needs the A4 demo (template "Office rent Oslo").
+  1. Journals, **Recurring journals**. Expected: a list with **Office rent Oslo** (every month on the 1st, creates **Waiting to
+     post**) and **Quarterly insurance accrual** (creates **Draft**), with next date, amount and last result.
+  2. **New recurring journal**, leave the Name empty. Expected: a red * marks what is needed and **Save** does not work.
+  3. On **Quarterly insurance accrual** open **⋯, Pause**, write a reason. Expected: status **Paused**. **Resume** brings it back to
+     **Active**.
+  4. Open a journal that "Office rent Oslo" made and try **Post** as Anna. Expected: "You wrote or changed the recurring journal
+     that made this journal, so someone else must post it." Bjorn can post it.
+
+- [ ] **ACC-36 · Automatic reversals**
+  Demo user: Bjorn Eriksson. Needs the A4 demo accrual "Accrued electricity".
+  1. Open that posted journal. Expected: an **Automatic reversal** card: "Will be reversed automatically on 1 ... Approved by
+     Bjorn Eriksson when posting."
+  2. Choose **Cancel automatic reversal**. Expected: a reason is asked. Cancel the dialog (do not cancel the reversal).
+  3. Recurring journals, tab **Automatic reversals**. Expected: the waiting reversals with **Reverses on**, the journal number, the
+     amount and **Approved**. Use **Status** to also show Posted or Cancelled.
+  4. New journal, tick **Reverse automatically**. Expected: a line "Reversed on 1 ..., the first day of the next month."
+
+- [ ] **ACC-37 · Import journals from a CSV file**
+  Demo user: Anna Lindh.
+  1. Journals, the **New journal** menu, **Import journals**, **Download a sample file**. Expected: a CSV with the columns
+     `journal_key`, `entry_date`, `memo`, `voucher_ref` and so on.
+  2. Change one account number in the sample to one that is not in the chart. Choose the file, **Create as: Drafts**, **Check the
+     file**. Expected: problems listed by row ("Row n: account ... isn't in the chart.").
+  3. Fix the file, **Upload a fixed file**. Expected: **Ready to create**. Choose **Create {n} drafts**.
+  4. Expected: "{n} journals created from {file}" with **Open in Drafts**. A draft says "Imported from {file}" with **View import**.
+     **Earlier imports** lists it. Anna cannot post what she imported.
+
+- [ ] **ACC-38 · Accrual or prepayment**
+  Demo user: Anna Lindh.
+  1. Journals, **New journal** menu, **New accrual or prepayment**. Choose the kind **Accrued expense** and a **Month**.
+  2. Leave the amount empty. Expected: "Add an amount above zero." and the buttons do not work (a red * marks the missing fields).
+  3. Type an amount, choose the expense account 6705 Audit fee. Expected: a suggested **Balance account** ("Suggested for this
+     kind; you can change it."). **The journal it creates** shows two lines.
+  4. Fill the memo, document reference and date, **Submit for posting**. Expected: a message names the journal and the date it
+     is reversed.
+
+- [ ] **ACC-39 · Spreading: list, detail, four eyes**
+  Demo users: Anna Lindh, Bjorn Eriksson, then Per Holm. Needs the spreading demo. (Where Spreading opens may differ: look in the
+  **⋯** of Journals or the Accounts menu and note where it was.)
+  1. Anna: open Spreading. Expected: tabs **Prepaid costs** and **Deferred income**, a **Needs you** chip, and the demo schedules
+     (for example "Office insurance (spreading demo)", 12 000,00 over 12).
+  2. Open "Office insurance". Expected: every period with its month and amount (1 000,00 each) and what it shows: **Posted JV-...**
+     or **Waiting**. "Locked month (spreading demo)" shows **Period locked: needs you**.
+  3. Open "Waiting printer lease (spreading demo)" as Anna. Expected: no **Approve**; "You wrote this schedule, so someone else
+     approves it."
+  4. Bjorn opens it: **Approve** and **Reject** show. Click **Reject** with a one-word reason. Expected: refused (at least 6
+     characters). Per Holm: Expected: no Spreading access.
+
+- [ ] **ACC-40 · Spreading: live preview**
+  Demo user: Anna Lindh.
+  1. Spreading, **New schedule**. Choose a posted bill, invoice or journal line as the source (or **Spread over periods...** on that
+     line). Expected: the amount and accounts are filled in.
+  2. Set **Start**, **Ends: after 12 periods**, **Method: Equal per period**. Expected: the preview lists every period with date,
+     amount and running total. The total equals the amount. A line under the table explains the rounding.
+  3. Change the method to **By days**. Expected: the shares change; the total still equals the amount.
+  4. Leave the **Name** shorter than 3 characters. Expected: it cannot be saved. Cancel without saving.
+
+- [ ] **ACC-41 · Sort the money lists**
+  Demo user: Anna Lindh. Wide screen first (desktop or iPad), then a phone.
+  1. Open Accounts, Journals. Click the column head **Total**. Expected: an arrow shows; the biggest comes first. Click again:
+     the order reverses. A third click: the list's own order.
+  2. Click **Date**, then open a journal and go **Back**. Expected: the list is still sorted the same way.
+  3. Repeat steps 1 and 2 on **Bills**, **Debit notes**, **Payments**, **Refunds received**, **Invoices**, **Credit notes**,
+     **Receipts** and **Refunds**. Expected: each sorts both ways and keeps its sort after Back. **Withheld**, **Settles**,
+     **Pays back**, **Last changed** and **Memo** have no sort.
+  4. [simulator or device] On a phone use **Sort** beside the filters. Expected: a chip "Sort: Total, descending" whose × returns
+     to the default; **Default order** does the same.
+
+### Receivables
+
+- [ ] **ACC-42 · Receivables lists open**
+  Demo user: Anna Lindh. Company: Kystgruppe Nordic.
+  1. Accounts, **Receivables**, **Customers**. Expected: the demo customers (Fjordtech AS, Nordlys Bygg AS). Open one: a Norway
+     company shows no CNIC field.
+  2. Open **Invoices**, **Credit notes**, **Receipts** and **Refunds** in turn. Expected: each opens with its rows, **Status** as
+     one filter ("All statuses") and a search. Open an invoice and go **Back**: the list is as you left it.
+  3. Open the ageing for customers. Expected: **As of**, **Age by** ("By due date" is the default, or "By invoice date") and
+     **Include customers at zero**. A changed filter shows as a chip with a ×.
+
+- [ ] **ACC-43 · Credit note: a required cost centre**
+  Demo user: Anna Lindh. Needs the invoice "DEMO-DR CREDIT NOTE" (Fjordtech AS, two lines on 3095).
+  1. Open that posted invoice and start a credit note against it. Expected: each line starts with the values of the line it
+     credits.
+  2. Set one line's cost centre to **None**. Expected: the picker has a star ("Required on this account").
+  3. Submit. Expected: refused with "Line 1 needs a cost centre: required on account 3095 ..." and the picker is marked.
+  4. Choose the cost centre again and save the draft. A **Credit everything left** button skips any advance deduction rows.
+
+- [ ] **ACC-44 · Record a customer advance**
+  Demo users: Anna Lindh, then Bjorn Eriksson. Company: Kystgruppe Nordic (Norway: no VAT on advances).
+  1. Receipts, the **⋯** at the end of the header, **Record advance**. Choose a customer, the date, the account and type an amount
+     and a reference.
+  2. Under **What it is for** add one line whose amount is smaller than the amount received, with the Outside-scope tax code
+     (the demo codes NO-ADV-OOS). Expected: the lines must add up to the amount received. Fix it and save a draft.
+  3. Set the date after today. Expected: "Dated after today: save it as a draft and post it on its date." Put the date back.
+  4. Use the main action (Norway: **Post receipt**). Expected: an ADV number. Filter Receipts by type to find it. The detail shows
+     **Deducted** and **Open** for each part.
+  5. Open an unused posted advance and choose **Reverse** with a reason. Expected: it is reversed.
+
+- [ ] **ACC-45 · Deduct an advance from an invoice**
+  Demo user: Anna Lindh. Needs a posted open advance for a customer (ACC-44 makes one; reverse nothing before this test).
+  1. Create an invoice for that customer, enter the full supply lines. Expected: a notice above the grid names the advance and
+     what remains open, with **Deduct from this invoice**.
+  2. Click it, keep the full gross amount. Expected: a row with the advance's tax code, rate and date, and **Advance deducted**
+     with the new remaining total.
+  3. Clear the amount (or type 0) and save. Expected: refused: enter an amount or choose **Remove deduction**.
+  4. Save the draft. Expected: it saves. Leave it as a draft.
+
+- [ ] **ACC-46 · Approve a receipt: Allocated and what stays on the account**
+  Demo users: Omar Farooq (prepared it), then Hina Rauf. Company: Sialkot Mills. Needs the receipt with tax withheld that is left
+  submitted for Hina.
+  1. Hina: Receivables, **Receipts**, **Waiting for you**. Open it. Expected: under the amount **Allocated** and **Stays on the
+     customer's account**; **Settles** shows because tax is withheld. A zero line is left out.
+  2. Click **Approve** (or **Post**) and read the sheet. Expected: the same lines show on the sheet.
+  3. Approve it. Expected: the receipt posts. The list now shows **Allocated** and **Left** for it; drafts show them blank.
+  4. Omar opens another waiting receipt he prepared. Expected: he cannot approve it (Hina can).
+
+- [ ] **ACC-47 · Customer refund: two people**
+  Demo users: Omar Farooq, then Hina Rauf. Company: Sialkot Mills. Needs the 20 000 receipt on account and its 5 000 refund left
+  submitted.
+  1. Omar: Receivables, **Refunds**, **Prepare refund**, choose Daska Garments Co. Expected: **Pays back** lists credit on account
+     and open advances.
+  2. Type an **Amount paid** larger than what is left. Expected: "Only {left} of {total} is left to refund." Type a smaller
+     amount and assign part of it. Expected: "Pick what this refund pays back." until the parts add up.
+  3. Open the refund waiting for Hina as Omar and click **Approve refund**. Expected: "Someone else can approve this refund, so
+     send it for approval instead."
+  4. Hina: open it from **Waiting for you**. Expected: **Before you approve** shows **Pays to** with the account masked (last four
+     characters). If the bank details changed in the last 30 days, tick the box that you checked them. **Approve refund**.
+     Expected: a number RFD-... and a journal.
+  5. Open an approved refund and **Reverse** it with a reason. Expected: it keeps its number marked **Reversed**.
+
+- [ ] **ACC-48 · Write off an invoice, and undo it**
+  Demo users: Anna Lindh (prepares), Bjorn Eriksson (approves). Company: Kystgruppe Nordic. Needs the invoice "DEMO-DR WRITE-OFF
+  SPARE" (Fjordtech AS).
+  1. Open the posted invoice, **More, Write off...**. Expected: **Amount** starts at the open amount; you may write off less. The
+     form shows the cost centre of the bad-debts account.
+  2. Type a **Why** of three letters. Expected: refused (6 to 500 characters). Write a real reason. Set the cost centre to
+     **None** and **Submit**. Expected: "Choose a cost centre: required on the bad-debts account."
+  3. Choose a cost centre, **Submit**. Bjorn approves. Expected: a WO number; the invoice says "Written off {amount}".
+  4. Open the write-off, **Undo write-off...**, type why. Someone else confirms and picks the recovery date. Expected: the invoice
+     is open again.
+
+### Payables
+
+- [ ] **ACC-49 · Payables lists, bank details history and a change request**
+  Demo users: Hina Rauf, then Omar Farooq. Company: Sialkot Mills.
+  1. Accounts, **Payables**: open **Suppliers**, **Bills**, **Debit notes**, **Payments** and **Refunds received** in turn.
+     Expected: each opens with its rows (the demo supplier is Faisalabad Yarn Mills).
+  2. Open a supplier and select **Show bank details history** (sign in if asked). Expected: "No changes to the bank details yet."
+     or the earlier changes with who asked, who decided and when.
+  3. Omar: **Edit**, enter bank details with an IBAN whose check digit is wrong on purpose. Expected: the field refuses it (note
+     the words). Fix it and save. Expected: the new details wait for a second person; a payment from a bank account waits on them.
+  4. Hina: open the change. Expected: she can approve it (sign-in may be asked). Do not approve if you want to keep the demo
+     supplier without bank details.
+
+- [ ] **ACC-50 · Payment references and receiving reference settings**
+  Demo users: Kari Hansen (Norway), then Hina Rauf (Pakistan).
+  1. Kari: Accounts **Overview**, **Receiving reference settings**. Expected: the Norwegian KID algorithm and length. (Sweden
+     shows OCR instead.)
+  2. Open any draft bill. Choose the reference type **KID** and type three characters. Expected: it is refused: a KID needs 4 to
+     25 characters (note the words). Choose **Free text** and leave the value empty. Expected: it needs a value.
+  3. On an existing supplier open **Supplier reference settings** under Bank details. Expected: the supplier's payment route
+     settings.
+  4. Hina: open the Accounts overview. Expected: no Receiving reference settings (Pakistan has none).
+
+- [ ] **ACC-51 · Pay a supplier in advance**
+  Demo users: Anna Lindh, then Bjorn Eriksson. Company: Kystgruppe Nordic (Norway: only "No VAT" lines).
+  1. Payables, **Payments**, **⋯, Pay in advance**. Choose a supplier (for example Fjord Forsikring AS), the date, the account,
+     the amount and a reference.
+  2. Under **Supplier's prepayment invoice** type a number and date. Add a "No VAT" line smaller than the amount. Expected: the
+     lines must add up to the amount paid.
+  3. Fix the line and **Submit for approval**. Bjorn approves it. Expected: a PAY number; the page shows the VAT claimed, VAT not
+     claimable and what is open.
+  4. Make a second advance with the same prepayment invoice number for the same supplier. Expected: refused (the number can be used
+     once per supplier). **Reverse** the first unused one with a reason. Expected: it is reversed.
+
+- [ ] **ACC-52 · Refund received from a supplier: date after today**
+  Demo user: Bjorn Eriksson. Needs a supplier with something open (credit, a debit note or an open advance).
+  1. Payables, **Refunds received**, **Record refund received**. Choose the supplier. Expected: **Pays back** lists what they owe.
+  2. Type the **Date received** a few days ahead, **Received into**, an amount and a **Bank reference**, and assign the whole
+     amount. **Save**, then **Post refund** and confirm. Expected: refused with "Dated {date}, after today ({today}, {zone}). Post
+     it on or after {date}." The draft stays.
+  3. Set the date to today and post. Expected: a number, and it settles what it paid back. One person records and posts it.
+
+### Allocations
+
+- [ ] **ACC-53 · Allocations: rule list and running a month**
+  Demo user: Anna Lindh. Company: Kystgruppe Nordic. Needs the allocations demo.
+  1. Open **Allocations** (right after Journals). Expected: rules such as AL-0001 "HQ rent by floor area" (shown paused or active:
+     AL-0003 "Management fee by fixed shares" is paused) with a **Month** picker.
+  2. Choose Sep 2026 and click **Run {n} for Sep 2026**. Expected: a dialog lists the rules with a tick each, **Creates**, the
+     date (the month's last day) and who may post. Untick every rule: Expected: the button is not allowed.
+  3. Close the dialog. Open AL-0001 and press **Run for Sep 2026**. Expected: "Sep 2026 already has an allocation journal (...)."
+  4. Open the journal that waits to post (origin **Allocation**) as Anna. Expected: she cannot post it (she ran the rule); Ola
+     Nordmann can.
+
+- [ ] **ACC-54 · Key tables and rights**
+  Demo users: Anna Lindh, Siri Dahl, Per Holm.
+  1. Anna: **Keys**. Expected: "Floor area (m²)" with its unit, the version in force and the rules that use it.
+  2. Open it. Expected: versions newest first. Open an old version a run used and **Edit values**. Expected: "This version is
+     used by 1 journal(s). Add a new version instead."
+  3. **New version**. Expected: the start date is the first day of next month by default, a version to copy from, and a **Note** of
+     6 to 500 characters. Cancel.
+  4. Siri Dahl: open Allocations. Expected: she reads but has no **New allocation** or Run. Per Holm: Expected: no access.
+
+### Approval limits
+
+- [ ] **ACC-55 · A payment that needs two approvals**
+  Demo users: Kari Hansen, then Bjorn Eriksson. Needs the approval-limits demo (payment "AL-K2", 250 000).
+  1. Kari: Payables, **Payments**, **Waiting for you**. Open AL-K2. Expected: an **Approvals** card "Needs 2 approvals", one row
+     per step with who is next, and **Why 2 approvals?**.
+  2. Approve step 1 with a note. Expected: "1 of 2 approved". Kari now cannot approve step 2 ("You approved step 1. Someone else
+     approves step 2.").
+  3. Bjorn: open it, the last step reads **Approve**. Approve. Expected: it posts.
+  4. Open AL-K7 (1 500 000, edited by both Finance Managers). Expected: the card says "Nobody can approve step 2: ..." and who to
+     add.
+
+- [ ] **ACC-56 · Stand-ins and the Owner's decisions**
+  Demo user: Ola Nordmann (Owner).
+  1. Accounts, **Approval limits**, **Stand-ins**. Expected: demo stand-ins (SI-1 Bjorn to Kari, SI-2 Kari to Ola). Search a name;
+     use **Status**. Expected: chips with ×; **Clear filters**.
+  2. On a row open **⋯**. Expected: **Edit** and **End now** (**Cancel stand-in** for a planned one). Do not press them.
+  3. Open **Owner's decisions**. Expected: every decision the Owner made on an own item, newest first, with the reason in full. Filter
+     by kind and by **From** and **To**.
+  4. In the **More** menu export the rows as CSV. Expected: a CSV with plain amounts and a currency column. Delete the file.
+
+### Opening balances
+
+- [ ] **ACC-57 · Import opening balances from a CSV: a required project**
+  Demo user: Anna Lindh. Company: Kystgruppe Nordic. File: BackEnd `docs/demo-files/opening-balances/kystgruppe-opening-required-project.csv`.
+  1. Journals, **More, Import opening balances**. Choose CSV. Expected: a template with your chart's accounts is offered
+     (**.csv** for CSV, **.xlsx** for Excel).
+  2. Choose the demo file. Expected: the columns are read; choose what each column holds, **Use these columns**, tick that these
+     are the balances at the date shown.
+  3. Go to Confirm. Expected: **Values for the opening lines** says "1760 ...: Project required" with a project picker.
+     **Create journals** is off and a line names what is missing.
+  4. Pick the project HARBOUR-26. If it shows, tick "Opening balances already exist. I have checked that these are additional
+     balances." Expected: Create is possible. Do not create (or Discard the import). **Imported files** shows it as
+     **Ready to confirm** with **Continue**.
+
+- [ ] **ACC-58 · Opening balances editor (if still open)**
+  Demo user: Anna Lindh.
+  1. Overview, **Enter opening balances** (or Journals, **⋯, New opening balances**). If neither is offered because they are
+     posted, note it and skip this test.
+  2. Expected: the date is fixed to the go-live date. The account picker hides customer and supplier control accounts.
+  3. Leave the document reference empty and submit. Expected: "Add the document reference before you submit: the invoice or
+     voucher number."
+
+### SIE file (Swedish books)
+
+- [ ] **ACC-59 · Import from a SIE file**
+  Demo users: Erik Berg (Accountant), then Sara Lind (Owner). Company: Stockholm Handel. You need a SIE 4 file from an old program;
+  no demo SIE file is named in the demo notes. If you have none, skip this test and note it.
+  1. Erik: Accounts, Journals, **More, Import opening balances (SIE)...** (or **Import history**). Expected: **Purpose** has
+     **Opening balances** (off with a reason until the books are live) and **History**.
+  2. Choose the file. Expected: it uploads and shows how far it has gone; **Continue in background** is offered. The Check step
+     shows the program, company, currency and years, with red, yellow and grey notes.
+  3. Go on to Map the accounts. Expected: each file account has **Our account** and a **Match** (**Same number**, **Needs an
+     account**, **Held out** for receivables and payables). **Next** is off until everything is mapped.
+  4. Confirm. Expected: opening balances: journals are created and submitted ("Waiting for someone else to post"). History: Sara
+     sees **Waiting for your approval** with **Approve**.
+
+- [ ] **ACC-60 · SIE export and SIE fields on an account**
+  Demo users: Sara Lind, then Erik Berg. Company: Stockholm Handel.
+  1. Accounts, **Reports, SIE file**. Expected: the tab shows only for Swedish books. Before go-live it says "Available once the
+     books are live."
+  2. **Export SIE file**, choose **Fiscal year** and **Up to**. Expected: a check panel counts vouchers, lines and accounts.
+     Red problems keep **Export** off ("Fix the problems above to export."). Yellow notes do not stop it.
+  3. **Export**, then **Download** when ready. Expected: a `.se` file through the save dialog. Delete it.
+  4. Chart of accounts, click an account. Expected: a **SIE** section with **SRU codes** and the **SIE account type**. Erik has no
+     **Edit SIE fields**; Sara has. In **More, SIE settings** a branch number below 20 gives "Use 20 or higher."
+
+### Reports
+
+- [ ] **ACC-61 · Trial balance and the general ledger**
+  Demo user: Kari Hansen. Company: Kystgruppe Nordic.
+  1. Accounts, Reports, **Trial balance**. Expected: it opens on the current year; the last line says **Balanced**. Rows show
+     opening, debit, credit and closing.
+  2. Open **More filters**, choose a **Branch**. Expected: extra rows "Other branches" and "Company-level lines (no branch)", and a
+     **Net position with other branches** line. Remove the chip.
+  3. Click an account row. Expected: the general ledger opens with the same months in one chip ("... from the trial balance"). Its
+     opening, totals and closing equal the row. Click a journal number: the journal opens.
+  4. Go **Back**. Expected: the trial balance is as you left it. In the ledger, **Show more** loads the next 200 lines.
+
+- [ ] **ACC-62 · Journal listing**
+  Demo user: Kari Hansen.
+  1. Reports, **Journal listing**. Choose the fiscal year and months. Expected: each journal with number, date, memo, reference,
+     who wrote it and who posted it, and its lines.
+  2. Choose two **Journal types**. Expected: one chip "2 journal types" whose × brings all back.
+  3. Expected: the footer totals the journals and lines, and debit equals credit.
+
+- [ ] **ACC-63 · Profit and loss**
+  Demo user: Kari Hansen.
+  1. Reports, **Profit and loss**. Expected: a line "Layout: Norway ..." and sections from Revenue to the **Result for the year**.
+  2. Click a section, then an account. Expected: it opens, then the general ledger for that account.
+  3. **More filters, Compare**, same periods last year. Expected: a **Change** column. Where there is nothing to compare with it
+     shows a dash and a note.
+  4. Expected under the table: "Matches the trial balance for ..." with **Open the trial balance**. A loss shows a minus and the
+     word **Loss**.
+
+- [ ] **ACC-64 · Balance sheet and cash flow**
+  Demo user: Kari Hansen.
+  1. Reports, **Balance sheet**, **As of** today. Expected: Assets on the left, Equity and liabilities on the right, **Balanced**
+     under them, and **Result for the year** inside equity. A line **Result of prior years not yet closed** may show.
+  2. Open **Cash flow**. Expected: blocks **Operating**, **Investing** and **Financing activities**, then **Net change in cash and
+     bank**, the start and the end.
+  3. Expected under it: "Cash and bank at the end matches the balance sheet on {date}" with links. A red **Doesn't reconcile**
+     would be a fault: note it if you see it.
+
+- [ ] **ACC-65 · Export a report [desktop]**
+  Demo users: Kari Hansen, then Erik Sand (Neovatus read-only, through Enter company).
+  1. Trial balance, **Export, PDF**. Expected: the system save dialog; after saving, "Saved {file name}." Close the dialog:
+     nothing is saved and nothing is said.
+  2. Export again as **Excel (.xlsx)** and **CSV**. Open the CSV. Expected: a header row, a point for decimals and a total row.
+  3. **⋯, Copy link**, paste it in the address field of another window or restart the report. Expected: the same report with the
+     same filters.
+  4. Erik Sand: open the trial balance. Expected: it reads on screen, with no **Export**. Delete the saved files.
+
+- [ ] **ACC-66 · Report rights**
+  Demo users: Tone Haugen, Per Holm.
+  1. Tone (budget editor with no P&L report): open Reports, Profit and loss. Expected: "You don't have access to reports" or no
+     such menu item (note which). Budgets still open (see ACC-16).
+  2. Per Holm: open Reports. Expected: the trial balance and ledger open for an Accountant.
+
+### Year-end
+
+- [ ] **ACC-67 · Year-end wizard: look, do not close**
+  Demo user: Bjorn Eriksson. Company: Kystgruppe Nordic.
+  1. Period close, the **Year-end** card of a year with open months. Expected: "Close Jan-Dec first. {n} still open." with
+     **Open year-end checks**.
+  2. Click it. Expected: step 1 lists the checks (Earlier years closed, Months closed, Year-end adjustments open, Nothing waiting
+     in year-end adjustments, Opening-balance equity at zero, Ledger check, Suspense at zero).
+  3. **Next: preview**. Expected: the result, the account it goes to, the date and the lines with totals. Step 3 **Close {year}**
+     stays off with the reason in words. Do not close.
+  4. If opening-balance equity is not zero: Expected: the page says the year-end waits, with no override.
+
+- [ ] **ACC-68 · Year-end adjustments box, and reopen or lock the year**
+  Demo users: Anna Lindh, then Bjorn Eriksson and Ola Nordmann.
+  1. Anna: New journal, type **Journal**, dated the last day of the open fiscal year. Expected: the box **Post to year-end
+     adjustments** appears. Tick it: the line reads "Period: Year-end adjustments · FY... · Open". Change the date to another day:
+     the box goes.
+  2. Also tick **Reverse automatically** with the box on. Expected: it is disabled for year-end adjustments.
+  3. If a closed year exists: Bjorn opens the year card. Expected: **Lock the year** is there; **⋯, Reopen the year** is greyed out
+     with the reason (only the Company Owner). Ola can open the Reopen dialog (reason, at least 6 characters). Cancel.
+  4. If no year is closed on your stack, skip step 3 and note it.
+
+### Look and feel on every target
+
+Use the same four Accounts screens each time: the **Journals** list, a **New journal** editor with a few lines, the **Trial
+balance**, and **Period close**.
+
+- [ ] **ACC-69 · Four screens on four sizes [simulator or device] [iPad] [desktop] [Android]**
+  Demo user: Kari Hansen.
+  1. iPhone SE size: open each of the four screens. Expected: nothing cut off or overlapping; rows stack as cards; buttons reachable;
+     the footer and totals of the editor stay in view.
+  2. iPad landscape: Expected: the wide table layout, filters in one toolbar, the journal editor with lines in columns.
+  3. Mac desktop: resize the window from narrow to wide. Expected: the layout switches between cards and table without losing
+     filters or typed text.
+  4. Android emulator: Expected: the same as step 1; the back gesture returns to the list as you left it.
+
+- [ ] **ACC-70 · Dark mode**
+  Demo user: Kari Hansen.
+  1. Switch the device to dark mode. Open the four screens. Expected: readable text, visible borders and chips, red and green
+     figures (Variance, Balanced) still readable, no white flash.
+  2. Switch back to light. Expected: the same screens return without a reload.
+
+- [ ] **ACC-71 · Four languages**
+  Demo user: Kari Hansen.
+  1. Profile menu, **Language**, choose Norsk bokmål. Open the four screens. Expected: every sentence is Norwegian (names and
+     values are data). Dates and amounts follow the company format (for example 25 000,00).
+  2. Repeat for Swedish and Danish, then back to English. Expected: nothing falls back to English and no text is cut.
+  3. In Norwegian, type a name with Æ, Ø or Å in a list search and sort a list by a name column. Expected: Æ, Ø and Å sort after Z.
+
+- [ ] **ACC-72 · Larger Text [Larger Text]**
+  Demo user: Kari Hansen.
+  1. Set the system text to the largest size. Open the four screens. Expected: nothing cut; the Journals list becomes one card per
+     journal; dates and amounts are never cut off.
+  2. In the journal editor, tap an amount field. Expected: the field stays above the keyboard.
+
+- [ ] **ACC-73 · Touch targets of 44 pt**
+  Demo user: Kari Hansen. iPhone.
+  1. On the four screens tap the small controls: filter chips and their ×, row **⋯**, **Reveal**, sort heads, calendar button.
+     Expected: each is easy to hit; none needs more than one try. Anything that feels smaller than 44 pt: note which.
+
+- [ ] **ACC-74 · VoiceOver on a long journal (A-VO) [real device]**
+  Demo user: Anna Lindh. A real iPhone with VoiceOver on, and a keyboard (Bluetooth or the Mac).
+  1. Open a journal with 100 or more lines (make one by import or by hand). Swipe right through every line to the last one.
+     Expected: each line reads its account, description and amount; you reach the last line and the footer; nothing is skipped
+     or stuck.
+  2. Connect a keyboard. In the journal's header press **Tab**, then **Shift+Tab** from below the lines. Expected: **Tab** enters at
+     the first line on screen and **Shift+Tab** at the last line on screen; the page does not jump to a far line.
+
+- [ ] **ACC-75 · Typing speed T-01 (1 000-line journal) [simulator or device]**
+  Demo user: Anna Lindh. A Debug build on the phone is fine.
+  1. Open a draft journal of 1 000 lines (an import file with one journal of 1 000 lines, or the load script if you have it).
+  2. Tap a line near the top and type a word in its Description. Expected: the text appears at once, in under 0.3 seconds.
+  3. Scroll to about line 950 and type again. Expected: the same speed. The keyboard does not lag and the page does not jump.
+  4. If it lags, note the device, the build (Debug or Release) and which line.
+
+### Known, don't report
+
+Already logged. Do not report these again:
+
+- The Allocations list filters take too much space.
+- The bank-verification setting has no screen yet.
+- A dimension value can still be added under an inactive group.
+- "Show bank details history" can be double-tapped.
+- The allocation key's required note sits after all values.
+- The Owner-switch words after a cancelled sign-in (ACC-4, ACC-10).
+- The iOS Release build cannot be made on this Mac. Use a Debug build.
+
+### Not built yet (left out of the list)
+
+Do not test these. The guide marks them as planned, later or not tried:
+
+- Bank, Tax returns, Stock and Franchise charges (the Accounts guide marks them Planned, B to H).
+- Step-by-step guide pages for creating invoices, bills, credit notes and debit notes: the guide marks them Planned and has no
+  page for them. They are tested only through what other pages describe (ACC-43, ACC-45, ACC-48, ACC-50, ACC-51).
+- Budgets: group subtotals (later). Choosing the Pakistan reporting framework (IFRS or AFRS): not in the app yet.
+- Spreading: changing a schedule, ending it early and posting a period again are described in the guide but its status line
+  still calls them "a later step". Test them only if the buttons are there.
+- SIE import: opening items for held-out receivables and payables, and a link that opens an import directly. The SIE file
+  pickers on iPhone and Android have not been tried on real devices.
+- Icelandic whole-krónur amount entry (the API only for now).
 
 ---
 
@@ -865,8 +1482,8 @@ Do not test these yet. Each is listed here so you know what is next.
   then Omar approves with the "confirmed with the institution" tick (T3 step-up). The backend is ready. The App screen is not.
 - **S12 Overview and the HR record link (Payroll App).** The Payroll overview page and a link from the HR record.
 - **S18 approval step on the pay runs list (Payroll App).** "Step n of m" in the list needs a backend list field.
-- **Accounts, in progress (new Mac).** The remaining Accounts click lists (journals, receivables, payables, reports, dimensions,
-  period close, allocations, spreading) and the "Accounts final checks" fix list. See the Accounts status above.
+- **Accounts, final checks (new Mac).** The paused "Accounts final checks" fix list. See the Accounts status above and "Known,
+  don't report" at the end of that section.
 - **EOBI and Punjab PESSI rates.** They wait for the official 2026 notifications.
 
 ---
