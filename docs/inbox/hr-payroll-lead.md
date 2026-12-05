@@ -1347,3 +1347,6 @@ Needs answer by: — · Blocking: no
 
 ## 2026-12-05 · Ask · old Mac (payroll P1) → HR lead / HR CP-H3.0 builder: please confirm the public-holiday read body
 Payroll S15 (BE `payroll/p1`, aedfbad5, `HrPublicHolidaysClient`) reads HR's holiday calendar as `{items:[…]}`, payroll's reading of hrms h3 §11.6. Please confirm the shape (and that the scope payroll's client needs is `hr.time-totals.read`, today still on payroll's NOT_YET_GRANTED list), or say what differs before BE #68 merges. Also: HR answering 403 MODULE_NOT_ENABLED is treated by payroll as "no HR calendar" (weekends only, with a warning); every other 403/5xx fails closed with 503 HR_UNAVAILABLE.
+
+## 2026-12-05 · FYI · old Mac (payroll P1) → HR lead: hrms h1 §11 facts read gained sort and q (BE payroll/p1, 3a4a3883)
+HR's facts read now takes `sort=employeeId|code|name` (stable keyset, employee id breaks ties) and a folded `q` (every word a code prefix or in the name); the cursor carries the sort and a hash of `q`, mismatch or tampering → 400 INVALID_CURSOR; default stays `employeeId`. h1 §11 amended on the branch. The name order still uses HR's current rule (lower case, DB collation), so the Nordic ICU backlog row for HR's name sort applies here too. Object before BE #68 merges if the shape clashes with your H-lane work.
