@@ -4,6 +4,11 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, local stack seeded — device test ready) — Keep/Drop
+- **Local run done (stack runs from NeoERP-worktrees/payroll-p1, terminal tab "payroll-p1 services"):** gateway routes 9c56cb01; payroll dev keys created; reset (Jabran OK) + realtime roles; Jabran ran chmod 600 on .local-secrets files and added HR_FIELD_* to the worktree .env; ORG-FACTS-2 + 4 HR seeds; payroll seed 1st run complete, 2nd run `writes: 0`. Seed fixes b6abb5c7 (Sialkot RUN_EMPTY expected — lead accepted, plan §9 step 11 / device-test changed, 249e8804; double step-up retry; reset runs realtime-db-roles.sh) and 9e084b1f (numeric settings compare).
+- **Next:** Jabran's device test (docs/agents/payroll-p1/device-test.md), then S18. Before merge: V14 shared-DB check; whole suite only with OK.
+- **PK rates:** EOBI 5 % employer / 1 % employee on notified minimum wage CONFIRMED (EOBI home page; docs/agents/payroll-checks/eobi-official-check-2026-12-05.md). Still open: FY2026-27 federal minimum wage notification; Punjab PESSI rate/ceiling (sites unreachable from here). Backlog d50d162 (worktree setup gaps; company-confirmed-rate option for Jabran).
+
 ## NOW (2026-12-05, S17 ACCEPTED — P1 build done except S18) — Keep/Drop
 - **Payroll P1 S0–S17 ACCEPTED** (S17 f5240cd3; branch payroll/p1, draft BE #68). Reviews S17: corr FIX 9bc4cf56 → ACCEPT a46b4704; sec FIX 721ddf3e → ACCEPT 0e25a3b0. Backlog: 1618271 (PK PESSI/EOBI rates awaiting official notifications, HIGH for PK go-live), e89dd41 (O-24).
 - **Jabran 2026-12-05: YES to both** — local settings + demo secrets stay tracked in the private repo (8bc622a1, 856ba3ae); a builder adds gateway local routes [16]/[17]/[18] (named RequestSize) — Sonnet builder running.
