@@ -27,3 +27,9 @@ Open before a pack edition adds EOBI rows (backlog 1618271, plan H-5): (1) emplo
 | Proof of age, reg. 7 | birth register, school certificate, ... National Identity Card | Age comes from HR (date of birth), not payroll |
 
 The Audit and Accounts Rules 1977 are EOBI's own bookkeeping: not relevant to employers.
+
+## Gazette PDFs Jabran downloaded (read by OCR, scanned images; 2026-12-05)
+
+- **Electronic Regulations 2018** (S.R.O. 1065(I)/2018, Gazette 27 Aug 2018, published as a **draft** for objections): contributions are deposited through the e-form in an authorised bank; data submitted through EOBI's facilitation system counts as a valid return; electronic notices and benefit payments are valid. For us: a later EOBI e-payment / e-return export, not a rate.
+- **Statutory Increase Regulations 2018** (Gazette 30 Aug 2018, **draft**): due date "15th of the next following month"; late payment 2 % per month or part month, table up to 48 %, "In no case shall such increase exceed fifty percent"; notices SI-001 to SI-003 and recovery through the Assistant Collector. Confirms the Act s.13 / Contributions Rules r.4 figures already recorded.
+- Neither states the employer rate or the FY2026-27 wage. Both are drafts; whether the final regulations were notified is UNVERIFIED (the late-payment figures stand on the Rules anyway).
