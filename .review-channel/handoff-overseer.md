@@ -4,6 +4,11 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05, S16 ACCEPTED, S17 builder 1 running) — Keep/Drop
+- **Payroll P1 S16 ACCEPTED** (67dc899b; head c78fdab0; V38–V39, gateway routes[17]). Reviews: corr FIX 07914152 → ACCEPT 2c16915f; sec FIX 1d355929 → ACCEPT 0c114460. Backlog edebae8 (import >10 000 rows), 3706eac (preview sweep).
+- **S17 builder 1 running** (brief-s17 + lead changes: writes the seed but does not run it or reset the stack; no local properties/secrets edits; operator steps in local-demo-data.md). Then reviews, fix round, accept. Then the lead + Jabran: local gateway lines, dev HMAC ring + allow-unchecked flag via operator script, reset + seed twice with real step-up sign-ins; then S18 after Jabran's device test.
+- **Jabran owes:** local gateway properties (routes [16] comparison, [17] tax-card import, payroll-service [18], named RequestSize). Codex PK per-question file still awaited.
+
 ## NOW (2026-12-05, S15 ACCEPTED, S16 builder 1 running) — Keep/Drop
 - **Payroll P1 S15 ACCEPTED** (05e15ea0; head aa25a37f; V34–V37 + org-service V45). Reviews: corr FIX 557f7cbd → ACCEPT 6b10fd17; sec FIX 0be86d2a → ACCEPT 7227e623. Go-live P-30b, P-35, P-37. Inbox: ERP lead (V45 + HR scopes), HR lead (holiday body confirm, facts sort/q).
 - **S16 builder 1 running** (brief-s16 tax-card import transport). Then reviews, fix round, re-checks, accept; then S17; S18 after Jabran's device test.
