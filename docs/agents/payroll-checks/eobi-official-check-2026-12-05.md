@@ -4,7 +4,7 @@ Source: EOBI's own law page, http://www.eobi.gov.pk/rules/eobilaw.html (read 202
 
 | Fact | Official text (quote, 15 words or fewer) | Status |
 |---|---|---|
-| Employer share, Act s.9(1) | "at the rate of [six] per cent of his wages"; note 1: "six" substituted for "five" by Finance Act 2005 | Confirmed as of the 2005 text. Practice sources and the draft EOBI Bill 2026 say 5 %: later change UNVERIFIED |
+| Employer share | EOBI home page (http://www.eobi.gov.pk/, read 2026-12-05, shows FY2026-27 collections): "A contribution equal to 5% of minimum wages has to be paid by the Employers". The law page's 2005 text still reads "[six] per cent" (s.9(1)); the amending instrument after 2005 is not on the site | **5 % (EOBI's current official statement)**; the 2005 text is out of date |
 | Employee share, Act s.9B | "at the rate of [one percent of the wages]" (Finance Act 2005) | Confirmed |
 | Wage base, Act s.2(p) | "the rates of wages as declared under the Minimum Wages for Unskilled Worker Ordinance" | Confirmed: minimum wage, not actual pay |
 | Coverage, Act s.1(4) | "wherein ten or more persons are employed"; voluntary below ten | Confirmed |
@@ -14,7 +14,7 @@ Source: EOBI's own law page, http://www.eobi.gov.pk/rules/eobilaw.html (read 202
 | Late payment | "increased by two per cent" a month, capped at 50 % of the contribution | Confirmed |
 | Rupee wage for FY2026-27 | not on the page (only the historical Rs 500 of 1972) | UNVERIFIED: needs the federal minimum-wage notification |
 
-Open before a pack edition adds EOBI rows (backlog 1618271, plan H-5): (1) employer rate 6 % (2005 text) vs 5 % (practice); find the amending instrument or an EOBI circular. (2) The FY2026-27 notified minimum wage and its start date.
+Open before a pack edition adds EOBI rows (backlog 1618271, plan H-5): only the FY2026-27 notified minimum wage (federal / ICT) and its start date. Employer 5 % and employee 1 % are settled by the EOBI home page ("Contribution equal to 1% of minimum wages by the employees"). The circulars page (http://www.eobi.gov.pk/circulars-ops/Circular-Operations-web.html) lists only pension-rate circulars (2019, 2020); minimum pension Rs 11,500 from January 2025 per the home page.
 
 ## From the same page, other tabs (pasted by Jabran 2026-12-05)
 
