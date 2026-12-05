@@ -4,6 +4,15 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+## NOW (2026-12-05 ~15:00, App lane started) — Keep/Drop
+**API walkthrough** of device-test.md: 24 PASS / 1 FAIL / 5 App-only (BE 5df20184). FAIL = seed bug: `pay()` skipped the 2nd element (BODY held POST answer) + approve only on CALCULATED; fixed 2f622c9d, 09b8bcfa, 3bf681ed (proven on next reset only). Stack now: Sep + Oct runs APPROVED, EOBI payee acct ends 0099. **Running services do NOT have S17c yet** (restart before device test).
+**S17c ACCEPTED** (BE e19564ee + fix 09b5dd35; correctness 15c75739 + security ac9e2d0b ACCEPT): atomic pay change POST .../pay-elements/{rowId}/change, blockedBy on pay view, pay group on runs, GET /runs/{id}/totals (amounts need PAYSLIP.READ). Offered Jabran to backlog: one-employee run header shows pay to RUN.READ (Q18 accepted risk).
+**App lane:** worktree NeoERP-worktrees/payroll-app-p1, branch payroll/app-p1, draft App #106. Plan 15c835053 + lead decisions 58b5a048f (§5 overrides: BE first for Q1–Q4, seven-step stepper, full mock). S4 row still says two calls → tell the S4 builder: one call (S17c). **RUNNING: App S1 builder (Opus)** → then one Opus-high review, then S2… S12 (money slices S4–S9, S11 two reviews). Order D-97: S18 after Jabran's device test.
+**P0:** BE merged; App part = this lane. HR: only Touch ID passkey left, not a blocker (2c9e752).
+**Testing access (Jabran asked):** recommended Tailscale (free Personal plan, no domain) for a SEPARATE test stack (own worktree/branch test/shared, own DB/Keycloak/keys, ports +1000; needs a BE config slice: compose names/ports per stack, Keycloak hostname + `tailscale serve` HTTPS, App server URL per build). Asked "shall I queue it?" — awaiting Jabran. TestFlight/Play: needs Apple $99/yr + Play $25, bundle IDs final first (BR-2), Itqan not cleared (BR-1). Image pulls need Jabran's OK.
+**Main BE checkout** still detached at payroll/p1 — switch back to main later.
+**Keep:** running S1 builder; open Tailscale question. **Drop:** walkthrough + S17c review details (in files).
+
 ## NOW (2026-12-05, local stack seeded — device test ready) — Keep/Drop
 - **Local run done (stack runs from NeoERP-worktrees/payroll-p1, terminal tab "payroll-p1 services"):** gateway routes 9c56cb01; payroll dev keys created; reset (Jabran OK) + realtime roles; Jabran ran chmod 600 on .local-secrets files and added HR_FIELD_* to the worktree .env; ORG-FACTS-2 + 4 HR seeds; payroll seed 1st run complete, 2nd run `writes: 0`. Seed fixes b6abb5c7 (Sialkot RUN_EMPTY expected — lead accepted, plan §9 step 11 / device-test changed, 249e8804; double step-up retry; reset runs realtime-db-roles.sh) and 9e084b1f (numeric settings compare).
 - **Correction:** the App has NO Payroll P1 screens yet (v1 deleted in HR v2 H0; App P1 lane not built, D-97 order) — Jabran's click-through waits for the App lane.
