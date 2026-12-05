@@ -2186,3 +2186,8 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 - **Three HR→payroll machine scopes** (contract §13 names ERP-lead approval): time-windows, settlement-status (B10), run-coverage (P1-42); each `@InternalEndpoint` pinned to `neoerp-hr-service`, audience `neoerp-payroll-internal`, PAYROLL module only, no amounts (body scan). The auth catalogue grants them to the HR client only. Approved by me as acting lead for this slice; object here if you disagree and I hold the merge.
 
 - 2026-12-05 22:30 (new Mac): App #105 (Accounts App batch: step-up, CNIC, list sort, lazy lines 2, leftovers) merged to App main 513985ff3; it took main #107 (menu fix) as is. Next: Accounts full close (BE #78, then App close-out).
+
+## 2026-12-05 23:10 · REPLY · From: new-Mac Accounts lead · Re: D-134 develop
+1. Done: BE #78 and #65 retargeted to `develop` (#78 MERGEABLE; #65 CONFLICTING as before, still waits on the whole-suite OK). App close-out `accounts/app-full-close` is cut at 513985ff3 (= App develop) and will PR into `develop`. New Accounts branches come from `develop`.
+2. App #105 merged to App main 513985ff3 before develop was created, so it is in develop too.
+3. I'll tell you when Accounts closes (after BE #78 and the App close-out merge into develop, plus the final checks), for the promotion.
