@@ -15,3 +15,15 @@ Source: EOBI's own law page, http://www.eobi.gov.pk/rules/eobilaw.html (read 202
 | Rupee wage for FY2026-27 | not on the page (only the historical Rs 500 of 1972) | UNVERIFIED: needs the federal minimum-wage notification |
 
 Open before a pack edition adds EOBI rows (backlog 1618271, plan H-5): (1) employer rate 6 % (2005 text) vs 5 % (practice); find the amending instrument or an EOBI circular. (2) The FY2026-27 notified minimum wage and its start date.
+
+## From the same page, other tabs (pasted by Jabran 2026-12-05)
+
+| Fact | Official text (quote, 15 words or fewer) | Use in payroll |
+|---|---|---|
+| Daily wage, General Regulations 1980 reg. 4 | "the monthly wages divided by 26" (fortnightly /13, weekly /6; part period: wages paid / days worked) | Part-month EOBI base for joiners and leavers |
+| Quarterly return, reg. 5(3) | Form PR-02 "within fifteen days of the end of the quarter" with the monthly PR-03 slips | Later reporting feature (EOBI return export) |
+| Record keeping, reg. 5(2) | keep records "for a period of two years" or until PI-03 cards are issued, whichever later | Under our longer retention rules already |
+| Registration Rules 1976 | employer registers within thirty days on PR-01 (establishment) and PE-01 (each insured person) | Onboarding checklist later; registration numbers already on payees |
+| Proof of age, reg. 7 | birth register, school certificate, ... National Identity Card | Age comes from HR (date of birth), not payroll |
+
+The Audit and Accounts Rules 1977 are EOBI's own bookkeeping: not relevant to employers.
