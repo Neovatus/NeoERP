@@ -8,6 +8,9 @@ Sources: `docs/backlog.md`, `.review-channel/handoff-overseer.md:12`, App `docs/
 
 **HR declared COMPLETE 2026-12-03 ~20:10 (lead's part done; S4/S5 = Jabran's device acceptance row).**
 
+**Jabran 2026-12-05:** the open device row is only the Touch ID passkey (S4, F19 / step 24); it is **not a blocker**
+for Payroll or any other lane. Do it when Jabran has time.
+
 Everything below this block is the original sweep and its history; many lines there are done. Only this list is open.
 
 | # | Open item | Who | State |
