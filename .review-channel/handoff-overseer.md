@@ -1,5 +1,7 @@
 # Handoff: old-Mac lead (module + integration lead) · 2026-11-26 · handed to the Team seat
 
+> **2026-12-06 late:** itqan-test now in **Funnel mode** (public): gateway https://jabrans-macbook-pro.tailb2ef2a.ts.net, sign-in :8443, Keycloak realm pages :10000 only (admin 404). BE main d9383f32 (#83 #85 #87: seeders + Funnel). Fully seeded, every seeder 0 (allocations 3). Demo passwords are the dev ones: `scripts/itqan-test/funnel.sh off` when nobody tests. Tailnet policy has nodeAttrs funnel (Jabran). Owed: dev-stack check of seed-demo-accounts + hr-sensitive (new Mac's request). Payroll still paused (S9 fix round uncommitted in NeoERP-worktrees/payroll-app-p1).
+
 Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts App baton (BP2, BP3) handed to the new Mac** 2026-12-01 18:45 after BP1 merged (App 971f6369b), see `docs/inbox/erp-lead.md`.
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
