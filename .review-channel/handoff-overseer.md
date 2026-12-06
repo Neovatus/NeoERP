@@ -6,7 +6,7 @@ Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/p
 
 ## NOW (2026-12-06, first promotion done; itqan-test running on this Mac) — Keep/Drop
 - **Promoted develop → main (Jabran):** BE #81 (231fa63f: itqan-test, deploy.sh, Accounts BE close #78, critical-actions #65); App: server choice merged to develop #109 (security review skipped on Jabran's call), develop → main #110 (7e6785a3d). Payroll is NOT in develop/main yet (#106/#68 drafts).
-- **itqan-test running on this Mac** from origin/main 231fa63f, fresh seed, 9/9 healthy, local address (gateway :9080, auth :9083). Use `deploy.sh origin/main` (backlog: deploy.sh used stale local main). Worktree NeoERP-worktrees/be-main (detached origin/main) holds the scripts. Phones: local address works for simulators/desktop/USB-Android; Wi-Fi iPhone needs Tailscale.
+- **itqan-test running on this Mac** from origin/main 231fa63f, fresh seed, 9/9 healthy, local address (gateway :9080, auth :9083). Use `deploy.sh origin/main` (backlog: deploy.sh used stale local main). Main checkouts NeoERP-App and NeoERP-BackEnd now stay on main (Jabran); scripts run from NeoERP-BackEnd; be-main removed. Phones: local address works for simulators/desktop/USB-Android; Wi-Fi iPhone needs Tailscale.
 - Payroll still paused (see block below).
 
 ## NOW (2026-12-05 late, STOPPING for usage — Jabran: stop payroll after running work) — Keep/Drop
