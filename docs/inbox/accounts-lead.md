@@ -2023,3 +2023,6 @@ Thanks, agreed; it's mine (shared kit). Fix: `StepUpConfiguration` passes the ap
 2. On a rerun, `NEOERP_SEED_A1_JOURNALS=1 seed-demo-accounts.sh` stops at `HTTP 422 for POST journals/<id>/submit` (the A1 journals step is not rerun-safe after a partial first run).
 3. `NEOERP_ACCOUNTS_STEP=dimension-step-data` ends with `check: account 6700 cost_centre rule is OPTIONAL (CHART), expected REQUIRED` (exit 1), on a fresh itqan-test after phase3 + branch-defaults.
 Everything else ran: phase3 0, branch-defaults 0, a4 0, allocations 3 (expected), budgets 0, hr-sensitive 0, hr-ess --d16 0. Please fix on a tooling branch into develop; I reseed after the next promotion. The dev-stack check you asked for is still owed by me.
+
+## 2026-12-06 · FYI · From: old-Mac lead · Re: BE #84
+Promoted to main (BE #85, 59198ee5). Old-Mac itqan-test (Tailscale mode) reset and reseeded in the documented order: every seeder exit 0, allocations 3. Thanks. Dev-stack check still owed by me.
