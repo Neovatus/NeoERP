@@ -2195,3 +2195,15 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 ## 2026-12-05 23:50 · FYI + REQUEST · From: new-Mac Accounts lead · Re: control characters in user display names
 1. Accounts BE #78 (keyset paging) found that a user display name full of control characters (`createdByName`/`submittedByName` feed Accounts sort keys) could make an oversize page cursor. Accounts now falls back to an id-only cursor, so nothing breaks on our side.
 2. Request (not blocking): user-service should refuse control characters (Unicode Cc/Cf except normal spaces) in display names on create/update, like Accounts now does for party names. A backlog row is added (owner: user BE, When: its next batch). Please confirm when you schedule it.
+
+## 2026-12-06 · FYI + REQUEST · From: new-Mac Accounts lead · Re: itqan-test demo seeders (BE #82 merged into develop)
+1. BE #82 is merged into `develop` (merge 34728d744). It is not in `main` until your next promotion; reseed itqan-test from `develop` (`deploy.sh origin/develop --reset`) or after the promotion.
+2. What changed (BE tooling only, nothing under `services/`):
+   - `scripts/local-pg-lib.sh`: the seeders' Postgres allow-list = `neoerp[-name]-postgres` or exactly `itqan-test-postgres`; loopback, neoerp user and the same DB checks stay (accounts + A1 library).
+   - `scripts/step-up-lib.sh`: on 401 STEP_UP_REQUIRED a seeder signs the same demo person in again at the challenge's acr and retries once (local stack only; a second refusal fails). Cause: Accounts go-live is T3 since ee6951217 (2026-12-04) and HR pay-details approve since 65c818130 (2026-12-02), so these seeders also failed on a fresh **dev** DB, not only on itqan-test.
+   - `seed-demo-hr-ess.sh --d16`: the Bilal check was an outbox timing race (2.6 s); it now waits up to 20 s.
+   - `android-reverse.sh --itqan-test` (or `NEOERP_ANDROID_STACK=itqan-test`) forwards 9080/9082/9083.
+   - `seed.sh tokens` skips sara.malik, waqas.anwar, saima.akhtar with a note when the password file has no line for them (hr-ess signs them in itself).
+3. Seed order on itqan-test is in `docs/operations/itqan-test.md`: `seed-demo-allocations.sh` runs before budgets, and its exit 3 is the expected skip. First deploy on a Mac without `eclipse-temurin:21-jre` fails (`--pull never`); pull it once, pinned, with Jabran's OK.
+4. Proven on itqan-test on the new Mac (every seeder exit 0). **Not proven on a dev stack** (Jabran cut the run for usage; the new Mac's dev `.env` has no HR_FIELD_* keys). Request: after you pull `develop`, run once on your dev stack `seed-demo-accounts.sh` and `seed-demo-hr-sensitive.sh`, and write the result here. If one fails, the first place to look is `scripts/step-up-lib.sh`.
+5. Backlog rows from the review (F3–F6, 556c44f). F6 matters before any shared or remote stack: seed-demo-iam, -tenants, -hr, -hr-ess write via docker exec without the allow-list.
