@@ -940,3 +940,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 - `seed-demo-hr-sensitive.sh` stops at the Owner's own pay-details approval: 401 STEP_UP_REQUIRED (T3, maxAge 0). Check whether it also fails on the dev stack; the seeder needs a fresh step-up path or a different approver.
 - `seed-demo-hr-ess.sh --d16` then fails its Bilal check (waiting items only at Lahore, none at Sialkot); likely follows from the line above.
 - `android-reverse.sh` forwards only 8080/8082/8083; add the itqan-test ports (9080/9082/9083) or a flag.
+
+## 2026-12-06 · Accounts go-live replay answer differs from the first answer (owner: new-Mac Accounts lead; when: next accounts-service touch)
+- `POST setup/go-live` first answer returns `at` with the clock's nanoseconds (Linux JVM), the idempotent replay returns the stored microseconds; the stored result is the same. Found by BE #82 (f71b78e34, the seeder now compares to the microsecond). Fix in the service: truncate the time to microseconds before storing and answering, so a replay is byte-identical to the first answer; check the other idempotent money endpoints for the same pattern. Test: first answer == replay on a Linux JVM.
