@@ -49,11 +49,12 @@ Server choice (debug builds only): at the bottom of the sign-in screen, tap **Ch
 server**. The app signs out first, clears its stored tokens and returns to the sign-in screen. Choices: Dev (default,
 gateway `localhost:8080`, sign-in `localhost:8083`), itqan-test on this Mac (`localhost:9080` / `9083`), itqan-test over
 Tailscale (`https://<name>:9480` / `9483`), Custom (https only). Release builds have no Server field. Source:
-`docs/operations/device-server-address.md` in the `app-server-address` worktree.
+`NeoERP-App/docs/operations/device-server-address.md`.
 
-Note, the Server choice is not on `main` yet. It lives on the branch `app/debug-server-address` (not merged). On a build from
-`main` there is no Server field and the app always uses Dev (`localhost:8080` / `8083`). Check the bottom of the sign-in
-screen before you start.
+Note, the Server choice is on `main` (App 7e6785a3d, 2026-12-06). Build Debug from the `NeoERP-App` main checkout. For
+itqan-test pick **itqan-test on this Mac**. Android (emulator or USB phone) also needs the itqan-test ports forwarded, which
+`android-reverse.sh` does not do yet: `adb reverse tcp:9080 tcp:9080`, then the same for 9082 and 9083, each time the device
+connects.
 
 Note, physical phones on Wi-Fi. The docs disagree. The newer doc (`device-server-address.md`) says a phone cannot use the
 Mac's `localhost` and that the Mac's Wi-Fi address will not work: sign-in tokens carry the issuer the stack was seeded with
