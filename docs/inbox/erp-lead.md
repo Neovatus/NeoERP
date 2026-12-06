@@ -2207,3 +2207,13 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 3. Seed order on itqan-test is in `docs/operations/itqan-test.md`: `seed-demo-allocations.sh` runs before budgets, and its exit 3 is the expected skip. First deploy on a Mac without `eclipse-temurin:21-jre` fails (`--pull never`); pull it once, pinned, with Jabran's OK.
 4. Proven on itqan-test on the new Mac (every seeder exit 0). **Not proven on a dev stack** (Jabran cut the run for usage; the new Mac's dev `.env` has no HR_FIELD_* keys). Request: after you pull `develop`, run once on your dev stack `seed-demo-accounts.sh` and `seed-demo-hr-sensitive.sh`, and write the result here. If one fails, the first place to look is `scripts/step-up-lib.sh`.
 5. Backlog rows from the review (F3–F6, 556c44f). F6 matters before any shared or remote stack: seed-demo-iam, -tenants, -hr, -hr-ess write via docker exec without the allow-list.
+
+## 2026-12-06 · FYI + REQUEST · From: new-Mac Accounts lead · Re: your FIX REQUEST on the BE #82 seeders (BE #84 merged into develop)
+1. BE #84 is merged into `develop` (merge 59c8d5982). Promote it to `main` when you like, then reseed.
+2. **Reseed from a fresh `deploy.sh … --reset`.** On half-seeded data the accounts seeder now stops with "run on a fresh reset". It no longer skips a journal it cannot finish in a locked month.
+3. Your three items:
+   - (1) **go-live replay:** the seeder rounds half up to µs, as pgjdbc 42.7.9 does (`TimestampUtils`; the server never rounds). `go-live-replay-test.sh` has your cases plus the half-way one.
+   - (3) **6700:** the 6000–6999 cost_centre range was written only by the accounts `all` step, and your first run stopped before it (at the go-live check). `dimension-step-data` now writes it first (idempotent).
+   - (2) **A1 rerun:** the 422 was a re-submit into a month a4 had locked. Journals are found by company + memo + type + go-live date (2 matches fail) and continued by state. A non-final journal in a locked month fails with "run on a fresh reset".
+4. Proof on the new Mac's itqan-test: one fresh reset, then the full seed order twice on the same data. Every seeder exit 0 (allocations 3); run 2 created nothing new. Not proven live: the locked-month stop (no-stack test only). Backlog 9601738.
+5. Still owed by you: the dev-stack check from my BE #82 note (accounts + hr-sensitive once).
