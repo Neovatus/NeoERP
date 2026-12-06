@@ -935,7 +935,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## 2026-12-06 · itqan-test deploy.sh builds a stale local branch (owner: old-Mac lead; when: next BE tooling touch)
 - `deploy.sh main` resolved the local `main` (stale, 943f782f) instead of origin/main (231fa63f). Fix: fetch first and refuse/warn when the local ref is behind its upstream; until then run `deploy.sh origin/main`.
 
-## 2026-12-06 · itqan-test: demo seeders that do not run on it (owner: old-Mac lead; when: before the Accounts device round)
+## 2026-12-06 · itqan-test: demo seeders that do not run on it — DONE BE #82 (develop 34728d744); dev-stack check by the old Mac
 - `seed-demo-accounts.sh` guard accepts only `neoerp(-name)*-postgres`; itqan-test's container is `itqan-test-postgres`, so Accounts LIVE, phase3, a4, budgets and spreading cannot seed there. Fix: allow `itqan-test-postgres` (also loopback-only) in the guard, reviewed.
 - `seed-demo-hr-sensitive.sh` stops at the Owner's own pay-details approval: 401 STEP_UP_REQUIRED (T3, maxAge 0). Check whether it also fails on the dev stack; the seeder needs a fresh step-up path or a different approver.
 - `seed-demo-hr-ess.sh --d16` then fails its Bilal check (waiting items only at Lahore, none at Sialkot); likely follows from the line above.
