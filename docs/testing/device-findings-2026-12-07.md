@@ -3,6 +3,10 @@
 Jabran's device round on itqan-test (Funnel). Collected as he reports them; fixed after the round
 (same module -> fix lane; other module -> backlog). Format: ID · device · area · what he saw · expected · status.
 
+**Every finding here is app-wide (Jabran 2026-12-07):** the screen named is only where he saw it. Each fix goes into the
+shared component or rule and is checked on every screen of every feature (Company, People and access, HR, Accounts,
+Payroll, platform) on phone, tablet and desktop. Never fixed per screen.
+
 | ID | Device | Area | Finding | Expected | Status |
 |---|---|---|---|---|---|
 | DF-01 | iPhone | Navigation (app-wide) | No iOS back navigation: swipe from the left edge does not go back. | Standard iOS edge-swipe back on every pushed screen (and the back button), like native apps. | Open |
