@@ -104,7 +104,7 @@ Do not paste passwords, second codes or tokens into the note.
 - Company: none yet. These tests prepare the stack.
 - Data: the demo data from BackEnd `docs/local-demo-data.md`. One person with Payroll data needs the Payroll seed too.
 
-- [ ] **SET-1 · Prepare the dev stack (operator, once per reset)**
+- [x] **SET-1 · Prepare the dev stack (operator, once per reset)**
   Demo user: none (a terminal).
   1. Start the backend: `scripts/run-all-services.sh`. Expected: no `no payroll keys` warning in the log.
   2. Seed in this order, as in `docs/local-demo-data.md`: tenants and sign-ins (`seed-demo-tenants.sh`), then the HR seeds
@@ -115,27 +115,27 @@ Do not paste passwords, second codes or tokens into the note.
      The second run ends `writes: 0` and asks for no sign-in again.
   4. Expected overall: the stack is up and the demo people below exist.
 
-- [ ] **SET-2 · Pick the server and open the sign-in screen**
+- [x] **SET-2 · Pick the server and open the sign-in screen**
   Demo user: none.
   1. Start the App on your target (see "Where to run it").
   2. Look at the bottom of the sign-in screen. Expected: on a debug build with the Server choice, a **Server** line shows
      **Dev**. On a build without the branch, there is no line.
   3. For the dev stack keep Dev. Expected: sign-in opens in the system browser on the local sign-in page.
 
-- [ ] **SET-3 · First sign-in and the company chooser**
+- [x] **SET-3 · First sign-in and the company chooser**
   Demo user: Bilal Ahmed (HR Manager and HR Admin, Lahore Textiles; also a member of Sialkot Mills).
   1. Sign in with the demo password. Expected: a company chooser (he has two companies). Pick **Lahore Textiles**.
   2. Look at the top right. Expected: the company name shows. The menu shows HR items.
   3. Switch to **Sialkot Mills** and back. Expected: the page reloads for each company, nothing from one company shows in
      the other.
 
-- [ ] **SET-4 · Change the language**
+- [x] **SET-4 · Change the language**
   Demo user: Bilal Ahmed, Lahore Textiles.
   1. Open the profile menu, then Language, then Norsk bokmål. Open HR, then Employees, then any employee.
      Expected: tabs read "Oversikt, Jobb, Personlig, Lønn". Nothing is English except people's data.
   2. Switch back to English. Expected: English again.
 
-- [ ] **SET-5 · Sign out and sign in again**
+- [x] **SET-5 · Sign out and sign in again**
   Demo user: Bilal Ahmed.
   1. Profile menu, then Sign out. Expected: the sign-in screen.
   2. Sign in again. Expected: you land back in the app with no crash.
