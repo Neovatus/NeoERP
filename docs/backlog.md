@@ -955,3 +955,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **A1 rerun: error text says "a locked month is never reopened" for a CLOSED month too** (LOW, BE #84 review F2, `seed-demo-accounts.sh:166`). The fresh-reset advice stays right; reword for CLOSED. When: next BE tooling touch.
 - **A1 rerun: `j_require_open` inside an `elif` hides a failing `sql` as "missing"** (LOW, BE #84 review F3, `seed-demo-accounts.sh:260`). The run still exits 1. When: next BE tooling touch.
 - **A1 rerun's locked-month path is proven only by its no-stack test** (BE #84 done.md): a4 left Jan 2026 open on itqan-test. Prove it once on data where a4 locks the go-live month (e.g. the old Mac's reseed). When: the old Mac's next itqan-test reseed.
+
+## 2026-12-07 · GO-LIVE GATE: remove the Server choice from App release builds (owner: old-Mac lead; when: before go-live)
+- Jabran 2026-12-07: until go-live, release builds (TestFlight, Android test track, packaged desktop) show the sign-in Server choice, https only, so testers can use the itqan-test Funnel stack or a hosted test server. Built by App branch app/release-server-choice (Codex). Before go-live: turn the switch off (one flag), confirm release builds have no Server field, and add the row to NeoERP-BackEnd/docs/operations/hosting-and-go-live-requirements.md (Gate column) at the next BackEnd docs touch.
