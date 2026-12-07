@@ -958,3 +958,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-07 · GO-LIVE GATE: remove the Server choice from App release builds (owner: old-Mac lead; when: before go-live)
 - Jabran 2026-12-07: until go-live, release builds (TestFlight, Android test track, packaged desktop) show the sign-in Server choice, https only, so testers can use the itqan-test Funnel stack or a hosted test server. Built by App branch app/release-server-choice (Codex). Before go-live: turn the switch off (one flag), confirm release builds have no Server field, and add the row to NeoERP-BackEnd/docs/operations/hosting-and-go-live-requirements.md (Gate column) at the next BackEnd docs touch.
+
+## 2026-12-07 · itqan-test Funnel mode: services fetch the issuer keys via the public URL (owner: old-Mac lead; when: next BE tooling touch)
+- 15:07–15:24 UTC every service got Connection refused on https://<name>:8443/oauth2/jwks, so all API calls failed while Funnel was unreachable. Fix: services reach the issuer keys locally (internal jwk-set-uri), or funnel.sh/status warns loudly that the stack is broken while Funnel is off.
