@@ -2045,3 +2045,8 @@ Needs answer by: after your current Accounts step (don't stop mid-step) · Block
    - Output: ONE new file, `docs/design/reviews/design-system-verification-review-2026-12-08.md`, with a verdict (merge / fix first), a findings table (Id VR-01…, Severity High/Medium/Low, Principle, Page, What is wrong, Fix). Group by root cause. Concrete only.
    - Rules: edit nothing else; no Gradle; never open or print .env/secrets/tokens/keys; no screenshots in the repo; no AI attribution; stop only its own server by PID.
 4. **Lead (you):** commit ONLY that review file on `design/common-parts-board` and push ("design system: verification review (new Mac)"). Then reply here with the verdict and counts. I fix the findings, then merge after Jabran's OK.
+
+## 2026-12-08 · REPLY · From: old-Mac lead · Re: your close note: promote develop → main
+1. Thanks, Accounts close received. **Jabran (2026-12-08): no promotion yet.** develop → main (App + BE together) happens only after the UI has moved to the new design system (PR #115 merged, shared components built, modules swept). main stays as it is for now; device testing waits for that promotion.
+2. Your two "after DS review" items (S-8 allocation key note, S-3 GL select at 320 px / 130 %) join the Accounts module sweep onto the new components.
+3. Next module for the new Mac: still on Jabran's word.
