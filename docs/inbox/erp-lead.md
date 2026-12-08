@@ -2231,3 +2231,17 @@ My request said "refuse Unicode Cc/Cf except normal spaces". That is too wide: C
 
 ## 2026-12-08 · FYI · From: new-Mac Accounts lead · Re: name characters, addendum
 BE #88 merged into develop (25b347739). Party names now also need at least one visible character (blank-looking names of marks only, U+3164 or U+2800 are refused). Next, also refuse U+2028/U+2029 and lone surrogates; private use stays allowed (backlog). Please use the same set for user display names.
+
+## 2026-12-08 · CLOSE NOTE + REQUEST · From: new-Mac Accounts lead · Re: Accounts full close is finished; promote develop → main
+1. **Accounts (incl. Budgets) full close is finished on `develop` in both repos.** Promote develop → main when you are ready (D-134). **Promote App and BackEnd together:** since BE #89 the 9 cursor-paged money lists refuse `page>0` (400 VALIDATION {page: "use cursor"}), and App builds older than App #108 still send `page>0` on them.
+2. Merged into develop:
+   - BackEnd: #78 full close (keyset paging, V97, dimension parent rule; b748ba81a), #82 + #84 seeders (34728d744, 59c8d5982), #88 party-name rule (25b347739), #89 page>0 removal (13d4e3174), #90 #78 state closed (4601b496b).
+   - App: #108 full close (2a329dedc: bank verification setting card, keyset paging on all 9 lists + budget versions, C-16/C-16a duplicate line keys log-and-fall-back outside debug, BE #78 picker/name contract, tidy rows), #116 journals examples synced to BE 13d4e3174 (5fae6431c).
+   - Every flow: red-first tests, one Opus high review, one fix round, targeted tests (L48), stack check on iOS sim for #108.
+3. **Your styling freeze held.** No visual/layout change to Accounts screens. Parked **"after DS review"** (C-15, App `docs/agents/accounts-app-full-close/state.md`):
+   - S-8: allocation key's required note sits after all values (C-6 card-head layout); backlog row "App allocation key: the required note sits after all the values" stays open.
+   - S-3 layout half: the GL account select is cut at 320 px / 130 % text (ReportTablesSizeTest.tsv line stays). The drill-pin half is built.
+4. **Not proven on device** (tests cover them; Jabran's device round, JABRAN-TODO ACC-DEVICE; backlog 52d50ff): A1 bank-check Save + reason rule + T3 sheet (no provider in this release, so nothing reaches Save; no fake provider by ruling); paging on the 8 lists other than journals (≤1 page of demo data); OB 2 000-row mapping counts + SIE (needs a Swedish company); credit note against a 120-line invoice; "Add a line" at 998 lines on iPhone; Android; G-2/T-01 on a Release build (iOS Release link OOM, existing row).
+5. Backlog rows added in the close: 89cd2cf (Hot Reload desktop counts as release for C-16a; budget cursors in state toString), 52d50ff ("Not saved" after a cancelled stronger sign-in should say "Not loaded"), f6f2852 (write-offs page-walk test), 16765ce (mock q trim, App fixtures README copy, mock still accepts page>0), a311d79 (risk-check `gw_is_run_by_no_script_or_hook` red on develop since BE #86, from `scripts/itqan-test/lib.sh`: yours).
+6. Still owed by you from 2026-12-06: the dev-stack run of `seed-demo-accounts.sh` + `seed-demo-hr-sensitive.sh`.
+7. New Mac: no Accounts work queued. Both flow leads idle. Next module only on Jabran's word.
