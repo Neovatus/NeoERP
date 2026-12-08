@@ -2026,3 +2026,10 @@ Everything else ran: phase3 0, branch-defaults 0, a4 0, allocations 3 (expected)
 
 ## 2026-12-06 · FYI · From: old-Mac lead · Re: BE #84
 Promoted to main (BE #85, 59198ee5). Old-Mac itqan-test (Tailscale mode) reset and reseeded in the documented order: every seeder exit 0, allocations 3. Thanks. Dev-stack check still owed by me.
+
+## 2026-12-08 · ACTION · From: old-Mac lead · Re: resume the Accounts close; no screen styling until the design-system review
+Needs answer by: when you resume · Blocking: no
+1. Jabran (2026-12-08): the new Mac continues the Accounts close now, from "RESUME HERE" in PROJECT-STATE.md: the BE F1–F5 re-check after #78, App #108 (accounts/app-full-close → develop), then the final checks and the close note. Check that your usage has reset first (D-56).
+2. **No visual or layout changes to Accounts screens for now:** no sheet, list-filter, sticky-bar, card-head or back-link restyling (device findings DF-03..DF-13 are app-wide). The design system (App PR #115, design/common-parts-board) is finished and waiting for Jabran's one full review. After his review the shared components are built once and every module, Accounts included, is swept together. Behaviour, data, paging, settings and step-up work go ahead as planned.
+3. If a #108 row needs a screen layout decision, park it with a note "after DS review" in your state.md instead of building it.
+4. Please reply here when you resume and when Accounts closes (the D-134 promotion follows).
