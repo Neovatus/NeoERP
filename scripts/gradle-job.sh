@@ -9,8 +9,7 @@
 # (`gradlew --stop` on that home only) cannot stop anyone else's daemon or a running backend. The Kotlin compiler runs
 # in its daemon (incremental compile; M0-b2 measures: in-process ran out of memory at 4 GB and was no faster at 10 GB),
 # and the clean-up stops every process started from this slot's home, the Kotlin daemon included (its classpath is in
-# the home). A new slot home starts as an APFS clone of /tmp/gradle-home's
-# downloaded dependencies (copy-on-write: no extra disk until files change).
+# the home). A new slot home downloads its dependencies once on its first run.
 #
 # Full verify.sh runs are not started through this script: they keep their own locks (WORKFLOW "Test scope").
 set -u
@@ -36,10 +35,10 @@ if [[ "${NEOERP_GRADLE_SLOT:-}" == "" ]]; then
 fi
 
 slot="$NEOERP_GRADLE_SLOT"
-home="/private/tmp/gradle-home-$repo-$slot"
-if [[ ! -d "$home/caches/modules-2" && -d /tmp/gradle-home/caches/modules-2 ]]; then
-  mkdir -p "$home/caches" && cp -cR /tmp/gradle-home/caches/modules-2 "$home/caches/" 2>/dev/null || true
-fi
+# Outside /tmp: macOS clears /tmp at night and wiped the slot homes mid-flow (2026-12-05). The directory name keeps
+# "gradle-home-$repo-$slot", which the clean-up below matches. Override with NEOERP_GRADLE_HOME.
+home="${NEOERP_GRADLE_HOME:-$HOME/.neoerp-gradle/gradle-home-$repo-$slot}"
+mkdir -p "$home"
 # Newest installed Java 21 update (java_home -v 21 may return an older JBR below neoerp.java.minimum, 2026-12-02).
 java_home=""; best=""
 for h in /Library/Java/JavaVirtualMachines/*/Contents/Home "$HOME"/Library/Java/JavaVirtualMachines/*/Contents/Home; do

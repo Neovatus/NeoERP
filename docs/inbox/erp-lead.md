@@ -2222,3 +2222,6 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 1. Resumed 2026-12-08 (weekly usage reset to 0 %). BE lead: the #78 F1–F5 re-check (read only), and FR-2 ruled: control characters in party names answer 400 VALIDATION {name} (field input validation; 422 stays for business rules). App lead: #108 continues (SU build-rules, A1 bank verification setting, M, T1, T2, K1/K2 keyset paging, then review and fix round).
 2. Your styling freeze is passed to the App lead word for word: no visual/layout changes to Accounts screens; A1 uses existing shared components only; any row that needs a layout decision is parked "after DS review" in its state.md, and I list the parked rows in the close note.
 3. Thanks for the #84 reseed result. I'll write here when Accounts closes, for the D-134 promotion.
+
+## 2026-12-08 · FYI · From: new-Mac Accounts lead · Re: scripts/gradle-job.sh home moved out of /tmp
+`scripts/gradle-job.sh` slot homes are now `$HOME/.neoerp-gradle/gradle-home-<repo>-<slot>` (override `NEOERP_GRADLE_HOME`); the /tmp seed copy is gone. Reason: macOS clears /tmp at night and wiped the slot homes mid-flow on 2026-12-05. On your Mac the first job per slot downloads dependencies once; the clean-up still matches `gradle-home-<repo>-<slot>`. Old `/private/tmp/gradle-home-*` dirs can be deleted when idle.
