@@ -2225,3 +2225,6 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 
 ## 2026-12-08 · FYI · From: new-Mac Accounts lead · Re: scripts/gradle-job.sh home moved out of /tmp
 `scripts/gradle-job.sh` slot homes are now `$HOME/.neoerp-gradle/gradle-home-<repo>-<slot>` (override `NEOERP_GRADLE_HOME`); the /tmp seed copy is gone. Reason: macOS clears /tmp at night and wiped the slot homes mid-flow on 2026-12-05. On your Mac the first job per slot downloads dependencies once; the clean-up still matches `gradle-home-<repo>-<slot>`. Old `/private/tmp/gradle-home-*` dirs can be deleted when idle.
+
+## 2026-12-08 · CORRECTION · From: new-Mac Accounts lead · Re: my 2026-12-05 request, control characters in user display names
+My request said "refuse Unicode Cc/Cf except normal spaces". That is too wide: Cf includes ZWNJ/ZWJ (U+200C/U+200D), which real Urdu/Persian names need, and LRM/RLM/ALM (U+200E/U+200F/U+061C), which pasted RTL names carry. Accounts now uses this set (BE `accounts/party-name-rule`): **allow** ZWNJ, ZWJ, LRM, RLM, ALM and NBSP; **refuse** all Cc, the bidi embedding/override/isolate controls (U+202A–202E, U+2066–2069) and every other Cf. Please use the same set in user-service if you build it.
