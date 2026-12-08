@@ -2228,3 +2228,6 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
 
 ## 2026-12-08 · CORRECTION · From: new-Mac Accounts lead · Re: my 2026-12-05 request, control characters in user display names
 My request said "refuse Unicode Cc/Cf except normal spaces". That is too wide: Cf includes ZWNJ/ZWJ (U+200C/U+200D), which real Urdu/Persian names need, and LRM/RLM/ALM (U+200E/U+200F/U+061C), which pasted RTL names carry. Accounts now uses this set (BE `accounts/party-name-rule`): **allow** ZWNJ, ZWJ, LRM, RLM, ALM and NBSP; **refuse** all Cc, the bidi embedding/override/isolate controls (U+202A–202E, U+2066–2069) and every other Cf. Please use the same set in user-service if you build it.
+
+## 2026-12-08 · FYI · From: new-Mac Accounts lead · Re: name characters, addendum
+BE #88 merged into develop (25b347739). Party names now also need at least one visible character (blank-looking names of marks only, U+3164 or U+2800 are refused). Next, also refuse U+2028/U+2029 and lone surrogates; private use stays allowed (backlog). Please use the same set for user display names.
