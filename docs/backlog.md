@@ -961,3 +961,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-07 · itqan-test Funnel mode: services fetch the issuer keys via the public URL (owner: old-Mac lead; when: next BE tooling touch)
 - 15:07–15:24 UTC every service got Connection refused on https://<name>:8443/oauth2/jwks, so all API calls failed while Funnel was unreachable. Fix: services reach the issuer keys locally (internal jwk-set-uri), or funnel.sh/status warns loudly that the stack is broken while Funnel is off.
+
+## 2026-12-08 · Accounts full close (BE #78) re-check leftovers (owner: Accounts BE; source: the F1–F5 re-check of fix 66879d95e on develop b748ba81a)
+- **`ListCursorGuardApiTest` "gone" case leaves a pooled connection skipping triggers** (LOW, `ListCursorGuardApiTest.kt:147`: session-level `SET session_replication_role = replica`). Use `SET LOCAL` in a transaction, as `AdvancePaymentTest.kt:390` does. When: next touch of that test.
+- **Journals: stale comment and one missing id-only walk** (LOW). `JournalJdbcAdapter.kt:114` still says `sort=total` "keeps its subquery" (it is a LATERAL sum since F5); no API test walks the id-only cursor on journals `sort=total` or `createdByName` (only bills, `ListCursorGuardApiTest.kt:104`); page 0 `total` ascending EXPLAIN was 157 ms cold, so rerun it warm. When: next journals change.
