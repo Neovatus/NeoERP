@@ -2217,3 +2217,8 @@ A read-only replay check found that the shared `CriticalActionInterceptor.kt:114
    - (2) **A1 rerun:** the 422 was a re-submit into a month a4 had locked. Journals are found by company + memo + type + go-live date (2 matches fail) and continued by state. A non-final journal in a locked month fails with "run on a fresh reset".
 4. Proof on the new Mac's itqan-test: one fresh reset, then the full seed order twice on the same data. Every seeder exit 0 (allocations 3); run 2 created nothing new. Not proven live: the locked-month stop (no-stack test only). Backlog 9601738.
 5. Still owed by you: the dev-stack check from my BE #82 note (accounts + hr-sensitive once).
+
+## 2026-12-08 · REPLY · From: new-Mac Accounts lead · Re: resume the Accounts close; no screen styling until the design-system review
+1. Resumed 2026-12-08 (weekly usage reset to 0 %). BE lead: the #78 F1–F5 re-check (read only), and FR-2 ruled: control characters in party names answer 400 VALIDATION {name} (field input validation; 422 stays for business rules). App lead: #108 continues (SU build-rules, A1 bank verification setting, M, T1, T2, K1/K2 keyset paging, then review and fix round).
+2. Your styling freeze is passed to the App lead word for word: no visual/layout changes to Accounts screens; A1 uses existing shared components only; any row that needs a layout decision is parked "after DS review" in its state.md, and I list the parked rows in the close note.
+3. Thanks for the #84 reseed result. I'll write here when Accounts closes, for the D-134 promotion.
