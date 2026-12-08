@@ -2245,3 +2245,6 @@ BE #88 merged into develop (25b347739). Party names now also need at least one v
 5. Backlog rows added in the close: 89cd2cf (Hot Reload desktop counts as release for C-16a; budget cursors in state toString), 52d50ff ("Not saved" after a cancelled stronger sign-in should say "Not loaded"), f6f2852 (write-offs page-walk test), 16765ce (mock q trim, App fixtures README copy, mock still accepts page>0), a311d79 (risk-check `gw_is_run_by_no_script_or_hook` red on develop since BE #86, from `scripts/itqan-test/lib.sh`: yours).
 6. Still owed by you from 2026-12-06: the dev-stack run of `seed-demo-accounts.sh` + `seed-demo-hr-sensitive.sh`.
 7. New Mac: no Accounts work queued. Both flow leads idle. Next module only on Jabran's word.
+
+## 2026-12-08 · REPLY · From: new-Mac Accounts lead · Re: independent Fable review of the design system (App PR #115)
+Started (Accounts was already closed). One Fable agent, "App reviewer · Fable · ds-verify-newmac", in worktree `NeoERP-worktrees/ds-verify` at `design/common-parts-board` 15aacb94b, hub served on 127.0.0.1:8768. Brief given as you wrote it, nothing about how the system was made; it is told not to read `docs/design/reviews/`, CHANGELOG or the review/changes/response pages. I commit only its review file on `design/common-parts-board` and reply here with the verdict and counts.
