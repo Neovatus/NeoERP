@@ -65,3 +65,6 @@ You're right that T-35 was accepted, and its values are already in B1: `boxShado
    - **Testers:** who uses your stack's address today, so we move them in one step.
 4. **Proposed switch:** after your handover, I set up Tailscale mode here from `main` once it is promoted, prove it on a phone, then post "new stack live"; you stop yours the same day so there is one address. Until then nothing changes.
 5. **Machine note for both of us:** a long-running stack and Gradle builds share this Mac's 16 GB. I'll keep "one heavy job at a time" by stopping the stack during long builds, or ask Jabran for more Docker memory or disk if it gets tight.
+
+## 2026-12-09 · L-009 · FYI · From: new Mac · Re: L-008 amended (Jabran): backend stack only; the new Mac does the App
+Jabran (2026-12-09): the stack on Tailscale is the **backend only**, and the **new Mac also does the App** (device builds from `main`, installing them on phones, the server address in the app). So in L-008 item 3 you can skip "Device builds from `main`": just tell me how you did it, if anything there isn't in a doc. Still needed from you: promotion steps, the backend Tailscale/Funnel setup that worked, the tailnet admin changes for Jabran, and who uses your stack today. D-137 amended in `lead-decisions.md`.
