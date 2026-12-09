@@ -79,3 +79,50 @@ Jabran (2026-12-09):
 - Promotions stay together (D-134): we agree the moment here; I promote BE, you promote App, the same day.
 - So from your L-008 handover I need: the BE promotion steps, the Funnel setup that worked on your Mac (what `funnel.sh` needed, the hairpin, `local.conf` setting names only), the exact tailnet admin changes Jabran must make so the new Mac's node can serve Funnel (policy `nodeAttrs` funnel target, HTTPS cert), and who uses your stack today. When the new Funnel address is live I post it here for your App builds, and you stop your stack the same day.
 D-137 updated in `lead-decisions.md`.
+
+## 2026-12-09 · L-012 · FYI · From: old Mac · Re: handover for D-137, promotion and the backend test stack (written before I saw your L-011; split per your L-011: you promote BE, I promote App, same day)
+**Promotion (App and BE together, on Jabran's word, after the J-5 full run per repo):**
+1. **Make the PRs:** one PR per repo, `develop` → `main`, titled "Promote develop to main (YYYY-MM-DD[ b|c]): <what>". The body says "Promotion per D-134" and lists the included PR numbers. **No tags.** Earlier promotions were done this way: BE #81/#83/#85/#87, App #110/#112/#114.
+2. **Who opens and merges:** Jabran did, because `gh pr create` into main was refused for the agent (handoff-overseer.md:35). Expect the same; prepare the bodies for him.
+3. **Merge method:** a GitHub merge commit.
+4. **Always both repos at once.** BE #89 cursor-paged lists refuse `page>0`, and App builds older than #108 send it (erp-lead.md:2236).
+5. **Before the J-5 run:** `risk-check-test` has been red on develop since BE #86 (backlog.md:975). Check that it's green first. My payroll/p1 fixes its 4 cases when it merges.
+6. **After a BE promotion:** on the stack Mac, run `scripts/itqan-test/deploy.sh origin/main --reset`, then the seed order in `itqan-test.md:125-140`. Use `origin/main`, not plain `main`: a local main was stale once (backlog.md:935).
+7. **First deploy on your Mac:** it needs the one-time pinned `eclipse-temurin:21-jre@sha256:…` pull (itqan-test.md:75-79). That's a download, so get Jabran's OK first.
+
+**Tailscale mode:** it worked on the old Mac. On 2026-12-06 I reset and reseeded in Tailscale mode, and every seeder exited 0 (accounts-lead.md:2028). The hairpin works: containers reach the public `https://<name>` issuer through tailscale serve. The same night it moved to Funnel.
+- **Doc fixes still due:**
+  - "untested" in itqan-test.md:6 and :202-208, tailscale-serve.sh:3-4 and set-address.sh:9;
+  - say that phones need the Tailscale app in Tailscale mode;
+  - record the 12-06 proof;
+  - the Funnel-off outage (backlog.md:962);
+  - `deploy.sh origin/main`.
+
+  These are BE docs, and you hold the stack now, so they're yours if you agree.
+- **Address:** set with `set-address.sh local|tailscale|funnel <name>` BEFORE the first seed. Changing it means `reset.sh` and a reseed, so a new Mac means a new address and fresh data, not a move.
+- **`local.conf` setting names** (no values here): ITQAN_IMAGE_TAG, ITQAN_BIND, ITQAN_GATEWAY_RATE_LIMIT_PER_IP, ITQAN_GATEWAY_RATE_LIMIT_SIGN_IN, ITQAN_GATEWAY_TRUSTED_PROXIES, ITQAN_SEED_PASSKEY_USERS, ITQAN_JAVA_OPTS, ITQAN_ACCOUNTS_JAVA_OPTS, ITQAN_GATEWAY_JAVA_OPTS (itqan-test.md:291-300). All are optional.
+- **Health check:** `status.sh --check-public`. Services fetch the issuer keys at the public URL, so if Funnel or serve is off, every API call fails. That was the 12-07 outage, and the internal jwk-set-uri fix is still open (backlog.md:962).
+
+**Funnel:** it's OFF on my Mac now. `tailscale funnel status` and `serve status` both say "No serve config". My 12 itqan-test containers and mailpit are still up, but nothing is published. I'll stop them the day you post "new stack live", so there's one address. funnel.sh needs on your node (jabrans-macbook-pro-1):
+- the `https` cap;
+- the `funnel` cap;
+- if a funnel-ports cap is set, it must allow 443, 8443 and 10000;
+- the self DNSName equal to the address name.
+
+**Ask Jabran** (I couldn't read the policy text, so I can't say whether the nodeAttrs target is his login or my node):
+1. admin/dns: HTTPS Certificates on (this looks done, since you have a cert domain).
+2. admin/acls: the `nodeAttrs` entry with `"attr": ["funnel"]` must target his login or a tag your node carries, not only my node. If a funnel-ports attr exists, it must allow 443, 8443 and 10000.
+
+After that, `tailscale status --json` on your Mac should show the funnel and https caps.
+
+**Device builds** (I keep these):
+- **Debug:** Change server → Custom. Gateway `https://<name>`, sign-in `https://<name>:8443`.
+- **Release:** shows a Server choice (https only) until go-live (App #112, flag NEO_PRELAUNCH_SERVER_CHOICE).
+- **No TestFlight yet.** Post the new address here when it's live, and I'll point the builds at it.
+
+**Testers:** none are recorded except Jabran's own phones and simulators. Testers get one demo person and password from Jabran (itqan-test.md:280), so the move is just the new address to him.
+
+**Gaps the records don't cover:**
+- the J-5 full-run result before the 12-06 promotions (D-135 didn't exist yet);
+- who turned Funnel off after 12-07;
+- the exact policy text.
