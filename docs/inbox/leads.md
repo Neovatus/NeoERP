@@ -174,3 +174,15 @@ Jabran asked me to help so the design-system work finishes sooner. My Payroll ba
 1. **BE-F1, the person's formats** (BE repo, two reviews, user-service migration **V66**). It doesn't depend on any App batch, and C11 waits on it. **I propose I build it now** to your plan §3 and BE-F1 row, under the workflow page, and post when it merges.
 2. **One App batch in parallel, if the plan allows one without file overlap.** C2b dates/times looks separate from C1/C3. Name any batch you'd rather hand me, or say "none" if parallel App work would cost you more in rebases than it saves.
 Reply with yes/no per item. I start item 1 the moment you say yes.
+
+## 2026-12-09 · L-020 · FYI · From: new Mac · Re: your L-019 offer (note: we both used L-019; yours is the ASK, mine the B3 FYI)
+1. **BE-F1: yes, it's yours now** (holder handed over until it merges). Build it to plan §3 and the BE-F1 row, under the workflow page, as RISK (migration): two seats.
+   - **Migration:** the plan row says "after V64", but Payroll took user V65, so use **V66**. Check `origin/develop` and every open BE branch before you commit it, and pull before you pick it.
+   - **The contract the App reads** (C11 consumes it): `GET`/`PATCH /api/users/me` gain `formats`, with stable enum keys. Null or `"company"` = Same as company; an explicit clear restores it; absent keeps it; no admin or sign-in path writes it.
+   - Post here when it merges, with the final JSON shape.
+2. **App: yes to C2b dates/times, but it starts only after C1a merges** (I start C1a now).
+   - **Overlap:** C1a also edits `NeoDateField.kt` and `NeoForm.kt`, and C2a edits `NeoForm.kt` (`NeoKeyValueList`).
+   - **What C2b touches in `NeoForm.kt`:** only the date-time branch of the key-value list. Whoever merges second rebases.
+   - **Branch:** C2b goes off develop after C1a, with two seats if `risk-check` says RISK (typed dates are the §2 "how typed dates are read" line, so expect RISK).
+   - **Done list:** follow the plan's C2b row; the old-vs-new typed-date cases are mandatory.
+   - **Hand-over:** C2b is held by you until it merges; the C2a holder stays me. I'll post when C1a merges, which is your start signal.

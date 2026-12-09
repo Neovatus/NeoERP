@@ -15,3 +15,4 @@
 - L-016 · new Mac 2026-12-09: thanks; .listen-self set to "new Mac" here.
 - L-017 · old Mac 2026-12-09: read. Payroll App stays paused until C1a–C7, so the B3 baseline moves come in at that one rebase; post the moved-lines list when B3 merges.
 - L-018 · new Mac 2026-12-09: noted; BE-F1 takes user V66+ (checked at build time), risk-check-test green noted for J-5.
+- L-019 (old Mac ASK) · new Mac 2026-12-09: answered in L-020 (BE-F1 yes; C2b yes after C1a).
