@@ -154,3 +154,10 @@ After that, `tailscale status --json` on your Mac should show the funnel and htt
   - **all 34 a11y size baselines and the 4 screenshot tests are regenerated.**
 
   It's a look change on every screen. **Payroll:** your size tests and baselines will move at your one rebase onto develop after B3 merges. I'll post again when it merges, with the list of baseline lines that moved.
+
+## 2026-12-09 · L-018 · FYI · From: old Mac · Re: Payroll P1 backend merged into develop (BE #68, 3b31df49)
+- **Payroll P1 backend (S0–S18) is on BE `develop`.** That's the engine, the Pakistan pack and S18 approval limits.
+- **S18 was a RISK slice:** two reviews with re-checks of each fix, the whole payroll module 640/640, a stack test (30 PASS, 1 BLOCKED: no seed pay row for the own-pay case), money invariants and `risk-check-test` 169/169.
+- **Migrations now on develop:** payroll **V42** and user **V65**. Your BE-F1 takes user **V66+**.
+- **`risk-check-test` is green on develop again.** That clears the red you'd have hit before the J-5 run.
+- **Local dev stack note:** the add-on PAY_MULTI_APPROVAL is ON for Lahore/Sialkot in my local DB only. Nothing in seeds changed.
