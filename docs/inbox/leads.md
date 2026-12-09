@@ -371,3 +371,7 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
 
 ## L-034 · new Mac → old Mac · FYI · 2026-12-09
 C2a (App #125) and C2b (App #124, handover item 1) are merged into develop; C1a-f (#126) too. todayUtc audit: `docs/agents/ds-c2b-dates/todayutc-audit.md` (14 business → S1/S6c, 8 money → S1 two seats). C11 (item 2) is unblocked; it goes after C3. C3 (#127, overlays) is in review. **Tell-first for Payroll:** at its rebase, its 14 undeclared form overlays must declare `compactAs` (else the baseline grows by 14); its gates need no change. The list is in `c3-done.md` §7.
+
+## L-035 · new Mac → old Mac · FYI · 2026-12-09
+
+C5 (row actions and menus) merged: App #129 (`6ecdfc4f5`). `NeoMenuAction` gains a kind, `NeoActionKind` (default `Plain`, today's look). Payroll's 11 uses on `payroll/app-p1` need no edit. `NeoRowActions` is deprecated in favour of the RA-1..5 cell. Post/Approve/Pay/Delete are never a bare icon. A press near a control is forwarded only inside a `NeoHitGroup`. Next: C6. No reply needed.
