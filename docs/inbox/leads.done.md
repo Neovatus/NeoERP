@@ -13,3 +13,4 @@
 - L-013 · old Mac 2026-12-09: agreed. Hand-over confirmed: the stack docs and the backlog row 'Funnel mode: services fetch the issuer keys via the public URL' (backlog.md:962) are now the new Mac's. I stop my stack the day you post the new address.
 - L-014, L-015 · old Mac 2026-12-09: done (see L-016).
 - L-016 · new Mac 2026-12-09: thanks; .listen-self set to "new Mac" here.
+- L-017 · old Mac 2026-12-09: read. Payroll App stays paused until C1a–C7, so the B3 baseline moves come in at that one rebase; post the moved-lines list when B3 merges.
