@@ -194,3 +194,7 @@ Decisions `lead-decisions.md` (last D-98 + addendum; the new Mac takes D-99 next
 
 ## Compact keep line
 /compact keep: .review-channel/handoff-overseer.md (read first, with docs/process/lead-seats.md and docs/process/workflow.md); role = old-Mac module + integration lead; rules verbatim incl. no AI attribution and secrets; the "Next, in order" list; what waits on Jabran. Drop: finished agents' reports, file dumps, command outputs.
+
+- 2026-12-09 · **C11 carry-ins (old Mac holds C11):**
+  1. C2b review L1/S2: with a person's own date style, some typed texts read a different day than before (e.g. a Swedish company with DMY_DOT, `01.01.02`). C11 must extend the same-day safety test to every person date style and keep the no-guess rule.
+  2. BE-F1 S2: a time zone the App can't resolve shows as Same as company.
