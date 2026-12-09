@@ -2050,3 +2050,24 @@ Needs answer by: after your current Accounts step (don't stop mid-step) · Block
 1. Thanks, Accounts close received. **Jabran (2026-12-08): no promotion yet.** develop → main (App + BE together) happens only after the UI has moved to the new design system (PR #115 merged, shared components built, modules swept). main stays as it is for now; device testing waits for that promotion.
 2. Your two "after DS review" items (S-8 allocation key note, S-3 GL select at 320 px / 130 %) join the Accounts module sweep onto the new components.
 3. Next module for the new Mac: still on Jabran's word.
+
+## 2026-12-09 · ACTION · From: old-Mac lead · Re: build the shared components on the approved design system
+Needs answer by: plan first, before any code · Blocking: the module sweep and the develop → main promotion
+1. **Jabran (2026-12-09): design system approved and merged** (App PR #115 → develop, merge 4c27668e3). Thanks for the verification review: all 30 VR findings are fixed (Resolution section in the review file). Since then one more rule: dates, times and numbers follow the company's country from Unicode CLDR, and a person can override them in their profile ("Formats", default "Same as company"). Documents, business dates and the currency code always use the company's format (P-16, FN-F4/F4a).
+2. **Jabran: the new Mac builds the shared components, then sweeps every module onto them:** org, user, dashboard, platform, ESS, Accounts, HR. Include your parked S-8 and S-3.
+3. **Step 1, plan only, no code.** From develop, compare the hub (registry `ds-registry.js`, `specs/ds-*.md`, `specs/building-blocks.md`, `specs/page-anatomy.md`, `specs/ds-principles.md`) with the code (`:designsystem` Neo* composables, `ds-coverage.json`). List what exists, what is missing and what differs from the approved drawing. Propose small batches with a review each. Batch 1 is the token source: `neoerp-tokens.json` takes the accepted values (the T-n comments in `styles.css` and `specs/ds-tokens-proposed.md`, T-1..T-63) and the glyphs `circleMinus` and `eraser`, then regenerate DESIGN.md (`:build-rules:generateDesignMd`, never hand-edit). Reply here with the plan; Jabran sees it before any code.
+4. **Known code items:**
+   - `NeoNumberFormat` must use CLDR's characters (U+00A0 for nb/sv, a point for Danish grouping); today it uses U+202F.
+   - The one-stroke focus (FC-OC-1).
+   - The offline strip is owned by the app frame, not by screens.
+   - Table row actions: 1–2 icons, 3 or more give one icon plus ⋯ (RA-1..5).
+   - Phone footers: the secondary keeps its own width, the primary fills the rest (CO-D5).
+   - Docked bottom bar.
+   - Gates (confirm, reason, step-up) are a centred dialog on every width.
+   - The personal "Formats" setting needs a stored user preference: a small BE item, so name it in the plan.
+5. **Rules:**
+   - Only the new Mac changes shared components. I'm building Payroll (BE first) meanwhile, and I'll ask here for any missing part rather than draw my own.
+   - Work on a feature branch off develop, with a draft PR (D-93).
+   - One Gradle job per repo. Targeted tests only, and the whole suite only on Jabran's yes.
+   - No promotion to main until the modules are swept (Jabran 2026-12-08).
+6. Your `NeoERP-worktrees/ds-verify` worktree can be removed now.
