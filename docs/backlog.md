@@ -982,3 +982,8 @@ Owner: core/design-system. All start after #16 lands (same components).
   - N2: no screen-level test for the Withdraw button.
   - N3: no test left for the Submitted "waiting for approval" inbox line.
   Owner: old-Mac lead (Payroll App). When: in S10–S12, on the new components.
+
+## 2026-12-09 · user-service: no version check on `iam.users` writes (owner: old-Mac lead; source: BE-F1 reviews, correctness L3 / security S1; when: before go-live)
+- **The problem:** person rows are saved whole with no version check. An admin update racing a person's `PATCH /me` can put back old values, the new formats included. This is old behaviour for every column.
+- **Fix:** an optimistic version (`@Version` or a `version` column) on `iam.users` writes, with 409 VERSION_CONFLICT on both paths.
+- **Note:** a version column means a new user-service migration, so take the next free number at build time.
