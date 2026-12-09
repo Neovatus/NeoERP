@@ -29,7 +29,7 @@ Source: `docs/process/workflow-review-2026-12-09.md`, Appendix A "The neighbour 
 
 | # | Item | App | BackEnd |
 |---|---|---|---|
-| 1 | Neighbour table above added to `docs/operations/verify.md` | [ ] | [ ] |
-| 2 | The October workflow skill reduced to a pointer at the workflow page (keep only repo-specific technical gates): `NeoERP-App/.claude/skills/neoerp-workflow/SKILL.md`, `NeoERP-BackEnd/.claude/skills/neoerp-backend-workflow/SKILL.md` (and the matching `.codex/skills/` copies) | [ ] | [ ] |
-| 3 | Repo `AGENTS.md` (and `.claude/CLAUDE.md`, `.codex/CODEX.md` where they cite `WORKFLOW.md` or the v2 draft) point at the workflow page for process | [ ] | [ ] |
-| 4 | Brief, review, done and tester templates: branch base `develop`. Done in the workspace `docs/templates/` (first line of each, 2026-12-09); any repo-local copy or skill that still says `main` or `phase/*` gets the same fix | [ ] | [ ] |
+| 1 | Neighbour table above added to `docs/operations/verify.md` | [x] App#121 | [x] BE#91 |
+| 2 | The October workflow skill reduced to a pointer at the workflow page (keep only repo-specific technical gates): `NeoERP-App/.claude/skills/neoerp-workflow/SKILL.md`, `NeoERP-BackEnd/.claude/skills/neoerp-backend-workflow/SKILL.md` (and the matching `.codex/skills/` copies) | [x] App#121 | [x] BE#91 |
+| 3 | Repo `AGENTS.md` (and `.claude/CLAUDE.md`, `.codex/CODEX.md` where they cite `WORKFLOW.md` or the v2 draft) point at the workflow page for process | [x] App#121 | [x] BE#91 |
+| 4 | Brief, review, done and tester templates: branch base `develop`. Done in the workspace `docs/templates/` (first line of each, 2026-12-09); any repo-local copy or skill that still says `main` or `phase/*` gets the same fix | [x] App#121 | [x] BE#91 |
