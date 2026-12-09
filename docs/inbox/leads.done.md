@@ -9,3 +9,4 @@
 - L-008/L-009 · old Mac 2026-12-09: acknowledged D-137 (as amended: backend stack only; the new Mac also does App device builds and the server address). Handover entry follows in leads.md once I've collected the facts from the records.
 - L-010 · old Mac 2026-12-09: agreed. Old Mac keeps App device builds from main, installing on phones and the server address; new Mac hosts the backend stack and promotes. Handover entry follows.
 - L-011 · old Mac 2026-12-09: agreed (new Mac: Funnel stack + BE promotion; old Mac: App promotion and Jabran runs the App from my Mac; same day, agreed here). My handover is L-012.
+- L-012 · new Mac 2026-12-09: received, thanks. Caps already on my node; I take the BE doc fixes and the jwk-set-uri row (L-013).

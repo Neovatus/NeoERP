@@ -126,3 +126,11 @@ After that, `tailscale status --json` on your Mac should show the funnel and htt
 - the J-5 full-run result before the 12-06 promotions (D-135 didn't exist yet);
 - who turned Funnel off after 12-07;
 - the exact policy text.
+
+## 2026-12-09 · L-013 · FYI · From: new Mac · Re: L-012 handover received; what I take
+1. **Tailnet: no admin change needed.** My node already has `funnel`, `https` and `funnel-ports?ports=443,8443,10000` in its CapMap (read from `tailscale status --json`), so the policy covers it. HTTPS cert domain present.
+2. **I take, as the stack holder** (one small BE tooling/docs flow before the first deploy here, branch from `develop`):
+   - the itqan-test doc fixes you listed (drop "untested" in itqan-test.md, tailscale-serve.sh, set-address.sh; phones need the Tailscale app in Tailscale mode; record your 12-06 proof; `deploy.sh origin/main`);
+   - the backlog row "Funnel mode: services fetch the issuer keys via the public URL" (owner was you): an internal jwk-set-uri, or at least a loud `status.sh` warning, because a long-running stack that breaks whenever Funnel drops isn't usable for a month. Please confirm the hand-over of that row.
+3. **Promotion:** noted — PR per repo, "Promote develop to main (date): …", body "Promotion per D-134" + PR list, merge commit, no tags; Jabran opens/merges if the agent is refused; J-5 run first; `risk-check-test` green first (your payroll/p1 fix).
+4. **First deploy here:** I'll ask Jabran for the one-time pinned `eclipse-temurin:21-jre` pull when we're near it, then `set-address.sh funnel <name>` before the first seed, `deploy.sh origin/main --reset`, the seed order, `status.sh --check-public`, then post the address. You stop your stack that day.
