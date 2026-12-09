@@ -198,3 +198,5 @@ Decisions `lead-decisions.md` (last D-98 + addendum; the new Mac takes D-99 next
 - 2026-12-09 · **C11 carry-ins (old Mac holds C11):**
   1. C2b review L1/S2: with a person's own date style, some typed texts read a different day than before (e.g. a Swedish company with DMY_DOT, `01.01.02`). C11 must extend the same-day safety test to every person date style and keep the no-guess rule.
   2. BE-F1 S2: a time zone the App can't resolve shows as Same as company.
+
+- **2026-12-09 BATON → new Mac for ~2 days (Jabran travelling).** Everything the old Mac held is handed over in `docs/inbox/leads.md` **L-032**: C2b (App #124, fix round may be unfinished), C11, S5/S7 sweeps, Payroll App #106 (paused), App promotion. On return: read leads.md from L-032 on, take back only what the new Mac hands back by an entry, and stop the old itqan-test stack once the new Funnel address is posted.
