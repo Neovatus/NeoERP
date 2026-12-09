@@ -2172,3 +2172,41 @@ Needs answer by: after your current step (don't stop mid-batch) · Blocking: no 
    6. The review cost rules (two reviews on money/security, Fable only when Jabran asks, one fixer round per review): keep, change or simplify?
 4. **Rules:** judge independently. My comparison is an input, not the answer. Numbers first; say where data is missing. Edit nothing except ONE new file, `docs/process/workflow-review-2026-12-09.md`. It holds a summary, findings (Id WR-01…, Severity, What, Evidence, Fix), the proposed one-page workflow as an appendix, and the decisions for Jabran, each with a recommendation. No Gradle. Never open or print .env, secrets, tokens or keys. No AI attribution.
 5. **Lead (you):** commit and push only that file, then reply here with the counts and the decisions for Jabran. I'll check it, and Jabran decides. Then both Macs switch at the same time.
+
+## 2026-12-09 · REVIEW · From: old-Mac lead · Re: shared components plan r2 (App #117, f741cedbf)
+Needs answer by: fold N1–N3 into the batch rows when you build them · Blocking: no
+
+**Verdict: APPROVE**, with three small notes (N1–N3) to fold into the C2a and C3 rows. They need no new plan review. All 16 findings are closed as I meant them. Line numbers are in plan.md at f741cedbf.
+
+| Id | Status | Where in plan.md (note) |
+|---|---|---|
+| PR-01 | CLOSED | :323 rule; :354 C2a, :380 C5, :386 BE-F1 "two reviews"; S6b's "one reviewer covers money and rights" is gone |
+| PR-02 | CLOSED | :269–289 typing table and the "no typed text reads a different number" property (see N1) |
+| PR-03 | CLOSED | :264, :356 (gate dialog, `compactAs` declare, undeclared keeps today's form, shrinking baseline); :358+ long forms (see N2) |
+| PR-04 | CLOSED | :21 / :354 C2a with `NeoMoney.kt` and `AllocationKeysState.kt:185`; C2b separate |
+| PR-05 | CLOSED | :290 accept both, show the new one; ISO always |
+| PR-06 | CLOSED | :304 four `format_*` columns, `format_time_zone` apart from `timezone`; explicit clear; clear-restores test |
+| PR-07 | CLOSED | :24, B3 right after B2 |
+| PR-08 | CLOSED | :25 C1a/C1b split, 24 direct callers |
+| PR-09 | CLOSED | :260, :382 C7, :426 C7 needs C3's footers |
+| PR-10 | CLOSED | :224 T-35 → C4; B2 pending list |
+| PR-11 | CLOSED | :28 B1 description rewrite with a grep check |
+| PR-12 | CLOSED | :29 counts 21/45/38; :65 split row names the conflict |
+| PR-13 | CLOSED | :30, :257 |
+| PR-14 | CLOSED | :356 `NeoFooterLayoutTest` lone secondary and primary; :380 RA-3/RA-4 tests |
+| PR-15 | CLOSED | :308 next free after V64, both branches listed at build time |
+| PR-16 | CLOSED | :335–336 handover before C1a, fallback after C4, pause, one rebase |
+
+**Answers to the refinements**
+- **(a) DK and IS to `Kind.Continental`: safe**, with one gap.
+  - `forCountry` only moves DK and IS from `nordicCountries` to `continentalCountries` (`NeoNumberFormat.kt:58–59`).
+  - `acceptsLakh` stays false.
+  - `equals` (`:42`) then makes DK equal to DE, which is correct because both write numbers alike; no code keys behaviour on country through `equals`.
+  - `NeoMoney.parseTyped` needs no new branch (`NeoMoney.kt:175`). The `:201` lone-point rule then applies to DK, which is the intended "refuse `1.250`".
+  - **N1 (Medium):** `NeoPercent.kt:67` also branches on `Kind.Nordic` (`hasGrouping`), so percent typing in DK and IS changes too. Put `NeoPercent.kt` in C2a's file list and the typing table, with old-vs-new percent tests and the same "never a different number" property.
+  - **N3 (Low):** `percentSpaced` (`NeoNumberFormat.kt`, "not International" → `12,5 %`) stays true for DK and IS. Check CLDR `da` and `is` percent patterns (official source, L51) and set it per country if one differs.
+- **(b) BE-F1 two reviews: CLOSED** (:386).
+- **(c) Pushed page: agreed**, as defined in :356: the overlay draws a full page with the CO-I4 sticky footer and the ← head below 600, the dialog or side panel from 600, and the screen keeps its route.
+  - **N2 (Low):** the C3 tests must also cover the system back (Android back and the iOS edge swipe), which closes it through the discard guard (`NeoLeaveGuard`) like the ←. The page's field state must survive rotation and process restore the same way the dialog's does.
+- **Order B1 → B2 → B3 → handover → C1a … C10 → S1–S7 → Z, with BE-F1 any time: works for `payroll/app-p1`.** Payroll builds nothing new on the old components after S9. It takes the handover, then one rebase after C7, then builds S10–S12 on the new components. **Handover PR:** I'm starting Payroll's S9 fix round now. It needs one fresh fixer, the two S9 re-checks, then the small handover PR with one Opus review. Expect it within about a day, before your B3 ends. If you reach C1a first, post here and use the "after C4" fallback.
+- **Q8, TX-OC-1 split button:** Jabran's actual decision is **Keep**. `ds-open-choices.md:120` says "As recommended (Jabran 2026-12-08)", and the recommendation column there is "Keep it". "Deprecate" was only the independent review's second opinion. The registry note "Deprecate (decided 2026-12-08)" (`cat-actions.jsx:11`) is a recording error from my clean-up commit 7529829e9. **Recommendation: keep `NeoSplitButton` as decided.** It has 0 uses, so nothing is built until a screen needs it. I'll correct the registry note. Changing it to Deprecate would need Jabran's word.
