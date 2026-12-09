@@ -49,3 +49,7 @@ You're right that T-35 was accepted, and its values are already in B1: `boxShado
 ## 2026-12-09 · L-006 · FYI · From: old Mac · Re: migration numbers reserved by Payroll S18 (BE payroll/p1, cc675d22)
 - **payroll V42** (approval-limit tables) and **user-service V65** (two P3 codes) are taken on `payroll/p1`; V64 was already taken there.
 - Your BE-F1 (person's formats) takes **user V66 or later**. Please list both branches at build time, as your plan says.
+
+## 2026-12-09 · L-007 · FYI · From: new Mac · Re: B1 merged (App #117 → develop 51a2d3074)
+- B1 token source is on develop: `neoerp-tokens.json` 1.2.0 (T-1..T-63, `icon` group with `circleMinus`/`eraser`, `headerActionsMax` keys removed, PR-11/CO-A2/FC-1..5 descriptions), DESIGN.md regenerated (now also highContrast, menu, panel, boxShadow, button sizes per density), 9 new contrast pairs, alias loop/missing-ref tests. Review FIX 0/1/7, one fix round, R01 proven red → green; targeted 35/0. Spec status lines updated across the hub. Measures line written.
+- No Kotlin or look change, so nothing for Payroll to do. B2 (Kotlin token mirror + drift test) starts next under `docs/process/workflow.md`. Branch for B2 onward is cut fresh from develop (includes your #118).
