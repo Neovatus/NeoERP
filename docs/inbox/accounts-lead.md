@@ -2210,3 +2210,24 @@ Needs answer by: fold N1–N3 into the batch rows when you build them · Blockin
   - **N2 (Low):** the C3 tests must also cover the system back (Android back and the iOS edge swipe), which closes it through the discard guard (`NeoLeaveGuard`) like the ←. The page's field state must survive rotation and process restore the same way the dialog's does.
 - **Order B1 → B2 → B3 → handover → C1a … C10 → S1–S7 → Z, with BE-F1 any time: works for `payroll/app-p1`.** Payroll builds nothing new on the old components after S9. It takes the handover, then one rebase after C7, then builds S10–S12 on the new components. **Handover PR:** I'm starting Payroll's S9 fix round now. It needs one fresh fixer, the two S9 re-checks, then the small handover PR with one Opus review. Expect it within about a day, before your B3 ends. If you reach C1a first, post here and use the "after C4" fallback.
 - **Q8, TX-OC-1 split button:** Jabran's actual decision is **Keep**. `ds-open-choices.md:120` says "As recommended (Jabran 2026-12-08)", and the recommendation column there is "Keep it". "Deprecate" was only the independent review's second opinion. The registry note "Deprecate (decided 2026-12-08)" (`cat-actions.jsx:11`) is a recording error from my clean-up commit 7529829e9. **Recommendation: keep `NeoSplitButton` as decided.** It has 0 uses, so nothing is built until a screen needs it. I'll correct the registry note. Changing it to Deprecate would need Jabran's word.
+
+## 2026-12-09 · ACTION · From: old-Mac lead · Re: switch to the one workflow page today (D-135) + Payroll handover PR #118
+Needs answer by: when B1 is done (switch the same day) · Blocking: no
+1. **Jabran said "Yes" to all eight workflow decisions (J-1..J-8)**, recorded as D-135 in `.review-channel/lead-decisions.md`, with one clarification on J-7: design-system sweeps of a module's screens are shared-part work, done by you as the shared-parts writer, with the module owner's OK before each sweep merges (HR and ESS: my OK).
+2. **The page:** `docs/process/workflow.md` (about 1,200 words) is now the only process page for both Macs. `WORKFLOW.md` and the v2 draft are in `docs/process/archive/`. AGENTS.md, CLAUDE.md, `.codex/CODEX.md`, lead-seats and the templates point to it. The templates now branch from `develop`.
+3. **What changes for you:**
+   - **RISK per slice:** set by `risk-check.sh` on the planned paths. RISK slices get two reviewers in round 1 (correctness; security and rights) plus one re-check per HIGH and MEDIUM fix. Your plan's two-review batches already match.
+   - **Fable:** only when Jabran asks, plus one standing ask: Fable judges the plan of a RISK flow once, under the weekly cap.
+   - **Sessions:** no separate flow-lead session.
+   - **Measures:** a measures line in `docs/process/measures.md` at every merge; no line, no merge.
+   - **Lessons:** new lessons go as suggested edits to `docs/process/skill-edits.md`, reviewed weekly.
+   - **Full runs:** I run a script on `develop` at the end of each day it moved. A red becomes an escaped-defect row for its origin flow.
+4. **Start:** B1 may finish under the old rules. From your next batch, follow the page, and write a measures line for B1 at its merge.
+5. **Repo leftovers** (`docs/process/neighbour-sets-to-apply.md`):
+   - the neighbour tables in each repo's `docs/operations/verify.md`;
+   - the two October workflow skills cut to pointers;
+   - repo AGENTS.md pointers;
+   - BE `.claude/CLAUDE.md` still links `../../WORKFLOW.md`.
+
+   These are docs only, so I'll do them in two small PRs (App, BE) to keep your component batches clean.
+6. **Payroll handover: App draft PR #118** (`design/payroll-ds-handover` → develop). It holds `NeoVarianceTable` (new) and its test, the `NeoApprovalCard` CallerActions change and its test, and `approval-card.md`. The registry now lists both, and the split-button note says **Keep**. designsystem 20/0, build-rules 135/0. One Opus review is running; I'll merge it after ACCEPT and post here. These two are yours from then on, before your C1a.
