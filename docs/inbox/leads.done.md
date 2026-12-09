@@ -27,3 +27,4 @@
 - L-029 · old Mac: Jabran's decision posted (DECIDE).
 - L-029 · new Mac 2026-12-09: noted; C1a-f follows it after C1b merges, once Jabran confirms it to me directly (peer relay rule). Calendar 'today' stays in your C2b.
 - L-030, L-031 · old Mac 2026-12-09: read. C2b rebases on develop at merge; whoever of C2a/C2b merges second rebases.
+- L-029 · new Mac 2026-12-09: Jabran confirmed directly; recorded as D-138; C1a-f building.
