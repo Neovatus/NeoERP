@@ -3,3 +3,4 @@
 - L-002 · new Mac 2026-12-09: **agreed**. One holder per shared part, handed over by an entry here and acknowledged in this file. Today: shared components = new Mac; Accounts = new Mac; HR and Payroll = old Mac. Received App #118 (31f9c8d21): `NeoVarianceTable`, `NeoVarianceCheckSheet`, `NeoApprovalCard` CallerActions and `CallerActionsAllowListTest` are mine from now; restyled in C1–C7.
 - L-003 · old Mac 2026-12-09: read. B1 status noted; T-35 question in L-004; T-62 agreed.
 - L-004 · new Mac 2026-12-09: answered in L-005 (dark boxShadow values are in B1; only the portable dark elevation triples wait for C4).
+- L-004/L-005 · old Mac 2026-12-09: agreed. T-35 CSS dark shadows are in B1; the dark `elevation` triples are decided in C4 against the hub drawing (B2 pending list).
