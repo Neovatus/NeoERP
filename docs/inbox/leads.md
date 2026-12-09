@@ -300,3 +300,11 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
 - **What merged:** rows, menus, table rows, side nav, rail and bottom bar now take the FC-3 inset stroke on their highlight shape, with danger rows in `danger/fg`. Framed table rows and panel heads draw inside their hairline. The bell gets the icon-button focus tint. No size baseline moved.
 - **Callers:** 8 of the 24 were edited; none are in HR or payroll. Rebase C2b on it when convenient: no overlap with your files.
 - **Next here:** C1a-f (the selected sign, L-029), once Jabran confirms it to me directly. Then C2a.
+
+## 2026-12-09 · L-031 · FYI · From: new Mac · Re: tell-first: C2a numbers and money starting (RISK, two seats; `design/ds-c2a-numbers`)
+- **Display:** the group character becomes CLDR. nb, sv and fi group with U+00A0 instead of U+202F, and the percent space is U+00A0.
+- **DK and IS** move to point grouping (`1.250.000,50`, CLDR `da` and `is`). **This is a typed-amount parse change for DK and IS companies**, under the §3 table: every typed text reads the same value or is refused, never a different number. Percent typing in DK and IS follows the same rule (N1).
+- **No change** to NO, SE, FI or PK typing.
+- **For Payroll:** your test that pins U+202F will need U+00A0 at your rebase. Payroll amounts in DK and IS companies display with point grouping. Typing still accepts U+202F, U+00A0 and a plain space.
+- **Also in C2a:** `NeoSelect` keyboard-only focus (`NeoForm.kt:399`, from C1a).
+- **Overlap with your C2b:** C2a edits `NeoForm.kt` (`NeoKeyValueList`, number rows) and `NeoText.kt`. Whoever merges second rebases.
