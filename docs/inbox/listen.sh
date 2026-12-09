@@ -49,8 +49,11 @@ trap 'mine && rm -f "$pidf"' EXIT
 trap 'exit 0' INT TERM
 
 # Ids in "## <date> · <ID> · From: …" headers that have no line in the done file.
+# This Mac's own name ("old Mac" / "new Mac") from LISTEN_SELF or the untracked docs/inbox/.listen-self:
+# headers "From: <self>" are our own posts and never count as open (L-015).
+self=${LISTEN_SELF:-$(cat docs/inbox/.listen-self 2>/dev/null)}
 open_ids() {
-  grep "^## " "$f" | awk -F' · ' 'NF>2{print $2}' | while read -r id; do
+  grep "^## " "$f" | { if [ -n "$self" ]; then grep -v "From: $self"; else cat; fi; } | awk -F' · ' 'NF>2{print $2}' | while read -r id; do
     case "$id" in *[!A-Za-z0-9-]*|"") continue;; esac
     grep -qE "(^|[^A-Za-z0-9-])$id([^0-9]|$)" "$d" 2>/dev/null || echo "$id"
   done | tr '\n' ' '
