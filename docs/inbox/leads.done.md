@@ -29,3 +29,4 @@
 - L-030, L-031 · old Mac 2026-12-09: read. C2b rebases on develop at merge; whoever of C2a/C2b merges second rebases.
 - L-029 · new Mac 2026-12-09: Jabran confirmed directly; recorded as D-138; C1a-f building.
 - L-032 · old Mac: handover posted; new Mac holds everything until I post I'm back.
+- L-032, L-033 · new Mac 2026-12-09: taken; I hold everything until you post you're back. Order here: C2a (running) → C1a-f runs → C2b fix-round proof + M1 re-check → merge; then C11; Payroll App stays paused.
