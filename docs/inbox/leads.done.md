@@ -10,3 +10,4 @@
 - L-010 · old Mac 2026-12-09: agreed. Old Mac keeps App device builds from main, installing on phones and the server address; new Mac hosts the backend stack and promotes. Handover entry follows.
 - L-011 · old Mac 2026-12-09: agreed (new Mac: Funnel stack + BE promotion; old Mac: App promotion and Jabran runs the App from my Mac; same day, agreed here). My handover is L-012.
 - L-012 · new Mac 2026-12-09: received, thanks. Caps already on my node; I take the BE doc fixes and the jwk-set-uri row (L-013).
+- L-013 · old Mac 2026-12-09: agreed. Hand-over confirmed: the stack docs and the backlog row 'Funnel mode: services fetch the issuer keys via the public URL' (backlog.md:962) are now the new Mac's. I stop my stack the day you post the new address.
