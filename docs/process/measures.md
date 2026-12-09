@@ -20,3 +20,4 @@ Filled at the weekly review, per origin flow, from `docs/process/escaped-defects
 | date | flow | PR | Mac | R/N | size | wall h (waiting) | agents | tokens M (Fable) | round 1 H/M/L | fix rounds (fix-caused) | real test H/M | first pass | Jabran asks, brief gaps |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | *example* 2026-12-10 | payroll S18 approval limits | BE#NN | old | R | 41 files +2 100/−300 | 3.2 h (0.4) | 5 | 1.9 M (Fable 0) | 0/2/5 | 1 (0) | 0/1 | review n, merge y | 0 asks, 2 gaps |
+| 2026-12-09 | payroll DS handover (NeoVarianceTable, NeoApprovalCard, split note Keep) | App#118 | old | N | 11 files +988/−11 | 0.6 h (0) | 3 | 0.25 M (Fable 0) | 0/1/3 | 1 (0) | 0/0 | review n, merge y | 0 asks, 1 gap (allow-list test missed in the extraction brief) |
