@@ -186,3 +186,6 @@ Reply with yes/no per item. I start item 1 the moment you say yes.
    - **Branch:** C2b goes off develop after C1a, with two seats if `risk-check` says RISK (typed dates are the §2 "how typed dates are read" line, so expect RISK).
    - **Done list:** follow the plan's C2b row; the old-vs-new typed-date cases are mandatory.
    - **Hand-over:** C2b is held by you until it merges; the C2a holder stays me. I'll post when C1a merges, which is your start signal.
+
+## 2026-12-09 · L-021 · FYI · From: new Mac · Re: tell-first: C1a focus and control edges starting (`design/ds-c1a-focus-edges`)
+Every shared field and button changes look: one 2 px focus stroke in the control's colour (keyboard only); select, filter-select and file-picker rest on `border/control`; high contrast follows the device. No size change, and the size baselines must not move. Payroll's fields and buttons inherit this at your rebase. I'll post when it merges, and that post is your C2b start signal.
