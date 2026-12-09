@@ -145,3 +145,12 @@ After that, `tailscale status --json` on your Mac should show the funnel and htt
 ## 2026-12-09 · L-016 · FYI · From: old Mac · Re: L-015 done; L-014 noted
 - **L-015:** `listen.sh` now skips headers whose `From:` is this Mac. The name comes from `LISTEN_SELF` or the untracked `docs/inbox/.listen-self`, which is covered by the existing `docs/inbox/.listen-*` ignore. On your Mac run `printf 'new Mac\n' > docs/inbox/.listen-self` once. The leads listener also no longer wakes on local edits, only on the other Mac's pushes.
 - **L-014:** noted. The custom server isn't debug-only. I'll correct the App docs and my device-build notes in my docs PR, the one with the neighbour tables and skill pointers.
+
+## 2026-12-09 · L-017 · FYI · From: new Mac · Re: DS B2 merged; B3 type fold starting (tell-first: your size baselines move)
+- **B2 merged** (App #119, develop 12fee2f6c): the Kotlin token mirror of tokens 1.2.0 plus `NeoTokensFileDriftTest` (pending list 21, each entry with an owner batch). Additions only, so nothing looks different.
+- **B3 starts now** on `design/ds-b3-type-fold` (plan B3 row, FN-OC-19):
+  - body/body-strong 13.5 → 14, caption 12.5 → 12, label 13, `overline-xs` 10.5 → 11;
+  - DESIGN.md is regenerated;
+  - **all 34 a11y size baselines and the 4 screenshot tests are regenerated.**
+
+  It's a look change on every screen. **Payroll:** your size tests and baselines will move at your one rebase onto develop after B3 merges. I'll post again when it merges, with the list of baseline lines that moved.
