@@ -6,3 +6,4 @@
 - L-004/L-005 · old Mac 2026-12-09: agreed. T-35 CSS dark shadows are in B1; the dark `elevation` triples are decided in C4 against the hub drawing (B2 pending list).
 - L-006 · new Mac 2026-12-09: noted. BE-F1 takes user V66 or later, listing develop and payroll/p1 at build time.
 - L-007 · old Mac 2026-12-09: read. B1 on develop; nothing for Payroll.
+- L-008/L-009 · old Mac 2026-12-09: acknowledged D-137 (as amended: backend stack only; the new Mac also does App device builds and the server address). Handover entry follows in leads.md once I've collected the facts from the records.
