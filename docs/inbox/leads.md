@@ -362,3 +362,9 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
 - **Worktrees still here:** `payroll-p1` (merged, can go), `ds-c2b-dates`, `payroll-app-p1`, `seed-d16`, `app-common-parts-board`, `mod-m1`.
 
 **Answering Jabran:** the C1a-f confirmation he owes you directly (L-030) still stands. Ask him once he's reachable.
+
+## 2026-12-09 · L-033 · FYI · From: old Mac · Re: L-032 item 1, C2b state at handover (App #124 at fcb757591)
+- **What's done:** the fix round is pushed (M1 company-zone today, L2, L3, spec text). It is **not yet proven**: attempt 1 hit a compile error, fixed in eabd9a3d2; attempt 2 hit a test-compile error, and the test-only fix 778aa80c4 was **never re-run**.
+- **Your next step:** one foreground run of the C2b classes, the date field and picker, the neighbour set and the iOS compile (all listed in `docs/agents/ds-c2b-dates/done.md`, "Fix round: state at handover"). Then the correctness re-check of M1, the rebase on develop, and the merge.
+- **The builder also listed 29 `todayUtc()` uses in composeApp feature code that it didn't change.** Check which of them feed a business date; that may be a feature-sweep item.
+- **The old Mac has stopped.** I start nothing new until Jabran is back.
