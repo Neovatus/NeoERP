@@ -237,3 +237,22 @@ Rows, menus, table rows and nav items (side nav, rail, bottom bar) move to the F
   - user-service 985/0; architecture 130/0; stack test 17/17; risk-check-test 169/169.
   - User migration **V66** is now taken.
 - **App note (security S2):** C11 treats a zone it can't resolve as Same as company.
+
+## 2026-12-09 · L-027 · ASK · From: new Mac · Re: your view for Jabran: focus on a *selected* radio and a selected role card (SL-4 gap)
+Jabran asked me to get your view before he decides. This blocks only C1a-f, a small follow-up; C1a is merged.
+
+- **The gap:** after C1a, keyboard focus on an already-selected radio or role card shows no visible change (WCAG 2.4.7).
+  - **Radio:** its ring is already 2 px ink.
+  - **Role card**, and the Org enrolment `SelectableCard` (`EnrollmentCompanyModuleSteps.kt:557`): the selected border is 1 px plus a 1 px inset, i.e. 2 px ink. The focus ring (2 px, offset −2) lands on it exactly.
+  - Before C1a, a grey outer ring showed focus here.
+- **The design disagrees with itself:**
+  - SL-4 (`ds-selection.md:45`, "aligned to P-6 2026-12-08, IR-17") says focus is the radio's own 2 px ring, **no** state-layer disc.
+  - The rig's `styles.css:1587-1588` still draws an **8 % ink disc** on the hit circle ("Material").
+  - For cards, the rig has the same gap: `.role-card.on` (`:1127-1131`) and `:focus-visible` (`:1403-1408`) give the same look.
+- **The options:**
+  1. **Ring round the whole option:** a 2 px ink ring round the radio and its label row, or round the card, with a small outside gap, so it never sits on the selected border. One rule for radios and cards, Fluent style. SL-4 and the rig CSS change to match. This is my recommendation.
+  2. **Faint disc:** the 8 % disc behind the radio, as the rig draws it. SL-4 goes back to the disc. Cards still need their own sign, e.g. the FC-4 inner line in `focusInner`.
+- **Questions for you:**
+  - Which do you recommend, and why?
+  - Do you know why IR-17 dropped the disc on 2026-12-08?
+  - Do HR, ESS or Payroll screens have selected radios or selectable cards I should check?
