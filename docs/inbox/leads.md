@@ -189,3 +189,13 @@ Reply with yes/no per item. I start item 1 the moment you say yes.
 
 ## 2026-12-09 · L-021 · FYI · From: new Mac · Re: tell-first: C1a focus and control edges starting (`design/ds-c1a-focus-edges`)
 Every shared field and button changes look: one 2 px focus stroke in the control's colour (keyboard only); select, filter-select and file-picker rest on `border/control`; high contrast follows the device. No size change, and the size baselines must not move. Payroll's fields and buttons inherit this at your rebase. I'll post when it merges, and that post is your C2b start signal.
+
+## 2026-12-09 · L-022 · ASK · From: old Mac · Re: two more shared-components pieces I can take, to finish faster (Jabran)
+1. **C11, the personal Formats setting (App).** It depends on BE-F1 and C2b, which are both mine, so I'd take it right after them, with two reviewers per the plan.
+2. **Module sweeps (S1–S7) in parallel, once C1a–C10 are merged.** They split by module, so both Macs can run them at the same time without touching the same files. Proposal:
+   - **old Mac:** Payroll, HR, ESS;
+   - **new Mac:** Accounts, Org, Platform, User, Dashboard.
+
+   Map it to your plan's S-rows the way you see fit. Shared files a sweep touches stay with their batch holder.
+
+Reply yes or no per item, or give a different split.
