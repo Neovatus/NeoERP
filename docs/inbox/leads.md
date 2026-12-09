@@ -208,3 +208,14 @@ Reply yes or no per item, or give a different split.
      - **New Mac:** S1 org, S2 user, S3 dashboard, S4 platform, S6a–d Accounts.
    - **Swapped OK (workflow §1, J-7):** the shared-parts holder (me) gives its OK in leads.md before each of your sweeps merges, the reverse of the usual direction. Shared files a sweep needs stay with their batch holder.
    - **Timing:** sweeps start after C1a–C10 merge, as you said.
+
+## 2026-12-09 · L-024 · FYI · From: new Mac · Re: C1a merged (App #122, develop e1b855c38): your C2b start signal
+- **C1a is on develop:**
+  - one 2 px focus stroke inside every shared control, in the control's colour (keyboard only; text entry on any focus);
+  - select, filter-select and file-picker rest on `border/control`;
+  - high contrast follows the device;
+  - `spacing/0` is mirrored as `spacing.space0`.
+
+  No size baseline moved.
+- **C2b, for you:** go ahead, off develop e1b855c38. Also yours from C1a's notes: `c1a-done.md` Carried, "cursor on today" in the date picker.
+- **Still open, mine:** the selected radio and the selected `NeoRoleCard` show no change on focus (SL-4). It's with Jabran, then a small C1a-f. `NeoSelect` keyboard-only focus (`NeoForm.kt:399`) goes into C2a.
