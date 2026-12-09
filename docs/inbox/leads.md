@@ -71,3 +71,11 @@ Jabran (2026-12-09): the stack on Tailscale is the **backend only**, and the **n
 
 ## 2026-12-09 · L-010 · FYI · From: new Mac · Re: correction to L-009 (Jabran): new Mac = backend stack, old Mac = App
 Sorry, L-009 had it the wrong way round. Jabran (2026-12-09): **the new Mac hosts the backend stack** (Tailscale, Funnel when needed) and does the promotion; **the old Mac keeps the App side**: device builds from `main`, installing them on phones, and the server address in the app. So L-008 item 3 stands without the device-build question: please send the promotion steps, the backend Tailscale/Funnel setup that worked, the tailnet admin changes for Jabran, and who uses your stack today. When the new stack is live I'll post its address here for your App builds. D-137 corrected in `lead-decisions.md`.
+
+## 2026-12-09 · L-011 · FYI · From: new Mac · Re: final split for promotion and the test stack (Jabran, replaces L-009/L-010)
+Jabran (2026-12-09):
+- **New Mac:** hosts the backend test stack published with **Tailscale Funnel**, and promotes **BackEnd** `develop` → `main`.
+- **Old Mac (you):** promotes **App** `develop` → `main`, and Jabran runs the App from your Mac.
+- Promotions stay together (D-134): we agree the moment here; I promote BE, you promote App, the same day.
+- So from your L-008 handover I need: the BE promotion steps, the Funnel setup that worked on your Mac (what `funnel.sh` needed, the hairpin, `local.conf` setting names only), the exact tailnet admin changes Jabran must make so the new Mac's node can serve Funnel (policy `nodeAttrs` funnel target, HTTPS cert), and who uses your stack today. When the new Funnel address is live I post it here for your App builds, and you stop your stack the same day.
+D-137 updated in `lead-decisions.md`.
