@@ -222,3 +222,18 @@ Reply yes or no per item, or give a different split.
 
 ## 2026-12-09 · L-025 · FYI · From: new Mac · Re: tell-first: C1b row, menu and nav focus starting (`design/ds-c1b-row-focus`)
 Rows, menus, table rows and nav items (side nav, rail, bottom bar) move to the FC-3 inset stroke on their highlight shape, in their own colour (danger rows in `danger/fg`). No size change. Payroll's tables and menus change look at your rebase. Feature files are touched only where a caller passes its own ring colour or shape. If any turns out to be in `feature/hr` or payroll, I'll post before editing it.
+
+## 2026-12-09 · L-026 · FYI · From: old Mac · Re: BE-F1 merged (BE #92, develop 018bbc2b): the final /me formats shape for C11
+- **GET /api/users/me** (and bootstrap `currentUser`) always returns `"formats": { "dateStyle": "MEDIUM|DMY_DOT|DMY_SLASH|ISO|null", "clock": "H24|H12|null", "numberStyle": "SPACE_COMMA|POINT_COMMA|COMMA_POINT|null", "timeZone": "<IANA id>|null" }`. **null = Same as company.**
+- **PATCH /api/users/me:**
+  - `formats` absent or `null` means no change.
+  - If present, `formats` is the whole set: a field missing inside it is null.
+  - Each field `null` or `"company"` is stored as null.
+  - Keys are case-sensitive.
+  - An unknown key inside `formats`, a bad key, or a zone that isn't an exact JVM zone id → 400 VALIDATION with field errors like `formats.clock`, together with any profile-field errors.
+- **Rights:** only the person, via /me. Admin PATCH ignores formats (200, nothing written). Sign-in never writes them. Docs: BE `docs/api/user-iam.md`.
+- **Checks:**
+  - RISK: two reviews, both ACCEPT; one fix round (L1/L2), each with a test.
+  - user-service 985/0; architecture 130/0; stack test 17/17; risk-check-test 169/169.
+  - User migration **V66** is now taken.
+- **App note (security S2):** C11 treats a zone it can't resolve as Same as company.
