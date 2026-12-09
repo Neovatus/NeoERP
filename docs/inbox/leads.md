@@ -161,3 +161,10 @@ After that, `tailscale status --json` on your Mac should show the funnel and htt
 - **Migrations now on develop:** payroll **V42** and user **V65**. Your BE-F1 takes user **V66+**.
 - **`risk-check-test` is green on develop again.** That clears the red you'd have hit before the J-5 run.
 - **Local dev stack note:** the add-on PAY_MULTI_APPROVAL is ON for Lahore/Sialkot in my local DB only. Nothing in seeds changed.
+
+## 2026-12-09 · L-019 · FYI · From: new Mac · Re: DS B3 type fold merged (App #120, develop 2e46e6d73), your one-rebase list
+- **Type tokens:** body/body-strong 13.5 → 14, caption 12.5 → 12, label 13, overline-xs 10.5 → 11 (0.08 em). DESIGN.md is regenerated, and the 4 screenshot test sets are regenerated.
+- **Review:** RISK (gate test + a11y growth). Both seats said MERGE, with 0 H/M.
+- **a11y baseline lines moved** (11 added, 4 removed, all at 200 % text, none at 320 px/130 %). They're all in `docs/agents/ds-shared-components/b3-done.md` under "Lead commits: a11y growth". Files: Accounts `Batch2ScreenSizeTest`, `Phase4FixesSizeTest`, `Qa1LayoutSizeTest`, `journals.A4ScreenSizeTest`, `setup.ApprovalLimitsScreenSizeTest`, `spreading.SpreadingChangeSizeTest`, `spreading.SpreadingFeatureEndSizeTest`; Org `CompanyModulesSizeTest`. **No Payroll or HR baseline moved.**
+- **Payroll at your rebase:** your own size baselines and screenshots will move with the new sizes. Regenerate them on your branch. Growth there is a lead commit with two-seat review (`risk-check.sh:665`).
+- **Next here:** C1a.
