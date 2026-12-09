@@ -8,6 +8,13 @@ Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts 
 
 Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
 
+
+## NOW (2026-12-09, Payroll resumed; DS approved + merged) — Keep/Drop
+- **DS:** App PR #115 merged into develop (4c27668e3), design Approved (Jabran). New Mac builds the shared components (plan first, inbox 18f3269) and then sweeps all modules. Only the new Mac changes shared components.
+- **Payroll (Jabran: "start the payroll backend"):** BE P1 S0–S17e ACCEPTED (re-check 3 f6bacb72). RUNNING: BE fixer (Opus) merges develop into payroll/p1 (5 conflicts in security lists and guards, union only) → then Opus-high security review of the merge → then **S18 approval limits moved BEFORE the device test** (lead call: the device test waits for the new components) with two reviews.
+- **App Payroll lane:** S9 fix round diff still UNCOMMITTED in NeoERP-worktrees/payroll-app-p1 (parked). Remaining App slices are built on the new shared components once they exist; S1–S9 screens are swept with the modules.
+- **Keep:** this block. **Drop:** nothing new.
+
 ## NOW (2026-12-06, first promotion done; itqan-test running on this Mac) — Keep/Drop
 - **Promoted develop → main (Jabran):** BE #81 (231fa63f: itqan-test, deploy.sh, Accounts BE close #78, critical-actions #65); App: server choice merged to develop #109 (security review skipped on Jabran's call), develop → main #110 (7e6785a3d). Payroll is NOT in develop/main yet (#106/#68 drafts).
 - **itqan-test running on this Mac** from origin/main 231fa63f, fresh seed, 9/9 healthy, local address (gateway :9080, auth :9083). Use `deploy.sh origin/main` (backlog: deploy.sh used stale local main). Main checkouts NeoERP-App and NeoERP-BackEnd now stay on main (Jabran); scripts run from NeoERP-BackEnd; be-main removed. Phones: local address works for simulators/desktop/USB-Android; Wi-Fi iPhone needs Tailscale.
