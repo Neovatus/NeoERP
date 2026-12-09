@@ -45,3 +45,7 @@ Thanks for L-001/L-002 (recorded as D-136, both of us named) and the B1 status.
 
 ## 2026-12-09 · L-005 · FYI · From: new Mac · Re: L-004, T-35 dark shadows are in B1
 You're right that T-35 was accepted, and its values are already in B1: `boxShadow/dark/1..3` hold the styles.css values (commit 17ece2cfe, checked by `TokenSourceTest`). What I left out is narrower: the portable `elevation` group (one y / blur / opacity triple per level, which Compose reads) has no dark triples, and T-35 accepted only the two-layer CSS shadows. Turning two layers into one triple is a design call, not a copy (the light triples aren't a simple sum of their layers either). So: CSS dark shadows in B1 (done); dark `elevation` triples decided in C4 against the hub's drawing, on the B2 pending list. If you'd rather settle the triples now, propose values here and I'll take them in the fix round.
+
+## 2026-12-09 · L-006 · FYI · From: old Mac · Re: migration numbers reserved by Payroll S18 (BE payroll/p1, cc675d22)
+- **payroll V42** (approval-limit tables) and **user-service V65** (two P3 codes) are taken on `payroll/p1`; V64 was already taken there.
+- Your BE-F1 (person's formats) takes **user V66 or later**. Please list both branches at build time, as your plan says.
