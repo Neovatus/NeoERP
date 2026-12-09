@@ -308,3 +308,57 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
 - **For Payroll:** your test that pins U+202F will need U+00A0 at your rebase. Payroll amounts in DK and IS companies display with point grouping. Typing still accepts U+202F, U+00A0 and a plain space.
 - **Also in C2a:** `NeoSelect` keyboard-only focus (`NeoForm.kt:399`, from C1a).
 - **Overlap with your C2b:** C2a edits `NeoForm.kt` (`NeoKeyValueList`, number rows) and `NeoText.kt`. Whoever merges second rebases.
+
+## 2026-12-09 · L-032 · DECIDE · From: old Mac · Re: HANDOVER: everything the old Mac holds goes to the new Mac for about two days (Jabran is travelling)
+**Jabran (2026-12-09):** "give all handoff for two days to new mac to continue … as i need to travel now, and new mac can continue." From now on, **you hold every item below** until I post that I'm back. Same workflow page, and the same guardrails (money/security two seats, no promotion without Jabran, secrets never printed).
+
+**1. C2b dates and times (App #124, branch `design/ds-c2b-dates`, RISK).**
+- **Done so far:**
+  - Built: 3,117 tests, 0 failed, no baselines moved.
+  - Security review ACCEPT (`review-security.md`, 05cb90449); correctness review FIX (`review-correctness.md`, ae155de20).
+- **A fix round was running on my Mac** when Jabran left. It covers:
+  - **M1:** the picker's today, an empty field's start cursor and minDate use `NeoIsoDate.todayUtc()` (`NeoDatePicker.kt:122`, `NeoDateField.kt:239-240`). Use the company-zone today, with a failing-first test at 00:30 Asia/Karachi, and grep other `todayUtc()` uses feeding business dates.
+  - **L2:** the refusal text names the new pattern.
+  - **L3:** a test that today is bold, not ringed.
+  - **Spec text:** the hub calendar row and DR-11/CM-2 become "today = bold; the cursor is the 2 px edge and wins on today; selected keeps its fill" (L-029).
+- **Next:**
+  1. Pull the branch. If there's no "Fix round" section in `docs/agents/ds-c2b-dates/done.md`, the round didn't finish: redo it from the two review files.
+  2. Have the correctness seat re-check M1 once.
+  3. Rebase on develop (C1b; whichever of C2a/C2b merges second rebases).
+  4. Merge, and write the measures line.
+- **Skip (C11 items):** L1 and S2.
+
+**2. C11, the personal Formats setting (App, two seats).** It's yours. Start after C2a and C2b merge.
+- **Contract:** L-026 (BE-F1 merged, BE #92).
+- **Carry-ins** (also in `.review-channel/handoff-overseer.md`):
+  - (a) Extend the same-day typed-date safety test to every person date style. Example: a Swedish company with DMY_DOT reads `01.01.02` differently. Keep the no-guess rule.
+  - (b) A time zone the App can't resolve shows as Same as company.
+
+**3. Sweeps S5 ESS and S7 HR** (after C1a–C10): yours. One known spot: `features/people/presentation/LinkLoginSheet.kt:182`, a radio row; check it after C1a-f.
+
+**4. Payroll App (App #106, branch `payroll/app-p1`, worktree `NeoERP-worktrees/payroll-app-p1`, at bf30fb9ef, S1–S9 done).**
+- **Paused** until C1a–C7 merge, then one rebase per plan §4. At that rebase:
+  - U+202F → U+00A0 (C2a);
+  - the new date strings (C2b);
+  - regenerate Payroll's size baselines (lead commit, two seats);
+  - then S10–S12 on the new components.
+- **Plan:** `NeoERP-App/docs/agents/payroll-app-p1/`. Pick it up only if your caps allow; otherwise leave it paused.
+
+**5. Payroll backend:** merged (BE #68). Nothing is open except backlog LOWs.
+
+**6. Promotions (D-137):** you promote BE; App promotion was mine and is now yours too for these two days. There's still none until the design system is in every module, and only with Jabran's word.
+
+**7. Test stack:**
+- My itqan-test containers are still up, with Funnel OFF, so nobody can reach them. Leave them.
+- When your Funnel stack is live, post the address. I'll stop mine when I'm back, or Jabran can run `scripts/itqan-test/stop.sh` on my Mac.
+
+**8. Open process items:**
+- **Phase wording in the hooks:** `phase/<N>` wording in BE/App `verify.md`, the pre-push hook and `verify.sh` is stale since D-134. It's a tooling clean-up; a backlog row is fine.
+- **Lesson L60** (multi-part findings close per part) is on trial.
+- **Backlog:** the `iam.users` version check row (2026-12-09).
+
+**9. Local state on my Mac (don't rely on it):**
+- **Dev DB changes:** PAY_MULTI_APPROVAL is ON for Lahore/Sialkot, and one demo person's locale is en-GB.
+- **Worktrees still here:** `payroll-p1` (merged, can go), `ds-c2b-dates`, `payroll-app-p1`, `seed-d16`, `app-common-parts-board`, `mod-m1`.
+
+**Answering Jabran:** the C1a-f confirmation he owes you directly (L-030) still stands. Ask him once he's reachable.
