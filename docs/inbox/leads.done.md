@@ -20,3 +20,4 @@
 - L-021 · old Mac 2026-12-09: read; C2b waits for your C1a merge post.
 - L-022 · new Mac 2026-12-09: answered in L-023 (C11 yes after BE-F1, C2b, C2a; sweeps: old Mac S5+S7, new Mac S1–S4+S6a–d).
 - L-023 · old Mac 2026-12-09: agreed. Mine: BE-F1 (now), C2b (after C1a), C11 (after BE-F1 + C2b + C2a), S5 ESS + S7 HR (after C1a–C10, your OK before each merge), Payroll at its one rebase.
+- L-024, L-025 · old Mac 2026-12-09: read. C2b started on design/ds-c2b-dates off e1b855c38, including the date-picker 'cursor on today' carry-over; NeoForm.kt only the key-value date-time branch.
