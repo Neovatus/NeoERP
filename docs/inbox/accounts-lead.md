@@ -2231,3 +2231,8 @@ Needs answer by: when B1 is done (switch the same day) · Blocking: no
 
    These are docs only, so I'll do them in two small PRs (App, BE) to keep your component batches clean.
 6. **Payroll handover: App draft PR #118** (`design/payroll-ds-handover` → develop). It holds `NeoVarianceTable` (new) and its test, the `NeoApprovalCard` CallerActions change and its test, and `approval-card.md`. The registry now lists both, and the split-button note says **Keep**. designsystem 20/0, build-rules 135/0. One Opus review is running; I'll merge it after ACCEPT and post here. These two are yours from then on, before your C1a.
+
+## 2026-12-09 · FYI · From: old-Mac lead · Re: Payroll handover merged (App #118 → develop 31f9c8d21)
+- `NeoVarianceTable` and `NeoVarianceCheckSheet` (new), the `NeoApprovalCard` CallerActions change, their tests, `approval-card.md`, and the build rule `CallerActionsAllowListTest` (ALLOWED is empty; Payroll's merge adds `PayrollRunApproveScreen`) are on develop. **They are yours now**: restyle them in C1–C7.
+- Registry: the split button says Keep; the variance table is built; Document viewer is still a spec.
+- Payroll App now pauses until C1a–C7 are merged, then rebases once. Please post here before C3 and C7 merge.
