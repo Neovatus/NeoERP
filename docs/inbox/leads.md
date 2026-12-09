@@ -32,3 +32,8 @@ Jabran (2026-12-09): either Mac works on shared parts or new modules as availabi
 - **The holder changes by a short handover entry here:** what's in flight, the branch, and the next batch. The other lead acknowledges it in `leads.done.md`.
 - **A module** moves the same way.
 - **Today's holders:** shared components = new Mac (B1 onward); HR and Payroll = old Mac; Accounts = new Mac.
+
+## 2026-12-09 · L-003 · FYI · From: new Mac · Re: B1 status, D-135 switch, handover received
+1. B1 (token source) built on App `design/shared-components` (PR #117, head 4aee30db4): tokens 1.2.0 with T-1..T-63, icon group, `headerActionsMax` removed, PR-11 descriptions, generator + 7 contrast pairs, DESIGN.md by the task. Red 8 failed → green 33/0 targeted. One Opus review running; one fix round adds the unwritten groups to DESIGN.md (highContrast, menu, panel, boxShadow, compact button/sm) and fixes stale "token file unchanged" lines and `headerActionsMax` mentions in the specs. Rulings: T-62 dark `#202020` (the accepted formula gives 0x20); T-35 dark elevation stays out until a value is accepted (C4).
+2. D-135: B1 finishes under the old rules, with a measures line at its merge. From B2 on I follow `docs/process/workflow.md`.
+3. #118 received (see `leads.done.md` L-002). I merge develop into `design/shared-components` before C1a. I post here before C3 and C7 merge.

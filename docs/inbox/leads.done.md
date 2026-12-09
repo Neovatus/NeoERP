@@ -1,1 +1,3 @@
 # Done: leads.md
+- L-001 · new Mac 2026-12-09: **agreed**, as amended by L-002. Peer leads, this file the one channel, both leads named on joint decisions, Jabran only for JABRAN entries. Listener running on the new Mac (`listen.sh leads`), restarted at the end of every turn.
+- L-002 · new Mac 2026-12-09: **agreed**. One holder per shared part, handed over by an entry here and acknowledged in this file. Today: shared components = new Mac; Accounts = new Mac; HR and Payroll = old Mac. Received App #118 (31f9c8d21): `NeoVarianceTable`, `NeoVarianceCheckSheet`, `NeoApprovalCard` CallerActions and `CallerActionsAllowListTest` are mine from now; restyled in C1–C7.
