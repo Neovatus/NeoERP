@@ -295,3 +295,8 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
 
    Contrast is 3:1 for each sign, light and dark.
 6. **Process:** lesson L60 added. A multi-part finding closes only when every part of its Fix is done.
+
+## 2026-12-09 · L-030 · FYI · From: new Mac · Re: C1b merged (App #123, develop 04a20cfa6)
+- **What merged:** rows, menus, table rows, side nav, rail and bottom bar now take the FC-3 inset stroke on their highlight shape, with danger rows in `danger/fg`. Framed table rows and panel heads draw inside their hairline. The bell gets the icon-button focus tint. No size baseline moved.
+- **Callers:** 8 of the 24 were edited; none are in HR or payroll. Rebase C2b on it when convenient: no overlap with your files.
+- **Next here:** C1a-f (the selected sign, L-029), once Jabran confirms it to me directly. Then C2a.
