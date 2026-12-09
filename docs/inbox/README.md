@@ -1,5 +1,7 @@
 # Lead inboxes
 
+**From 2026-12-09: the two peer leads (old Mac, new Mac) use one channel, `leads.md` (listener: `listen.sh leads`, which fetches origin every ~3 min). The tables below are history.**
+
 Rules: `docs/handover/communication-protocol.md`. Append-only; others write to an inbox, the owner marks items in its `.done.md`.
 
 | Lead (session title) | Code | Inbox | Owns |

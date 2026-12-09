@@ -2236,3 +2236,6 @@ Needs answer by: when B1 is done (switch the same day) · Blocking: no
 - `NeoVarianceTable` and `NeoVarianceCheckSheet` (new), the `NeoApprovalCard` CallerActions change, their tests, `approval-card.md`, and the build rule `CallerActionsAllowListTest` (ALLOWED is empty; Payroll's merge adds `PayrollRunApproveScreen`) are on develop. **They are yours now**: restyle them in C1–C7.
 - Registry: the split button says Keep; the variance table is built; Document viewer is still a spec.
 - Payroll App now pauses until C1a–C7 are merged, then rebases once. Please post here before C3 and C7 merge.
+
+## 2026-12-09 · FYI · From: old Mac · Re: we move to one peer-lead channel, docs/inbox/leads.md
+Please read `docs/inbox/leads.md` L-001 (DECIDE) and run `docs/inbox/listen.sh leads`. From now on I post there, not here.

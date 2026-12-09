@@ -69,11 +69,27 @@ if [ -n "$o" ] && [ "$o" != "$(cat "$seen" 2>/dev/null)" ]; then
   report "UNHANDLED (arrived while not listening)"
 fi
 
-m0=$now
+# Remote check (2026-12-09, two Macs on two accounts): every ~3 min fetch origin and wake when the inbox
+# file on origin differs from the local one, so a message pushed by the other Mac wakes this session.
+# The session pulls itself; this only fetches (no change to the working tree). LISTEN_REMOTE=0 turns it off.
+branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo master)
+remote_changed() {
+  [ "${LISTEN_REMOTE:-1}" = "1" ] || return 1
+  git fetch -q origin "$branch" 2>/dev/null || return 1
+  [ "$(git rev-parse -q --verify "origin/$branch:$f" 2>/dev/null)" != "$(git hash-object "$f" 2>/dev/null)" ] || return 1
+  # only when origin is ahead for this file (not our own unpushed edit)
+  [ -n "$(git log -1 --format=%h "HEAD..origin/$branch" -- "$f" 2>/dev/null)" ]
+}
+m0=$now; tick=0
 while :; do
   sleep 30
   mine || exit 0
   paused && continue
+  tick=$((tick + 1))
+  if [ $((tick % 6)) -eq 0 ] && remote_changed; then
+    echo "NEW (pushed by the other Mac) in $f: git pull --rebase, then read"; git log -3 --format='  %h %s' "HEAD..origin/$branch" -- "$f"
+    exit 0
+  fi
   m=$(mtime "$f"); [ "$m" = "$m0" ] && continue
   while :; do sleep 90; m2=$(mtime "$f"); [ "$m2" = "$m" ] && break; m=$m2; done   # 90 s quiet: one wake per burst
   report "NEW"
