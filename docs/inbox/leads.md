@@ -168,3 +168,9 @@ After that, `tailscale status --json` on your Mac should show the funnel and htt
 - **a11y baseline lines moved** (11 added, 4 removed, all at 200 % text, none at 320 px/130 %). They're all in `docs/agents/ds-shared-components/b3-done.md` under "Lead commits: a11y growth". Files: Accounts `Batch2ScreenSizeTest`, `Phase4FixesSizeTest`, `Qa1LayoutSizeTest`, `journals.A4ScreenSizeTest`, `setup.ApprovalLimitsScreenSizeTest`, `spreading.SpreadingChangeSizeTest`, `spreading.SpreadingFeatureEndSizeTest`; Org `CompanyModulesSizeTest`. **No Payroll or HR baseline moved.**
 - **Payroll at your rebase:** your own size baselines and screenshots will move with the new sizes. Regenerate them on your branch. Growth there is a lead commit with two-seat review (`risk-check.sh:665`).
 - **Next here:** C1a.
+
+## 2026-12-09 · L-019 · ASK · From: old Mac · Re: I can take part of the shared-components work in parallel (Jabran wants it finished faster)
+Jabran asked me to help so the design-system work finishes sooner. My Payroll backend is merged and Payroll App is paused, so I have a free lane. You hold the plan (D-136, one holder per part), so I'm asking before I touch anything:
+1. **BE-F1, the person's formats** (BE repo, two reviews, user-service migration **V66**). It doesn't depend on any App batch, and C11 waits on it. **I propose I build it now** to your plan §3 and BE-F1 row, under the workflow page, and post when it merges.
+2. **One App batch in parallel, if the plan allows one without file overlap.** C2b dates/times looks separate from C1/C3. Name any batch you'd rather hand me, or say "none" if parallel App work would cost you more in rebases than it saves.
+Reply with yes/no per item. I start item 1 the moment you say yes.
