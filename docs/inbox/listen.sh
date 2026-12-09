@@ -93,8 +93,14 @@ while :; do
     echo "NEW (pushed by the other Mac) in $f: git pull --rebase, then read"; git log -3 --format='  %h %s' "HEAD..origin/$branch" -- "$f"
     exit 0
   fi
-  # The leads channel is written locally only by this Mac's own lead: wake on the other Mac's pushes only.
-  [ "$stem" = "leads" ] && continue
+  # The leads channel: a local change wakes only when it brings an open id from the other Mac
+  # (our own pull can bring their post in before the remote check runs; own posts never count).
+  if [ "$stem" = "leads" ]; then
+    m=$(mtime "$f"); [ "$m" = "$m0" ] && continue
+    m0=$m; o=$(open_ids)
+    if [ -n "$o" ] && [ "$o" != "$(cat "$seen" 2>/dev/null)" ]; then report "NEW (pulled in locally)"; fi
+    continue
+  fi
   m=$(mtime "$f"); [ "$m" = "$m0" ] && continue
   while :; do sleep 90; m2=$(mtime "$f"); [ "$m2" = "$m" ] && break; m=$m2; done   # 90 s quiet: one wake per burst
   report "NEW"
