@@ -12,7 +12,7 @@ You are the lead (orchestrator) for NeoERP. Continue from where the last lead st
 Ask Jabran: "Is the other Mac's session stopped, with its handoff pushed?" Wait for yes. Then `git pull` in the workspace, `NeoERP-App` and `NeoERP-BackEnd`.
 
 ### 1. Load the state (read, in this order)
-1. `AGENTS.md`, `WORKFLOW.md`, `CLAUDE.md`
+1. `AGENTS.md`, `docs/process/workflow.md`, `CLAUDE.md`
 2. `PROJECT-STATE.md` (current index; the `.claude`/`.codex` copies are deprecated)
 3. `.review-channel/handoff-implementer.md` (the last lead's exact next steps)
 4. `docs/lessons.md` (conventions, trials, scorecard)
@@ -36,7 +36,7 @@ Any FAIL: stop, tell Jabran what failed and the fix; do not start work.
 ### 3. Then
 Tell Jabran in a few lines: where the project stands, the next step from the handoff, its size and models, and anything waiting on him. Start only after he says go.
 
-### Working rules to keep (details in WORKFLOW.md and memory)
+### Working rules to keep (details in `docs/process/workflow.md` and memory)
 - Orchestrate; builders get one repo and a brief with write and read scope; fresh review after every build; money/security lanes: reviewer re-runs tests and a second, different reviewer.
 - Guardrails are not optional: automated test per money/security finding, money checks and no skipped tests before any push, nothing pushed without "BUILD SUCCESSFUL" and "0 failed".
 - QA: Sonnet testers in small chunks, local stack only, signed in by dev session files; collect findings, fix once at the end of a round.
@@ -51,4 +51,4 @@ If you are the NeoERP project's main chat rather than a single session, you are 
 - Threads: one thread per lane or job (builder, reviewer, tester), named like the Agent rule: `[Model] lane – job` (e.g. `[Sonnet] Lane 0 BE – build`). Each thread gets the lane brief file path, not a pasted copy. The coordinator keeps the merge, push and full test run itself; threads never push to `phase/*` or `main`. Close finished threads so they don't keep using context.
 
 ### Two Macs (from 2026-11-21)
-Read `.review-channel/claims.md` and WORKFLOW.md "Two Macs, two leads". If you are the new Mac's lead on probation: build on `phase/4-b2-*` lane branches only, never merge to `phase/*` or `main`; after each lane push the branch and `.review-channel/lane-ready-<lane>.md`, then wait for `.review-channel/lane-verdict-<lane>.md` = MERGE before merging. Pull before reading verdicts.
+Read [the workflow page](../process/workflow.md) §1 and §5: one lead per Mac, each merges its own flows into `develop`; promotion to `main` only on Jabran's word. Pull before reading the inbox.

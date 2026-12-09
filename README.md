@@ -37,4 +37,4 @@ Full vision and target businesses: [`docs/VISION.md`](docs/VISION.md).
 | `docs/brand/` | Brand overview (Itqan); full brief and files in `NeoERP-App/docs/design/design-system/brand/` |
 | `docs/` | Vision, principles, process, backlog and lead notes |
 
-Start with [`AGENTS.md`](AGENTS.md) and [`WORKFLOW.md`](WORKFLOW.md); Claude and Codex entry points are [`CLAUDE.md`](CLAUDE.md) and [`.codex/CODEX.md`](.codex/CODEX.md).
+Start with [`AGENTS.md`](AGENTS.md) and [the workflow page](docs/process/workflow.md); Claude and Codex entry points are [`CLAUDE.md`](CLAUDE.md) and [`.codex/CODEX.md`](.codex/CODEX.md).

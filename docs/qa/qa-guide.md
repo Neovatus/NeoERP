@@ -8,8 +8,8 @@ Where a rule already lives elsewhere, this guide links to it and does not repeat
 
 | Topic | Owner |
 |---|---|
-| Fix rule, tester chunks, guardrails, lessons register | [WORKFLOW.md](../../WORKFLOW.md) "QA rounds and limits" |
-| Which tests run when, merge-batch run, push | [WORKFLOW.md](../../WORKFLOW.md) "Checkpoints", "Test scope"; BackEnd [verify.md](../../NeoERP-BackEnd/docs/operations/verify.md); App [verify.md](../../NeoERP-App/docs/operations/verify.md) |
+| Fix rule, tester chunks, guardrails, lessons register | [workflow page](../process/workflow.md) steps 6–7; feedback in [skill-edits](../process/skill-edits.md) |
+| Which tests run when, merge-batch run, push | [workflow page](../process/workflow.md) §4 and steps 8–9; BackEnd [verify.md](../../NeoERP-BackEnd/docs/operations/verify.md); App [verify.md](../../NeoERP-App/docs/operations/verify.md) |
 | Layout, resizing, controls, rig sizes | App [screen-standard.md](../../NeoERP-App/docs/design/screen-standard.md) §2–§9 |
 | Short heights, Larger Text, touch entry | App [ux-principles.md](../../NeoERP-App/docs/design/ux-principles.md) §25 |
 | Numbers, percentages, dates per country | App [building-blocks.md](../../NeoERP-App/docs/design/specs/building-blocks.md) "Numbers and money" |
@@ -26,7 +26,7 @@ Where a rule already lives elsewhere, this guide links to it and does not repeat
 | **QA tester** (sub-agent) | Sonnet | Runs the scripted steps on the devices it is given, checks the data read-only, writes one report file per test and appends to `summary.md`. Writes a SCRIPT line when a step is wrong. | Changes code, scripts or seeds; commits; pushes; fixes; signs in or out. |
 | **QA main** (integrator) | Opus | Writes the round's brief and the scripts (or updates them), plans chunks and device sets, desk-checks the steps against the build, groups the findings, writes the fix list, `summary.md` with Lessons, and the script-fix list. | Fixes code; starts a fix lane. |
 | **Lead** | — | Boots simulators, installs the app, refreshes sessions, grants simulator access (lessons L08), resets or seeds the stack when the brief plans it, approves the brief, sends the fix list to Jabran, starts the fix lanes, runs `scripts/verify.sh`, commits the round's files, gives the verdict. | Lets a tester touch the stack or the sessions. |
-| **Fix-lane builders** | per [WORKFLOW.md](../../WORKFLOW.md) "Working mode" (Opus default; Sonnet only for fully decided fixes; money and security by Opus) | Fix the findings in their lane, each with a regression test (§6) and a "where else?" list (WORKFLOW "UI quality gates" 7). | Fix outside the lane's write scope. |
+| **Fix-lane builders** | per [the workflow page](../process/workflow.md) §1 (Opus default; Sonnet only for fully decided fixes; money and security by Opus) | Fix the findings in their lane, each with a regression test (§6) and a "where else?" list (the done list's "where else?" row). | Fix outside the lane's write scope. |
 | **Reviewers** | per WORKFLOW "Working mode", "Review" | One fresh Opus review per lane; on money and security lanes the re-runs and a second, different reviewer. | Review their own work. |
 | **Retester** | Sonnet | Re-runs only the screens and steps a fix lane touched (lessons L01). Records fixed / still broken / partly / changed. | Re-walks whole scripts unless a group needs the setup. |
 | **Desktop tester** | Codex on macOS, run by Jabran | The desktop-only pass ([brief](../agents/qa-desktop/brief-codex.md)). | Money actions. |
@@ -363,7 +363,7 @@ for Jabran (`fix-list.md`) and `script-fixes.md`.
 
 Every QA brief has these parts, and nothing that this guide already says:
 
-1. **Read first:** [WORKFLOW.md](../../WORKFLOW.md) "QA rounds and limits", this guide, the previous round's
+1. **Read first:** [the workflow page](../process/workflow.md) steps 6–7, this guide, the previous round's
    `summary.md` and its known findings.
 2. **Build and stack:** App and BackEnd branch and sha; whether the stack was reset and reseeded; seeded state that
    matters (locked months, org numbers).

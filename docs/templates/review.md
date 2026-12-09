@@ -1,4 +1,4 @@
-# Review: <flow> · branch `<module>/<feature>/<flow>` (PR into `main`)
+# Review: <flow> · branch `<module>/<feature>/<flow>` (PR into `develop`)
 
 Reviewer: <model + seat name>
 Reviewed: <full sha, BE> / <full sha, App>

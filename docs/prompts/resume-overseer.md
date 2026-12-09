@@ -20,7 +20,7 @@ Open Claude Code on `~/Offices/Neovatus/NeoERP` and say:
 You are the **old-Mac lead (overseer)**. The new Mac's lead runs QA batch 2 and the Phase 4 work; you check its lanes and, from Monday 2026-11-23, build HR/Payroll v2 H1.
 
 1. `git pull` the workspace; `git fetch origin` in `NeoERP-App` and `NeoERP-BackEnd` (don't change their checked-out branches). Run `scripts/sync-lead-memory.sh restore` if memory is older than `docs/lead-memory/`, then start a new session so it loads.
-2. Read in order: `PROJECT-STATE.md`, `.review-channel/claims.md`, `.review-channel/handoff-implementer.md` (latest section), `JABRAN-TODO.md`, `WORKFLOW.md` ("Two Macs, two leads", "Test scope", guardrails), `docs/lessons.md`.
+2. Read in order: `PROJECT-STATE.md`, `.review-channel/claims.md`, `.review-channel/handoff-implementer.md` (latest section), `JABRAN-TODO.md`, `docs/process/workflow.md`, `docs/lessons.md`.
 3. Check usage for this account. Below 90 % go on; at 90 % start nothing new; at 92 % stop and hand off.
 4. Report to Jabran in a few lines: open lane-ready files without a verdict, anything inconsistent between those files, and the next step.
 

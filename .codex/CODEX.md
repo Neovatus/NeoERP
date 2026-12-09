@@ -5,10 +5,10 @@ Read this first when working from the umbrella `NeoERP/` folder.
 ## Project state — read this first
 
 Read [the all-agent entry point](../AGENTS.md) and
-[WORKFLOW.md](../WORKFLOW.md) before starting or resuming. Reading state and
-maintaining the owned task checkpoint are mandatory, without user reminders.
-The shared workflow owns record locations, stage updates, lead/worker coordination,
-approval rules and the temporary procedure while canonical project state is missing.
+[the workflow page](../docs/process/workflow.md) before starting or resuming.
+Reading `PROJECT-STATE.md` and keeping your flow's records current are mandatory,
+without user reminders. The workflow page is the only process page, the same on
+both Macs (D-135, 2026-12-09).
 
 ## Workspace shape
 
@@ -73,20 +73,18 @@ design value; `styles.css` derives from it, never the reverse.
 
 ## Shared stage process
 
-Both repositories use the stages, gates, review rules and push rule in [WORKFLOW.md](../WORKFLOW.md). Do not keep a copy here.
+Both repositories use the roles, risk switch, steps and records in [the workflow page](../docs/process/workflow.md). Do not keep a copy here.
 
 ## Cross-repo changes
 
 If a task touches both repos:
 
-1. Run one joint Architecture Discovery and Architecture Plan covering the end-to-end flow.
-2. Treat backend contracts as the source of truth for security, permissions, and business rules.
-3. Update the backend first when the API or payload shape must change.
-4. Update the frontend to consume the final reviewed contract.
-5. Integrate and review both repository diffs together at each applicable gate.
-6. Reach one Final Approval before either repository enters Delivery.
-7. Create separate focused commit plans and hashes per repository.
-8. Builders never push; the lead pushes verified commits (see WORKFLOW.md).
+1. Treat backend contracts as the source of truth for security, permissions, and business rules.
+2. Update the backend first when the API or payload shape must change; its App slice follows right after.
+3. Update the frontend to consume the final contract.
+4. Record assumptions in the task summary so the other repo is easy to align.
+
+The steps, reviews and merge rule are on [the workflow page](../docs/process/workflow.md).
 
 ## Practical rule of thumb
 

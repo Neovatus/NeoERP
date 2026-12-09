@@ -1,3 +1,5 @@
+> **Archived 2026-12-09 (D-135):** history only, not rules. The process is [docs/process/workflow.md](../workflow.md).
+
 # NeoERP shared workflow and state maintenance
 
 > **Trial from 2026-11-24 (D-81):** new work follows [`docs/process/workflow-v2-draft.md`](docs/process/workflow-v2-draft.md) and `docs/templates/`. Where they differ from this file, v2 wins (e.g. test scope: `design.*` no longer always runs after `core/app-test-speed`; builders run only their own tests; the gate runs once per feature). This file is replaced when Jabran approves v2 after the trial.

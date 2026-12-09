@@ -2,7 +2,7 @@
 
 **Updated 2026-12-03 (HR-1 row)**; 2026-11-27 (old-Mac block below; older rows from 2026-11-22 not yet re-checked). This is the one current state file. `PROJECT-STATE.claude.md` and
 `PROJECT-STATE.codex.md` are deprecated (history only).
-Format: [WORKFLOW.md](WORKFLOW.md) "One owner per record". Links, not history; detail lives in the owning plan.
+Records: [the workflow page](docs/process/workflow.md) §5. Links, not history; detail lives in the owning plan.
 Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 **Jabran's own to-do list** (what only he can do, with when): [JABRAN-TODO.md](JABRAN-TODO.md); the lead updates it every batch.
 

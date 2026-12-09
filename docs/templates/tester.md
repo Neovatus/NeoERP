@@ -1,4 +1,4 @@
-# Test session: <flow> · branch `<module>/<feature>/<flow>` (PR into `main`)
+# Test session: <flow> · branch `<module>/<feature>/<flow>` (PR into `develop`)
 
 ## Before anyone starts (the lead)
 - [ ] the data script ran and its check passed (companies, users, rights, stand-ins, open items the steps need)

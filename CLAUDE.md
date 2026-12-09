@@ -8,16 +8,11 @@ Read this first when working from the umbrella `NeoERP/` folder.
 
 ## Project state — read this first
 
-Read [the all-agent entry point](AGENTS.md) and [WORKFLOW.md](WORKFLOW.md)
-before starting or resuming. Reading state and maintaining the owned task
-checkpoint are mandatory, without user reminders. The shared workflow owns
-record locations, stage updates, lead/worker coordination, approval rules and
-the temporary procedure while canonical project state is missing.
-
-**Exception, the old-Mac lead (Jabran 2026-11-28, D-100 addendum):** it does not
-follow `WORKFLOW.md` or the workflow v2 stages. It works by D-100 (orchestrator,
-agents by repo, in batches) and `docs/PRINCIPLES.md`, and shares only the inbox,
-decisions, `PROJECT-STATE.md`, the backlog and the security rules with the new Mac.
+Read [the all-agent entry point](AGENTS.md) and [the workflow page](docs/process/workflow.md)
+before starting or resuming. Reading `PROJECT-STATE.md` and keeping your flow's
+records current are mandatory, without user reminders. The workflow page is the
+only process page and is the same on both Macs (D-135, 2026-12-09); it owns
+roles, the risk switch, the flow steps and the records.
 
 ## Workspace shape
 

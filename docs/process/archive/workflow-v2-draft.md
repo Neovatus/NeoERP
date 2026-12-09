@@ -1,3 +1,5 @@
+> **Archived 2026-12-09 (D-135):** history only, not rules. The process is [docs/process/workflow.md](../workflow.md).
+
 > **Status (2026-11-27):** in force for **new-Mac (Accounts) flows**. The old Mac keeps `WORKFLOW.md` for its own work. Where they differ on a new-Mac flow, this file wins.
 
 # NeoERP workflow (v2 DRAFT, 2026-11-24, D-81)

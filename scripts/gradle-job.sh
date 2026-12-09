@@ -11,7 +11,7 @@
 # and the clean-up stops every process started from this slot's home, the Kotlin daemon included (its classpath is in
 # the home). A new slot home downloads its dependencies once on its first run.
 #
-# Full verify.sh runs are not started through this script: they keep their own locks (WORKFLOW "Test scope").
+# Full verify.sh runs are not started through this script: they keep their own locks (docs/process/workflow.md §4).
 set -u
 
 repo="${1:-}"; dir="${2:-}"

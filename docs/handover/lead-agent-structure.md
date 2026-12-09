@@ -2,7 +2,7 @@
 
 Owner: **Code · ERP lead (trial)**. **Decided 2026-10-10 by the ERP lead** (Jabran delegated: the ERP lead decides what the leads don't). Playbook §2a and protocol §1/§8 point here; every inbox got an FYI.
 
-**Read first, every lead:** [WORKFLOW.md](../../WORKFLOW.md), [PROJECT-STATE.md](../../PROJECT-STATE.md) and the [QA guide](../qa/qa-guide.md) (testing, sizes, reports, which tests run when).
+**Read first, every lead:** [the workflow page](../process/workflow.md), [PROJECT-STATE.md](../../PROJECT-STATE.md) and the [QA guide](../qa/qa-guide.md) (testing, sizes, reports, which tests run when).
 
 ## 1. The shape (same for every lead)
 
@@ -114,7 +114,7 @@ Effort: medium by default; high only when stuck, and only after a clear check fa
 
 **Session rules:** each worker sub-agent is fresh per task. Mains are persistent sessions; when one gets long, it writes a handoff in its `plan.md` and asks Jabran to compact it. Reuse existing code before writing new; never drop behaviour silently. Comments explain "why", with no checkpoint or ticket ids. Tests: the contract's named tests count as agreed. Two-company tenant tests and security tests are always required; otherwise update existing tests before adding new ones. Questions go in the report, never through interactive prompts.
 
-**Testing (updated 2026-11-21): one rule, in [WORKFLOW.md](../../WORKFLOW.md) "Test scope" and the [QA guide](../qa/qa-guide.md) §5.** Builders and mains run targeted tests per step (what changed and what depends on it, through the Gradle lock, quiet logs). The lead runs `scripts/verify.sh` once per merge batch in each touched repo before the push; the pre-push hook needs its marker. This replaces the 2026-10-10 and 2026-10-16 text here (builders ran the full suites before every push). GitHub Actions stay off (WORKFLOW "No GitHub CI in dev").
+**Testing: one rule, on [the workflow page](../process/workflow.md) §4 and in the [QA guide](../qa/qa-guide.md) §5.** Builders run targeted tests: the touched classes plus the neighbour set, quiet logs. Whole-suite runs happen on `develop` at the end of a day when it moved, and before promotion to `main`; any other whole-suite run needs Jabran's yes. GitHub Actions stay off.
 
 ## 3c. Codex as a main or a reviewer (Jabran, 2026-10-13)
 

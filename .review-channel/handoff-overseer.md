@@ -6,7 +6,7 @@
 
 Active seat: **team** since 2026-12-01 for HR and the final app run; **Accounts App baton (BP2, BP3) handed to the new Mac** 2026-12-01 18:45 after BP1 merged (App 971f6369b), see `docs/inbox/erp-lead.md`.
 
-Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow-v2-draft.md` §5 (the gated flow, D-97), `.review-channel/lead-decisions.md` (D-81 to the end).
+Replace, don't append. Read with `docs/VISION.md`, `docs/PRINCIPLES.md`, `docs/process/workflow.md` (the one process page, D-135), `.review-channel/lead-decisions.md` (latest entries).
 
 
 ## NOW (2026-12-09, Payroll resumed; DS approved + merged) — Keep/Drop
@@ -193,4 +193,4 @@ Never `--no-verify`, no force push (also not `--force-with-lease`), **no AI attr
 Decisions `lead-decisions.md` (last D-98 + addendum; the new Mac takes D-99 next); measures `v2-trial-measures.md` (D-87–D-89 trial section); backlog `docs/backlog.md`; memory copy `docs/lead-memory/`.
 
 ## Compact keep line
-/compact keep: .review-channel/handoff-overseer.md (read first, with docs/process/lead-seats.md and docs/process/workflow-v2-draft.md §5); role = old-Mac module + integration lead; rules verbatim incl. no AI attribution and secrets; the "Next, in order" list; what waits on Jabran. Drop: finished agents' reports, file dumps, command outputs.
+/compact keep: .review-channel/handoff-overseer.md (read first, with docs/process/lead-seats.md and docs/process/workflow.md); role = old-Mac module + integration lead; rules verbatim incl. no AI attribution and secrets; the "Next, in order" list; what waits on Jabran. Drop: finished agents' reports, file dumps, command outputs.
