@@ -1,3 +1,5 @@
+> **Closed as history 2026-12-09, see [docs/process/measures.md](../docs/process/measures.md)** (D-135). No new rows here.
+
 # Workflow v2 trial: measures (from 2026-11-24, D-81)
 
 One line per flow or feature, written by the lead at merge. Compared with the Phase 4 baseline at the review point.

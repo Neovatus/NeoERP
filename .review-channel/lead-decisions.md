@@ -583,6 +583,8 @@ Lead decisions (rule 2; each item a reviewer proposed or named; the fix checks c
 Re-check: both reviewers (both said FIX). Reviewer A re-runs the tests. This is fix round 1 of at most 2.
 
 ## D-46 Review tiers instead of a second reviewer on every money/security lane — 2026-11-22 (old-Mac lead, Jabran approved in chat)
+Retired 2026-12-09 (D-135).
+
 **Jabran 2026-11-22:** "let go with your recommendation, but 2nd review based on the severity, not all time". Data: 25 review runs on four lanes today, 8 first reviews, 17 repeats (68%); all findings came from first reviews; the second reviewer found the AC418-BE HIGH and the R29b-5 MEDIUM. Rule in WORKFLOW "Review tiers": tier 2 (two reviewers, round 1 only) for books/isolation/auth/gate/large changes; tier 1 (one Opus, high on risk paths) for the rest; simulator check for App screens; no Sonnet second review; only the FIX reviewer re-checks; no re-stamp for clean rebases. **GATE-3 additions:** a `Review tier:` line the gate reads (one file allowed for tier 1), and keeping the other reviewer's stamp when later commits were reviewed by the first and touch none of its angle.
 
 GATE-3 scope additions (D-45, from the old-Mac inbox item "D-46 review tiers"):
@@ -620,9 +622,13 @@ Fix round 1, every item:
 Re-check (WORKFLOW review tiers, D-46): each reviewer re-checks only its own findings. Opus re-runs the tests.
 
 ## D-47 Whole suite only before a phase goes to main — 2026-11-22 (Jabran in chat)
+Retired 2026-12-09 (D-135).
+
 **Jabran:** "whole suite only when full phase to merge to main; before merging to main, update it from main so we have all code". Rule in WORKFLOW "Gate scope": lane merges use the scoped gate (changed modules + dependents + architecture + money invariants); phase → main merges `main` into the phase first, then runs the whole suite. TEST-SCOPE-1 (new Mac) delivers the scoped gate; until then lane gates stay full.
 
 ## D-49 Who tests what: no reviewer re-runs; builder runs the gate's scope — 2026-11-22 (old-Mac lead; Jabran approved 1 and 3 in chat)
+Retired 2026-12-09 (D-135).
+
 Each change is tested once by its builder and once in combination by the gate. Reviewers stop re-running the builder's tests (they test only to prove a finding). Builders keep the full suites of touched services + architecture tests (insurance: a gate failure costs ~40–60 min; AC418-BE and B2b gate failures today came from tests outside the targeted set); after TEST-SCOPE-1 they run exactly the gate's scoped set. Gate scoped per lane (D-47). No stack/simulator on the test Mac while a gate runs. WORKFLOW "Who tests what".
 
 ## D-50 EMAIL-UNIQ-BE review round 1 — 2026-11-22
@@ -638,9 +644,13 @@ Lead picks (rule 2):
 Re-check: the same Opus, on its findings only (D-46).
 
 ## D-51 Speed rules: batch, flow test before review, brief check, check-first-don't-repeat — 2026-11-22 (Jabran in chat)
+Retired 2026-12-09 (D-135).
+
 Jabran approved the three process changes (bigger lanes merged in batches; simulator/flow test before review; Opus brief check before building) and added: "we must be smart, so we don't repeat; test only when needed, and ask each other, leads or sub-agents". WORKFLOW "Speed rules". Measured on the first Phase 4b and HR lanes against the Phase 4 MEASURE-1 baseline (build 28 %, review+fix 42 %, gate 19 %, waiting 12 %; 17 of 25 review runs repeats on 2026-11-22).
 
 ## D-53 One phase test plan, owned by the old-Mac lead — 2026-11-22 (Jabran in chat)
+Retired 2026-12-09 (D-135).
+
 Jabran: "one lead fully decides and plans where to test for the full phase; I might review; both follow in sequence". Owner: the old-Mac lead (test + integration Mac). First plan: `.review-channel/phase4-plan.md` (test points T1–T5, merge batches A/B, flow session, fix batch, phase gate, budgets). WORKFLOW Speed rules item 6.
 
 Addendum (Jabran 2026-11-22): the plan covers the whole flow, not only tests: lanes, builders, branches and bases, order, tiers, batches, test points. File renamed `.review-channel/phase4-plan.md`.
@@ -686,6 +696,8 @@ Lead decisions (rule 2), applied in both repos so the scripts match:
 Re-check: both seats, on their own findings.
 
 ## D-61 Accounts independent on the new Mac (trial from Phase 4b) — 2026-11-22 (Jabran: "yes, let's try this and see how it works")
+Retired 2026-12-09 (D-135).
+
 From Accounts 4b (after the Phase 4 PR): the **new-Mac lead** runs Accounts end to end from the phase plan the old-Mac lead writes and Jabran reviews: briefs, builders, reviewers, **its own scoped gates and fast-forward merges into the Accounts phase branch** (one gate at a time, no builder during a gate; 16 GB). It asks the old Mac only for: simulator/flow sessions (batched per Accounts feature, scheduled in the plan, run on the old Mac's 36 GB), changes to shared code (shared libraries, user/org/auth services, gate scripts, migrations others depend on), decisions, and the phase → `main` merge. The **old-Mac lead** runs HR & Payroll end to end, the simulator sessions for both, and every phase → `main` merge (merge `main` in, whole suite, MERGE verdict).
 **Measured** (MEASURE-1, per lane): new-Mac gate minutes and swap use, queue waiting for simulator slots, cross-module conflicts found at phase → `main`. **Check-in after the first 4b batch** (2–3 lanes): keep, shift more to the new Mac (e.g. small simulator checks), or shift back.
 **D-61 addendum (shared platform lanes in 4b):** PLAT-A/B/C and RT-3 are shared platform code (they serve HR too). The new Mac builds them; the old Mac provides the second review seat (a fresh Opus started on the old Mac, brief + diff only) and gates and merges them as integrator. Accounts-only 4b lanes (DIM-RULES, SPREAD, ALC, BUD) the new Mac gates and merges itself.
@@ -694,12 +706,18 @@ From Accounts 4b (after the Phase 4 PR): the **new-Mac lead** runs Accounts end 
 `docs/PRINCIPLES.md` (8 principles, one page) is read first and linked from every brief; WORKFLOW rules become examples of them. MEASURE-1 adds cost per lane and first-pass gate. Each phase review marks every rule added in the phase keep / change / drop and removes dropped ones.
 
 ## D-65 Fewer sub-agents where a hand-off costs more than it gives (trial from 4b / HR H1) — 2026-11-22 (Jabran: "if it makes us efficient for development and limits")
+Retired 2026-12-09 (D-135).
+
 After Anthropic's "single agent vs subagents" guidance. **Keep sub-agents** for reviewers (independence: brief + diff only), builders (large context) and parallel testers. **Fold:** (1) fix rounds **resume the same builder** (SendMessage) instead of a new one; (2) small planning tasks (merging step lists, verdicts, plan edits, ≤ 3 files to read) are done by the lead directly; (3) re-stamps after clean rebases go away with GATE-3a. Measured with D-63 (cost per lane, first-pass gate); a fold whose numbers get worse is undone at the phase review.
 
 ## D-67 Agents report brief gaps in every hand-back — 2026-11-22 (Jabran: "Yes add")
+Folded into the workflow page 2026-12-09 (D-135).
+
 Closes the "easy feedback" tip: every builder, reviewer and tester hand-back ends with "Brief: unclear or missing — …" or "none". Leads log them per lane (Timeline) and, at the phase review, fix the brief template and the brief check for gaps that repeat.
 
 ## D-69 Automate what repeats; simulator for first looks and real-device behaviour — 2026-11-22 (Jabran: "yes")
+Folded into the workflow page 2026-12-09 (D-135).
+
 Every simulator FAIL becomes an automated test in its fix lane; every feature lane ships a Compose UI test for its main flow; simulator sessions keep only first looks, device behaviour, wording and feel (covered steps dropped, backend-only steps via API); end-to-end trial (e.g. Maestro) for the main money flows after Phase 4, spike first, in the 4b plan. WORKFLOW "Automate what repeats", PRINCIPLES 4.
 
 ## D-54 T4 fix lanes start before the weekly reset (Jabran) — 2026-11-22
@@ -713,6 +731,8 @@ Weekly usage reached 90 % (the stop line) at 18:40. **Jabran (in chat): "Start f
 Weekly all-models usage 90 % (reset **Tue 24 Nov 15:00**, not Monday). Exception to the 90 % "start nothing new" rule: the T4 fix lanes start as FAILs arrive (≤ 3 per repo, one builder + one review each, default effort, reproducing test first). Nothing else new before the reset (no HR H1, no 4b, no other reviews). At 92 % both Macs finish the current step, write handoffs and stop. The running T4 testers (Sonnet) finish.
 
 ## D-56 Full plan usage allowed; replaces the 90 % / 92 % stop (D-71 widened) — 2026-11-22 ~19:20 (Jabran, on the new Mac: "i think we can use full usage in as that my pernsonal subscrption")
+Folded into the workflow page 2026-12-09 (D-135).
+
 - The plan is Jabran's own subscription, so both Macs may use it fully (weekly and 5-hour).
 - Jabran, follow-up: "at lteast 99% should be used". New work may start until **99 %**. At **99 %** both Macs start nothing new, finish the current step, write handoffs and stop (the handoff fits in the last 1 %).
 - So the D-71 hold ends: the queue resumes now — T4 fix lanes first, then GATE-3 remainder, TEST-SCOPE-1, DOCS-2c; 4b after Jabran reviews `phase4b-plan.md`.
@@ -756,6 +776,8 @@ From the open-source "mobile-agent-testers" template: tester sessions use person
 Every phase review (and the workflow review) gets an **independent** reviewer: a fresh Opus that reads only the raw sources (verdicts, ledger, escaped defects, decisions, review files), never the lead's draft or conclusions, and makes its own calls (top problems, keep/change/drop per rule, what the author is likely to miss). The lead compares both; every disagreement goes to Jabran. Same hooks on both Macs (Jabran): each lead installs from the `phase/<N>` tip in its own checkout.
 
 ## D-81 Workflow v2 direction — 2026-11-24 (Jabran, workflow review)
+Retired 2026-12-09 (D-135).
+
 Jabran: "a lot of review is unnecessary and multiple; our briefs and builders are not efficient, reviewers and testers find findings all the time; we have made it complex."
 - **Branches:** `main` → one branch per module phase (`accounts/phase-<x>`, `hr/phase-<x>`). Work goes straight into the phase branch when one builder works per repo; batch branches (`<module>/<x>-<batch>`) only for parallel work, deleted at merge. Phase complete → whole-phase review (by feature, BE + App together, like the Phase 4 seam reviews) → fixes → whole suite → PR to `main` (merge commit).
 - **Batch = the unit:** one feature part, both repos, full flow: brief → builder discovery + plan → plan check → build (BE first, then App) → tests → flow test → one review of the batch (BE + App together) → fix → merge into the phase.
@@ -820,19 +842,27 @@ Reason: Jabran's standing rule (D-82) to follow the industry standard; each is a
 3. **Wide screens ≥ 1920:** the split: lists and tables use the full width; forms and detail pages cap at ~1200–1440 and centre. Built in `layouts-focus` (page-type contracts), tested at 1920 and 2560. Closes the backlog question "How wide pages behave above 1200".
 
 ## D-86 Cost rules — 2026-11-25 (Jabran, at 40 % of the weekly limit)
+Folded into the workflow page 2026-12-09 (D-135).
+
 - **Mechanical fixes and fully decided mechanical flows → Sonnet** (e.g. JSON example files, renames, LOW/MEDIUM fixes with a clear fix brief). Opus stays for discovery, money, security and design-heavy work. Amends Addendum 10 (same builder) for mechanical fixes: a fresh Sonnet builder with a short fix brief is fine.
 - **No session or agent grows past ~50 % context:** before that, compact (with a keep line) or hand the rest to a new agent/session with a short brief. Applies to the leads, flow leads, builders and testers.
 - **Feature-end notes for `core/design-system`** (android-state, gate files for Jabran's yes): buildrules `RememberedViewModelRuleTest`, `AndroidConfigChangesRuleTest`, the remembered-VM baseline in `composeApp/src/jvmTest/resources/buildrules/`, `composeApp/build.gradle.kts`, `docs/operations/verify.md` rows; no scripts changed.
 
 ## D-87 The done list: verify at every step — 2026-11-25 (Jabran)
+Folded into the workflow page 2026-12-09 (D-135).
+
 Jabran: discovery and the plan didn't define what done means; steps pass on the last one's word "without actually checking and verifying"; "it might come from memory". **Each flow keeps one open done list** (`docs/agents/<feature>/done.md`, template `docs/templates/done.md`) from the brief to the merge. Every step **verifies** (not just checks) the rows it inherits before it adds its own: re-read the file, open the test and confirm it proves the row, run it, look at the screen; evidence from that step's own run, never from memory, a summary or an earlier hand-back. **The list is open inside the scope of the Definition of Done** (Jabran, same day): anyone adds rows in their own words for what the flow's goal and DoD need; what is found outside the scope edges goes under "Outside the scope" (reported or backlog, not built here). The lead checks the plan rows before the build and spot-checks two rows before merging. Evidence from this week: dimension-rules' 3 feature-review MEDIUMs were callers no plan listed; realtime removal cost 3 simulator rounds with no test on the real BE answers; design-system contracts' test scenes filtered every a11y fault and the review didn't see it. Applies from tonight's flows (android-state review, realtime feature review, dimension-rules check). Templates changed: brief, review, tester, workflow v2 §5.
 
 ## D-88 New Mac: one flow at a time, steps in order — 2026-11-25 (Jabran)
+Retired 2026-12-09 (D-135).
+
 - The new Mac works on **one flow at a time** and follows the steps without overlap: BE builds and publishes the whole contract with its examples, its done list verified (fresh evidence) → App builds and verifies its done list → **one Opus high review of BE + App together** (the critical review: the bugs sit at the seams) + screen tests + **the simulator test on the new Mac** → fix (Sonnet if mechanical; re-check only after a HIGH) → merge into the feature → next flow. No separate BE-only review.
 - **When the mock backend is on `main`** (`core/mock-backend`, waiting for its PR), the App no longer waits for the BE to be built: the BE publishes the contract and examples first, the App builds against them on the JSON mock data source while the BE builds the internals, and the combined review + simulator run when both are done. Still one flow at a time.
 - Old Mac unchanged: features in parallel through flow leads, each flow in the same step order; integration and gate questions stay with the old-Mac lead.
 
 ## D-89 One session per flow; every stage by a sub-agent — 2026-11-25 (Jabran: "yes")
+Retired 2026-12-09 (D-135).
+
 - **Module lead** (new-Mac lead on the new Mac; old-Mac lead for `core/*`): writes the brief, starts **one fresh flow-lead session per flow**, answers scope/money/contract questions. Does not build, review or test. Features reach `main` through the old-Mac lead (integration, gate questions to Jabran).
 - **Flow-lead session (one per flow, new each time):** runs every stage with **sub-agents**: BE builder → App builder (or in parallel once the mock backend is on `main`, D-88) → one combined Opus high reviewer + tester (Opus medium for new screens, Sonnet for re-tests) → fixer (Sonnet if mechanical). Between stages it **verifies the done-list rows itself** (D-87). Merges the flow into the feature branch, writes its measures line, then **ends** (archived). It never writes code, reviews or tests itself.
 - **Sub-agents:** one stage each, fresh, right model; no carry-over between stages.
@@ -859,18 +889,26 @@ Sources: BC deferral templates (learn.microsoft.com finance-how-defer-revenue-ex
 - **D-91 G4 (Jabran "Yes", same day):** after approval, a dimension the account no longer takes (NOT ALLOWED) or a newly REQUIRED one makes the period run FAILED with "Needs you"; the person fixes the schedule by a logged change and posts again (approval again only if amount or accounts change). The job never drops or fills a value by itself (BC "No Code"/"Code Mandatory" posting errors; D-82). Spec R-9's "dropped, never refused" applies only at creation (the balance line may leave out values its account doesn't take, shown in the preview).
 
 ## D-92 New Mac: work in Jabran's checkouts, not worktrees — 2026-11-25 (Jabran)
+Folded into the workflow page 2026-12-09 (D-135).
+
 Jabran: "when we're working on this mac, we can create a branch, not work in the worktree, as here one repo is one task in sequence, so checkout to the working branch is safe; I can see the code in the editors." On the new Mac, flow work happens in `NeoERP/NeoERP-BackEnd` and `NeoERP/NeoERP-App`: the flow branch is checked out there (clean tree first), builders and fixers work there, one task per repo at a time (D-88). No new worktrees on the new Mac. Leftover Gradle daemons from these checkouts may be stopped when idle and no task is running. Old Mac unchanged (worktrees, parallel features). Spreading flow 1 finishes in its worktrees; after its merge both checkouts move to `accounts/spreading/feature` and the spreading worktrees are removed.
 
 ## D-93 Every branch has its PR on GitHub — 2026-11-25 (Jabran)
+Folded into the workflow page 2026-12-09 (D-135).
+
 "Whenever we create a new branch from its base it should be in GitHub as well." Whoever cuts a module, feature or flow branch pushes it at once and opens a **draft PR into its base** (flow → feature, feature → `main`), titled `<module>/<feature>[/<flow>]: <goal>`. The PR description links the brief and later the done list, review and test results; it is marked ready and merged (merge commit) at the step's merge. No GitHub workflows (Actions stay off); no AI attribution in PR text.
 
 ## D-94 Branches: main → module → feature → sub-feature — 2026-11-25 (Jabran)
+Retired 2026-12-09 (D-135).
+
 Jabran: "each module has its own branch from main; from the module branch we create branches for its features; if a feature is small we do it all at once, otherwise we split into sub-feature branches from the feature."
 - `main` → **module** `<module>/main` (`accounts/main`, `hr/main`, `payroll/main`, `core/main`; git can't hold `accounts` beside `accounts/...`) → **feature** `<module>/<feature>` (small, built at once) or `<module>/<feature>/feature` + **sub-features** `<module>/<feature>/<sub>` (split).
 - Merges go up one level (sub-feature → feature → module → `main`; module → `main` only on Jabran's word). Updates go down (`main` → module → open features → their sub-features). Every branch has a draft PR to its parent (D-93).
 - Applying it after spreading flow 1 merges: cut `accounts/main` from `main` in both repos; retarget dimension-rules (BE #11 / App #9) and spreading feature (BE #16 / App #16) to `accounts/main`; merge `main` → `accounts/main` → `accounts/spreading/feature`. The old Mac does the same for `core/*` and `hr/*`.
 
 ## D-95 Flows go straight to main; no module or feature branches — 2026-11-25 (Jabran, supersedes D-94)
+Retired 2026-12-09 (D-135).
+
 Jabran: "as we work only on one flow, we can directly merge to main?" → "yes, and delete that". Trunk-based: each flow branch is cut from `main` and has its PR into `main`; merged after its review and tests. Safety: the feature switch stays off until the feature is complete; `main` stays hook-protected and the gate runs before each PR to `main` (scoped, on Jabran's yes); the old-Mac lead merges to `main` as integration lead. Order: dimension rules (BE #11 / App #9) first, then spreading (BE #16 / App #16, today `accounts/spreading/feature` with flow 1 schedule merged), then flow 2 cut from `main`. `accounts/main` and its PRs (#17/#17) deleted.
 
 ## D-96 Spreading flow 2 rules check: lead decisions — 2026-11-25 (lead, after the Opus rules check `.review-channel/spreading-flow2-rules-check.md`)
@@ -895,6 +933,8 @@ Jabran: "as we work only on one flow, we can directly merge to main?" → "yes, 
 - **D-95 addendum (Jabran, same day, from "cover it in flow 2"):** spreading isn't on `main` yet, so flow 2 is cut from `accounts/spreading/feature`, and spreading (with dimension rules) goes to `main` as one PR after flow 2's simulator test.
 
 ## D-97 The gated flow — 2026-11-25 (Jabran, after both leads' discussion `.review-channel/workflow-gated-discussion.md`)
+Retired 2026-12-09 (D-135).
+
 Rules check → Architect (brief + discovery + plan, both repos) → Gate 1 → **Backend:** Engineer → Gate 2 → Reviewer → Gate 3 → Improver (only with findings) → **App plan refresh (Gate 1b)** → **App:** Engineer → Gate 2 → Reviewer (App + seams) → Gate 3 → Improver → **simulator test** (real app on the real stack) → fixes → Final approval. Each repo finished and reviewed before the next starts (answers "App in parallel": no). **No splitting:** one flow = one sub-feature, built in full (answers the split-size question). Table and rules in `docs/process/workflow-v2-draft.md` §5.
 - **D-96 O2 refined (Jabran, via the spreading flow 2 flow lead at G1, 2026-11-26; FC-21/FC-22 in BE `docs/agents/spreading/decisions.md`):**
   - **FC-21:** route (a) "source credited" is allowed only when all three hold:
@@ -921,6 +961,8 @@ Rules check → Architect (brief + discovery + plan, both repos) → Gate 1 → 
   2. **Projects and Time before Workforce scheduling.** Reason from where we are: Projects and Time reuses what is already built (Accounts invoicing and receivables, the `project` dimension, budgets/spreading, approval limits) and serves targets 3, 4 and 6 plus internal project cost for every company; Scheduling needs only HR and Payroll but serves targets 2 and 5, whose **legal** must-haves (daily record, SE/NO staff registers) are already in HR H1/H2, so they are not blocked meanwhile. Scheduling follows right after.
 
 ## D-100 Old Mac works as an orchestrator, by repo and in batches — 2026-11-26 (Jabran: "yes i think this how we were working")
+Retired 2026-12-09 (D-135).
+
 Applies to the old-Mac lead (`core/*`, integration). The new Mac keeps its own flow-lead way (D-89) unless Jabran changes it. Jabran's own messages that set this: 11-10 (one repo per agent), 11-15 ("if you want to run parallel you can"), 11-19 (give a sub-agent its repo, or only the affected service), 11-20 (proper batches; the lead delegates lookups; context stays small), 11-26 ("you don't work, you use agents").
 1. **The lead is the orchestrator.** It plans, writes the brief, starts agents in the background, stays free for Jabran, checks each hand-back, merges and pushes. It does not build, review or test itself; larger lookups also go to an agent.
 2. **Agents by slice and by repo.** A BE agent writes only the BackEnd and an App agent only the App (each reads both). Large work is split into lanes, one agent per lane.
@@ -935,6 +977,8 @@ Applies to the old-Mac lead (`core/*`, integration). The new Mac keeps its own f
 - **Addendum 2026-11-28 (Jabran: "we gonna use what we are using, not this"; "you don't use the WORKFLOW.md"):** the old Mac does not follow `WORKFLOW.md` or workflow v2 stages. It works by this decision and `docs/PRINCIPLES.md`. Shared with the new Mac only: the inbox, decisions, `PROJECT-STATE.md`, the backlog, the security and secret-file rules, no AI attribution, merges to `main` through the integration lead (D-106).
 
 ## D-102 Design-system work order runs without stopping; open questions decided by sources — 2026-11-27 (Jabran: "continue to all these … decide it from industry standards, rules and regulation & principles, if still take help of Fable")
+Folded into the workflow page 2026-12-09 (D-135).
+
 Scope: the old Mac's design-system order: android-state (emulator) → small-phone → module split M0–M2 (quiet window) → window-class → layouts-focus → DS-2 and the LOWs.
 - **The lead continues from one step to the next** without asking Jabran each time.
 - **Open questions are decided in this order:** (1) industry standard (named reference systems: Material 3 / Apple HIG / platform guidance, comparable ERPs); (2) rules and regulation (accessibility: WCAG 2.2, EN 301 549, the EU Accessibility Act; platform store rules); (3) our principles and approved designs (`PRINCIPLES.md`, `VISION.md`, ux-principles, screen-standard, ADR-027/028, D-85). Each decision is recorded with its sources in the flow's `decisions.md`.
@@ -946,6 +990,8 @@ Note: D-101 is left for the new Mac (it announced D-99/next numbers); this entry
 On phones (bar below 720) the person's name moves into the profile, but the company stays visible: the profile button shows the company's short name or initials (never cut, full name as its accessibility label, 44 × 44). Tablets and desktop keep the company in the top bar. Reason: §17 "context shown" protects against posting, approving or paying in the wrong company (cf. FIX-APP-SWITCH). Built in `core/design-system/small-phone` (SP-3); ux §17 updated there.
 
 ## D-104 Reviewed gate-file changes land without a separate ask — 2026-11-27 (Jabran: "ok with your recommendation")
+Folded into the workflow page 2026-12-09 (D-135).
+
 Gate-file changes (risk-check, route check, floors, baselines, rule tests, verify scripts) that a reviewer has checked land with their feature without asking Jabran first; the lead lists every changed gate file in the merge report. **Still Jabran's:** a gate change that weakens a check (removing a rule, raising a limit, an allowlist that hides new faults; a ratchet baseline that only holds existing debt and may only shrink does not count), and any gate change without a review. Full gates at merges to `main` are already approved (2026-11-26). `.local-secrets/accounts-bank-keys.properties` stays at mode 600 (set by the emulator tester; safe default).
 
 ## D-99 Spreading history items carry `actorId`; "mine" is matched by user id — 2026-11-27 (module lead, new Mac)
@@ -965,16 +1011,22 @@ Gate-file changes (risk-check, route check, floors, baselines, rule tests, verif
 - The HR backend (BE) may still prepare: it is a different repo and moves no App files.
 
 ## D-101 Spreading PR #16 to main without a further full gate — 2026-11-27 (Jabran: "we don't need full gates, as they are already tested many times; we can merge, and if needed when all features or modules are completed we can do that")
+Retired 2026-12-09 (D-135).
+
 - **What:** #16 (BE + App, `accounts/spreading/feature` → `main`; spreading flows 1–2, feature end, dimension rules) merges at BE `ddb60d06` / App `78d28132` with no extra full run. Covered by the flow gates: App 270/0 spreading + i18n, spreading BE suites (273/0), money-invariants OK (103 journals), three reviews MERGE, simulator 7/7.
 - **Known gap, accepted:** the full accounts-service BE run (journals, period close) was not re-run after FC-55 (`PostingValidator` copiedDimensions).
 - **Later:** one full BE + App run when the Accounts features/modules are complete (release-gates row). #11 (BE) / #9 (App) close as "included in #16".
 
 ## D-106 No full gate at merges to main; full runs only when Jabran asks for a module or feature set — 2026-11-27 (Jabran: "No full gate, as we are testing many times and compile; if needed we'll run when modules or features we want to run on")
+Retired 2026-12-09 (D-135).
+
 - Extends D-101 to `core/gate-fixes` (#19), `core/realtime/feature` (BE #12 / App #10) and `core/design-system/feature` (App #13), and to later flows: they merge to `main` after their own flow evidence (done list, review, targeted tests, compiles, simulator where it applies). Replaces the combined-integration "one full gate per repo" (2026-11-27 "yes").
 - Each branch first takes `main` in (merge, not rebase), resolves conflicts, and re-runs the targeted tests and compiles of the areas the conflicts touched. Then a merge commit on GitHub.
 - Full BE / App runs: only on Jabran's word, for a module or feature set (release-gates row stays).
 
 ## D-107 New Mac pauses App work until the App modules are ready; BackEnd continues — 2026-11-27 (Jabran: "when we are ready for modules based we can then start again the new mac lead … as testing pain in a ass"; "Yes" to the split below)
+Retired 2026-12-09 (D-135).
+
 - **Why:** the module split (ADR-028 A-core, M1, M2) moves hundreds of App files. Parallel Accounts App flows collide with every move and force re-tests after each merge (example: M0-a on top of #16 broke four #16 wording tests).
 - **New Mac now (BackEnd only, plus workspace docs):** close-out (its item 0); the BE parts of its items 1–3 (247, 248, 253, 263, 266, 286, 466, approval limits S5–S6, the owner-may-not-post-own-journal switch in BE, BE side of F-R4 and spreading "Posted by"); A1 posting speed (251 ms vs 150 ms target, accounts-service); BE first for allocations/budgets as their plans allow (budgets after ADR-022).
 - **New Mac App work restarts** when the old Mac says the modules are ready (after M2, `:designsystem` and `:core:*` in place): one App flow for the App parts of items 1–3 (FE-T6/T7/T9, 469, G25, large-text journal tables, 406, C2, P2, the switch in the App, App side of F-R4 / "Posted by"), built in the new layout. M6 (`:feature:accounts`) is decided then.
@@ -1000,6 +1052,8 @@ Sources: `docs/drafts/adr-022-stage1-check.md` (Opus rules check), `docs/drafts/
 Replaces ADR-022 D3/Q4's company-wide opt-out. Nobody approves a budget version they edited or imported, except the Company Owner through the existing Owner's-own switch (on by default; one switch with journals, allocations and spreading). Every use is recorded on the version (`owner_self_approval`) and listed in the Owner's decisions report. Reason: segregation of duties in budget approval (SAP/D365 workflow concept); stage 2 control will read these budgets, so a self-approved budget must not raise a department's own limit.
 
 ## D-112 Standing merge OK for the old-Mac lead until the baton goes back — 2026-11-29 (Jabran: "you can merge without asking me right, as otherwise it might get stuck waiting on me?" → yes)
+Retired 2026-12-09 (D-135).
+
 - **What:** the old-Mac lead merges PRs to `main` (App, BackEnd, workspace) without asking first, while it holds the baton (until about Tuesday 2026-12-01 evening). Covers budgets BE#27, brand loader App#47, hardening, HR-1, the Accounts App flow and their fix branches.
 - **Conditions (all, per PR):** the flow's review done with no open HIGH/MEDIUM (fixed, each with a test that fails first); `main` taken in (merge, not rebase) and the targeted tests + compiles green on the result, including tests that fake a changed bean; money-invariants green for Accounts; no applied migration edited; risk-check gate files changed only by reviewed commits (D-104). Merge commit on GitHub.
 - **Still Jabran's:** money rules and product scope that the sources don't settle, release of a feature to customers beyond decided add-ons, anything that publishes outside the repos, full test runs (D-106). The lead reports each merge to him afterwards (PR, head, evidence).
@@ -1111,6 +1165,8 @@ Why: D-115 is full coverage from day one; Accounts holds the money actions (paym
 - Rule 6b (Owner's own) refinement for Payroll S4: an approver whose own pay (OWN_PAY) or own pay inputs (PAY_INPUT) are in the run counts as unavailable when deciding whether "another approver" exists. If nobody else can approve, the Owner approves with a written reason (Owner's own), audited and flagged for review. A run never deadlocks. Source: BE `docs/agents/payroll-p0/review-s1-second.md` L1; plan §4.2; reserved-roles §6.
 
 ## D-132 — Accounts close: fewer loops; flow 2 folds into the App batch; a lighter UI sweep — 2026-12-04 (Jabran: "yes, if we had not to run multiple loops, and they are efficient")
+Folded into the workflow page 2026-12-09 (D-135).
+
 - **Why:** 63 % of the week's usage was spent while step-up #67 and lazy-lines #98 were still open. The causes were wide test runs (L48), extra fix rounds (L49), mid-flow re-plans, and serial waiting.
 - **Order:** close #67 and #98 first, with no new rounds. Then the BE CNIC seal flow and the App UI sweep A1–A31 run in parallel (one per repo), then one App batch.
 - **Lazy-lines flow 2 folds into the App batch:** one plan, one G2, one review.
@@ -1133,6 +1189,8 @@ Why: D-115 is full coverage from day one; Accounts holds the money actions (paym
 - **Status filter (Q1):** multi-select over every status the server has for that list. Bills and invoices have Draft, Waiting for approval (SUBMITTED), Posted and Reversed (`ApDocumentStatus`/`ArDocumentStatus`); journals have Draft, Waiting, Posted. Each list shows all of its server statuses, not only the three of today's count chips.
 
 ## D-134 — `develop` holds finished work; `main` is only what we test on devices — 2026-12-05 (Jabran: "Yes plan look good to me, we can create develop")
+Folded into the workflow page 2026-12-09 (D-135).
+
 - In NeoERP-FrontEnd (App) and NeoERP-BackEnd: feature and module branches are cut from `develop` and merge back into `develop` after their reviews pass. `main` changes only by promotion (`develop` → `main`, both repos together) when Jabran wants a device test. Fixes found in testing go to a branch from `develop`, never straight onto `main`.
 - The test stack (Docker images, below) is built from BackEnd `main`. Device builds (Xcode, Android Studio) are built from App `main`.
 - Replaces D-95's "flows PR into main". `develop` created from main 2026-12-05 (App 513985ff3, BE a3d96bf6). Payroll PRs retargeted: App #106 and BE #68 → `develop`. Accounts PRs BE #78 and #65: the Accounts lead retargets them. Default branch on GitHub → `develop`: Jabran sets it (the tool was refused).

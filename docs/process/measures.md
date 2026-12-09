@@ -1,0 +1,22 @@
+# Measures: one line per merged flow
+
+From 2026-12-09 (D-135; the workflow page §5). The lead writes one row per merged flow in the merge step, on both Macs. No line, no merge. Fixed columns; "n/l" is not allowed. The old trial file `.review-channel/v2-trial-measures.md` is closed as history.
+
+| Field | Where it comes from |
+|---|---|
+| date · flow · PR · Mac · R or N | lead |
+| size: files, lines added / removed | `git diff --shortstat <base>...<head>` |
+| wall h, brief commit → merge (waiting h: Jabran, machine slot) | git times; the lead notes waits |
+| agents | lead |
+| tokens M, total (Fable M apart) | each agent's usage line at hand-back |
+| review round 1: HIGH / MEDIUM / LOW confirmed | review files |
+| fix rounds (findings caused by a fix) | review and re-check files |
+| real test: HIGH / MEDIUM found after review | tester file |
+| first pass: round-1 verdict ACCEPT y/n; merge check green at first try y/n | review file; merge run |
+| Jabran asks; brief gaps | lead; "Brief: unclear or missing" lines |
+
+Filled at the weekly review, per origin flow, from `docs/process/escaped-defects.md`: defects found after merge; reds caused on `develop`.
+
+| date | flow | PR | Mac | R/N | size | wall h (waiting) | agents | tokens M (Fable) | round 1 H/M/L | fix rounds (fix-caused) | real test H/M | first pass | Jabran asks, brief gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| *example* 2026-12-10 | payroll S18 approval limits | BE#NN | old | R | 41 files +2 100/−300 | 3.2 h (0.4) | 5 | 1.9 M (Fable 0) | 0/2/5 | 1 (0) | 0/1 | review n, merge y | 0 asks, 2 gaps |

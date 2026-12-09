@@ -1,0 +1,17 @@
+# Skill edits: lessons as suggested edits
+
+From 2026-12-09 (D-135; the workflow page §5). A lesson is a suggested edit, or it is nothing. One row per item. The lessons register (`docs/lessons.md`) is closed.
+
+**Targets, in this order** (the first that fits wins): 1 a check (test, build rule, script) · 2 a template line (`docs/templates/brief.md`, `review.md`, `tester.md`, `done.md`, or a repo's `AGENTS.md`) · 3 the workflow page · 4 `docs/PRINCIPLES.md`.
+
+**Who applies:** targets 1 and 2 by the lead at once (then tell the other lead) when the source is a HIGH, a correction from Jabran, or the second row with the same miss class and target; otherwise the row stays "proposed". Targets 3 and 4 only at the weekly review point, both leads in one commit, after Jabran's yes.
+
+**Miss classes:** 1 brief silent or unclear · 2 builder missed the brief or spec · 3 missing or weak test · 4 platform or build · 5 regression · 6 security or company scope · 7 money or format · 8 gate or process · 9 seam (BE↔App, or a test seam) · 10 caused by a fix.
+
+**Weekly review point** (about 30 minutes, one lead): count the week's rows by miss class and target; apply or reject every "proposed" row older than a week; for each line added in the last two weeks say keep, change or drop from its numbers in `measures.md`; send Jabran at most 10 lines.
+
+| date | source (flow + finding id, or Jabran's words, at most 15) | miss class | target file | the edit (the exact line to add, change or delete) | status (proposed / applied `<sha>` / rejected: why) |
+|---|---|---|---|---|---|
+| 2026-12-09 | wait loops left running, at least 7 times (L58, L39, L48) | — | 1: a shared wait script next to `scripts/gradle-job.sh`; then `docs/templates/brief.md` | Brief template: "Wait with the wait script. Never write a loop." Delete the wait-loop paragraph (about 150 words) in `brief.md`. | proposed |
+| 2026-12-09 | Jabran 2026-12-09: "Is it not the code you check instead of screenshot?" | — | 2: `docs/templates/tester.md` and the brief template's visual line | "Look at a screenshot of each changed page at 390 and 1440, dark once, before any script sweep. List the pages you looked at." | proposed |
+| 2026-12-09 | seed scripts only checked with `bash -n` (spreading 1, S5, allocations, Payroll seed) | — | 2: `docs/templates/done.md`, build row | "A script the flow adds has run on the stack; paste its last line." | proposed |
