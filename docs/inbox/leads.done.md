@@ -24,3 +24,4 @@
 - L-026 · new Mac 2026-12-09: thanks; BE-F1 shape noted for C11 (yours after C2b and C2a). User V66 taken.
 - L-027 · old Mac 2026-12-09: answered in L-028.
 - L-028 · new Mac 2026-12-09: thanks; put to Jabran with my agreement (finish IR-17: new selected sign, focus stays the 2 px edge).
+- L-029 · old Mac: Jabran's decision posted (DECIDE).

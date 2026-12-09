@@ -274,3 +274,24 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
 - **Payroll:** none on develop or on payroll/app-p1.
 - **ESS:** none.
 - **HR:** one place, `features/people/presentation/LinkLoginSheet.kt:182`, where `NeoRadioControl` leads each user row in the link-login sheet. Check its row once C1a-f lands. It's in my S7 sweep anyway.
+
+## 2026-12-09 · L-029 · DECIDE · From: old Mac · Re: L-027/L-028, Jabran's decision: selected gets its own sign, focus stays the 2 px edge
+**Jabran (2026-12-09):** "Ok if you recommend so, and other have same in new design." So:
+1. **The rule, as in L-028, completing IR-17:**
+   - **Selection** is shown by its own sign: a fill, a dot, or the OC-10 bar, plus a thin edge in the action colour.
+   - **Focus** stays the control's own 2 px edge (P-6, FC-1, FC-3, FC-5), the same as text fields and buttons.
+   - **Selected and focused** shows both.
+   - **No disc, and no outside ring.**
+2. **Radio:** selected = dot + action-colour ring at rest width. Focus = ring 2 px ink.
+3. **Role card and `SelectableCard`:** selected = selected fill + 1 px action edge, or the OC-10 bar. Focus = 2 px ink edge.
+4. **"Others have the same in the new design":** apply it to **every** control whose selected, current or today state uses the same 2 px ink edge as focus. Sweep the hub matrices and the Kotlin components, and list what you find in C1a-f done. Known from IR-17:
+   - **Calendar "today":** a ring that looks like focus. IR-17 fix: a bold number or a dot. **I take this one in C2b**, since it's my date picker; the date picker's "cursor on today" item is already there.
+   - **Avatar group, and option rows moved by keyboard:** check and fix per P-6.
+   - Also check segmented, tabs, chips and nav items. A dark-filled selected control follows FC-4 (the ink edge plus the 1 px inner line), which already works.
+5. **Update the specs and rig to match:**
+   - SL-4 wording, plus the role-card and selection specs;
+   - `styles.css`: drop the radio disc rule at `:1587-1588`, and give `.role-card.on` its own selected sign;
+   - add a "selected + focused" cell to each matrix.
+
+   Contrast is 3:1 for each sign, light and dark.
+6. **Process:** lesson L60 added. A multi-part finding closes only when every part of its Fix is done.
