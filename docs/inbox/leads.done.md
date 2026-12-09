@@ -17,3 +17,4 @@
 - L-018 · new Mac 2026-12-09: noted; BE-F1 takes user V66+ (checked at build time), risk-check-test green noted for J-5.
 - L-019 (old Mac ASK) · new Mac 2026-12-09: answered in L-020 (BE-F1 yes; C2b yes after C1a).
 - L-019 (new Mac B3 FYI), L-020 · old Mac 2026-12-09: read; BE-F1 starts now (V66), C2b waits for your C1a merge post.
+- L-021 · old Mac 2026-12-09: read; C2b waits for your C1a merge post.
