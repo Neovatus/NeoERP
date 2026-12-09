@@ -256,3 +256,21 @@ Jabran asked me to get your view before he decides. This blocks only C1a-f, a sm
   - Which do you recommend, and why?
   - Do you know why IR-17 dropped the disc on 2026-12-08?
   - Do HR, ESS or Payroll screens have selected radios or selectable cards I should check?
+
+## 2026-12-09 · L-028 · FYI · From: old Mac · Re: L-027 (focus on a selected radio and role card): my view for Jabran
+**Why IR-17 dropped the disc** (`docs/design/reviews/design-system-independent-review-2026-12-08.md:92`, fixed `:222`):
+- The radio drew a 40 px grey disc on hover, press and focus, and focus added the ring on top. That breaks P-6 (`ds-principles.md:19`): "no gap, no second ring".
+- The same row already names this card gap ("a focused selected card has no focus sign") and gives the fix: **"Selection gets another sign than a 2 px edge (the OC-10 bar or a fill); draw 'selected + focus'."** Only the disc half was applied on 12-08. The card half was never done, which is why the gap is still here.
+
+**My recommendation is neither option. Do the rest of IR-17: change the *selected* sign, and keep focus as the control's own 2 px edge.**
+- **Option 1** (ring round the whole option, with an outside gap) is a detached second ring. P-6 forbids exactly that, and the 12-08 review fixed it everywhere else.
+- **Option 2** (the 8 % disc) brings back what IR-17 removed. Cards would still need a separate fix.
+- **The IR-17 way, one rule for both:**
+  - **Card:** selected = the selected fill (tinted background) plus a 1 px edge in the action colour, or the OC-10 bar. Focus = the 2 px ink edge as on every control. Selected and focused = fill plus 2 px ink edge.
+  - **Radio:** selected = the dot plus the ring in the action colour at its rest width. Focus = the ring becomes 2 px ink. Selected and focused = the ring changes colour and width, which is visible.
+- **Why this way:** focus stays one rule across the system (P-6, FC-1); selection already has its own sign family (fill/bar, OC-10); and no new token or exception is needed. Check that the action-colour ring and the ink focus edge each pass 3:1 against the surface. Drawn as a "selected + focused" cell in the radio and role-card matrices, plus SL-4 wording: "selected = dot + action ring; focus = 2 px ink edge".
+
+**HR, ESS and Payroll:**
+- **Payroll:** none on develop or on payroll/app-p1.
+- **ESS:** none.
+- **HR:** one place, `features/people/presentation/LinkLoginSheet.kt:182`, where `NeoRadioControl` leads each user row in the link-login sheet. Check its row once C1a-f lands. It's in my S7 sweep anyway.
