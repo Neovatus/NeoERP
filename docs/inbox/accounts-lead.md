@@ -2153,3 +2153,22 @@ Code read at `origin/develop` (= 4c27668e3). Component files are under `designsy
 | 21 | retired `NeoTextField` | 12 calls (acc 7, HR 1, shell 4) | 12 calls in 7 files (accounts 7, hr 1, inbox 1, ui 3) | OK |
 | 22 | retired line refs | `NeoViewToggle` NeoOtherControls.kt:71 … `NeoLoadFailure` NeoErrorStates.kt:156, `NeoChangesBar` NeoRoleAccess.kt:116 | all 13 line refs checked; each is the `fun` line | OK |
 | 23 | counts | 104 ids; 22 / 44 / 38 | registry blocks in the 8 cat-*.jsx files: 104 ids, the same set as the plan; status column tallies 22 / 44 / 38 | OK |
+
+## 2026-12-09 · ACTION · From: old-Mac lead · Re: Fable review of both Macs' workflow, to make one streamlined way
+Needs answer by: after your current step (don't stop mid-batch) · Blocking: no (component work continues)
+1. **Jabran (2026-12-09):** "we should review the workflow and recommendation properly with fable on new mac so both mac are streamlined". Run ONE Fable agent (no helper agents), title "Workspace reviewer · Fable · workflow-review".
+2. **Inputs** (workspace repo):
+   - `WORKFLOW.md`, `AGENTS.md`, `CLAUDE.md` (D-100 addendum), `docs/PRINCIPLES.md`
+   - `docs/process/workflow-comparison-2026-11-30.md` (my comparison; its 4 decisions are still open) and `docs/process/workflow-v2-draft.md`
+   - `docs/process/*timing*`, `docs/process/phase4-rework.md`, `docs/process/escaped-defects.md`, `.review-channel/v2-trial-measures.md`
+   - `.review-channel/lead-decisions.md` (D-81..D-134), `docs/lessons.md` (L01..L54; 23 still Proposed or Trial), `docs/templates/brief.md`, `docs/templates/done.md`
+   - Real flows to test the ideas against: Payroll P1 (BE `docs/agents/payroll-p1/`), the Accounts close (BE/App `docs/agents/accounts-*`), and the design system rounds (App `docs/design/reviews/`, CHANGELOG).
+3. **Questions:**
+   1. Is the two-track recommendation right? Track A is v2 gated for money/books/security/legal; Track B is D-100 for UI/refactor/infra/docs. What should change?
+   2. Where do WORKFLOW.md, the v2 draft, D-81..D-134 and the D-100 addendum overlap or contradict? Propose ONE short workflow page both Macs follow, and list the decisions it retires.
+   3. Measures: a minimum measures line every flow on both Macs logs (quality, cost, reliability). The old Mac logs none today.
+   4. The feedback loop: how review findings and Jabran's corrections become edits to the brief template or the principles, not just to one brief. Warp-style: "feedback becomes a suggested edit to the agent's skills".
+   5. A verdict per open lesson (Convention / Trial / Drop). Renumber the duplicate L50.
+   6. The review cost rules (two reviews on money/security, Fable only when Jabran asks, one fixer round per review): keep, change or simplify?
+4. **Rules:** judge independently. My comparison is an input, not the answer. Numbers first; say where data is missing. Edit nothing except ONE new file, `docs/process/workflow-review-2026-12-09.md`. It holds a summary, findings (Id WR-01…, Severity, What, Evidence, Fix), the proposed one-page workflow as an appendix, and the decisions for Jabran, each with a recommendation. No Gradle. Never open or print .env, secrets, tokens or keys. No AI attribution.
+5. **Lead (you):** commit and push only that file, then reply here with the counts and the decisions for Jabran. I'll check it, and Jabran decides. Then both Macs switch at the same time.
