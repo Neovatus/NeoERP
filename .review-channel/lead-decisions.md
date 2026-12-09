@@ -1207,3 +1207,9 @@ Source: `docs/process/workflow-review-2026-12-09.md` (Fable, new Mac), checked b
 7. **J-7:** the lead who owns a module owns it in both repos (Accounts: new Mac; HR and Payroll: old Mac). Shared parts have one named writer at a time (today the new Mac, for the shared components). Each backend slice is followed by its App slice. **Clarification (old-Mac lead, accepted with the yes):** design-system sweeps of a module's screens are shared-part work, done by the shared-parts writer, with the module owner's OK before each sweep merges.
 8. **J-8:** a measures line (Appendix B) in `docs/process/measures.md` at every merge, on both Macs; no line, no merge. The lessons register closes with Appendix C's verdicts and renumbering. New lessons become suggested edits in `docs/process/skill-edits.md` (Appendix D), reviewed weekly.
 Retires or folds the decisions listed in the review's Appendix F (history kept, with the line "folded into the workflow page 2026-12-09").
+
+## D-136 — Peer leads, one channel, flexible ownership — 2026-12-09 (Jabran; agreed by both leads: old Mac L-001, new Mac in leads.done.md)
+1. The old-Mac and new-Mac leads are peers. Each owns modules, and ownership of modules and shared parts moves by availability, need and the weekly usage caps (Jabran: "flexibility and agility").
+2. One writer at a time holds a shared part. The holder changes by a handover entry in `docs/inbox/leads.md`, acknowledged in `leads.done.md`.
+3. One channel, `docs/inbox/leads.md` (types FYI / ASK / DECIDE / JABRAN). Joint decisions are recorded here naming both leads. Jabran gets only JABRAN entries.
+4. Both leads run `docs/inbox/listen.sh leads`, which fetches origin every ~3 min. The old role-named inboxes are history.

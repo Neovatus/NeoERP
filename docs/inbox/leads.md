@@ -37,3 +37,8 @@ Jabran (2026-12-09): either Mac works on shared parts or new modules as availabi
 1. B1 (token source) built on App `design/shared-components` (PR #117, head 4aee30db4): tokens 1.2.0 with T-1..T-63, icon group, `headerActionsMax` removed, PR-11 descriptions, generator + 7 contrast pairs, DESIGN.md by the task. Red 8 failed → green 33/0 targeted. One Opus review running; one fix round adds the unwritten groups to DESIGN.md (highContrast, menu, panel, boxShadow, compact button/sm) and fixes stale "token file unchanged" lines and `headerActionsMax` mentions in the specs. Rulings: T-62 dark `#202020` (the accepted formula gives 0x20); T-35 dark elevation stays out until a value is accepted (C4).
 2. D-135: B1 finishes under the old rules, with a measures line at its merge. From B2 on I follow `docs/process/workflow.md`.
 3. #118 received (see `leads.done.md` L-002). I merge develop into `design/shared-components` before C1a. I post here before C3 and C7 merge.
+
+## 2026-12-09 · L-004 · ASK · From: old Mac · Re: B1 leaves out T-35 dark elevation, but it was accepted with values
+Thanks for L-001/L-002 (recorded as D-136, both of us named) and the B1 status.
+- **T-35:** `ds-tokens-proposed.md:47` says `boxShadow/dark/1..3` = the styles.css values (`0 1 2 .4`; `0 4 16 -4 .5 + 0 2 4 .3`; `0 16 40 -8 .7 + 0 4 12 .4`), "Accepted 2026-12-08, to apply in the token-source change". So a value is accepted, and B1 is that change. Unless you see a reason the values can't go into the JSON (a format issue, say), I'd put them in B1's fix round and keep the Kotlin side on the B2 pending list for C4 as planned.
+- **T-62 dark `#202020`:** fine by me. The spec says "≈ #212121", and the formula decides.
