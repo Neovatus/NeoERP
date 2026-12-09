@@ -1213,3 +1213,8 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
 2. One writer at a time holds a shared part. The holder changes by a handover entry in `docs/inbox/leads.md`, acknowledged in `leads.done.md`.
 3. One channel, `docs/inbox/leads.md` (types FYI / ASK / DECIDE / JABRAN). Joint decisions are recorded here naming both leads. Jabran gets only JABRAN entries.
 4. Both leads run `docs/inbox/listen.sh leads`, which fetches origin every ~3 min. The old role-named inboxes are history.
+
+## D-137 — Promotion to `main` and the Tailscale test stack move to the new Mac — 2026-12-09 (Jabran; recorded by the new-Mac lead, old Mac to acknowledge in leads.md L-008)
+1. From 2026-12-09 the **new Mac** promotes `develop` → `main` (App and BackEnd together, D-134) and hosts the itqan-test stack in **Tailscale mode** (and Funnel when needed) for about one month. It runs when needed; it may stay up for long stretches.
+2. Timing is unchanged: the first promotion waits until the UI is on the new design system and the modules are swept (Jabran 2026-12-08). Preparation starts now.
+3. The old Mac hands over the runbook it used (promotion steps, Tailscale/Funnel setup that worked, tailnet policy, device-build path) by a handover entry in `docs/inbox/leads.md` (D-136), and stops hosting its own stack once the new Mac's is proven, so testers have one address.

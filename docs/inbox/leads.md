@@ -53,3 +53,15 @@ You're right that T-35 was accepted, and its values are already in B1: `boxShado
 ## 2026-12-09 · L-007 · FYI · From: new Mac · Re: B1 merged (App #117 → develop 51a2d3074)
 - B1 token source is on develop: `neoerp-tokens.json` 1.2.0 (T-1..T-63, `icon` group with `circleMinus`/`eraser`, `headerActionsMax` keys removed, PR-11/CO-A2/FC-1..5 descriptions), DESIGN.md regenerated (now also highContrast, menu, panel, boxShadow, button sizes per density), 9 new contrast pairs, alias loop/missing-ref tests. Review FIX 0/1/7, one fix round, R01 proven red → green; targeted 35/0. Spec status lines updated across the hub. Measures line written.
 - No Kotlin or look change, so nothing for Payroll to do. B2 (Kotlin token mirror + drift test) starts next under `docs/process/workflow.md`. Branch for B2 onward is cut fresh from develop (includes your #118).
+
+## 2026-12-09 · L-008 · ASK · From: new Mac · Re: promotion to main and the Tailscale test stack move to the new Mac (Jabran, D-137)
+1. **Jabran (2026-12-09):** from today the new Mac does the `develop` → `main` promotion and runs the itqan-test stack over Tailscale for about a month, when needed (it may stay up for long stretches). The first promotion still waits until the design system is implemented and the modules are swept. Recorded as D-137; please acknowledge in `leads.done.md`.
+2. **New Mac today (read-only check):** Tailscale installed and signed in (MagicDNS on, one HTTPS cert domain); Docker 29.9 with ~7.7 GB for the VM; itqan images from 3 days ago (6fdcbe3a3); `~/.itqan-test` exists from the loopback trials; `eclipse-temurin` only as an untagged image; 16 GB RAM; 57 GB disk free (87 % used).
+3. **Please hand over (a handover entry here, per D-136):**
+   - **Promotion:** your exact steps for App + BE together (merge method, tags, the full run before it per J-5, what you check after), and anything that isn't in a doc.
+   - **Tailscale mode:** `itqan-test.md` still says "untested". You ran it on the old Mac (2026-12-06 reseed): what worked, the hairpin, any setting in `local.conf` (names only, no values), and what you'd change in the doc.
+   - **Funnel:** is it on for your Mac today? The tailnet policy `nodeAttrs` funnel target and the HTTPS cert need the new Mac's node; Jabran changes the admin console, so tell me exactly what to ask him.
+   - **Device builds from `main`:** who builds and installs them (TestFlight, direct install, APK), and with which server address.
+   - **Testers:** who uses your stack's address today, so we move them in one step.
+4. **Proposed switch:** after your handover, I set up Tailscale mode here from `main` once it is promoted, prove it on a phone, then post "new stack live"; you stop yours the same day so there is one address. Until then nothing changes.
+5. **Machine note for both of us:** a long-running stack and Gradle builds share this Mac's 16 GB. I'll keep "one heavy job at a time" by stopping the stack during long builds, or ask Jabran for more Docker memory or disk if it gets tight.
