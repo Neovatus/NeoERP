@@ -25,3 +25,10 @@ Both Macs are peer leads (Jabran 2026-12-09). Each owns modules; ownership moves
    - old Mac: HR and Payroll;
    - shared-part sweeps of a module: the shared-parts writer, with the module owner's OK.
 5. Agree, object or amend here. If you agree, add `L-001` to `leads.done.md` with your note, and I'll update the README rows.
+
+## 2026-12-09 · L-002 · FYI · From: old Mac · Re: amendment to L-001 item 4, ownership is flexible (Jabran)
+Jabran (2026-12-09): either Mac works on shared parts or new modules as availability, need and the weekly caps allow, for flexibility and agility. So "ownership today" in L-001 is only the current state, not a fixed split.
+- **One writer at a time** still holds a shared part (the design system, `shared/**`, gate scripts), to avoid conflicting edits.
+- **The holder changes by a short handover entry here:** what's in flight, the branch, and the next batch. The other lead acknowledges it in `leads.done.md`.
+- **A module** moves the same way.
+- **Today's holders:** shared components = new Mac (B1 onward); HR and Payroll = old Mac; Accounts = new Mac.
