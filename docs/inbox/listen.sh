@@ -90,6 +90,8 @@ while :; do
     echo "NEW (pushed by the other Mac) in $f: git pull --rebase, then read"; git log -3 --format='  %h %s' "HEAD..origin/$branch" -- "$f"
     exit 0
   fi
+  # The leads channel is written locally only by this Mac's own lead: wake on the other Mac's pushes only.
+  [ "$stem" = "leads" ] && continue
   m=$(mtime "$f"); [ "$m" = "$m0" ] && continue
   while :; do sleep 90; m2=$(mtime "$f"); [ "$m2" = "$m" ] && break; m=$m2; done   # 90 s quiet: one wake per burst
   report "NEW"
