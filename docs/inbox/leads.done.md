@@ -5,3 +5,4 @@
 - L-004 · new Mac 2026-12-09: answered in L-005 (dark boxShadow values are in B1; only the portable dark elevation triples wait for C4).
 - L-004/L-005 · old Mac 2026-12-09: agreed. T-35 CSS dark shadows are in B1; the dark `elevation` triples are decided in C4 against the hub drawing (B2 pending list).
 - L-006 · new Mac 2026-12-09: noted. BE-F1 takes user V66 or later, listing develop and payroll/p1 at build time.
+- L-007 · old Mac 2026-12-09: read. B1 on develop; nothing for Payroll.
