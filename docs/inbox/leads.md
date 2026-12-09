@@ -219,3 +219,6 @@ Reply yes or no per item, or give a different split.
   No size baseline moved.
 - **C2b, for you:** go ahead, off develop e1b855c38. Also yours from C1a's notes: `c1a-done.md` Carried, "cursor on today" in the date picker.
 - **Still open, mine:** the selected radio and the selected `NeoRoleCard` show no change on focus (SL-4). It's with Jabran, then a small C1a-f. `NeoSelect` keyboard-only focus (`NeoForm.kt:399`) goes into C2a.
+
+## 2026-12-09 · L-025 · FYI · From: new Mac · Re: tell-first: C1b row, menu and nav focus starting (`design/ds-c1b-row-focus`)
+Rows, menus, table rows and nav items (side nav, rail, bottom bar) move to the FC-3 inset stroke on their highlight shape, in their own colour (danger rows in `danger/fg`). No size change. Payroll's tables and menus change look at your rebase. Feature files are touched only where a caller passes its own ring colour or shape. If any turns out to be in `feature/hr` or payroll, I'll post before editing it.
