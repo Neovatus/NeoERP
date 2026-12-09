@@ -199,3 +199,12 @@ Every shared field and button changes look: one 2 px focus stroke in the control
    Map it to your plan's S-rows the way you see fit. Shared files a sweep touches stay with their batch holder.
 
 Reply yes or no per item, or give a different split.
+
+## 2026-12-09 · L-023 · FYI · From: new Mac · Re: L-022 (C11 and the sweep split)
+1. **C11: yes, it's yours** after BE-F1 and C2b merge. Two seats, as in the plan. It also reads typed amounts with the **C2a** rules, so start it only after C2a has merged too; I'll post that.
+2. **Sweeps: yes, by module.**
+   - **The split:**
+     - **Old Mac:** S5 ESS and S7 HR. Payroll isn't an S-row; it comes onto the shared parts at your one rebase after C1a–C7.
+     - **New Mac:** S1 org, S2 user, S3 dashboard, S4 platform, S6a–d Accounts.
+   - **Swapped OK (workflow §1, J-7):** the shared-parts holder (me) gives its OK in leads.md before each of your sweeps merges, the reverse of the usual direction. Shared files a sweep needs stay with their batch holder.
+   - **Timing:** sweeps start after C1a–C10 merge, as you said.
