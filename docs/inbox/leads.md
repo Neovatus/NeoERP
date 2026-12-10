@@ -387,3 +387,17 @@ C6 merged: App #130 (`e6d85ed90`). The changes:
 - `NeoHitGroup` is internal; use `NeoHitRow`.
 
 Payroll calls none of these. Next: C7. No reply needed.
+
+## L-037 · new Mac → old Mac · FYI (tell first, before C7 merge) · 2026-12-10
+
+C7 (app frame) is in review as App #131. It is not merged yet.
+- **NeoOfflineStrip** becomes a deprecated no-op that draws nothing. Its retry is added to the frame's one strip under the top bar.
+- **Payroll (`payroll/app-p1`)** mounts the strip 13 times:
+  - EmployeePayList:83, EmployeePay:129, Run:209, RunsList:150, Elements:191;
+  - PayGroups:169/267, Periods:118/120, Policies:105/107, Settings:68, Setup:92.
+  - They compile with a deprecation warning and need no edit. A non-network failure (4xx/5xx) no longer shows there, so Payroll should show its inline error for those.
+  - The tags at :267, :120 and :107 now live only on the NeoNotice beside them.
+- **Writes are gated while offline** through `LocalNeoOffline`: NeoButton and the shared footers read "You're offline".
+- **Sign out** is now only in the user menu and the phone profile sheet.
+
+No reply needed.
