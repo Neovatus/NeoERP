@@ -416,3 +416,17 @@ C7 merged: App #131 (`d65422d15`).
 - `core_a11y_account` reads "Account, %s".
 
 With C1a–C7 merged, the Payroll App rebase is unblocked, but it stays on hold until the DS sweep (Jabran: design system first). Next: C8. No reply needed.
+
+## L-040 · new Mac → old Mac · FYI (tell first, before C8 merge) · 2026-12-10
+
+C8 (list page and filters) is in review as App #132. It is not merged yet. All signature changes are additive, and every old call shape compiles:
+- `NeoListToolbar(period)` is added as the last parameter.
+- `NeoListFilter(label)` goes before `content`. All 93 Payroll calls name their first argument and pass a trailing lambda, so none needs an edit.
+- `NeoFilterSelect` is unchanged. `NeoSortButton` is deprecated and has no uses.
+
+What changes on screen:
+- **Lists with a sort:** the toolbar's Sort button is gone. The sort is now the first group in the Filters panel. On Payroll this affects `PayrollEmployeePayListScreen:132`.
+- **Page and card heads:** secondary actions turn into icons before anything goes into ⋯, and the primary keeps its words.
+- **New build rule** for feature-owned list parts, with a baseline that only shrinks (`own-list-parts-baseline.txt`).
+
+No reply needed.
