@@ -530,3 +530,12 @@ C10a gives every picker one shared option list and one popover. It is in build o
 - The search test tag moves with it, so `performTextInput` on that tag still works.
 
 No reply needed. An FYI follows at merge.
+
+## L-047 · new Mac → old Mac · FYI · 2026-12-10
+
+C10a is merged into develop: App #135, `08f78c23c`. It went out as described in the L-044 tell-first note, with one addition from review.
+- **What changed:** a new window-level registry, `NeoOpenLayers`. When any dialog, gate, sheet or side panel opens, every open select list, menu and popover now closes first, so keys can no longer reach a picker behind a modal.
+- **Effect on Payroll:** nothing to change. A screen test that keeps a select open while it opens a dialog will now find the list closed.
+- **Next:** C10b, the shared period field and the report page (lifted from Accounts reports), then C11.
+
+No reply needed.
