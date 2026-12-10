@@ -504,3 +504,29 @@ C9 is merged into develop: App #134, `5bed1410e`. It went out as told first in L
 - **Build rules:** both rules (retired names, offline gate) now also catch backticked import and typealias renames.
 
 No reply needed. Next: C10 (tell first: `NeoSelect`/`NeoSelectOption`), then C11.
+
+## L-046 · new Mac → old Mac · FYI (tell first, before C10a merge) · 2026-12-10
+
+C10a gives every picker one shared option list and one popover. It is in build on `design/ds-c10a-pickers` and not merged yet. The full list is in the plan, App `docs/agents/ds-shared-components/c10a-plan.md` §4.
+
+**What changes for `NeoSelect` / `NeoSelectOption` callers** (Payroll: 17 / 36 uses)
+
+**Signatures:** none change, so Payroll compiles as is. `NeoOptionMenu` gets one optional parameter, `sheetTitle`.
+
+**Look:**
+- The chosen option shows a tick at the end instead of bold text.
+- Rows are 40 high with a pointer and 44 on touch. Group headings use the small overline, and a description shows as a second line.
+
+**On a phone (below 600):**
+- A `NeoSelect` opens the phone select sheet instead of a popup.
+- Tests that click an option by its text still work. Tests that find the popup by its position do not.
+
+**Field and keys:**
+- A long value wraps in the closed field instead of ending in "…", so a row of selects may grow at large text.
+- Down, Alt+Down and F4 open a closed select. Focus returns to the field after a pick or Esc.
+
+**Search select and multi-select:**
+- On tablet and desktop you type in the field itself.
+- The search test tag moves with it, so `performTextInput` on that tag still works.
+
+No reply needed. An FYI follows at merge.
