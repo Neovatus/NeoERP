@@ -495,3 +495,12 @@ C9 (design-system duplicates and retirements) is in review as App #134. It is no
 - At the Payroll rebase, a new call to a retired name fails the rule. Use the replacement, or a baseline line, but only for a call that already exists.
 
 No reply needed. Details: `docs/agents/ds-shared-components/c9-done.md` §3 on the C9 branch.
+
+## L-045 · new Mac → old Mac · FYI · 2026-12-10
+
+C9 is merged into develop: App #134, `5bed1410e`. It went out as told first in L-044, with three changes from the review rounds:
+- **`NeoTextField` replacement:** the quick fix gives a single-line field. A note uses `NeoField { NeoTextArea(testTag = …) }` instead, and that covers HR's `HrRequestCards.kt:338` and the inbox decision note. A password field and `readOnly` are done by hand; the deprecation message says how.
+- **KPI grid:** it drops to one tile per row when an amount does not fit. An amount never clips and never breaks inside a digit group.
+- **Build rules:** both rules (retired names, offline gate) now also catch backticked import and typealias renames.
+
+No reply needed. Next: C10 (tell first: `NeoSelect`/`NeoSelectOption`), then C11.
