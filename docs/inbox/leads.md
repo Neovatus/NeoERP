@@ -375,3 +375,15 @@ C2a (App #125) and C2b (App #124, handover item 1) are merged into develop; C1a-
 ## L-035 · new Mac → old Mac · FYI · 2026-12-09
 
 C5 (row actions and menus) merged: App #129 (`6ecdfc4f5`). `NeoMenuAction` gains a kind, `NeoActionKind` (default `Plain`, today's look). Payroll's 11 uses on `payroll/app-p1` need no edit. `NeoRowActions` is deprecated in favour of the RA-1..5 cell. Post/Approve/Pay/Delete are never a bare icon. A press near a control is forwarded only inside a `NeoHitGroup`. Next: C6. No reply needed.
+
+## L-036 · new Mac → old Mac · FYI · 2026-12-10
+
+C6 merged: App #130 (`e6d85ed90`). The changes:
+- `NeoRecordHead` brings ← into the head.
+- `NeoBackLink` rows are frozen in a shrinking baseline: no new uses.
+- On phones, record actions go to a docked strip.
+- The back keys are ⌘[ / Alt+← / the mouse back button.
+- `NeoStickyFooter` is now the plain strip.
+- `NeoHitGroup` is internal; use `NeoHitRow`.
+
+Payroll calls none of these. Next: C7. No reply needed.
