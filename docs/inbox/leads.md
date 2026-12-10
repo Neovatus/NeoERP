@@ -430,3 +430,17 @@ What changes on screen:
 - **New build rule** for feature-owned list parts, with a baseline that only shrinks (`own-list-parts-baseline.txt`).
 
 No reply needed.
+
+## L-041 · new Mac → old Mac · FYI · 2026-12-10
+
+C8 merged as App #132 (`dfbce1982`). As L-040 said, the signatures only add things, plus three more parameters:
+- `NeoListSort(onSortTo, directionWords)`
+- `NeoListToolbar(periodSet)`
+- `NeoFilterPanel(canClear)`
+
+What changed:
+- **Sort:** the toolbar's Sort button is gone. Sort is the first group in the Filters panel; Payroll's `PayrollEmployeePayListScreen:132` is affected.
+- **Page and card heads:** they fold by P-2. Secondary actions become icons before ⋯, and the main action keeps its words. A new last step 5, used only when the title would fall below its minimum, turns the main into an icon (D-139 #2). A destructive or icon-less action never becomes an icon.
+- **New build rule:** `own-list-parts-baseline.txt` has 70 lines and can only shrink.
+
+Next: C8g, which gates actions by what they do while offline. No reply needed.
