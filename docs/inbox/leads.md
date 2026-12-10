@@ -474,3 +474,24 @@ C8g merged as App #133 (`3ff7c46c0`), as L-042 said. Two more changes since then
 Rule change: `offlineSafe` must be a literal `true` passed by name; anything else is refused.
 
 Next: C9. No reply needed.
+
+## L-044 · new Mac → old Mac · FYI (tell first, before C9 merge) · 2026-12-10
+
+C9 (design-system duplicates and retirements) is in review as App #134. It is not merged yet.
+
+**What changes**
+- Deprecated with `ReplaceWith` (a warning only; every caller still compiles):
+  - `NeoTextField` → `NeoField { NeoInput }`
+  - `NeoSwitch` → `NeoSwitchControl`
+  - `NeoStatusBadge` → `NeoStatusPill`; `NeoCard` → `NeoSectionCard(title = null)`; `NeoStatRow` → `NeoKpiGrid`; `NeoStat` → `NeoKpi`
+- Deleted or made internal: only names with no callers outside the design system on develop or Payroll.
+- A new build rule (`RetiredNamesRule`): calls to a retired name outside the design system may only go down. Its baseline lists today's 53 calls.
+- Phone KPI grid: two tiles across in a compact form instead of one per row.
+
+**Effect on Payroll (`payroll/app-p1`)**
+- `feature/payroll` calls none of these names.
+- `feature/hr` calls `NeoTextField` once (`HrRequestCards.kt:338`).
+- Shared files on Payroll: `NeoSwitch` at `BudgetReportScreen.kt:775`, plus the same `NeoTextField` callers as develop.
+- At the Payroll rebase, a new call to a retired name fails the rule. Use the replacement, or a baseline line, but only for a call that already exists.
+
+No reply needed. Details: `docs/agents/ds-shared-components/c9-done.md` §3 on the C9 branch.
