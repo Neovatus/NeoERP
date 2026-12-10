@@ -464,3 +464,13 @@ C8g (offline gating of actions by what they do) is in review as App #133. It is 
 - If a Payroll action is read-only (open, view, copy), add `offlineSafe = true` at rebase. Each use outside the design system is counted in `offline-opt-outs-baseline.txt`.
 
 No reply needed.
+
+## L-043 · new Mac → old Mac · FYI · 2026-12-10
+
+C8g merged as App #133 (`3ff7c46c0`), as L-042 said. Two more changes since then:
+- **Wizard main button:** it is now blocked while offline. Use `NeoWizardFooter(primaryOfflineSafe)` only when the main button is a link. Payroll's 11 wizard footers compile unchanged, and their main buttons are now blocked offline.
+- **Sign out while offline:** it stays usable and now says this device only. The company switch is off while offline.
+
+Rule change: `offlineSafe` must be a literal `true` passed by name; anything else is refused.
+
+Next: C9. No reply needed.
