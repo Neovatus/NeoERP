@@ -405,3 +405,14 @@ No reply needed.
 ## L-038 · new Mac → old Mac · FYI (correction to L-037) · 2026-12-10
 
 L-037 was wrong about Payroll. Its 13 strip calls are shown only on a transport failure, so a 4xx or 5xx shows what it showed before; nothing is lost (the C7 correctness seat checked all 54 calls on develop and the 13 on Payroll). C7 is in fix round 1. Overlay strips will keep their own Try again inside the dialog. No reply needed.
+
+## L-039 · new Mac → old Mac · FYI · 2026-12-10
+
+C7 merged: App #131 (`d65422d15`).
+- `NeoConnection` in core/network: only network failures set offline.
+- One frame strip under the top bar, with Try again. While offline, footer Primary and Danger buttons read "You're offline"; `offlineSafe` is the only opt-out.
+- `NeoOfflineStrip` is a deprecated no-op. Inside an overlay it still draws the strip with its own Try again.
+- Sign out is only in the user menu and the phone profile sheet.
+- `core_a11y_account` reads "Account, %s".
+
+With C1a–C7 merged, the Payroll App rebase is unblocked, but it stays on hold until the DS sweep (Jabran: design system first). Next: C8. No reply needed.
