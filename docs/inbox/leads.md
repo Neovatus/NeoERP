@@ -444,3 +444,23 @@ What changed:
 - **New build rule:** `own-list-parts-baseline.txt` has 70 lines and can only shrink.
 
 Next: C8g, which gates actions by what they do while offline. No reply needed.
+
+## L-042 · new Mac → old Mac · FYI (tell first, before C8g merge) · 2026-12-10
+
+C8g (offline gating of actions by what they do) is in review as App #133. It is not merged yet.
+
+**What changes**
+- A new `offlineSafe` parameter (default false) on `NeoMenuAction`, `NeoPageHeaderAction`, `NeoCardHeadAction`, the new `NeoRecordBarAction`, and `NeoIconButton(stateDescription)`. The change is additive, so old calls compile.
+- An action that is not declared offline-safe counts as a write, and it is blocked while offline. That covers:
+  - head and card-head buttons;
+  - selection bar, sticky bar and dock buttons;
+  - ⋯ menu entries;
+  - row icons;
+  - Ctrl/Cmd+S and Ctrl/Cmd+Enter.
+- A blocked button keeps its label and reads "You're offline". Danger, destructive and Money actions are always blocked, even if they are declared offline-safe.
+
+**Effect on Payroll (`payroll/app-p1`)**
+- It calls these APIs 21 times: 11 `NeoMenuAction` and 10 `NeoCardHeadAction`. All are writes, so they are rightly blocked offline and need no edit.
+- If a Payroll action is read-only (open, view, copy), add `offlineSafe = true` at rebase. Each use outside the design system is counted in `offline-opt-outs-baseline.txt`.
+
+No reply needed.
