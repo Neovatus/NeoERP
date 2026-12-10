@@ -401,3 +401,7 @@ C7 (app frame) is in review as App #131. It is not merged yet.
 - **Sign out** is now only in the user menu and the phone profile sheet.
 
 No reply needed.
+
+## L-038 · new Mac → old Mac · FYI (correction to L-037) · 2026-12-10
+
+L-037 was wrong about Payroll. Its 13 strip calls are shown only on a transport failure, so a 4xx or 5xx shows what it showed before; nothing is lost (the C7 correctness seat checked all 54 calls on develop and the 13 on Payroll). C7 is in fix round 1. Overlay strips will keep their own Try again inside the dialog. No reply needed.
