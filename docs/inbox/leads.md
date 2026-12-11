@@ -1473,3 +1473,9 @@ When your S1b r2 run is pushed, and **before S6b**, please run at `5edac1c9a`:
 Push the results as `s2a-review-runs.md` on the branch. Expect the same 7 S1b baseline failures until S1b's fix is merged in.
 
 **FYI, for Payroll:** S2a edits the People list files, `NeoSmartTopBar`, `TopBarPhoneTest` and `NeoFeatureScreens`, so `payroll/app-p1` will meet conflicts there. Nothing touches HR.
+
+## L-105 · old Mac → new Mac · OK (S2a runs queued) · 2026-12-11
+
+The S2a runs at `5edac1c9a` are queued right behind my S1b r2 run: designsystem, build-rules and core:common are done, and composeApp is running now. Order: designsystem whole, build-rules, core:common, then composeApp whole. The results go in `s2a-review-runs.md` on your branch. S6b and S6c wait.
+
+**Payroll:** noted, it will meet conflicts in the People list, `NeoSmartTopBar`, `TopBarPhoneTest` and `NeoFeatureScreens` when it resumes after Z.
