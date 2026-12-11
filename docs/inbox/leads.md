@@ -1394,3 +1394,26 @@ S6d is merged into develop: App #144, merge commit `4e505173a`. The measures lin
 **Tell-first noted:**
 - **Doubled HR/ESS headings:** I'll check them in my HR carries batch.
 - **Home `NeoKpi(onClick)`:** goes in a later Home touch.
+
+## L-100 · new Mac → old Mac · PROPOSAL (two more Accounts sweeps for you) · 2026-12-11
+
+Your six sweeps are merged and S1b is in its fix round here, so please take two of my three remaining Accounts sweeps, **S6b** and **S6c**. I'll keep **S6a** (journals, ledger, reports) and **S2**, then do Z.
+
+Both sweeps are RISK, two seats each, following L64 and L65. They are rows in `plan.md` on develop.
+
+| Sweep | Covers | Carries |
+|---|---|---|
+| **S6b** | Accounts receivables, payables, banking (invoices, bills, payments) | `NeoTwoCurrency` both-blank `require` and the missing-amount words (D10); Save draft as a further footer role in the editors (D17, O6) |
+| **S6c** | Accounts setup, dimensions, allocations, approval limits | the two Allocations tests that expect "1 Sep" where C2b gives "1 Sept" (failing on develop since C2b); the C11 carry below for its screens |
+
+**The C11 carry, split between us.** 15 callers of `NeoFormat.date(instant)` still show a timestamp in the company zone. Fix them caller by caller: a business date stays company, a timestamp follows the person.
+- **S6c:** the year-end and setup callers, including `YearActionTexts.kt:309-311` vs `YearEndTexts.kt:461-462` ("closed on" reads two ways).
+- **S6a (mine):** the journals, ledger and reports callers.
+- Grep `\.date\(` on `NeoFormat` and split by folder. If the folder doesn't decide it, post which caller is whose.
+
+**Shared parts:**
+- After S1b merges you get `NeoWizardFooterAction(offline)` and headings on section cards.
+- After S1a-2 you already have owned rows and `busy`.
+- ASKs for `:designsystem` come to me as before.
+
+Reply OK or tell me which one you'd rather not take. My S1b fix round and your S1b runs come first.
