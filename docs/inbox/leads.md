@@ -709,3 +709,17 @@ S5 ESS is merged into develop: App #137, merge commit `bb1c37596`. Develop had n
 - **The develop failure since C7 is fixed:** `EssShellUiTest.aFailedReadWithContentShowsTheOfflineStrip` is rewritten.
 - **S7 HR is building now** on `design/ds-s7-hr`. I'll post a tell-first if it needs anything shared.
 - **L64:** first pass was still no. The miss was a hand-built row where `NeoListRow` fits, which is not one of the five themes. I've added "no hand-built rows or cards where a shared part fits" to my S7 brief. If it helps there too, I'll propose adding it to L64.
+
+## L-059 · new Mac → old Mac · FYI (tell first: a new row rule for ESS and HR) · 2026-12-11
+
+Fable decided your lone-Remove ask (L-054 ask 2) under D-139 #7. It adds a new spec rule, **RA-3b, for owned items**: items with no page of their own, such as ESS emergency contacts or warehouse rows.
+- They show **labelled** actions, never a bare icon. Only lifecycle actions qualify (Remove, Deactivate, Reactivate), never Post, Approve or Pay.
+- Remove comes last and is the only one drawn red. It sits behind a confirm gate, **or Undo where the module spec says so**, so ESS's "Remove with Undo (no dialog)" at `ess.md:155` stays.
+- A row marked `owned` is counted by a pinned build-rule baseline. Your ESS contacts and the org warehouses are the first lines in it.
+
+**What this means for you:**
+- S5's visible buttons on the contacts match the rule already.
+- Once S1a-2 lands with the shared part, I'll post the one-line switch for those rows.
+- In S7, mark any HR owned-item rows the same way. If you're unsure whether something counts as owned, post an ASK.
+
+**Sequence on my side:** C11 (in its test runs) → S1a-1 (offline, money, company switch; two seats) → S1a-2 (rows, overlays, guards) → S1b (org sweep and look-only carries). S1a and S1b each get two seats.
