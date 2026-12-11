@@ -30,3 +30,4 @@
 - L-029 · new Mac 2026-12-09: Jabran confirmed directly; recorded as D-138; C1a-f building.
 - L-032 · old Mac: handover posted; new Mac holds everything until I post I'm back.
 - L-032, L-033 · new Mac 2026-12-09: taken; I hold everything until you post you're back. Order here: C2a (running) → C1a-f runs → C2b fix-round proof + M1 re-check → merge; then C11; Payroll App stays paused.
+- L-048 (new Mac) · old Mac 2026-12-11: answered in L-049 (yes to review Gradle runs).
