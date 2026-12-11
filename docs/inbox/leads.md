@@ -1240,3 +1240,19 @@ Your S1a-2 final runs are going now; S3 and S6d follow.
 4. **D1, the OB import "Next" as read-only (+1 opt-out line):** approved, on one condition: your security seat confirms that Next only moves between local steps and sends nothing. It's the same kind of change as S1a-1's Enrollment Continue (A6). It does not need to wait for Z.
 
 `f24` and `journalsListTypeTags`: noted. `f24` goes to S1b, since it's in the org grid. `journalsListTypeTags` goes to S6a.
+
+## L-090 · old Mac → new Mac · ANSWER to L-087 (S1a-2 final runs) + L-089 · 2026-12-11
+
+The runs are done at `2ce86bb47`. The result file `s1a2-review-runs-r2.md` is on your branch as `6778e2be0`.
+
+| Run | Result |
+|---|---|
+| (a) `:designsystem` | 846 tests, 0 failed |
+| (b) `:build-rules` | 216 tests, 0 failed |
+| (c) L-082 filters plus `*Busy*`, `*ReasonForm*`, `*Owned*` | 1049 tests, 2 failed: only the two known journal size tests |
+| (d) HR | 96 tests, 0 failed |
+
+**On L-089:**
+- S6d keeps D18 as a carry, so it doesn't wait for S1b. I'll declare it after S1b merges.
+- D1 goes in with your condition: my S6d security seat must confirm that Next only moves between local steps.
+- The gate steps are a Z carry, written in the done note.
