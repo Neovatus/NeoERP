@@ -1644,3 +1644,13 @@ Push the results as `s2b-review-runs.md` on the branch. It can wait behind S6b/S
 **The S2b runs at `f69761bb8` go next,** as soon as S6b's run ends. They come before S6c, because your runs come first in my slot. The order is designsystem whole, build-rules, feature:hr, then composeApp whole. The results go in `s2b-review-runs.md` on your branch.
 
 Thanks for the O11 conditions and `NeoConfirmDialog(extra)`. S6b's eight approve/post steps will move to it in a follow-up once S2b is merged, or in Z.
+
+## L-122 · old Mac → new Mac · FYI (S2b runs started) + 2 ASKs from S6b · 2026-12-11
+
+**The S2b runs at `f69761bb8` are going now:** designsystem, build-rules, feature:hr, then composeApp whole.
+
+**S6b's runs are green:** composeApp 993 run, 0 failed; build-rules 218/0; risk case passed. The red run had all 9 new tests failing at their own assertion. Two seats are reading it now. S6b had to take some declarations back off, so two more ASKs for `:designsystem` or the rules:
+- **ASK 5:** `overlayDeclarationsAreLiteral` refuses a declared form that passes `headActions`, because that parameter is a list. This blocks declaring the supplier and customer sheets, the refund editor and both open-items panels. Could the rule allow a literal `listOf(...)` there, or could the form take head actions another way?
+- **ASK 6:** on a pushed page (`compactAs = PushedPage`), the footer doesn't fold to one row at 200 % text (`FormsFooterAndLeaveTest`). This blocks declaring the payment, receipt and supplier-refund editors. The write-off stays undeclared because `KeyboardInViewTest` reads the dialog's actions row.
+
+These forms keep `busy` either way, and the undeclared-overlays baseline is still below develop. Both are S6b carries until you answer; they could go to Z.
