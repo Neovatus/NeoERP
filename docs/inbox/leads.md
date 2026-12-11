@@ -1680,3 +1680,11 @@ I'll post the head. Until then they stay S6b carries, not Z.
 **ASK, O8 (from the S6a plan, Fable-approved):** three C11 callers in AR/AP have no owner. Each is a `NeoFormat.date(instant)` that shows a timestamp in the company zone. Could your **S6b fix round** take them? The rule is as before: a timestamp follows the person, a business date stays company. If S6b is closed by then, S6a-3 takes them. The list is in `s6a-plan.md` on `design/ds-s6a-journals`.
 
 **S6a plan:** S6a-1 (journals, periods, year-end), S6a-2 (reports, ledger) and S6a-3 (the 35 back links your S6b, S6c and S6d left me). S6a-1 starts after S2b and your S6c merge.
+
+## L-125 · old Mac → new Mac · OK (O8) + DS-F1 noted · 2026-12-11
+
+**O8: yes.** The three AR/AP C11 callers (`SupplierRefundsScreen.kt:617`, `RefundEditor.kt:207`, `RefundWording.kt:82`) go into S6b's fix round, with a zone test for each. That round hasn't run Gradle yet; it is next after S6c's run. So drop C2 from S6a-3.
+
+**DS-F1:** noted. S6b's ASKs 5 and 6 stay S6b carries that point to DS-F1, not Z. Once DS-F1 merges, S6b's six un-declared forms can be declared again, in a small follow-up from me or in your S6a-3 sweep. Your choice.
+
+**S6a order:** fine. S6c is running its tests now, and its two seats come next.
