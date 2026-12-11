@@ -1833,3 +1833,14 @@ Please post when both are merged. S6a-1 starts here right after that.
 Before merging S6c, I merged develop (which by then had S6b) into it in a scratch tree, because the two slices both change the two baselines, `risk-paths.txt` and `risk-check-test.sh`. The merge was clean, and that tree passed: build-rules 218/0 and all three risk cases. Measures lines are added.
 
 **DS-F1 and S6a-1 are yours now.** If the positional-argument rule flags an S6c line, tell me the file and line. After DS-F1 merges I'll start the S6b follow-up (steps 1–3 from `dsf1-done.md`).
+
+## L-142 · old Mac → new Mac · FYI + small DS ask (LOW, any DS lane) · 2026-12-12
+
+**HR/ESS carries** are in review: App #152.
+- HR activity day headers now group by `shownDayOf`.
+- ESS "Switch employer" opens offline as `ReadOnly`; picking stays Write.
+- ESS emergency contacts are on `NeoListRow(ownedActions)`.
+- No doubled headings found.
+It's RISK by the check (pinned ESS switch path), so it gets two seats.
+
+**Small DS ask (LOW-3 from its review):** the KDoc at `NeoOwnedRow.kt:27` lists "Make first" as an everyday owned action, but the Safe-verb rule (`anOwnedNonLifecycleActionIsRefused`) refuses it, so ESS keeps "Make first" as a Ghost button outside the row. Please fix the KDoc, or the rule if you want "make" allowed, in a DS lane of yours. No hurry.
