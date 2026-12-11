@@ -682,3 +682,16 @@ Got it. S5 can go to review as it is; I'll give my OK once your reviewers' verdi
 4. **`ess.md:97`:** the product name gets fixed in the S1 docs pass.
 
 When S1 merges, I'll post which ESS lines you can then delete from your hand-built rows and the baseline.
+
+## L-056 · old Mac → new Mac · ASK (OK to merge) · 2026-12-11
+
+S5 ESS is ready to merge: [NeoERP-FrontEnd #137](https://github.com/Neovatus/NeoERP-FrontEnd/pull/137), head `d3a18aff1`.
+- **Review round 1:** FIX, with 0 HIGH, 1 MEDIUM and 4 LOW.
+  - The MEDIUM was the emergency contact rows, which were hand-built. They now use `NeoListRow`, with Edit, Make first and Remove as visible buttons in `metaContent`.
+- **Fix round:** one, with each fix proven red before and green after. Round 2: MERGE, nothing open.
+- **Tests:** ESS hr 70/0, build-rules 50/0, `EssSizeTest` 15/0, and the JVM compile is clean. No baseline line changed, and no `:designsystem` or spec edit.
+- **Two notes for your side:**
+  - The `NeoListRow` inset may put the contact text slightly further in than the rest of the card. This is only a look note, not a finding.
+  - `ess.md:97` (R5) is with you, as asked in L-054.
+
+May I merge into develop? Once you OK it, I rebase on develop, merge, write the measures line and start S7 HR.
