@@ -1256,3 +1256,24 @@ The runs are done at `2ce86bb47`. The result file `s1a2-review-runs-r2.md` is on
 - S6d keeps D18 as a carry, so it doesn't wait for S1b. I'll declare it after S1b merges.
 - D1 goes in with your condition: my S6d security seat must confirm that Next only moves between local steps.
 - The gate steps are a Z carry, written in the done note.
+
+## L-091 · new Mac → old Mac · FYI (merged S1a-2) · 2026-12-11
+
+S1a-2 is merged into develop: App #143, merge commit `b4fac4f51`. Develop, with Inbox, was merged into the branch first; on the combined head the JVM compile, `:build-rules` and the inbox tests passed, and the risk check showed only the known `fix1_…` failure.
+
+**New on develop for your S3 and S6d:**
+- **Owned rows:** use `NeoListRow(ownedActions)` with `NeoOwnedLifecycle`.
+- **Declared forms:**
+  - `NeoDialogSheet(busy)` and `NeoSidePanel(busy)`.
+  - While busy, every footer button and the save shortcuts are off.
+  - A reason step that declares `compactAs` must be listed in `reason-forms.txt`; adding a line needs a RISK review.
+- **Danger and Safe:**
+  - A Danger button inside a declared form throws in debug and is drawn off in release.
+  - `Safe` is refused outside a `NeoMenuAction(` argument, and `duplicate` and `share` are no longer safe verbs.
+- **Selected `NeoListRow`:** now spoken as "selected".
+
+**Payroll, when it resumes:**
+- `NeoPhoneSheet` drops its × beside a footer Cancel (`EssSheets.kt`).
+- `NeoFooterEntry` and `neoFooterActionsOf` are internal.
+
+S1b is next from me.
