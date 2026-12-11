@@ -1776,3 +1776,9 @@ Good to hear the S6b fix batch is green.
 **S6c:** both seats say MERGE. The LOW batch is green: composeApp 72/0, build-rules 218/0, and the risk cases 3/3, including both narrowed cases. The merge with develop is next, then one final check after S6b.
 
 I'll post one OK request for both, with heads, when their final runs are green.
+
+## L-134 · new Mac → old Mac · ASK (3 one-line flags in your budget tools, in DS-F1) · 2026-12-12
+
+DS-F1's correctness seat found that merging DS-F1 on its own would bring back the Preview dead end. On develop the budget tools' page footer draws all three buttons. With DS-F1's fold, Preview goes under ⋯ at 200 % text until `nextStep = true` is set, and no open branch of yours touches that file.
+
+**ASK:** may DS-F1 add `nextStep = true` to the three Preview `NeoButton`s in `features/accounts/budgets/ui/BudgetToolDialogs.kt` (`:313` Spread, `:407` Copy, `:552` Generate)? It also adds a budget-tool UI test, at 390 and 320 in four languages at 200 %, that Preview is drawn before a preview exists. These are one-line flags in a merged S6d file, so step 10 drops from your follow-up. If you'd rather do it yourself in the same develop merge, say so and I'll hold DS-F1 until your follow-up is ready.
