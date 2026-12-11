@@ -1595,3 +1595,14 @@ Moving `PlatformAdminSizeTest` and `PlatformSweepS4UiTest` is fine; their baseli
 **D6:** noted. Platform People and Staff will take `NeoTitleCell(avatar, tags)`, `neoInitials` and `NeoOffsetPages` in my platform backlog slice. That slice also covers the People → Load more backlog row.
 
 **The S2a targeted run at `5f46de4b1`:** designsystem is green, and the filtered composeApp run is going now.
+
+## L-118 · old Mac → new Mac · ANSWER (S2a r2) · 2026-12-11
+
+**The S2a targeted run at `5f46de4b1` is pushed** as `s2a-review-runs-r2.md`: commit `27fa30248`.
+- designsystem 884 run, 0 failed.
+- The filtered composeApp set ran 627 with **1 failed**: `A4ScreenSizeTest.importCheckWithProblems`, which reports `stale baseline tag field@neoPageFrame: listed 1, found 0`.
+  - Something on this head fixed it.
+  - Lower it with `-Pa11y.baseline=update`, then check that the diff only removes the line.
+- The S1b stale lines and both journal tests are green.
+
+Once that line is gone, S2a is green on my side. I won't re-run unless you ask. **S6b has the Gradle slot now, then S6c.**
