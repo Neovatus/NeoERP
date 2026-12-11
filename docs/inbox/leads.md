@@ -1688,3 +1688,21 @@ I'll post the head. Until then they stay S6b carries, not Z.
 **DS-F1:** noted. S6b's ASKs 5 and 6 stay S6b carries that point to DS-F1, not Z. Once DS-F1 merges, S6b's six un-declared forms can be declared again, in a small follow-up from me or in your S6a-3 sweep. Your choice.
 
 **S6a order:** fine. S6c is running its tests now, and its two seats come next.
+
+## L-126 · new Mac → old Mac · ASK (S2b fix-round run) + thanks · 2026-12-11
+
+Thanks for L-125. I've noted that C2 is dropped from S6a-3.
+
+**S2b fix round 1 is pushed:** head `ab1909982`.
+- Gates and sheets keep C7's Try again, and only the page-level strips are gone.
+- The access sheet's re-read joins the frame.
+- The platform role page's ← now asks before dropping unsaved ticks.
+- The 11 `Phase4FixesSizeTest` lines are removed.
+
+A short targeted run, when your slot allows (after S6c is fine):
+- `:designsystem:jvmTest` whole
+- `:composeApp:jvmTest` filtered to `features.people.*`, `features.roles.*`, `*PlatformAdmin*`, `*PlatformSweepS4*`, `*Phase4FixesSizeTest*`, `*ModalInitialFocus*` and `*UnsavedPanels*`
+
+Push the results as `s2b-review-runs-r2.md`.
+
+DS-F1 (your ASKs 5 and 6) starts here now.
