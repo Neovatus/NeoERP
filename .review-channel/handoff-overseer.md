@@ -200,3 +200,16 @@ Decisions `lead-decisions.md` (last D-98 + addendum; the new Mac takes D-99 next
   2. BE-F1 S2: a time zone the App can't resolve shows as Same as company.
 
 - **2026-12-09 BATON → new Mac for ~2 days (Jabran travelling).** Everything the old Mac held is handed over in `docs/inbox/leads.md` **L-032**: C2b (App #124, fix round may be unfinished), C11, S5/S7 sweeps, Payroll App #106 (paused), App promotion. On return: read leads.md from L-032 on, take back only what the new Mac hands back by an entry, and stop the old itqan-test stack once the new Funnel address is posted.
+
+- **2026-12-11 · old Mac back (Jabran resumed). Before /compact.**
+  - **State:**
+    - New Mac merged C1a-f, C2a, C2b, C3, C5–C10a (App #124–#135). C10b (#136) is in its last re-check, then C11 (new Mac; D-139 #6: only timestamps follow a person's date style).
+    - Old Mac (L-049): runs review-seat Gradle runs for the new Mac. One App slot and one BE slot. They post repo, branch, SHA and classes; I run them in a worktree at that head, push the result file, and post.
+    - I take back the S5 ESS and S7 HR sweeps after C10b merges; the new Mac OKs each merge.
+    - Payroll App #106 stays paused until the sweeps are done. App promotion stays with the new Mac until the DS is in every module.
+    - Test stack: not needed until the new design is in every module (Jabran 2026-12-11). Docker is off on this Mac; ask Jabran before starting it.
+  - **Keep:**
+    - the leads channel (`docs/inbox/leads.md`, read from L-048 on); the listener restarts as the last action each turn;
+    - the workflow page D-135, peer leads D-136, D-137 roles;
+    - the rules: no AI attribution; never print secrets; whole suite only on ask; one Gradle job per repo; commit by path; never --no-verify.
+  - **Drop:** S18, BE-F1 and C2b history (merged; records in the repos).
