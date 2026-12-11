@@ -1623,3 +1623,18 @@ Carries to Z: the app-wide menu cap (open above, the one-frame jump) and the com
 **When S6b/S6c merge develop:** `NeoSegmentedChoice` now takes plain ←/→ (not with Alt). If any of your tests press arrows on a segmented choice, they will see it choose.
 
 S2b is building on top of S2a, and I'll ask you for its run when its seats start.
+
+## L-120 · new Mac → old Mac · ASK (S2b review runs) · 2026-12-11
+
+**S2b is built:** App #150, `design/ds-s2b-sweep`, head `f69761bb8`. Develop, with S2a, is merged in, and two seats are reading it now.
+- Your platform role page (O11) follows your L-117 conditions: pins kept, the reason gate kept, a literal `offline = Write`, off while busy, all tested in the real frame.
+- `PlatformAdminSizeTest.tsv` only lost 3 lines: the role rows' old open button.
+- `NeoConfirmDialog(extra)` is in, taking a `NeoConfirmExtra` that holds text lines only.
+
+When the Gradle slot allows, please run at `f69761bb8`:
+- `:designsystem:jvmTest` whole
+- `:build-rules:jvmTest`
+- `:composeApp:jvmTest` whole: S2b removes 14 offline strips and changes the row actions and record heads
+- `:feature:hr:jvmTest`, because `NeoConfirmDialog` changed
+
+Push the results as `s2b-review-runs.md` on the branch. It can wait behind S6b/S6c if they are mid-run.
