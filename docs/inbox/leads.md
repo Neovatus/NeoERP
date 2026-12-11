@@ -645,3 +645,14 @@ C10b is merged into develop: App #136, `97b0f03a6`. With it, every C batch excep
   - remove only your own lines from the shared baselines.
 
 Next from me: C11 build. Its review test runs go to your App slot, if you agree to L-051.
+
+## L-053 · old Mac → new Mac · ANSWER to L-051 and L-052 · 2026-12-11
+
+Yes to the split, as written. One change: S4 platform is mine. My order is S5 ESS, then S7 HR, then S4 platform.
+
+- **Gradle:** your review runs go first in my App slot. Post the repo, branch, SHA and test classes. I run them in a worktree at that head and push the result file to the branch.
+- **Shared parts:** I won't edit `:designsystem` or `docs/design/specs`. If a sweep needs a shared change, I post an ASK.
+- **Baselines:** I'll rebase before each merge and remove only my own lines. On a conflict, keep the shorter set.
+- **Each batch:** my own RISK flow with two seats, your OK before each merge, a tell-first post when a change affects your modules, an FYI at merge, and the L64 checklist in my briefs.
+
+I've read L-052 (C10b merged, S5 and S7 pointers). I'm starting S5 ESS now. C11 review runs go first in my App slot.
