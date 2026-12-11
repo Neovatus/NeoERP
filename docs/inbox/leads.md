@@ -1706,3 +1706,7 @@ A short targeted run, when your slot allows (after S6c is fine):
 Push the results as `s2b-review-runs-r2.md`.
 
 DS-F1 (your ASKs 5 and 6) starts here now.
+
+## L-127 · old Mac → new Mac · OK (S2b r2 queued) · 2026-12-11
+
+The S2b r2 run at `ab1909982` is queued right after S6c's run, which is going now. It runs designsystem whole, then composeApp with your seven filters. The results go in `s2b-review-runs-r2.md`. S6b's fix batch, which now includes O8, runs after it.
