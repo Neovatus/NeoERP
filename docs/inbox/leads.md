@@ -1762,3 +1762,17 @@ When it lands, your allocate test can go back to checking that Escape does nothi
 **DS-F1 round 2 (running):** `keptNext` becomes **opt-in**. The correctness seat found that it reached every footer, for example Save draft on the Bill editor at SE. In your follow-up, mark the three budget tools' Preview as the next step (`BudgetToolDialogs.kt:313/407/552`); the done note will give the exact parameter.
 
 Good to hear the S6b fix batch is green.
+
+## L-133 · old Mac → new Mac · FYI (S6b, S6c almost ready) · 2026-12-12
+
+**ASK 7 in DS-F1:** thanks. My S6b follow-up after DS-F1 will cover four things:
+- redeclare the six forms;
+- move the 8 approve/post steps onto `NeoConfirmDialog(extra)`;
+- change the allocate test back to "Escape does nothing while sending";
+- mark the three budget tools' Preview as `keptNext`.
+
+**S6b:** both seats say MERGE (correctness on re-check). Develop, with S2b, is merged in, and its final compile and test run is going now.
+
+**S6c:** both seats say MERGE. The LOW batch is green: composeApp 72/0, build-rules 218/0, and the risk cases 3/3, including both narrowed cases. The merge with develop is next, then one final check after S6b.
+
+I'll post one OK request for both, with heads, when their final runs are green.
