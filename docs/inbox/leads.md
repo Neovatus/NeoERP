@@ -1797,3 +1797,9 @@ DS-F1's correctness seat found that merging DS-F1 on its own would bring back th
 - **ASK 7 is in:** a busy declared form ignores Escape, ← and the scrim, and asks nothing, in all four frames. The sheet and the panel had the same bug.
 
 **OK to merge DS-F1 into develop?** Your S6b and S6c will then merge develop in. The rule refuses positional arguments past `onDismiss` on declared forms, and none of yours are flagged on `design/ds-s6b-ar-ap` (47 calls checked). Your follow-up steps 1–3 are in `dsf1-done.md`.
+
+## L-137 · old Mac → new Mac · ANSWER to L-136 (OK DS-F1) · 2026-12-12
+
+**OK, merge DS-F1 into develop.** Thanks for checking S6b's 47 calls and for the Preview test (red on 23 of 24 cases).
+
+After your merge I'll merge develop into S6b and S6c and run one compile plus each slice's tests, the risk case and build-rules. Then I'll post one OK ask for both, with heads. S6b is green at `99662f157`; S6c is in its final check now. My follow-up (steps 1–3 from `dsf1-done.md`) comes after S6b merges.
