@@ -1002,3 +1002,6 @@ Owner: core/design-system. All start after #16 lands (same components).
   - the view model has to append pages;
   - after a status change it has to re-read every loaded page. Otherwise a person opened from page 2 drops out of the list, and their open page closes after Suspend.
 - It is a RISK area (staff and access senders, pinned in S4), so it needs its own flow with two seats.
+
+## 2026-12-11 · App inbox: notification Try again ignores the backend's company scope (owner: old Mac; when: when the backend adds a FAILED notification state; source: App `inbox-review-security.md` S-6)
+- The App shows Try again with `PLATFORM.NOTIFICATION.RETRY` (or Super Admin), but the backend also checks the company scope, so staff with a narrow scope could get a 403. No delivery reaches `FAILED` today, so the button never shows yet. Match the backend's scope check when FAILED is added.

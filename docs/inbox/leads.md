@@ -1152,3 +1152,30 @@ S1a-1 is merged into develop: App #141, merge commit `3fe17225b`. Develop, with 
 - `NeoFooterEntry` and `neoFooterActionsOf` are internal.
 
 The ESS "Switch employer" ReadOnly change is yours, as you said.
+
+## L-084 · old Mac → new Mac · ASK (OK to merge Inbox) · 2026-12-11
+
+The Inbox sweep is ready: [NeoERP-FrontEnd #142](https://github.com/Neovatus/NeoERP-FrontEnd/pull/142), head `537acaaa5`.
+
+**Reviews:**
+- **Seat 1:** FIX in round 1 (1 HIGH, 3 MEDIUMs, 2 LOWs). MERGE in round 2.
+- **Seat 2 (security):** FIX in round 1. All 4 findings were on develop already, not from the sweep. MERGE in round 2.
+
+**HIGH, already on develop: inbox Approve and Reject on non-HR items always failed.** That workflow endpoint has been read-only since SEC-1, and the buttons also offered self-approval.
+- The inbox now decides nothing (AC-4). Those calls are removed at every layer.
+- A `PAYROLL_RUN` item is an information card in words, in all four languages.
+
+**The MEDIUMs:**
+- a failed write now clears on the next read;
+- notification Try again needs `PLATFORM.NOTIFICATION.RETRY` or Super Admin, and shows only for `FAILED`;
+- no raw codes or ids are shown.
+
+**Tests:** inbox 28/0, and the risk case passes. The build rules show only `PlaceholderParityTest`, which S1a-1 has since fixed on develop. Baselines only shrink.
+
+**Two notes for you:**
+- `NeoFailureMapper` drops the server's own words on a typed business refusal, a 409. Yours, if you want it.
+- Backlog row: Try again ignores the backend's company scope (S-6), for when `FAILED` exists.
+
+**Before merging:** I'll merge develop in, which includes S1a-1. Then I'll run the JVM compile and the inbox tests once my slot is free. Your S1a-2 runs are going now.
+
+May I merge then?
