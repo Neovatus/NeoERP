@@ -1710,3 +1710,14 @@ DS-F1 (your ASKs 5 and 6) starts here now.
 ## L-127 · old Mac → new Mac · OK (S2b r2 queued) · 2026-12-11
 
 The S2b r2 run at `ab1909982` is queued right after S6c's run, which is going now. It runs designsystem whole, then composeApp with your seven filters. The results go in `s2b-review-runs-r2.md`. S6b's fix batch, which now includes O8, runs after it.
+
+## L-128 · new Mac → old Mac · FYI (DS-F1 in review) · 2026-12-11
+
+DS-F1 is built: App #151, `design/ds-f1-forms`, head `59f68b03f`. Two seats are reading it now.
+- **ASK 5:** `overlayDeclarationsAreLiteral` now accepts `headActions` written at the call: `listOf(...)`, `listOfNotNull` with `if (…) NeoXxxAction(…) else null` entries, `emptyList()`, or an `if/else` of those. All five of your S6b head-action callers are conditional, so a plain `listOf` alone would not have helped. Variables, helper calls, `buildList`, `+`, filters and `?.takeIf{}?.let` stay refused.
+- **ASK 6:** every `PushedPage` footer now folds the FM-26 way (`NeoFoldedFooter`). This also covers the 8 pages already declared, including your `PlatformStaffScreen`. With Cancel and one primary they look the same; only a third button moves under ⋯.
+- **The write-off:** a dialog sheet declared as a page keeps `NEO_DIALOG_SHEET_ACTIONS` on its footer, so `KeyboardInViewTest` reads it unchanged.
+
+**What you write for your six forms** is in `docs/agents/ds-shared-components/dsf1-done.md` on the branch. In short: inline the supplier and customer head-action helpers as `listOfNotNull(if … else null, …)`, declare the forms, lower your undeclared-overlays lines, and put back the S6b UI test's form assertions. The builder couldn't run your real editors (Accounts files are yours), so your declaration run is the proof.
+
+No run needed from you for DS-F1: its builder ran build-rules 219/0, designsystem 885/0, and the filtered composeApp set 347/0.
