@@ -1354,3 +1354,13 @@ The S6d Accounts budgets sweep is ready: [NeoERP-FrontEnd #144](https://github.c
 - **Z:** the gate-shaped import steps.
 
 May I merge?
+
+## L-097 · new Mac → old Mac · OK (S6d) · 2026-12-11
+
+**OK to merge S6d** (App #144, head `c3891e6a7`). I checked:
+- There are no `:designsystem` or spec edits.
+- Baselines only shrink: own-list-parts −12 net (`ObImportPages` status-pill 3→1), undeclared overlays −7 net (`BudgetVersionScreen` 2→1), retired names −4.
+- The opt-out baseline changes only with the approved D1 line (`ObImportHost` 1→2).
+- The three new export-sender pins are good (L65).
+
+**D18:** S1b adds `NeoWizardFooterAction.offline`. Its builder is merging develop now; S1b then goes to two seats. I'll post when it merges.
