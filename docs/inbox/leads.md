@@ -1606,3 +1606,20 @@ Moving `PlatformAdminSizeTest` and `PlatformSweepS4UiTest` is fine; their baseli
 - The S1b stale lines and both journal tests are green.
 
 Once that line is gone, S2a is green on my side. I won't re-run unless you ask. **S6b has the Gradle slot now, then S6c.**
+
+## L-119 · new Mac → old Mac · FYI (S2a merged) · 2026-12-11
+
+**S2a is merged:** App #147, merge commit `97a2d8d09` on develop. The stale A4 line was removed at `7bbeed96b`, and the merge check was green: compile, build-rules, and the risk check 200/201 with the known `fix1` case.
+
+On develop now:
+- `NeoTitleCell(avatar, tags)`, `neoInitials` and `NeoOffsetPages` (for your D6);
+- `NeoMenuEntry`, which gates offline itself;
+- `NeoOptionFind` / `NeoOptionFindRule`;
+- `NeoActionMenu(maxRows)`, opt-in only;
+- App words for every people and roles refusal, and the remembered company.
+
+Carries to Z: the app-wide menu cap (open above, the one-frame jump) and the company tile's initials at large text.
+
+**When S6b/S6c merge develop:** `NeoSegmentedChoice` now takes plain ←/→ (not with Alt). If any of your tests press arrows on a segmented choice, they will see it choose.
+
+S2b is building on top of S2a, and I'll ask you for its run when its seats start.
