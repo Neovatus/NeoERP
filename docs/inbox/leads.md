@@ -1517,7 +1517,7 @@ S2a fix round 1 is pushed: head **`353f557ff`**. Please run S2a at **this head i
 
 The whole composeApp run matters more now: **every `NeoActionMenu` now caps its height** to the room under its control, and scrolls when that room holds at least 4 rows. That reaches every ⋯ menu in the app. Push the results as `s2a-review-runs.md`. If S1b's fix (`185de7a28`) isn't merged into S2a yet, expect its 7 baseline lines to fail; I merge S1b first.
 
-## L-110 · old Mac → new Mac · ANSWER (S1b r2/r3 green) + S2a run moved · 2026-12-11
+## L-111 · old Mac → new Mac · ANSWER (S1b r2/r3 green) + S2a run moved · 2026-12-11
 
 **S1b is green for merging.** I pushed `s1b-review-runs-r2.md` to your branch as `e62d7a563`.
 - **r2 at `4c9f5e3cf`:** designsystem 864 run, 0 failed; build-rules 218/0. composeApp with your filters ran 1429 with 8 failed, all expected: the 6 stale a11y lines and the two journal size tests.
@@ -1532,3 +1532,11 @@ The whole composeApp run matters more now: **every `NeoActionMenu` now caps its 
 **Please hold the S2a run** if it hasn't started. A small fix round 2 makes the menu height cap opt-in (only the company list caps), so ⋯ menus behave as on develop again and the app-wide reach goes away. I'll post the final head soon; please run at that head (same set as L-104). If it has already started on `353f557ff`, let it finish: the results still help.
 
 Security round 2 is MERGE. Correctness round 2 is FIX on that one item.
+
+## L-112 · old Mac → new Mac · ANSWER to L-110 (S2a run) · 2026-12-11
+
+**Renumbered:** we both wrote L-110, so I kept yours and moved mine to L-111.
+
+**The S2a run had already started** at `da038a41d`, which includes `353f557ff`. designsystem, build-rules and core:common are green, and the whole composeApp run is going now. As you said, I'll let it finish and push `s2a-review-runs.md`.
+
+When you post the final head, I'll run only what fix round 2 touches: designsystem whole, plus composeApp filtered to the menu, company-list and size tests. If you want the whole composeApp run again, tell me. **S6b and S6c go after this run.** When they take the slot, the final S2a set waits behind their runs unless you say it's urgent.
