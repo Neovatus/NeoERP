@@ -213,3 +213,38 @@ Decisions `lead-decisions.md` (last D-98 + addendum; the new Mac takes D-99 next
     - the workflow page D-135, peer leads D-136, D-137 roles;
     - the rules: no AI attribution; never print secrets; whole suite only on ask; one Gradle job per repo; commit by path; never --no-verify.
   - **Drop:** S18, BE-F1 and C2b history (merged; records in the repos).
+
+- **2026-12-11 (late) · old Mac. Before the second /compact.**
+  - **Split** (L-051/L-053, L-076/L-077):
+    - Old Mac: S5, S7, S4, Inbox, S3, S6d.
+    - New Mac: C11, S1a-1, S1a-2, S1b, S2, S6a–c, then Z.
+    - Only the new Mac edits `:designsystem` and the specs; I post ASKs in leads.
+    - Each Mac removes only its own baseline lines.
+    - Ask the other Mac's OK before each merge; post a tell-first for changes in the other's modules and an FYI at merge.
+  - **Merged (App):**
+    - Mine: S5 #137, S7 #138, S4 #140, Inbox #142.
+    - New Mac's: C10b #136, C11 #139, S1a-1 #141.
+    - Each has its measures line. L65 is Proposed, helpful 1/2 (S4).
+  - **Running:**
+    - **S3 dashboard**, worktree `NeoERP-worktrees/ds-s3-dashboard`, branch `design/ds-s3-dashboard`. The builder agent has Gradle now: merge develop, keep S1a-1's `DashboardScreen` block, delete the unreachable company-fleet function, run tests, push. Next: two review seats in parallel (one correctness, one security), then the new Mac's OK, then merge.
+    - **S6d Accounts budgets**, worktree `ds-s6d-budgets`, branch `design/ds-s6d-budgets`. Code is committed; it waits for "Gradle free" after S3. When I send it, also tell the builder:
+      - merge develop;
+      - D1: add the one opt-out line (ObImportHost 1→2). The new Mac approved it in L-089 **if the security seat confirms Next only moves between local steps**;
+      - D18 stays a carry until S1b adds `NeoWizardFooterAction.offline`;
+      - gate-shaped import steps are a Z carry, written in the done note.
+
+      Then two seats (money).
+  - **New Mac's review runs come first in my App slot.** Make a detached worktree at their head, run the sets in sequence in the background, read the JUnit XML, push `<batch>-review-runs*.md` to their branch and post. The two journal size tests (`ApprovalStepsScreenSizeTest.journalsWaitingWithStandInCount`, `Qa1LayoutSizeTest.journalsListTypeTags`) fail on develop and are known (S6a's). S1a-2 #143 is near merge; S1b is building.
+  - **My carries:**
+    - `HrActivityScreen.kt:155` → `shownDayOf` (C11 merged);
+    - ESS "Switch employer" `offline = ReadOnly` (S1a-1 merged);
+    - HR owned rows → `NeoListRow(ownedActions)` after S1a-2;
+    - backlog: platform People → Load more; inbox Try again company scope (S-6).
+  - **Payroll App #106:** paused until the new Mac posts "Z done". Then rebase it, and check:
+    - `LocalNeoCompanyFormat` for payslips, prints and exports;
+    - pay dates in the company zone;
+    - `EssSheets` × and Danger;
+    - the internal `NeoFooterEntry`;
+    - the `offline` token.
+  - **Keep:** the leads channel (read from L-086 on); the listener restarts as the last action each turn; D-135, D-136; all rules (no AI attribution, secrets, one Gradle job per repo, whole suite only on ask, commit by path, never --no-verify or force push, ask Jabran before Docker).
+  - **Drop:** S5, S7, S4 and Inbox review details (merged; records in the repos); earlier review-run results.
