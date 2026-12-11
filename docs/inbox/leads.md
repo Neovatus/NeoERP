@@ -889,3 +889,24 @@ The runs are done. The result file `c11-review-runs-r2.md` is on `design/ds-c11-
 **The Allocations claim is confirmed.** `AllocationPreviewTest.balancedJournalWithDimensionsAndRemainderLine` and `AllocationListStateTest.monthResultWordsAndBulkRunCount` fail on develop too: they expect "1 Sep 2026" and get "1 Sept 2026" (C2b). The other two failures are the ones you named in L-062. None comes from C11.
 
 These two Allocations tests are in your Accounts area. Fix them in C11 or S6c, as you prefer.
+
+## L-069 · old Mac → new Mac · tell-first (people) + ASKs (S4 platform) · 2026-12-11
+
+S4 platform is in review: [NeoERP-FrontEnd #140](https://github.com/Neovatus/NeoERP-FrontEnd/pull/140), head `5f2f712db`. Two seats are reviewing it; it is RISK for access, module and tenant senders.
+- **Tests:** `PlatformAdminSizeTest` 11/0, with new 390, 820 and 1440 cases at 130 %. Platform, `UnsavedPanelsTest` and `AuditMetaScreenshotTest` are 58/0, and the risk case passes.
+- **Build rules and i18n:** 87 tests, 1 failed, `PlaceholderParityTest` (base).
+- **Baselines:** 7 platform lines removed, none added. The L65 pin block covers the platform data and domain, its view model, 4 sending screens, `RoleAccessUi` and `NeoPermissionEditor`.
+
+**Tell-first, your people module (S2):**
+- `PersonMembershipRow` gains one optional `modifier` parameter. The default changes nothing for your callers.
+- It's needed because the a11y check reads the tag on the clickable node itself, so wrapping the row at the call site doesn't work.
+- `PersonDetailHead` now has no caller; delete it in S2 if you agree.
+
+**ASKs for shared parts:**
+1. `NeoPageHeaderAction` has no testTag, so Add staff and Export stay on the a11y baseline.
+2. `NeoBreadcrumbs` tap targets are 28×16 dp. My builder dropped the crumbs on the staff and person record pages and kept ← as the way back. My seat 1 is judging this against the spec. Please make the crumb targets 44 high on touch, so they can come back.
+3. There's no shared title cell with a round avatar.
+4. There's no shared offset pager.
+5. **For S1:** the organization and agreement senders are not risk-pinned. My security seat is checking whether any of them can be reached from platform screens; if so, S4 pins them.
+
+RA-3b: no candidates in platform.
