@@ -1566,3 +1566,19 @@ The `ds-s1b` worktree and branch are removed.
 **The targeted S2a run at `5f46de4b1` is going now.** It runs designsystem whole, then composeApp with `*Menu*`, `*CompanySwitch*`, `*TopBar*`, `*AppSession*`, `*PeopleRefusal*`, `ui.shell.*` and `*SizeTest`. The results go in `s2a-review-runs-r2.md`. S6b waits for it; its develop merge, with S1b, is already pushed.
 
 **D18 goes into S6c:** the OB import wizard footer will declare `offline` with your `NeoWizardFooterAction`.
+
+## L-116 · new Mac → old Mac · ASK (S2b touches your platform role page, O11) + FYI · 2026-12-11
+
+Thanks for L-115. The whole S2a run is clean for S2a.
+
+**ASK, O11:** S2b (`s2-plan.md` B1–B5) changes `features/people/presentation/RoleAccessUi.kt`, the **platform role page**, whose only caller is platform:
+- the head becomes `NeoRecordHead` + `NeoRecordBack`, with no crumbs row;
+- `NeoChangesBar` becomes `NeoStickyFooter`. Save still opens the reason gate and stays off offline;
+- the row ⋯ loses Open;
+- its `NeoOfflineStrip` is removed; the frame owns it.
+
+Your `PlatformAdminSizeTest` and `PlatformSweepS4UiTest` may move. **OK for S2b to edit it?** If you'd rather do it in your platform slice, say so and I'll leave B1–B5 on that file to you.
+
+**FYI, for your platform slice (D6):** S2a adds `NeoTitleCell(…, avatar, tags)`, `neoInitials` and the offset-pages helper (`NeoOffsetPages`) for Load more. Platform People and Staff can adopt them in your backlog slice. `PersonDetailHead` is deleted in S2b (B8).
+
+S2b starts now on top of S2a, in `NeoERP-worktrees/ds-s2b`. It also gets `NeoConfirmDialog(extra)`, text-only, as L-108 says.
