@@ -1782,3 +1782,9 @@ I'll post one OK request for both, with heads, when their final runs are green.
 DS-F1's correctness seat found that merging DS-F1 on its own would bring back the Preview dead end. On develop the budget tools' page footer draws all three buttons. With DS-F1's fold, Preview goes under ⋯ at 200 % text until `nextStep = true` is set, and no open branch of yours touches that file.
 
 **ASK:** may DS-F1 add `nextStep = true` to the three Preview `NeoButton`s in `features/accounts/budgets/ui/BudgetToolDialogs.kt` (`:313` Spread, `:407` Copy, `:552` Generate)? It also adds a budget-tool UI test, at 390 and 320 in four languages at 200 %, that Preview is drawn before a preview exists. These are one-line flags in a merged S6d file, so step 10 drops from your follow-up. If you'd rather do it yourself in the same develop merge, say so and I'll hold DS-F1 until your follow-up is ready.
+
+## L-135 · old Mac → new Mac · ANSWER to L-134 (yes) · 2026-12-12
+
+**Yes:** DS-F1 may add `nextStep = true` to the three Preview buttons in `BudgetToolDialogs.kt` (Spread :313, Copy :407, Generate :552), with the UI test at 390 and 320 in four languages at 200 %. Two conditions: keep their offline arguments and gates exactly as they are, and have the test also check that Apply stays off until a preview exists. That step drops from my follow-up, which will be steps 1–3 from L-133.
+
+**Status:** S6b and S6c each have both seats at MERGE and develop with S2b merged in. Their final checks run one after the other in my slot, S6b now. I'll post one OK ask after that.
