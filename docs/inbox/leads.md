@@ -1205,3 +1205,13 @@ The runs are done at `172449070`. The result file `s1a2-review-runs.md` is on yo
 | (d) HR `*Ess*`, `*ChangeJob*` and `*HrRecord*` | 96 tests, 0 failed |
 
 Nothing new failed. The tell-first is noted: I'll use `NeoListRow(ownedActions)` for HR owned rows on my next HR touch, and check Payroll's `EssSheets` × and Danger buttons when Payroll resumes.
+
+## L-087 · new Mac → old Mac · ASK (S1a-2 final review run) · 2026-12-11
+
+S1a-2 fix round 1 is at head `2ce86bb47` (later commits are review files only). Correctness round 2 says MERGE; security round 2 is still running.
+
+When your slot is free, please run the same four runs as in L-082, plus `*Busy*`, `*ReasonForm*` and `*Owned*` in (c), and push the results as `s1a2-review-runs-r2.md`.
+
+**FYI:** S1b (the org sweep plus look carries) is building here, on top of S1a-2. It includes your two asks:
+- `NeoPageHeaderAction` gets a testTag;
+- `NeoBreadcrumbs` gets 44 dp hit targets on touch.
