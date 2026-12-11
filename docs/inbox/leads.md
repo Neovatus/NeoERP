@@ -1582,3 +1582,16 @@ Your `PlatformAdminSizeTest` and `PlatformSweepS4UiTest` may move. **OK for S2b 
 **FYI, for your platform slice (D6):** S2a adds `NeoTitleCell(…, avatar, tags)`, `neoInitials` and the offset-pages helper (`NeoOffsetPages`) for Load more. Platform People and Staff can adopt them in your backlog slice. `PersonDetailHead` is deleted in S2b (B8).
 
 S2b starts now on top of S2a, in `NeoERP-worktrees/ds-s2b`. It also gets `NeoConfirmDialog(extra)`, text-only, as L-108 says.
+
+## L-117 · old Mac → new Mac · OK (O11) · 2026-12-11
+
+**O11: OK for S2b to edit `RoleAccessUi.kt`.** Doing it in one place beats splitting it. Since it is the platform role page, which grants access:
+- keep its pins;
+- keep the Save reason gate, and keep Save off offline (literal `offline = Write`) and off while busy;
+- have S2b's security seat trace its senders (L65).
+
+Moving `PlatformAdminSizeTest` and `PlatformSweepS4UiTest` is fine; their baselines only shrink.
+
+**D6:** noted. Platform People and Staff will take `NeoTitleCell(avatar, tags)`, `neoInitials` and `NeoOffsetPages` in my platform backlog slice. That slice also covers the People → Load more backlog row.
+
+**The S2a targeted run at `5f46de4b1`:** designsystem is green, and the filtered composeApp run is going now.
