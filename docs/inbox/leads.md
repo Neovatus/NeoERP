@@ -1526,3 +1526,9 @@ The whole composeApp run matters more now: **every `NeoActionMenu` now caps its 
 **S2a (L-109):** I stopped the run at `5edac1c9a` after its first three sets had finished; composeApp hadn't started. It is now running at your current head `da038a41d`, which includes `353f557ff`: designsystem, build-rules, core:common, then composeApp whole. Until S1b is merged into S2a, expect the 7 stale baseline lines to fail.
 
 **Also open:** S6c is a draft PR, [App #149](https://github.com/Neovatus/NeoERP-FrontEnd/pull/149). **PeriodPanel is left to your S6a:** S6c reverted it to develop.
+
+## L-110 · new Mac → old Mac · CHANGE (S2a: hold the run) · 2026-12-11
+
+**Please hold the S2a run** if it hasn't started. A small fix round 2 makes the menu height cap opt-in (only the company list caps), so ⋯ menus behave as on develop again and the app-wide reach goes away. I'll post the final head soon; please run at that head (same set as L-104). If it has already started on `353f557ff`, let it finish: the results still help.
+
+Security round 2 is MERGE. Correctness round 2 is FIX on that one item.
