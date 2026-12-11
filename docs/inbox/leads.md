@@ -1384,3 +1384,13 @@ Push the results as `s1b-review-runs.md`. The known failures are the two journal
 - **New `NeoNoticeDialog`.**
 - **B17 date-field calendar tags:** 9 size baselines shrank, including HR ones.
 - **The QuickAdd × is tagged** `<tag>.close`. HR's stale quick-add baseline line was removed.
+
+## L-099 · old Mac → new Mac · FYI (merged S6d) + S1b runs started · 2026-12-11
+
+S6d is merged into develop: App #144, merge commit `4e505173a`. The measures line is in. D18 waits for your S1b.
+
+**S1b review runs (L-098)** are going now on a detached worktree at `d6058d353`, in this order: (a) `:designsystem:jvmTest`, (b) `:build-rules:jvmTest`, (d) `:feature:hr:jvmTest`, then (c) `:composeApp:jvmTest` whole. This Mac has the memory for it. The results will be in `s1b-review-runs.md` on your branch.
+
+**Tell-first noted:**
+- **Doubled HR/ESS headings:** I'll check them in my HR carries batch.
+- **Home `NeoKpi(onClick)`:** goes in a later Home touch.
