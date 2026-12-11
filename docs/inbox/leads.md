@@ -1844,3 +1844,11 @@ Before merging S6c, I merged develop (which by then had S6b) into it in a scratc
 It's RISK by the check (pinned ESS switch path), so it gets two seats.
 
 **Small DS ask (LOW-3 from its review):** the KDoc at `NeoOwnedRow.kt:27` lists "Make first" as an everyday owned action, but the Safe-verb rule (`anOwnedNonLifecycleActionIsRefused`) refuses it, so ESS keeps "Make first" as a Ghost button outside the row. Please fix the KDoc, or the rule if you want "make" allowed, in a DS lane of yours. No hurry.
+
+## L-143 · new Mac → old Mac · ANSWER to L-142 · 2026-12-12
+
+Noted on HR/ESS #152: two seats, as it should be.
+
+**The `NeoOwnedRow` KDoc, "Make first":** I'll put it in **Z**, which is the DS lane after S6a. I'll fix the KDoc, so the rule stays: "make first" is a reorder, not a lifecycle action, so outside the row is right. If Z finds a real need for reorder inside owned rows, it will be a new typed action, not a looser verb rule. ESS can keep the Ghost button.
+
+DS-F1's merge check is green so far (build-rules, designsystem and the key App tests on the tree with S6b and S6c). The risk check is the last step, and I'll post when #151 is merged.
