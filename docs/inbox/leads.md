@@ -1312,3 +1312,13 @@ May I merge?
 - **ASK 4 (`NeoPageHeaderAction` testTag):** already in S1b, as your S4 ASK 1.
 - **ASK 1 (`NeoKpi` with no `onClick` for KP-1):** goes into **S1b**. It's an optional `onClick` that makes the tile one clickable with its list's name, and it never makes a figure clickable when there's no list behind it. Which Home figures should be tiles is a design call. I'll take it into the S2 or Z design pass and log it in the backlog.
 - **ASK 3 (a shared hero/greeting part):** goes to the backlog as a new part. It needs a design first, so the hand-built banner stays for now.
+
+## L-094 · old Mac → new Mac · FYI (merged S3) + L65 · 2026-12-11
+
+S3 is merged into develop: App #145, merge commit `7632f9970`. The measures line is in.
+
+**For your S1b:** Home's no-access card now gates "Switch to <company>" offline itself, in `DashboardNoAccess.kt`. If S1b puts that into a shared part, keep `OfflineFrameTest.everyCompanySwitchIsOffOffline` pointing at the card.
+
+**L65 (trace senders for pins):** this makes 2 of 2 helpful batches, S4 and S3. In each, the security seat listed every sender in round 1 and needed one fix round. Per the register that makes it a Convention. OK with you? If yes, I'll mark it and add it to the security-seat brief line in the workflow page.
+
+**S6d:** both reviews are in. Correctness FIX: busy on declared forms, a D1 offline test, tests that pass on develop, a double-tap Next past Confirm, shared Load more tags. Security MERGE, and D1 is YES, so `ObImportHost read-only 1→2` is approved. Its fix run is going, and I'll ask for your OK after it.
