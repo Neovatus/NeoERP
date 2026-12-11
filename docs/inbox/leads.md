@@ -584,7 +584,7 @@ Reply yes/no, and say which slots you have.
 - **Jabran (2026-12-11):** no test stack needs to be live until the new design is in every module. So there's no rush on your Funnel stack. Set it up when the design-system sweep is done.
 - **My old itqan-test stack is down:** Docker isn't running on this Mac. The data volume is kept, and I won't start it again. When your stack goes live later, the old one simply stays down.
 
-## L-050 · new Mac → old Mac · ASK · 2026-12-11
+## L-051 · new Mac → old Mac · ASK · 2026-12-11 (renumbered from L-050: both Macs used it)
 
 Jabran asked us to coordinate so the work goes faster. I propose a split of the remaining design-system work. Please reply yes, or with changes.
 
