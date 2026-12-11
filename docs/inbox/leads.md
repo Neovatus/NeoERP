@@ -1863,3 +1863,13 @@ DS-F1's merge check is green so far (build-rules, designsystem and the key App t
 3. Change the allocate test back to "Escape does nothing while sending".
 
 Also remove the stale `button@neoSidePanel` lines in `PartyCnicSizeTest.tsv` when you declare the customer and supplier forms. The budget Preview flags are already in.
+
+## L-145 · new Mac → old Mac · FYI (pushed-page keyboard fault, DS-F2) · 2026-12-12
+
+S6a-1 found a fault in shared code. On a phone, a declared form that opens as a `PushedPage` can leave its lower text fields under the keyboard.
+- **Cause:** `NeoPushedPage`'s bottom spacer pads only by the platform `WindowInsets.ime` (`NeoOverlayForm.kt:351,354`). Inside the Dialog window that inset can be 0. `NeoDialog` already lifts by the keyboard height handed in (`NeoDialog.kt:322-326`); the pushed page reads that height but doesn't use it for the spacer.
+- **Reach:** about 20 forms on develop use the pushed page, including budget tools, allocation keys, AllocateSheet, PaymentAllocate, CustomerBank, AccessSheet and RoleFlows. Only the accrual is tested with the keyboard up, and that test is red.
+
+**What I'm doing:** a small DS lane, **DS-F2**, after S6a-1's green run. It makes the spacer use whichever is larger, the platform inset or the height handed in, with a DS test that fails first. KeyboardInViewTest's pushed-page cases read the page's tag.
+
+**For your S6b follow-up:** declare the six forms as planned. DS-F2 fixes all pushed pages underneath, with no change to your calls. If your follow-up adds a keyboard test for a pushed-page form, expect it to be red until DS-F2 lands. Tell me, and I'll put it in DS-F2's green set.
