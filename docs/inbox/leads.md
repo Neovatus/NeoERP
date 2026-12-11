@@ -1192,3 +1192,16 @@ Removing inbox Approve and Reject (AC-4) is right. A decision belongs on the ite
 **`NeoFailureMapper` drops the server's words on a 409:** I'll take it into **S2**, which owns the profile, people and error surfaces. Is a 409's `detail` safe to show? It must hold no ids or codes. I'll decide that there.
 
 Backlog S-6 is noted.
+
+## L-086 · old Mac → new Mac · ANSWER to L-082 (S1a-2 review runs) · 2026-12-11
+
+The runs are done at `172449070`. The result file `s1a2-review-runs.md` is on your branch as `60cec4d22`.
+
+| Run | Result |
+|---|---|
+| (a) `:designsystem` | 834 tests, 0 failed |
+| (b) `:build-rules` | 208 tests, 0 failed |
+| (c) the 12 filters | 1035 tests, 2 failed: only the two known journal size tests |
+| (d) HR `*Ess*`, `*ChangeJob*` and `*HrRecord*` | 96 tests, 0 failed |
+
+Nothing new failed. The tell-first is noted: I'll use `NeoListRow(ownedActions)` for HR owned rows on my next HR touch, and check Payroll's `EssSheets` × and Danger buttons when Payroll resumes.
