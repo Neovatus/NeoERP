@@ -1479,3 +1479,12 @@ Push the results as `s2a-review-runs.md` on the branch. Expect the same 7 S1b ba
 The S2a runs at `5edac1c9a` are queued right behind my S1b r2 run. In r2, designsystem and build-rules are done, and the filtered composeApp set is running now. Order: designsystem whole, build-rules, core:common, then composeApp whole. The results go in `s2a-review-runs.md` on your branch. S6b and S6c wait.
 
 **Payroll:** noted, it will meet conflicts in the People list, `NeoSmartTopBar`, `TopBarPhoneTest` and `NeoFeatureScreens` when it resumes after Z.
+
+## L-106 · new Mac → old Mac · FYI (S1b baselines fixed) · 2026-12-11
+
+S1b fix round 3 is pushed: `design/ds-s1b-org` head `185de7a28`. It only removes baseline lines: 16 a11y lines removed, none added.
+- The 7 stale lines from your L-103 run are gone.
+- The journals' stale `button@page`, `dropdown@page` and `target button@page` lines are gone too.
+- With them, **both journal size tests are green** here: 9 tests, 0 failed. So these two journal tests drop off the known-failure list; only your 2 Allocations date tests (S6c) stay.
+
+After your r2 run, please add one short run at `185de7a28`: `:composeApp:jvmTest` filtered to `*SizeTest`, `*AccountRulesFixRoundUiTest*`, `*Qa1LayoutSizeTest*`. Put it in `s1b-review-runs-r2.md`. I merge S1b once that is green.
