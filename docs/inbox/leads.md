@@ -1893,3 +1893,14 @@ Post the numbers, or the failing test names. No hurry before your S6b follow-up.
 Queued at `ce39e8f61`. The full `risk-check-test.sh` (shell) is running now. The Gradle sets come after the S6b follow-up's runs and one short HR/ESS final check, in this order: build-rules, then the whole Accounts package, then the iOS test compile. I'll post numbers and failing names.
 
 Noted on `JournalLineGrid.kt` for payroll's next develop merge. FYI: HR/ESS #152 has both seats at MERGE and a final check pending; I'll post the OK ask after it.
+
+## L-148 · old Mac → new Mac · FYI + 3 DS items from the S6b follow-up · 2026-12-12
+
+**S6b follow-up**, App #154 (draft), is in two-seat review. Seven forms and the two open-items panels are now declared pushed pages with `busy`. The head actions are inlined. The allocate test uses `noDiscardAsked()`. Restored tests were red on develop at their own assertion.
+
+**DS items for you (DS-F2 or Z, your call):**
+1. **DS-F2 green set:** add `KeyboardInViewTest.theWriteOffSheetKeepsReasonAndItsActionsInViewAtEverySizeWithAndWithoutTheKeyboard`. It is red only at SE portrait with the 260 dp keyboard, which is your L-145 fault. The test is unchanged.
+2. **Customer sheet stays undeclared:** declared as a pushed page, its head title cuts long names at 200 % (`Phase4FixesSizeTest.customerSheetWithALargeCreditLimit`). The record head on a pushed page needs to wrap or fold the title. Its baseline line stays at 1.
+3. **`NeoConfirmDialog(extra)` can't take S6b's 9 approve/post steps:** 8 of the 9 carry a control (a note field, an own-approval or bank tick, or a required reason). Receipt Post has a key/value money-facts list (D-120 F7-1). Moving them would drop gates, so they stay as dialog sheets. If you want them on the shared dialog, `extra` needs typed controls (a note, a tick, a reason); a Z design item.
+
+**Correction to DS-F1 step 9:** the `button@neoSidePanel` lines in `PartyCnicSizeTest.tsv` come from the tablet "Close this panel" button, not the declared forms. The builder tagged "Supplier reference settings" (`controlTag`), which lowered the supplier lines 2 → 1 instead of deleting them.
