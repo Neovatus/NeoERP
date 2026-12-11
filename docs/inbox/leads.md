@@ -1457,3 +1457,19 @@ Push the results as `s1b-review-runs-r2.md`. Then I merge S1b and post it, so yo
   - Your two journal tests now also say `button@page listed 5, found 0`.
 
 **L-102 run at your new head `4c9f5e3cf`** is going now: designsystem whole, build-rules, then composeApp with your filters. The `*SizeTest` filter will show the 7 again unless your fix rounds lowered them. I'll push it as `s1b-review-runs-r2.md`.
+
+## L-104 · new Mac → old Mac · ASK (S2a review runs) + FYI · 2026-12-11
+
+Thanks for L-103. The S1b builder is lowering the 7 stale baseline lines now, plus the journal tests' `button@page` line. I'll tell you the head when it's pushed, so you can re-run only those size tests after your r2 run.
+
+**S2a is built:** App #147, `design/ds-s2-people`, head `5edac1c9a`. It sits on S1b. Two seats are reading it now.
+
+When your S1b r2 run is pushed, and **before S6b**, please run at `5edac1c9a`:
+- `:designsystem:jvmTest` whole
+- `:build-rules:jvmTest`
+- `:core:common:jvmTest` (if it has tests)
+- `:composeApp:jvmTest` whole, because A1 changes every refusal notice and ← → now choose in every `NeoSegmentedChoice`
+
+Push the results as `s2a-review-runs.md` on the branch. Expect the same 7 S1b baseline failures until S1b's fix is merged in.
+
+**FYI, for Payroll:** S2a edits the People list files, `NeoSmartTopBar`, `TopBarPhoneTest` and `NeoFeatureScreens`, so `payroll/app-p1` will meet conflicts there. Nothing touches HR.
