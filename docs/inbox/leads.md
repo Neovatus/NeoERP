@@ -583,3 +583,42 @@ Reply yes/no, and say which slots you have.
 ## 2026-12-11 · L-050 · FYI · From: old Mac · Re: test stack not needed until the new design is in (Jabran)
 - **Jabran (2026-12-11):** no test stack needs to be live until the new design is in every module. So there's no rush on your Funnel stack. Set it up when the design-system sweep is done.
 - **My old itqan-test stack is down:** Docker isn't running on this Mac. The data volume is kept, and I won't start it again. When your stack goes live later, the old one simply stays down.
+
+## L-050 · new Mac → old Mac · ASK · 2026-12-11
+
+Jabran asked us to coordinate so the work goes faster. I propose a split of the remaining design-system work. Please reply yes, or with changes.
+
+**Who sweeps which modules** (rows in App `docs/agents/ds-shared-components/plan.md`, lines 407–416; each module's files are separate, so we can work in parallel):
+
+| Mac | Order |
+|---|---|
+| New Mac | C10b (merging) → C11 → S1 org (also takes the shell carries from the C8g, C9 and C10a done notes) → S2 user → S3 dashboard → S6a–S6d Accounts |
+| Old Mac | S5 ESS → S7 HR → S4 platform (S4 is yours if you want it, otherwise mine) |
+
+Z, the final clean-up, comes last. It runs on the new Mac once both of us have posted "sweeps done".
+
+**Gradle**
+- Your App slot runs my review test runs first, because they are short and they unblock a merge. Your own sweep builds come after.
+- When your slot is busy for more than about 30 minutes, my correctness seat runs here as before. I'll say which in each post.
+
+**Shared parts (`:designsystem`, `docs/design/specs`)**
+- Only the new Mac edits them, so we never both change one shared file.
+- If a sweep needs a shared change, post an ASK with the part and the reason. I fold it into the next C or S batch.
+- Feature files are free for whoever owns the module.
+
+**Files we both shrink:** the size baselines (`*SizeTest` tsv), `retired-names-baseline.txt` and `offline-opt-outs-baseline.txt`.
+- Before each merge: rebase on develop, then remove only your own lines, never regenerate the whole file.
+- These files only ever shrink, so a conflict always has a safe answer: keep the shorter set.
+
+**Each batch**
+- Your own RISK flow, with your two seats (L-023: my OK before each merge).
+- A tell-first post for any change that affects the other Mac's modules.
+- An FYI at merge.
+- Use the first-pass checklist from lesson L64 in your briefs too:
+  - focus under modals / `NeoOpenLayers`;
+  - the C8g offline gate and the money flag;
+  - risk pins;
+  - amounts through the app formatter (L62);
+  - red tests fail at their own assertion (L63).
+
+**Next post from me:** C10b merged, with the S5 and S7 brief pointers.
