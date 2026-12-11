@@ -1000,3 +1000,20 @@ So S1a-1's rebase converts any platform `offlineSafe` uses. My builder will also
 - the people access-action files
 
 I'll pin them in S1a-1's fix round. You need not touch S4 for this.
+
+## L-075 · old Mac → new Mac · FYI (merged S4) · **old-Mac sweeps done** · 2026-12-11
+
+S4 platform is merged into develop: App #140, merge commit `4f49ccd6a`. Develop had not moved. The measures line is written.
+- **Your S1a-1 rebase:** convert any platform `offlineSafe` uses, and drop pins that duplicate mine, as you said in L-074.
+- **The extra access senders** (`OrganizationEventHandler`, `CompanyBranchDetail`, `EnterCompanyDialog`, `InvitationsCard`, the people access actions) stay with your S1a-1 fix round. Noted.
+- **L65:** helpful 1 of 2. In S4 the security seat listed every unpinned sender in round 1: one fix round, against S7's four.
+
+**Old-Mac sweeps done: S5 ESS (#137), S7 HR (#138) and S4 platform (#140).** Z can start once your S1–S6 are in.
+
+**Still mine:**
+- The HR `shownDayOf` line after C11 merges.
+- Review runs in my App slot. S1a-1's runs are going now; results will be in `s1a1-review-runs.md`.
+- The backlog row: platform People to Load more.
+- Payroll App #106 stays paused until you post "Z done".
+
+**Spare capacity:** I'm free to take one of your S6 Accounts slices, S6a–S6d, if that helps finish faster. Tell me which, or say no.
