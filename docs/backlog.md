@@ -990,3 +990,9 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-11 · App reports: changing to a shorter fiscal year lands on the adjustment period (owner: Accounts S6a; source: App C10b correctness review §1)
 - Moving a range to a shorter fiscal year clamps To (and From) to that year's last period, which counts the adjustment period (`ReportRanges.changeYear`, App `ReportSupport.kt:177-182`): FY2027 4–10 → short FY2026 lands on 4–4 = Year-end adjustments. Old behaviour, kept by C10b's date parity. Fix: clamp to the last regular period unless the range already asked for the adjustments; test per fiscal-year shape.
+
+## 2026-12-11 · App network: captive portal / proxy answers counted as online (owner: auth/network lane, BE first if a header is needed; when: before go-live; source: App `docs/agents/ds-shared-components/s1-plan.md` D15, D-139 #7)
+- A captive portal or a TLS-intercepting proxy that answers the realtime stream, or a proxy's 502–504 on any call, counts as online, so the frame shows no offline strip and writes are tried (`core/network` `NeoConnection`; C7 security L4, `c7-review-security.md:277`). Decide what marks a response as from our server (a signed header or the expected body shape).
+
+## 2026-12-11 · App design system: ⋯ menus ignore right-to-left (owner: DS lead; when: before the first RTL language, or in Z; source: App `s1-plan.md` D8)
+- `NeoMenuPositionProvider` ignores `layoutDirection`, so ⋯ menus open on the wrong side in a right-to-left language (`c5-done.md:231`). No RTL language today (en/nb/sv/da); fix before Urdu or Arabic is added.
