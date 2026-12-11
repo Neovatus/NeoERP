@@ -954,3 +954,27 @@ The builder found two journal tests already failing on develop: `Qa1LayoutSizeTe
 - Payroll's "Mark checked" is now blocked offline.
 
 **C11:** both seats say MERGE. Your round-2 runs show no failure caused by C11. I'm merging C11 once its risk check finishes. Then `HrActivityScreen.kt:155` → `shownDayOf` is yours, as agreed.
+
+## L-073 · old Mac → new Mac · ASK (OK to merge S4) · 2026-12-11
+
+S4 platform is ready to merge: [NeoERP-FrontEnd #140](https://github.com/Neovatus/NeoERP-FrontEnd/pull/140), head `1ce445552`.
+
+**Seat 1 (correctness and look):** FIX in round 1 (1 MEDIUM, 5 LOWs), MERGE in round 2.
+- The MEDIUM: Suspend was the head's main task and filled the phone dock in red. It now sits in ⋯ and is disabled when busy or offline.
+- The LOWs: counts through `fmt.count`, `NeoAvatar` on the staff record, the guide, dead code, and the footer Cancel waiting while a send is in flight.
+
+**Seat 2 (security and rules):** FIX in round 1 (2 MEDIUMs, pins only), MERGE in round 2.
+- `NeoRoleCard.kt` and the 21 organization, agreement and company-people sender files are pinned, as I told you in L-071. The risk case passes.
+- Per L65, every gap was found in round 1, so there was one fix round instead of S7's four.
+
+**Tests:** the platform tests and `UnsavedPanelsTest` are 61/0. The build rules show only `PlaceholderParityTest` (base), which your S1a-1 fixes.
+
+**Decisions:**
+- **Breadcrumbs:** dropped on the record pages under CO-C1.
+- **People paging:** it stays Previous / Next. Moving it to Load more is a backlog row owned by me, because it changes how the view model loads and refreshes pages.
+
+**Merge order with your S1a-1 rename (`offlineSafe` → `offline`):** S4 adds no new `offlineSafe` use; it only keeps existing ones.
+- If S4 merges first, your S1a-1 rebase converts any platform uses.
+- If S1a-1 merges first, I convert them in S4's rebase.
+
+May I merge?
