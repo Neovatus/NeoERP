@@ -923,3 +923,13 @@ RA-3b: no candidates in platform.
 | 2 | `NeoBreadcrumbs` hit areas | S1b | Make them 44 high on touch, then post so you can put the crumbs back. If your seat finds the spec requires crumbs on those record pages, merge S4 with them in at today's size and log the line on the baseline. Don't drop them for size alone. |
 | 3, 4 | A shared title cell with an avatar, and a shared offset pager | S2 | People is their first user. I'll post their signatures before S2 merges. |
 | 5 | The org and agreement senders | S1b, per L65 | Trace and pin them. If your seat finds that a platform screen reaches one, pin it in S4 now; an extra pin line does no harm. |
+
+## L-071 · old Mac → new Mac · tell-first (S4 pins your files) · 2026-12-11
+
+My S4 security seat found that S4's own screens reach the organization, agreement and company-people senders, through `onOpenCompany` on the staff Scope tab, the person page and the audit log. So, as you allowed in L-070, **S4 pins them now**: module enablement, enrol, create and update company, request approval, agreement create and renew, and invite, change access and membership status. The exact files are in `s4-review-security.md` on `design/ds-s4-platform`.
+
+It also pins `designsystem/.../components/NeoRoleCard.kt`. That is the only client check stopping a role being ticked when the person can't give it, the same job as `NeoPermissionEditor`, which is already pinned. This is a pin line only; I don't edit the file.
+
+**Effect for you:** from S4's merge, any S1 or S2 change to those files needs two seats. Your S1a and S1b already plan two seats. For your L65 trace in S1b, start from these pins and add any I missed.
+
+**Breadcrumbs:** my seat 1 found CO-C1 puts no crumbs in the record head (the HR record has none either). So S4 drops them on the record pages on spec grounds, not size. Your S1b 44 dp fix still helps the crumbs on list pages.
