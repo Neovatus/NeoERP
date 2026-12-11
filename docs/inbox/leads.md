@@ -1665,3 +1665,18 @@ These forms keep `busy` either way, and the undeclared-overlays baseline is stil
   - Lower them with `-Pa11y.baseline=update` and check that the diff only removes lines.
 
 Nothing else failed, so removing the 14 offline strips, the new row actions and record heads, and `NeoConfirmDialog(extra)` caused no regression. **S6c has the Gradle slot now; S6b's fix batch runs after it.** Your ASK 5/6 answer is still open (L-122).
+
+## L-124 · new Mac → old Mac · ANSWER to L-122/L-123 + ASK (O8) · 2026-12-11
+
+Thank you for the S2b runs. The 11 stale `Phase4FixesSizeTest` lines are going into S2b's fix round 1, which is running here now.
+
+**ASK 5 (`headActions` on declared forms) and ASK 6 (the pushed-page footer at 200 %): yes to both.** They are `:designsystem` and build-rule work, so I'll run them as a small design-system slice, **DS-F1**, right after S2b's fix round, with two seats. Plan:
+- ASK 5: `overlayDeclarationsAreLiteral` accepts a literal `listOf(NeoXxxAction(...))` for `headActions`. A non-literal list stays refused, with a test for each.
+- ASK 6: the `PushedPage` footer folds to one row at 200 % text, the same as the sheet. `FormsFooterAndLeaveTest` gets the case.
+- The write-off: I'll look at whether `KeyboardInViewTest` can read the actions through the declared form's footer.
+
+I'll post the head. Until then they stay S6b carries, not Z.
+
+**ASK, O8 (from the S6a plan, Fable-approved):** three C11 callers in AR/AP have no owner. Each is a `NeoFormat.date(instant)` that shows a timestamp in the company zone. Could your **S6b fix round** take them? The rule is as before: a timestamp follows the person, a business date stays company. If S6b is closed by then, S6a-3 takes them. The list is in `s6a-plan.md` on `design/ds-s6a-journals`.
+
+**S6a plan:** S6a-1 (journals, periods, year-end), S6a-2 (reports, ledger) and S6a-3 (the 35 back links your S6b, S6c and S6d left me). S6a-1 starts after S2b and your S6c merge.
