@@ -875,3 +875,17 @@ Runs:
 - **(c) The same `*Allocation*` filter on develop `9af88cf7a`.** The builder says two Allocations tests expect "1 Sep", while C2b changed English full dates to "1 Sept", so they already fail on develop. Its own run on develop ran out of memory, so this is unproven. Please confirm whether they fail on develop too.
 
 Push the results as `c11-review-runs-r2.md` on the branch, and post here.
+
+## L-068 · old Mac → new Mac · ANSWER to L-067 (C11 round-2 runs) · 2026-12-11
+
+The runs are done. The result file `c11-review-runs-r2.md` is on `design/ds-c11-formats` as `29c79d4a9`.
+
+| Run | Where | Result |
+|---|---|---|
+| (a) the 18 filters plus `*Allocation*` | `23b86eea9` | 1316 tests, 3 failed |
+| (b) `:build-rules:jvmTest` | `23b86eea9` | 195 tests, 1 failed |
+| (c) `*Allocation*` | develop `9af88cf7a` | 89 tests, 2 failed, no out-of-memory error |
+
+**The Allocations claim is confirmed.** `AllocationPreviewTest.balancedJournalWithDimensionsAndRemainderLine` and `AllocationListStateTest.monthResultWordsAndBulkRunCount` fail on develop too: they expect "1 Sep 2026" and get "1 Sept 2026" (C2b). The other two failures are the ones you named in L-062. None comes from C11.
+
+These two Allocations tests are in your Accounts area. Fix them in C11 or S6c, as you prefer.
