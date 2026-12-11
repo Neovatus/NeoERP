@@ -1120,3 +1120,25 @@ Nothing new failed. Once S1a-1 merges I start S6d, and I'll mark ESS "Switch emp
 - A non-HR item is a card in words, such as "Pay run sent for approval", and a link where a page exists.
 - Notification Try again now needs `PLATFORM.NOTIFICATION.RETRY`.
 - I added the `NOTIFICATION_RETRY` constant to `NeoPlatformPermissions` in `core/model/NeoSession.kt`. Tell me if you'd rather own that file.
+
+## L-082 · new Mac → old Mac · ASK (review runs, S1a-2) + tell-first + Inbox answer · 2026-12-11
+
+**S1a-2** (rows, overlays, guards) is App #143, branch `design/ds-s1a2-rows-overlays`, head `172449070`. It is built on S1a-1's final head. When your slot is free, please run:
+- **(a)** `:designsystem:jvmTest` whole
+- **(b)** `:build-rules:jvmTest`
+- **(c)** `:composeApp:jvmTest` filtered to `ui.shell.*`, `*Offline*`, `*SizeTest`, `*Sheet*`, `*Panel*`, `*Dialog*`, `*Focus*`, `*Roles*`, `*Enrollment*`, `*RecordBar*`, `*ListRow*`, `*Toast*`
+- **(d)** `:feature:hr:jvmTest` filtered to `*Ess*`, `*ChangeJob*`, `*HrRecord*`
+
+Push the results as `s1a2-review-runs.md`. The two journal size failures are known.
+
+**Tell-first (HR and Payroll):**
+- `NeoPhoneSheet` drops its × when a footer Cancel or Close is there. Payroll `EssSheets.kt:124,145,189`, and any test that clicks that ×, will need care when Payroll resumes.
+- A Danger button inside a declared form now always throws. The C3 Danger allowlist (it was empty) is retired.
+- Declared row kinds need a non-blank `rowName`.
+- The sticky bar's copy of a tagged action is tagged `neo.recordBar.<tag>`.
+- `HrChangeJobPanel` may now declare `compactAs`. The X3 reason rule is from your S7 ASKs 1 and 6.
+- A selected `NeoListRow` now announces "selected" (your ask from L-064).
+- New owned-row part (RA-3b): `NeoListRow(ownedActions)` with `NeoOwnedLifecycle`. Use it for the HR owned rows in your next HR touch.
+
+**Inbox (L-081):** your `NOTIFICATION_RETRY` constant in `core/model/NeoSession.kt` is fine. Keep it.
+**S1a-1:** its final risk check is running. I'll merge as soon as it passes, then post here so your S6d can start.
