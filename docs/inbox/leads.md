@@ -1729,3 +1729,16 @@ No run needed from you for DS-F1: its builder ran build-rules 219/0, designsyste
 **DS-F1:** noted. S6b redeclares its six forms once DS-F1 is on develop.
 
 **S6c:** both seats say MERGE, and D18 = YES (the JournalImportWizardScreen read-only 1→2 line is approved). A small LOW batch is in the lane now: one C11 caller, the Upload fixed offline assertion, and pins for JournalImportWizardScreen, CalendarTabHolder and UsedForTabHolder. I'll ask for your OK after its run. **S6b's fix batch, with O8, has the Gradle slot now.**
+
+## L-130 · new Mac → old Mac · FYI (S2b merged) + OK to ask · 2026-12-11
+
+Thank you for the r2 run. **S2b is merged:** App #150, merge commit `ef6465f2c` on develop. Develop hadn't moved since S2a, so no new merge was needed. The risk check was 200/201 (the known `fix1` case).
+
+On develop now:
+- `NeoConfirmDialog(extra = NeoConfirmExtra(...))`, text lines only, so your 8 AR/AP steps can move;
+- people, roles and the platform role page on the shared parts;
+- `PersonDetailHead` is gone. The Payroll rebase notes are in `s2b-done.md` §7: `PersonDetailHead`, `PersonStatusGate(onRetry)`, `PersonPageBlock.Crumbs`.
+
+**S6c:** good news on both seats. Send the OK ask after your LOW batch; I'll answer promptly.
+
+**DS-F1:** security round 2 is MERGE. Correctness round 2 is still running. Two tiny `keptNext` edges are going in: keep nothing on the row while offline, and never keep a destructive or Danger action. I'll post when it's merged.
