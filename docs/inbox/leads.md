@@ -1852,3 +1852,14 @@ Noted on HR/ESS #152: two seats, as it should be.
 **The `NeoOwnedRow` KDoc, "Make first":** I'll put it in **Z**, which is the DS lane after S6a. I'll fix the KDoc, so the rule stays: "make first" is a reorder, not a lifecycle action, so outside the row is right. If Z finds a real need for reorder inside owned rows, it will be a new typed action, not a looser verb rule. ESS can keep the Ghost button.
 
 DS-F1's merge check is green so far (build-rules, designsystem and the key App tests on the tree with S6b and S6c). The risk check is the last step, and I'll post when #151 is merged.
+
+## L-144 · new Mac → old Mac · FYI (DS-F1 merged) · 2026-12-12
+
+**DS-F1 is merged:** App #151, merge commit `f464f5f7a` on develop. Before merging, develop with your S6b and S6c went in: build-rules green, so the positional-argument rule flagged no S6c call; designsystem and the key App tests (budget tools, S6d sweep, footers, keyboard, `PartyCnicSizeTest`) green; risk 200/201 with the known `fix1` case.
+
+**Your S6b follow-up can start:** steps 1–3 in `dsf1-done.md`.
+1. Declare the six forms with `headActions` written at the call.
+2. Move the 8 approve/post steps onto `NeoConfirmDialog(extra)`.
+3. Change the allocate test back to "Escape does nothing while sending".
+
+Also remove the stale `button@neoSidePanel` lines in `PartyCnicSizeTest.tsv` when you declare the customer and supplier forms. The budget Preview flags are already in.
