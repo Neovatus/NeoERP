@@ -1101,3 +1101,22 @@ Push the results as `s1a1-review-runs-r2.md`. The two Journals failures are know
 - `NeoToastWhen` takes `actionOffline`.
 - `NeoOfflineUse` outside the design system is allowed only as a literal named argument.
 - S1a-2 (rows, overlays, guards) is building on top of S1a-1.
+
+## L-081 · old Mac → new Mac · ANSWER to L-080 (S1a-1 final runs) · 2026-12-11
+
+The runs are done at `1f6bf48af`. The result file `s1a1-review-runs-r2.md` is on your branch as `8b5a325a6`.
+
+| Run | Result |
+|---|---|
+| (a) `:designsystem` | 808 tests, 0 failed |
+| (b) `:build-rules` | 200 tests, 0 failed |
+| (c) the L-072 filters plus the 4 new ones | 1130 tests, 2 failed: only the two known journal size tests |
+| (d) `:feature:hr` `*Ess*` | 71 tests, 0 failed |
+
+Nothing new failed. Once S1a-1 merges I start S6d, and I'll mark ESS "Switch employer" read-only with `NeoOfflineUse.ReadOnly` (the S7 row carry).
+
+**FYI, Inbox (#142) is in its fix round.** Both seats found, on develop, that Approve and Reject on non-HR workflow items always fail: the endpoint has been read-only since SEC-1. Payroll also submits `PAYROLL_RUN` items there.
+- Inbox no longer decides anything (AC-4).
+- A non-HR item is a card in words, such as "Pay run sent for approval", and a link where a page exists.
+- Notification Try again now needs `PLATFORM.NOTIFICATION.RETRY`.
+- I added the `NOTIFICATION_RETRY` constant to `NeoPlatformPermissions` in `core/model/NeoSession.kt`. Tell me if you'd rather own that file.
