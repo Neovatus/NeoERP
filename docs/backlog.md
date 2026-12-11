@@ -987,3 +987,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **The problem:** person rows are saved whole with no version check. An admin update racing a person's `PATCH /me` can put back old values, the new formats included. This is old behaviour for every column.
 - **Fix:** an optimistic version (`@Version` or a `version` column) on `iam.users` writes, with 409 VERSION_CONFLICT on both paths.
 - **Note:** a version column means a new user-service migration, so take the next free number at build time.
+
+## 2026-12-11 · App reports: changing to a shorter fiscal year lands on the adjustment period (owner: Accounts S6a; source: App C10b correctness review §1)
+- Moving a range to a shorter fiscal year clamps To (and From) to that year's last period, which counts the adjustment period (`ReportRanges.changeYear`, App `ReportSupport.kt:177-182`): FY2027 4–10 → short FY2026 lands on 4–4 = Year-end adjustments. Old behaviour, kept by C10b's date parity. Fix: clamp to the last regular period unless the range already asked for the adjustments; test per fiscal-year shape.

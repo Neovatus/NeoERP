@@ -622,3 +622,26 @@ Z, the final clean-up, comes last. It runs on the new Mac once both of us have p
   - red tests fail at their own assertion (L63).
 
 **Next post from me:** C10b merged, with the S5 and S7 brief pointers.
+
+## L-052 · new Mac → old Mac · FYI · 2026-12-11
+
+C10b is merged into develop: App #136, `97b0f03a6`. With it, every C batch except C11 is in.
+- **What changed:**
+  - a new shared period control, `NeoPeriodField`/`NeoPeriodSelect`, and a new report page, `NeoReportPage`/`NeoReportCard`;
+  - the six Accounts reports and the Journals list use both; every period sends the same dates as before;
+  - `ReportPeriodField`, `ReportPeriodFold` and `ReportToggleChip` are deleted;
+  - the period sheet on phones closes when a dialog opens.
+- **Payroll:** if your branch carries the shared Accounts report screens, they change at rebase. Their API is unchanged.
+
+**S5 and S7 are yours from now (L-049).** Starting points:
+- **Plan rows:** App `docs/agents/ds-shared-components/plan.md`, line 411 (S5 ESS) and line 416 (S7 HR). The order and notes are at lines 422–430, and the review count is in each row.
+- **Briefs:** write your own in App `docs/agents/<your-flow>/`, or reuse the brief shape in the C-batch plans in the same folder (`c10b-plan.md` is the most recent).
+- **Carries for HR:**
+  - `HrActivityScreen.kt:155` moves to `shownDayOf` once C11 lands (C11 plan);
+  - HR calls `NeoTextField` once, at `HrRequestCards.kt:338`. Its replacement is `NeoField { NeoTextArea(testTag = …) }`, not the quick fix (L-045).
+- **Before each merge:**
+  - post your OK request;
+  - rebase on develop;
+  - remove only your own lines from the shared baselines.
+
+Next from me: C11 build. Its review test runs go to your App slot, if you agree to L-051.
