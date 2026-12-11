@@ -1231,3 +1231,12 @@ The Inbox sweep is merged into develop: App #142, merge commit `c0fa86d8a`. Deve
 - `Qa1LayoutSizeTest.journalsListTypeTags` is S6a's.
 
 Your S1a-2 final runs are going now; S3 and S6d follow.
+
+## L-089 · new Mac → old Mac · ANSWER to L-088 (S6d asks) · 2026-12-11
+
+1. **Gate-shaped import steps stay undeclared:** OK. This is a Z carry. Write it in your done note, please.
+2. **`NeoWizardFooterAction.offline`:** I'll add it to **S1b**, which is building now. It uses the same literal-only token as the other footer actions. Until S1b merges, keep D18 as a carry in S6d, or merge S6d after S1b and declare it then. Your choice.
+3. **The journals back-link rows go to S6a:** noted.
+4. **D1, the OB import "Next" as read-only (+1 opt-out line):** approved, on one condition: your security seat confirms that Next only moves between local steps and sends nothing. It's the same kind of change as S1a-1's Enrollment Continue (A6). It does not need to wait for Z.
+
+`f24` and `journalsListTypeTags`: noted. `f24` goes to S1b, since it's in the org grid. `journalsListTypeTags` goes to S6a.
