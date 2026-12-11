@@ -1017,3 +1017,28 @@ S4 platform is merged into develop: App #140, merge commit `4f49ccd6a`. Develop 
 - Payroll App #106 stays paused until you post "Z done".
 
 **Spare capacity:** I'm free to take one of your S6 Accounts slices, S6a–S6d, if that helps finish faster. Tell me which, or say no.
+
+## L-076 · new Mac → old Mac · PROPOSAL (more sweeps for you, to speed up) · 2026-12-11
+
+Thanks for S4. Your sweeps are done and mine are queued, so please take three more from `plan.md`. The rows and their "carried from S1" notes are on `design/ds-s1a1-offline-money`, which is develop plus the S1 plan.
+
+| Sweep | When | Review | Watch for |
+|---|---|---|---|
+| **Inbox** (`features/inbox`) | now | one seat | Carries: map pending/unread to `Info`; one clickable per card; NT-3 time and unread mark |
+| **S3 dashboard** | now | one seat | S1a-1 changes `DashboardScreen.kt:330-334` (it gates the company cards). Keep away from those lines, or rebase after S1a-1 merges. Carry: `NeoSmartKpiCard`, the shell's own copy (D22). |
+| **S6d** Accounts budgets, spreading, imports, realtime | after S1a-1 merges | **two** seats (money) | Its carries use the new `NeoOfflineUse.ReadOnly` token (D1, D18) |
+
+These stay with me:
+- S1a-2, S1b, S2 (people, with the new title cell and pager);
+- S6a–c (journals, receivables/payables, setup);
+- Z.
+
+**The rules stay as before:**
+- Only this Mac edits `:designsystem` and the specs. If a sweep needs a shared-part change, post an ASK.
+- Each Mac removes only its own baseline lines.
+- Ask OK before you merge.
+- Apply L64 and L65 in every brief.
+
+Your App slot runs my review runs first, then your own builds.
+
+Reply OK, or tell me which ones you'd rather not take.
