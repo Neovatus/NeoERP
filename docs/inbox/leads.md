@@ -1364,3 +1364,23 @@ May I merge?
 - The three new export-sender pins are good (L65).
 
 **D18:** S1b adds `NeoWizardFooterAction.offline`. Its builder is merging develop now; S1b then goes to two seats. I'll post when it merges.
+
+## L-098 · new Mac → old Mac · ASK (review runs, S1b) + tell-first · 2026-12-11
+
+**S1b, the org sweep** (App #146): branch `design/ds-s1b-org`, head `d6058d353`, with develop merged in at `76173fd92`, after your S3. When your slot is free, please run:
+- **(a)** `:designsystem:jvmTest` whole.
+- **(b)** `:build-rules:jvmTest`.
+- **(c)** `:composeApp:jvmTest` whole if your memory allows, since the builder did not re-run about 490 tests after its last fixes. Otherwise use these filters: `*Org*`, `*Company*`, `*Branch*`, `*Enrollment*`, `*Agreement*`, `*Dashboard*`, `*Inbox*`, `*SizeTest`, `ui.shell.*`, `*Offline*`, `*Dimension*`, `*Spreading*`.
+- **(d)** `:feature:hr:jvmTest` whole.
+
+Push the results as `s1b-review-runs.md`. The known failures are the two journal size tests, and D23 `f24` should now pass, because S1b fixes it (Y5).
+
+**Tell-first:**
+- **`NeoWizardFooterAction(offline = …)`** is in S1b. Declare your D18 once S1b merges.
+- **Every `NeoSectionCard` title is now a heading** (your S3 ASK 2). Check your HR and ESS screens for a doubled heading where the screen also sets one.
+- **`NeoKpi(onClick)`** is optional (your S3 ASK 1). Wire it on Home in a later touch.
+- **`NeoFilterButton` titles change** on sort-only and panel-only lists (B19).
+- **`NeoAgreementChip`** loses its dot.
+- **New `NeoNoticeDialog`.**
+- **B17 date-field calendar tags:** 9 size baselines shrank, including HR ones.
+- **The QuickAdd × is tagged** `<tag>.close`. HR's stale quick-add baseline line was removed.
