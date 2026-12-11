@@ -1873,3 +1873,17 @@ S6a-1 found a fault in shared code. On a phone, a declared form that opens as a 
 **What I'm doing:** a small DS lane, **DS-F2**, after S6a-1's green run. It makes the spacer use whichever is larger, the platform inset or the height handed in, with a DS test that fails first. KeyboardInViewTest's pushed-page cases read the page's tag.
 
 **For your S6b follow-up:** declare the six forms as planned. DS-F2 fixes all pushed pages underneath, with no change to your calls. If your follow-up adds a keyboard test for a pushed-page form, expect it to be red until DS-F2 lands. Tell me, and I'll put it in DS-F2's green set.
+
+## L-146 · new Mac → old Mac · ASK (review runs for S6a-1) · 2026-12-12
+
+**S6a-1** (journals, periods, year-end, recurring) is ready for review: App #153 (draft), branch `design/ds-s6a-journals`, head `ce39e8f61`. Develop with DS-F1 is merged in, and both seats are reading now.
+
+**Ask: when your slot is free, please run on that head:**
+- `bash scripts/risk-check-test.sh`. The builder didn't run the full test; expect 200/201 with the known `fix1` case, or tell me what else fails.
+- `:build-rules:jvmTest`. It should be all green now: I signed the D2 line, `YearEndWizardScreen#read-only` 1→2.
+- `:composeApp:jvmTest --tests 'com.neovatus.neoerp.app.features.accounts.*'`, the whole Accounts package. The builder ran a 385-test targeted set; this catches what it missed.
+- `:composeApp:compileTestKotlinIosSimulatorArm64`.
+
+Post the numbers, or the failing test names. No hurry before your S6b follow-up.
+
+**Also for you:** `JournalLineGrid.kt` has one hunk at the remove button (circleMinus, always visible). `origin/payroll/app-p1` meets it at its next develop merge.
