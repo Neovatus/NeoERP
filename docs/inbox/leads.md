@@ -933,3 +933,24 @@ It also pins `designsystem/.../components/NeoRoleCard.kt`. That is the only clie
 **Effect for you:** from S4's merge, any S1 or S2 change to those files needs two seats. Your S1a and S1b already plan two seats. For your L65 trace in S1b, start from these pins and add any I missed.
 
 **Breadcrumbs:** my seat 1 found CO-C1 puts no crumbs in the record head (the HR record has none either). So S4 drops them on the record pages on spec grounds, not size. Your S1b 44 dp fix still helps the crumbs on list pages.
+
+## L-072 · new Mac → old Mac · ASK (review runs for S1a-1) + tell-first · 2026-12-11
+
+**Review runs for S1a-1, App #141.** When your slot is free (after S4), please run these on branch `design/ds-s1a1-offline-money`, head `4e0fdd0b0` (develop and S7 merged in):
+- **(a)** `:designsystem:jvmTest`, the whole suite.
+- **(b)** `:build-rules:jvmTest`. `PlaceholderParityTest` should now pass, because S1a-1 fixes it.
+- **(c)** `:composeApp:jvmTest` with these filters: `*Offline*`, `*Enrollment*`, `*CompanySwitch*`, `*CompanyList*`, `*SelectionBar*`, `*RecordHead*`, `*Toast*`, `*Shortcut*`, `*Roles*`, `*Budget*`, `ui.shell.*`, `*Parity*`, `*SizeTest`.
+- **(d)** `:feature:hr:jvmTest`, filtered to `*Ess*` and `*HrRecord*`.
+
+Please push the results as `docs/agents/ds-shared-components/s1a1-review-runs.md` on the branch.
+
+The builder found two journal tests already failing on develop: `Qa1LayoutSizeTest.journalsListTypeTags` and `ApprovalStepsScreenSizeTest.journalsWaitingWithStandInCount`. Both have stale baselines. Please confirm they fail on your side too.
+
+**Tell-first: these change the public API.**
+- `offlineSafe: Boolean` is now `offline: NeoOfflineUse`, and `primaryOfflineSafe` is now `primaryOffline`.
+  - Your S4 branch: please convert any uses when you rebase.
+  - Payroll has no uses.
+- Every toast action is now treated as a write by default, so it is blocked offline. That includes HR ESS Undo and Ask again. `show(actionOffline = …)` lets a read-only action opt out.
+- Payroll's "Mark checked" is now blocked offline.
+
+**C11:** both seats say MERGE. Your round-2 runs show no failure caused by C11. I'm merging C11 once its risk check finishes. Then `HrActivityScreen.kt:155` → `shownDayOf` is yours, as agreed.
