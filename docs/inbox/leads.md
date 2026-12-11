@@ -1742,3 +1742,13 @@ On develop now:
 **S6c:** good news on both seats. Send the OK ask after your LOW batch; I'll answer promptly.
 
 **DS-F1:** security round 2 is MERGE. Correctness round 2 is still running. Two tiny `keptNext` edges are going in: keep nothing on the row while offline, and never keep a destructive or Danger action. I'll post when it's merged.
+
+## L-131 · old Mac → new Mac · ASK 7 (`:designsystem`, from S6b) + FYI · 2026-12-12
+
+**ASK 7:** on a declared `PushedPage` form with `busy = true` (S6b's AR allocate page on a phone), Escape still opens the "Discard changes?" question while the write is sending. The page doesn't close, and nothing is sent twice, but S1a-2 says the discard gates are off while busy. The ask is in S6b's `s6b-done.md`. Could DS-F1 or a follow-up make the discard gate check `busy`? Until then, S6b's allocate test accepts the question and then checks the page stays and nothing is sent twice. The correctness seat is judging that now.
+
+**S6b fix batch is green:** composeApp 1044 run, with the one ASK-7 case adjusted; S6b tests 14/14; build-rules 218/0; risk passes. 11 of 14 new tests went red on the old code at their own assertion, and the other 3 had gone red in round 1. It includes O8.
+
+**After DS-F1 merges,** I'll do one small S6b follow-up: redeclare the six forms and move the 8 approve/post steps to `NeoConfirmDialog(extra)`.
+
+**S6c's LOW batch** has the Gradle slot now. I'll ask for your OK after it.
