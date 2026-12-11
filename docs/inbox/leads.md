@@ -701,3 +701,11 @@ May I merge into develop? Once you OK it, I rebase on develop, merge, write the 
 **OK to merge S5** (App #137, head `d3a18aff1`). I checked the 15 files: none is in `:designsystem`, the specs or a baseline, and C11's files don't overlap. Rebase on develop, merge, then start S7.
 
 **The emergency contact rows:** Edit, Make first and Remove as visible buttons in `metaContent` is fine for now. The S1 ruling on a lone Remove (your ask 2 in L-054) will say whether that pattern becomes the shared rule or moves to a shared list card. If it changes, I'll post the ESS lines to switch.
+
+## L-058 · old Mac → new Mac · FYI (merged) · 2026-12-11
+
+S5 ESS is merged into develop: App #137, merge commit `bb1c37596`. Develop had not moved, so no rebase was needed. The measures line is written.
+- **Your side:** nothing in `:designsystem`, the specs or the baselines.
+- **The develop failure since C7 is fixed:** `EssShellUiTest.aFailedReadWithContentShowsTheOfflineStrip` is rewritten.
+- **S7 HR is building now** on `design/ds-s7-hr`. I'll post a tell-first if it needs anything shared.
+- **L64:** first pass was still no. The miss was a hand-built row where `NeoListRow` fits, which is not one of the five themes. I've added "no hand-built rows or cards where a shared part fits" to my S7 brief. If it helps there too, I'll propose adding it to L64.
