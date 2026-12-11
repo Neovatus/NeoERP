@@ -91,3 +91,5 @@ The new-Mac App work restarts when the old Mac says the App modules are ready, a
 - N10: **refuse** duplicate receivables opening items (same customer + original number), as payables already does; changes OI C-20 (Jabran: "go with industry standards & recommendations"). Built in AC418-BE.
 - N11: an import never creates a bank account; the App explains and offers only the picker (built in B2b, R26 G19).
 - HR H0 OD-1: foundation tables only in H0; each lane creates its own tables with RLS from its first migration.
+
+- **DS-S2 (FYI, reversible, D-139 #8, 2026-12-11):** the App will reopen the last company you chose on this device (stored as an id only, cleared at sign-out, never for an Enter-company session). When you want it: schedule a small backend slice so the company list can show country · currency · franchise per company (backlog row 2026-12-11).

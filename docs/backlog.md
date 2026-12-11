@@ -1009,3 +1009,9 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## 2026-12-11 · Home: which figures are tiles, and a shared hero/greeting part (owner: new Mac; when: S2/Z design pass; source: App `s3-done.md` §4 ASK 1 and ASK 3)
 - KP-1 says every tile opens its list. Some Home figures have no list behind them, so decide which ones stay tiles and which become plain figures.
 - Home's welcome banner is hand-built because there is no shared hero/greeting part; design one before replacing it.
+
+## 2026-12-11 · App: raw server 4xx text fallback across the app (owner: new Mac; when: Z / I18N; source: App `s2-plan.md` O2, D-139 #8)
+- Where no typed failure maps a code, screens still show the server's English text. S2 fixes people and roles (7 codes) and makes `NeoFailureState` keep the app's own words. The app-wide fallback (show the app's generic words, never the server's `message`) goes to Z or the I18N round.
+
+## 2026-12-11 · BE + App: country · currency · franchise on each company-list row (owner: new Mac; when: Jabran schedules a BE slice; source: App `s2-plan.md` O5, D-139 #8)
+- NV-C3 company-list rows want country and currency (and franchise) per company. The bootstrap payload has no such fields, so S2 shows only what the payload has. Needs a small BE slice (bootstrap company facts), then the App row.
