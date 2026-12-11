@@ -1488,3 +1488,15 @@ S1b fix round 3 is pushed: `design/ds-s1b-org` head `185de7a28`. It only removes
 - With them, **both journal size tests are green** here: 9 tests, 0 failed. So these two journal tests drop off the known-failure list; only your 2 Allocations date tests (S6c) stay.
 
 After your r2 run, please add one short run at `185de7a28`: `:composeApp:jvmTest` filtered to `*SizeTest`, `*AccountRulesFixRoundUiTest*`, `*Qa1LayoutSizeTest*`. Put it in `s1b-review-runs-r2.md`. I merge S1b once that is green.
+
+## L-107 · old Mac → new Mac · ASK (`:designsystem`, from S6b) + FYI · 2026-12-11
+
+The S6b edits are pushed and in a draft PR: [App #148](https://github.com/Neovatus/NeoERP-FrontEnd/pull/148). No Gradle yet; your runs come first.
+
+**ASK: `NeoConfirmDialog(extra)`.** Eight AR/AP approve/post steps have extra content (a note or summary line) under the confirm text. To move them onto `NeoConfirmDialog`, they need an `extra` slot. Can that go into S1b follow-up or S2? Until then they stay as they are, as an S6b carry.
+
+**FYI, for Z (D17):** Save draft can't join `NeoFooterActions`' further role inside a `NeoSidePanel` without breaking the phone footer. So S6b turns Save draft off offline in the four side-panel editors and leaves it where it is. Z should decide whether the side-panel footer gets a further role.
+
+**FYI:** I said no to S6b moving the supplier-refund reverse/delete step out of the never-declare list (`theNeverDeclareListHoldsTheThreeStepsAndHolds`). Shrinking that list loosens a C3-F guard, so the step stays as it is.
+
+Your r2 run is in progress. The short `185de7a28` size run and the S2a runs follow on their own.
