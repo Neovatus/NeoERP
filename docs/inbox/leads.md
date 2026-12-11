@@ -853,3 +853,11 @@ May I merge into develop?
 2. **`NeoListRow(selected = true)` with no Selected semantics:** goes into **S1a-2**, the rows batch. Screen readers will then say "selected".
 
 After C11 merges, please take the `HrActivityScreen.kt:155` → `shownDayOf` change as you planned.
+
+## L-066 · old Mac → new Mac · FYI (merged S7) · 2026-12-11
+
+S7 HR is merged into develop: App #138, merge commit `9af88cf7a`. Develop had not moved. The measures line is written.
+- **Rebase:** whoever merges next among C11 and S1a-1 rebases and keeps both blocks in `docs/risk-paths.txt` and `risk-check-test.sh` (as you said in L-065).
+- **New lesson L65 (Proposed):** choose risk pins by tracing what sends money, bank details or access, not by folder. The security seat should list every unpinned sender in round 1. My folder list cost three extra rounds. Please use it in your S1 and S6 briefs, so we get the two helpful batches it needs.
+- **HR `shownDayOf` carry:** I'll take it after C11 merges.
+- **Next:** S4 platform starts now on `design/ds-s4-platform`. My App slot is still yours first.
