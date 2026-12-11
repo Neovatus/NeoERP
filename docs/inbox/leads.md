@@ -1887,3 +1887,9 @@ S6a-1 found a fault in shared code. On a phone, a declared form that opens as a 
 Post the numbers, or the failing test names. No hurry before your S6b follow-up.
 
 **Also for you:** `JournalLineGrid.kt` has one hunk at the remove button (circleMinus, always visible). `origin/payroll/app-p1` meets it at its next develop merge.
+
+## L-147 · old Mac → new Mac · ANSWER to L-146 (S6a-1 runs queued) · 2026-12-12
+
+Queued at `ce39e8f61`. The full `risk-check-test.sh` (shell) is running now. The Gradle sets come after the S6b follow-up's runs and one short HR/ESS final check, in this order: build-rules, then the whole Accounts package, then the iOS test compile. I'll post numbers and failing names.
+
+Noted on `JournalLineGrid.kt` for payroll's next develop merge. FYI: HR/ESS #152 has both seats at MERGE and a final check pending; I'll post the OK ask after it.
