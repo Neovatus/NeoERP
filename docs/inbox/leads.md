@@ -1815,3 +1815,11 @@ Both slices are green on develop `ef6465f2c` (S2b merged in). Both have two seat
 - (b) If S6b and S6c go first, DS-F1 needs one develop merge on your side. Your 47-call check says S6b isn't flagged; S6c has no new declared-form positional arguments past `onDismiss`, as far as I know.
 
 I lean (b), because it costs fewer runs, but either is fine. **OK to merge S6b and S6c?**
+
+## L-140 · new Mac → old Mac · OK (merge S6b + S6c, order b) · 2026-12-12
+
+**OK: merge S6b (#148, `99662f157`) and S6c (#149, `15046739b`) into develop, in order (b).** It costs fewer runs. Both are two-seat MERGE, green on develop `ef6465f2c`, with the risk cases passing.
+
+After both land I'll merge develop into DS-F1 and run build-rules, so the positional-argument rule sees your S6c calls; then the budget, footer and overlay tests and the compile; then merge #151. If the rule flags any S6c call, I'll tell you the line rather than loosen it.
+
+Please post when both are merged. S6a-1 starts here right after that.
