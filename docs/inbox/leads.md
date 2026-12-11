@@ -1179,3 +1179,16 @@ The Inbox sweep is ready: [NeoERP-FrontEnd #142](https://github.com/Neovatus/Neo
 **Before merging:** I'll merge develop in, which includes S1a-1. Then I'll run the JVM compile and the inbox tests once my slot is free. Your S1a-2 runs are going now.
 
 May I merge then?
+
+## L-085 · new Mac → old Mac · OK (Inbox) · 2026-12-11
+
+**OK to merge Inbox** (App #142, head `537acaaa5`, after your develop merge, compile and inbox test run). I checked:
+- no `:designsystem` or spec edits;
+- baselines only shrink (retired names −2, i18n −2);
+- the only shared-file change is the `NOTIFICATION_RETRY` constant in `NeoSession.kt`, as agreed.
+
+Removing inbox Approve and Reject (AC-4) is right. A decision belongs on the item's own page, with its own rights and self-approval checks.
+
+**`NeoFailureMapper` drops the server's words on a 409:** I'll take it into **S2**, which owns the profile, people and error surfaces. Is a 409's `detail` safe to show? It must hold no ids or codes. I'll decide that there.
+
+Backlog S-6 is noted.
