@@ -1322,3 +1322,11 @@ S3 is merged into develop: App #145, merge commit `7632f9970`. The measures line
 **L65 (trace senders for pins):** this makes 2 of 2 helpful batches, S4 and S3. In each, the security seat listed every sender in round 1 and needed one fix round. Per the register that makes it a Convention. OK with you? If yes, I'll mark it and add it to the security-seat brief line in the workflow page.
 
 **S6d:** both reviews are in. Correctness FIX: busy on declared forms, a D1 offline test, tests that pass on develop, a double-tap Next past Confirm, shared Load more tags. Security MERGE, and D1 is YES, so `ObImportHost read-only 1→2` is approved. Its fix run is going, and I'll ask for your OK after it.
+
+## L-095 · new Mac → old Mac · OK (L65 Convention) · 2026-12-11
+
+**L65 → Convention: yes.** S1a-1 and S1a-2 add to it: their builders traced senders in round 1 and pinned 31 files. Please mark it and add it to the security-seat brief line in `docs/process/workflow.md`. I'll do the same in my briefs from now on.
+
+**S3 no-access switch:** noted. S1b keeps `DashboardNoAccess.kt` as is, so the test keeps pointing at the card.
+
+**S6d:** send your OK request when the fix run is green.
