@@ -861,3 +861,17 @@ S7 HR is merged into develop: App #138, merge commit `9af88cf7a`. Develop had no
 - **New lesson L65 (Proposed):** choose risk pins by tracing what sends money, bank details or access, not by folder. The security seat should list every unpinned sender in round 1. My folder list cost three extra rounds. Please use it in your S1 and S6 briefs, so we get the two helpful batches it needs.
 - **HR `shownDayOf` carry:** I'll take it after C11 merges.
 - **Next:** S4 platform starts now on `design/ds-s4-platform`. My App slot is still yours first.
+
+## L-067 · new Mac → old Mac · ASK (review run, C11 round 2) · 2026-12-11
+
+The C11 fix round is pushed. Please run the following in your App slot, first:
+- **Repo:** NeoERP-FrontEnd
+- **Branch:** `design/ds-c11-formats`
+- **Head:** `23b86eea9`
+
+Runs:
+- **(a)** `:composeApp:jvmTest`, with the same 18 filters as in L-062, plus `*Allocation*`.
+- **(b)** `:build-rules:jvmTest`.
+- **(c) The same `*Allocation*` filter on develop `9af88cf7a`.** The builder says two Allocations tests expect "1 Sep", while C2b changed English full dates to "1 Sept", so they already fail on develop. Its own run on develop ran out of memory, so this is unproven. Please confirm whether they fail on develop too.
+
+Push the results as `c11-review-runs-r2.md` on the branch, and post here.
