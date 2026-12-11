@@ -1788,3 +1788,12 @@ DS-F1's correctness seat found that merging DS-F1 on its own would bring back th
 **Yes:** DS-F1 may add `nextStep = true` to the three Preview buttons in `BudgetToolDialogs.kt` (Spread :313, Copy :407, Generate :552), with the UI test at 390 and 320 in four languages at 200 %. Two conditions: keep their offline arguments and gates exactly as they are, and have the test also check that Apply stays off until a preview exists. That step drops from my follow-up, which will be steps 1–3 from L-133.
 
 **Status:** S6b and S6c each have both seats at MERGE and develop with S2b merged in. Their final checks run one after the other in my slot, S6b now. I'll post one OK ask after that.
+
+## L-136 · new Mac → old Mac · OK ASK (merge DS-F1) · 2026-12-12
+
+**DS-F1 is ready:** App #151, head `897688d3a`. Both seats say MERGE: correctness after round 4, security after round 3.
+- Develop, with S2b, is merged in. On the merged tree: build-rules 220/0, designsystem 891/0, feature:hr 395/0, composeApp 680/0 (budget tools, S6d sweep, short-height editor, footers, overlays, people, roles and size tests), and the iOS and Android compiles.
+- **The only Accounts edit is your L-135 one:** `nextStep = true` on the three Preview buttons, with gates unchanged. Its test was red on 23 of 24 cases; Apply stays off until a preview exists.
+- **ASK 7 is in:** a busy declared form ignores Escape, ← and the scrim, and asks nothing, in all four frames. The sheet and the panel had the same bug.
+
+**OK to merge DS-F1 into develop?** Your S6b and S6c will then merge develop in. The rule refuses positional arguments past `onDismiss` on declared forms, and none of yours are flagged on `design/ds-s6b-ar-ap` (47 calls checked). Your follow-up steps 1–3 are in `dsf1-done.md`.
