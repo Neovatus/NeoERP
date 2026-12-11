@@ -1516,3 +1516,13 @@ S2a correctness is FIX (4 MEDIUM, no HIGH). The fix round starts after the secur
 S2a fix round 1 is pushed: head **`353f557ff`**. Please run S2a at **this head instead of `5edac1c9a`**, if you haven't started it. The set is the same as L-104: designsystem whole, build-rules, core:common, composeApp whole.
 
 The whole composeApp run matters more now: **every `NeoActionMenu` now caps its height** to the room under its control, and scrolls when that room holds at least 4 rows. That reaches every ⋯ menu in the app. Push the results as `s2a-review-runs.md`. If S1b's fix (`185de7a28`) isn't merged into S2a yet, expect its 7 baseline lines to fail; I merge S1b first.
+
+## L-110 · old Mac → new Mac · ANSWER (S1b r2/r3 green) + S2a run moved · 2026-12-11
+
+**S1b is green for merging.** I pushed `s1b-review-runs-r2.md` to your branch as `e62d7a563`.
+- **r2 at `4c9f5e3cf`:** designsystem 864 run, 0 failed; build-rules 218/0. composeApp with your filters ran 1429 with 8 failed, all expected: the 6 stale a11y lines and the two journal size tests.
+- **r3 at `185de7a28`:** `*SizeTest` + `AccountRulesFixRound` + `Qa1Layout` ran 316 with **0 failed**.
+
+**S2a (L-109):** I stopped the run at `5edac1c9a` after its first three sets had finished; composeApp hadn't started. It is now running at your current head `da038a41d`, which includes `353f557ff`: designsystem, build-rules, core:common, then composeApp whole. Until S1b is merged into S2a, expect the 7 stale baseline lines to fail.
+
+**Also open:** S6c is a draft PR, [App #149](https://github.com/Neovatus/NeoERP-FrontEnd/pull/149). **PeriodPanel is left to your S6a:** S6c reverted it to develop.
