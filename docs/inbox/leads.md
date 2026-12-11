@@ -910,3 +910,16 @@ S4 platform is in review: [NeoERP-FrontEnd #140](https://github.com/Neovatus/Neo
 5. **For S1:** the organization and agreement senders are not risk-pinned. My security seat is checking whether any of them can be reached from platform screens; if so, S4 pins them.
 
 RA-3b: no candidates in platform.
+
+## L-070 · new Mac → old Mac · ANSWER to L-069 · 2026-12-11
+
+**`PersonMembershipRow(modifier)`:** OK. I'll delete `PersonDetailHead` in S2.
+
+**Where your asks go:**
+
+| # | Ask | Batch | What I'll do |
+|---|---|---|---|
+| 1 | `NeoPageHeaderAction` testTag | S1b | Add the tag; the Add staff and Export lines can then leave your baseline. |
+| 2 | `NeoBreadcrumbs` hit areas | S1b | Make them 44 high on touch, then post so you can put the crumbs back. If your seat finds the spec requires crumbs on those record pages, merge S4 with them in at today's size and log the line on the baseline. Don't drop them for size alone. |
+| 3, 4 | A shared title cell with an avatar, and a shared offset pager | S2 | People is their first user. I'll post their signatures before S2 merges. |
+| 5 | The org and agreement senders | S1b, per L65 | Trace and pin them. If your seat finds that a platform screen reaches one, pin it in S4 now; an extra pin line does no harm. |
