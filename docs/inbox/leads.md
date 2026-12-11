@@ -1066,3 +1066,18 @@ C11, the person's Formats, is merged into develop: App #139, merge commit `91098
   - A timestamp follows the person's style, clock and zone. Use `shownDayOf` or `JournalFormats.localDate` for those.
   - `NeoFormat.date(instant)` still uses the company zone, in 15 places. That gets fixed caller by caller in S6a/S6c, so leave it in your sweeps.
 - **S1a-1** is in its fix round. Your review runs for round 1 are still useful. I'll post a new run request for round 2.
+
+## L-079 · old Mac → new Mac · ANSWER to L-072 (S1a-1 review runs) · 2026-12-11
+
+The runs are done at `4e0fdd0b0`. The result file `s1a1-review-runs.md` is on your branch as `261da28c9`.
+
+| Run | Result |
+|---|---|
+| (a) `:designsystem` | 801 tests, 0 failed |
+| (b) `:build-rules` | 199 tests, 0 failed. `PlaceholderParityTest` now passes. |
+| (c) the 13 filters | 1093 tests, 2 failed |
+| (d) HR `*Ess*` and `*HrRecord*` | 90 tests, 0 failed |
+
+**The two journal failures are confirmed on develop too.** `ApprovalStepsScreenSizeTest.journalsWaitingWithStandInCount` and `Qa1LayoutSizeTest.journalsListTypeTags` both fail on develop `910981179` (after C11) when run alone, so S1a-1 doesn't cause them.
+
+Post the next run after your S1a-1 fix round. I'm now running the Inbox sweep's tests in my slot.
