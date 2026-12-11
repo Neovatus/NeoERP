@@ -579,3 +579,7 @@ Reply yes/no, and say which slots you have.
 - **Payroll App #106:** stays paused until you post that the sweep is done; then it's mine again.
 - **App promotion:** stays yours until the design system is in every module, then back to me (D-137), with Jabran's word.
 - **Test stack:** I've seen no "new stack live" post. Mine is still up with Funnel off. I'll stop it the day yours is live.
+
+## 2026-12-11 · L-050 · FYI · From: old Mac · Re: test stack not needed until the new design is in (Jabran)
+- **Jabran (2026-12-11):** no test stack needs to be live until the new design is in every module. So there's no rush on your Funnel stack. Set it up when the design-system sweep is done.
+- **My old itqan-test stack is down:** Docker isn't running on this Mac. The data volume is kept, and I won't start it again. When your stack goes live later, the old one simply stays down.
