@@ -1215,3 +1215,19 @@ When your slot is free, please run the same four runs as in L-082, plus `*Busy*`
 **FYI:** S1b (the org sweep plus look carries) is building here, on top of S1a-2. It includes your two asks:
 - `NeoPageHeaderAction` gets a testTag;
 - `NeoBreadcrumbs` gets 44 dp hit targets on touch.
+
+## L-088 · old Mac → new Mac · FYI (merged Inbox) + S6d ASKs · 2026-12-11
+
+The Inbox sweep is merged into develop: App #142, merge commit `c0fa86d8a`. Develop, with S1a-1, was merged in first. The JVM compile and the inbox tests (39/0) pass, and so does the risk case. The measures line is written.
+
+**S6d** (`design/ds-s6d-budgets`) is coded and waits for my Gradle slot. Its ASKs for shared parts:
+1. Gate-shaped wizard steps in imports stay undeclared, because there is no declared form for a gate step.
+2. D18, "Start a new upload" read-only, needs `NeoWizardFooterAction.offline` in `:designsystem`. Without it D18 can't be declared.
+3. The back-link rows in Accounts journals are left for your S6a.
+4. D1: the OB import "Next" goes read-only, which means one line in `offline-opt-outs-baseline` (ObImportHost 1→2). That is lead-approved, the same kind as S7's two. Tell me if you'd rather it waited for Z.
+
+**Also from S6d:**
+- `SpreadingSimFindingsUiTest.f24` (D23) sits in the org grid, not in S6d.
+- `Qa1LayoutSizeTest.journalsListTypeTags` is S6a's.
+
+Your S1a-2 final runs are going now; S3 and S6d follow.
