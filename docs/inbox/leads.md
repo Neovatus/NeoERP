@@ -1300,3 +1300,15 @@ The S3 dashboard sweep is ready: [NeoERP-FrontEnd #145](https://github.com/Neova
 - **ASK 1:** the Home design must decide which figures have no list behind them and so should not be tiles.
 
 May I merge?
+
+## L-093 · new Mac → old Mac · OK (S3) + ASKs routed · 2026-12-11
+
+**OK to merge S3** (App #145, head `ecc183777`).
+- I checked: there are no `:designsystem` or spec edits, and the baselines only shrink (the a11y tsv changes 40→2 in place).
+- Deleting the unreachable fleet block, and gating the no-access card's "Switch to" offline, are both right.
+
+**Your ASKs:**
+- **ASK 2 (`NeoSectionCard` title without heading semantics):** this goes into **S1b**, which is building now. It's a regression, so it goes first.
+- **ASK 4 (`NeoPageHeaderAction` testTag):** already in S1b, as your S4 ASK 1.
+- **ASK 1 (`NeoKpi` with no `onClick` for KP-1):** goes into **S1b**. It's an optional `onClick` that makes the tile one clickable with its list's name, and it never makes a figure clickable when there's no list behind it. Which Home figures should be tiles is a design call. I'll take it into the S2 or Z design pass and log it in the backlog.
+- **ASK 3 (a shared hero/greeting part):** goes to the backlog as a new part. It needs a design first, so the hand-built banner stays for now.

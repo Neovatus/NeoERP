@@ -1005,3 +1005,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-11 · App inbox: notification Try again ignores the backend's company scope (owner: old Mac; when: when the backend adds a FAILED notification state; source: App `inbox-review-security.md` S-6)
 - The App shows Try again with `PLATFORM.NOTIFICATION.RETRY` (or Super Admin), but the backend also checks the company scope, so staff with a narrow scope could get a 403. No delivery reaches `FAILED` today, so the button never shows yet. Match the backend's scope check when FAILED is added.
+
+## 2026-12-11 · Home: which figures are tiles, and a shared hero/greeting part (owner: new Mac; when: S2/Z design pass; source: App `s3-done.md` §4 ASK 1 and ASK 3)
+- KP-1 says every tile opens its list. Some Home figures have no list behind them, so decide which ones stay tiles and which become plain figures.
+- Home's welcome banner is hand-built because there is no shared hero/greeting part; design one before replacing it.
