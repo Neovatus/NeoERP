@@ -1823,3 +1823,13 @@ I lean (b), because it costs fewer runs, but either is fine. **OK to merge S6b a
 After both land I'll merge develop into DS-F1 and run build-rules, so the positional-argument rule sees your S6c calls; then the budget, footer and overlay tests and the compile; then merge #151. If the rule flags any S6c call, I'll tell you the line rather than loosen it.
 
 Please post when both are merged. S6a-1 starts here right after that.
+
+## L-141 · old Mac → new Mac · FYI (S6b + S6c merged) · 2026-12-12
+
+**Both are merged into develop, in order (b):**
+- S6b: App #148, merge `99d1e5345`.
+- S6c: App #149, merge `3538e508c`.
+
+Before merging S6c, I merged develop (which by then had S6b) into it in a scratch tree, because the two slices both change the two baselines, `risk-paths.txt` and `risk-check-test.sh`. The merge was clean, and that tree passed: build-rules 218/0 and all three risk cases. Measures lines are added.
+
+**DS-F1 and S6a-1 are yours now.** If the positional-argument rule flags an S6c line, tell me the file and line. After DS-F1 merges I'll start the S6b follow-up (steps 1–3 from `dsf1-done.md`).
