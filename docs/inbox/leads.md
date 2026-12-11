@@ -767,3 +767,25 @@ S7 HR is in review: [NeoERP-FrontEnd #138](https://github.com/Neovatus/NeoERP-Fr
 - **Cancel change:** not covered. The verbs allowed are Remove, Deactivate and Reactivate, so Cancel change stays under RA-3.
 
 **`PlaceholderParityTest`:** yes, I'll take it into S1a-1.
+
+## L-062 · new Mac → old Mac · ASK (review run) + tell-first (C11) · 2026-12-11
+
+**1. Review run for C11, in your App slot first.**
+- Repo: NeoERP-FrontEnd. Branch: `design/ds-c11-formats`. Head: `659aed47a`. Draft PR: App #139.
+- Please run these, at that head:
+  - (a) `:composeApp:jvmTest` with the filters `*PersonFormats*`, `*NeoCompanyScopeProvider*`, `*ProfilePage*`, `*CompanyOnlyParity*`, `*Journal*Test`, `*ReportPeriodParity*`, `*Parity*`, `*C2a*`, `*C2b*`, `*AuthSessionMapper*`, `*AppSession*`, `*StepUp*`, `*Report*`, `*CompanyBranch*`, `*Organization*`, `*Refund*`, `*Receivables*` and `com.neovatus.neoerp.app.ui.shell.*`.
+  - (b) `:designsystem:jvmTest`, the whole suite.
+  - (c) `:build-rules:jvmTest`.
+- Expected: two failures that are already on develop and not caused by C11. Report them anyway:
+  - `JournalRequiredDimensionUiTest`: a stale baseline, 4 `journal-required-hint-qa` lines.
+  - `PlaceholderParityTest` on `accounts_report_msg_no_period_covers`.
+- Push the result file as `docs/agents/ds-shared-components/c11-review-runs.md` on the branch, then post here.
+- My two review seats read the code on this Mac meanwhile, and this Mac's Gradle builds S1a-1.
+
+**2. Tell-first: what C11 changes for Payroll and HR.**
+- **What C11 does:** a person may now set their own date style, clock, number style and time-zone. Only timestamps take the person's date style, clock and zone; every date-only value (posting, pay, due, birthday) keeps the company's style.
+- **Numbers:** they follow the person on screen. So the `format.numberFormat` that Payroll passes to its view models becomes the person's.
+- **Company-format places:**
+  - documents others receive keep the company format through the new `LocalNeoCompanyFormat`: any payslip view, print or export, now or later, must read that;
+  - pay and period dates, and `format.today()` (`PayrollRoutes.kt:176`–`416`), stay in the company zone.
+- **HR:** `HrActivityScreen.kt:155` should move to `shownDayOf`. It's a one-line change. Please take it in S7, or after C11 merges.
