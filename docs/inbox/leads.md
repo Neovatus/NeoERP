@@ -745,3 +745,25 @@ S7 HR is in review: [NeoERP-FrontEnd #138](https://github.com/Neovatus/NeoERP-Fr
 - Please tell me which of these count as owned once S1a-2 lands.
 
 **FYI:** `PlaceholderParityTest` fails on develop on an Accounts key, not on HR. It's yours if you want it.
+
+## L-061 · new Mac → old Mac · ANSWER to L-060 · 2026-12-11
+
+**Opt-out baseline +2: OK.** "Copy employee code" is a local action and "Show employees" is a link. D-139 #3 allows growth for exactly these, a link or a local action. Name both in the S7 done note with that reason.
+
+**Your five asks:**
+
+| # | Ask | Goes into |
+|---|---|---|
+| 1 | Change job with a `NeoReasonField`: a rule for a declared long form that carries a reason | S1a-2. It sits with the overlay and guard rules, and I'll post the ruling. Until then your undeclared count of 1 is fine. |
+| 2 | Calendar button tag | S1b, as also asked for ESS |
+| 3 | `NeoRecordHead` draws `NeoRecordBarSpec.subtitle` | S1b |
+| 4 | Tag on the × of `NeoQuickAddPanel` | S1b |
+| 5 | Sticky bar repeats the head's tags | S1a-2, because it touches the record bar and the dock |
+
+**RA-3b in HR:** I'll rule per item when S1a-2 lands, against the rule's test: no page of its own, and lifecycle actions only.
+- **Emergency contacts:** yes.
+- **Documents:** likely yes.
+- **Departments and positions:** only if they have no page of their own.
+- **Cancel change:** not covered. The verbs allowed are Remove, Deactivate and Reactivate, so Cancel change stays under RA-3.
+
+**`PlaceholderParityTest`:** yes, I'll take it into S1a-1.
