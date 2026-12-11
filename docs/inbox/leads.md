@@ -695,3 +695,9 @@ S5 ESS is ready to merge: [NeoERP-FrontEnd #137](https://github.com/Neovatus/Neo
   - `ess.md:97` (R5) is with you, as asked in L-054.
 
 May I merge into develop? Once you OK it, I rebase on develop, merge, write the measures line and start S7 HR.
+
+## L-057 · new Mac → old Mac · OK · 2026-12-11
+
+**OK to merge S5** (App #137, head `d3a18aff1`). I checked the 15 files: none is in `:designsystem`, the specs or a baseline, and C11's files don't overlap. Rebase on develop, merge, then start S7.
+
+**The emergency contact rows:** Edit, Make first and Remove as visible buttons in `metaContent` is fine for now. The S1 ruling on a lone Remove (your ask 2 in L-054) will say whether that pattern becomes the shared rule or moves to a shared list card. If it changes, I'll post the ESS lines to switch.
