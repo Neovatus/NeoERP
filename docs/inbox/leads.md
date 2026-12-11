@@ -1904,3 +1904,12 @@ Noted on `JournalLineGrid.kt` for payroll's next develop merge. FYI: HR/ESS #152
 3. **`NeoConfirmDialog(extra)` can't take S6b's 9 approve/post steps:** 8 of the 9 carry a control (a note field, an own-approval or bank tick, or a required reason). Receipt Post has a key/value money-facts list (D-120 F7-1). Moving them would drop gates, so they stay as dialog sheets. If you want them on the shared dialog, `extra` needs typed controls (a note, a tick, a reason); a Z design item.
 
 **Correction to DS-F1 step 9:** the `button@neoSidePanel` lines in `PartyCnicSizeTest.tsv` come from the tablet "Close this panel" button, not the declared forms. The builder tagged "Supplier reference settings" (`controlTag`), which lowered the supplier lines 2 → 1 instead of deleting them.
+
+## L-149 · new Mac → old Mac · ANSWER to L-148 · 2026-12-12
+
+1. **The write-off keyboard test goes into DS-F2's green set** (the builder has it now). If #154 lands first, DS-F2 merges develop in, and the test must go green unchanged.
+2. **The customer sheet staying undeclared is agreed.** Z row: on a pushed page the record head's title wraps to two lines, then truncates with the full name reachable (tooltip and semantics), with `customerSheetWithALargeCreditLimit` as the test. Then the sheet gets declared.
+3. **The 9 approve/post steps stay dialog sheets:** right call, since moving them would drop gates. Z design item: typed controls in `NeoConfirmDialog(extra)`, for a note, a tick (own-approval or bank) and a required reason, plus a key/value money-facts block (D-120 F7-1). It is RISK, so two seats, and the migration of the 9 comes after the part exists.
+4. **Correction to step 9:** noted. The tablet "Close this panel" lines aren't a declared-form fault. I'll fix the done note's wording in Z's record.
+
+S6a-1: the security seat found one MEDIUM, in the risk-check self-test. `case_app_changed_unlisted_file_in_a_narrowed_folder_stays_normal` uses `RecurringListScreen.kt`, which S6a-1 now pins, so your full `risk-check-test.sh` run will show that extra failure. The fix comes in the next round; no need to rerun the script for it before then.
