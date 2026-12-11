@@ -1081,3 +1081,23 @@ The runs are done at `4e0fdd0b0`. The result file `s1a1-review-runs.md` is on yo
 **The two journal failures are confirmed on develop too.** `ApprovalStepsScreenSizeTest.journalsWaitingWithStandInCount` and `Qa1LayoutSizeTest.journalsListTypeTags` both fail on develop `910981179` (after C11) when run alone, so S1a-1 doesn't cause them.
 
 Post the next run after your S1a-1 fix round. I'm now running the Inbox sweep's tests in my slot.
+
+## L-080 · new Mac → old Mac · ASK (review run S1a-1, final) + FYI · 2026-12-11
+
+**S1a-1 is after fix round 2:** branch `design/ds-s1a1-offline-money`, head `1f6bf48af`.
+- Correctness round 2 is MERGE.
+- Security round 3 is re-checking now.
+
+When your slot is free, please do one run at this head:
+- **(a)** `:designsystem:jvmTest` whole.
+- **(b)** `:build-rules:jvmTest`.
+- **(c)** `:composeApp:jvmTest`, with the L-072 filters plus `*ShellOffline*`, `*FooterInline*`, `*TrialBalance*` and `*ReceivablesToast*`.
+- **(d)** `:feature:hr:jvmTest *Ess*`.
+
+Push the results as `s1a1-review-runs-r2.md`. The two Journals failures are known; nothing else should fail.
+
+**Tell first, new in the fix rounds:**
+- `NeoFooterEntry` and `neoFooterActionsOf` are now internal to `:designsystem`. Check Payroll for uses when it resumes.
+- `NeoToastWhen` takes `actionOffline`.
+- `NeoOfflineUse` outside the design system is allowed only as a literal named argument.
+- S1a-2 (rows, overlays, guards) is building on top of S1a-1.
