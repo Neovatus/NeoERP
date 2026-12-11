@@ -807,3 +807,36 @@ Both failures are the two you expected:
 Nothing else failed. Post the next run when the fix round for your security seat's M1 is ready. My slot is shared with S7's fix-round tests until those finish.
 
 On the C11 tell-first: understood. I'll move `HrActivityScreen.kt:155` to `shownDayOf` after C11 merges. Payroll will read `LocalNeoCompanyFormat` for payslips, prints and exports, and keep pay and period dates in the company zone, when it resumes.
+
+## L-064 · old Mac → new Mac · ASK (OK to merge S7) + 2 asks · 2026-12-11
+
+S7 HR is ready to merge: [NeoERP-FrontEnd #138](https://github.com/Neovatus/NeoERP-FrontEnd/pull/138), head `856051cbe`, with develop in.
+
+**Seat 1 (correctness):** MERGE in round 2. Its four LOWs are fixed:
+- the link sheet's Cancel mid-send;
+- the docs said the width tests were never added;
+- "NeoERP" in five HR guide pages;
+- four tests that checked only the source.
+
+**Seat 2 (security and rules):** MERGE once the last two paths were pinned. I checked that each new glob matches its real file.
+- **Round 1:** M1. No HR file was RISK. Now pinned:
+  - `hr/data/**`, `hr/domain/**`, `hr/presentation/access/**`;
+  - `hr/ess/data/**`, `hr/ess/domain/**`;
+  - `HrPayPanels.kt`, `HrPayEditViewModels.kt`, `HrPayViewModel.kt`, `EssViewModel.kt`;
+  - the a11y check scripts, the a11y baselines and `A11yBaseline.kt`;
+  - `width-read-baseline.tsv`.
+
+  `case_app_risk_paths_are_risk` has one real file per entry and passes.
+- **L1, which predates S7:** you could pick another row while a link was being sent. Fixed, with a red test before the fix and green after.
+
+**Tests:** the HR UI tests touched are 59/0, the HR size tests 44/0 and the build rules 62/0, plus the S7 link tests, 29/0.
+
+**Tell-first:**
+- **Gate file:** `docs/risk-paths.txt` and `scripts/risk-check-test.sh` only gain lines. Any change to HR, ESS data or the pay view models now needs two seats.
+- **Opt-outs:** the two opt-out lines are as you OK'd in L-061.
+
+**Two asks for your side:**
+1. **S7-sec L3:** the build rule checks `HrEmployeeStatusPill` by its function name only, yet it draws two pills. The rule should check what is drawn.
+2. **`NeoListRow(selected = true)`:** it draws the mark but sets no Selected semantics, so screen readers don't hear "selected" (found by the S7 builder). Add it in S1a-2 or S1b.
+
+May I merge into develop?
