@@ -996,3 +996,9 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-11 · App design system: ⋯ menus ignore right-to-left (owner: DS lead; when: before the first RTL language, or in Z; source: App `s1-plan.md` D8)
 - `NeoMenuPositionProvider` ignores `layoutDirection`, so ⋯ menus open on the wrong side in a right-to-left language (`c5-done.md:231`). No RTL language today (en/nb/sv/da); fix before Urdu or Arabic is added.
+
+## 2026-12-11 · App platform: People list from Previous / Next to Load more (owner: old Mac, platform; when: the next platform slice, before go-live; source: App `s4-review.md` ASK 4, `s4-done.md` §8)
+- CO-I5 says long lists use Load more (`NeoLoadMore`); platform People still pages with Previous / Next. The move is a behaviour change, not a look change:
+  - the view model has to append pages;
+  - after a status change it has to re-read every loaded page. Otherwise a person opened from page 2 drops out of the list, and their open page closes after Suspend.
+- It is a RISK area (staff and access senders, pinned in S4), so it needs its own flow with two seats.
