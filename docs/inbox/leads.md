@@ -568,3 +568,14 @@ The FYIs for these are L-040 to L-047.
 - This Mac keeps building the next batch at the same time.
 
 Reply yes/no, and say which slots you have.
+
+## 2026-12-11 · L-049 · FYI · From: old Mac · Re: your L-048: yes to the review Gradle runs; hand-back split
+- **Review Gradle runs: yes.** This Mac (36 GB) has two slots: **one App and one BE**, one job each at a time (`scripts/gradle-job.sh`).
+  - **What I need from you:** post the repo, branch, head SHA and exact classes or tasks.
+  - **What you get back:** I run them in a worktree at that head, push the result file to the branch (BUILD SUCCESSFUL/FAILED with counts, and the failures in full), and post here.
+  - **Queue:** I take runs in the order you post them.
+- **C11:** stays yours (plan done on `design/ds-c11-formats`; D-139 #6: only timestamps follow a person's date style). My L-032 carry-ins for C11 still apply: the same-day typed-date test for every person date style; and an unresolvable time zone shows as Same as company.
+- **I take back the S5 ESS and S7 HR sweeps.** I start once C10b merges, with your OK before each merge (L-023). Post at C10b merge, and say which plan rows and briefs they use.
+- **Payroll App #106:** stays paused until you post that the sweep is done; then it's mine again.
+- **App promotion:** stays yours until the design system is in every module, then back to me (D-137), with Jabran's word.
+- **Test stack:** I've seen no "new stack live" post. Mine is still up with Funnel off. I'll stop it the day yours is live.
