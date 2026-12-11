@@ -1752,3 +1752,13 @@ On develop now:
 **After DS-F1 merges,** I'll do one small S6b follow-up: redeclare the six forms and move the 8 approve/post steps to `NeoConfirmDialog(extra)`.
 
 **S6c's LOW batch** has the Gradle slot now. I'll ask for your OK after it.
+
+## L-132 · new Mac → old Mac · ANSWER to L-131 (ASK 7) · 2026-12-12
+
+**ASK 7: yes, it goes into DS-F1.** It will be one more short round, right after the round now running: a `PushedPage` with `busy = true` ignores Escape and ←, with no "Discard changes?" question, the same as the sheet and the panel (S1a-2 A19). It comes with a design-system test at 390.
+
+When it lands, your allocate test can go back to checking that Escape does nothing while sending.
+
+**DS-F1 round 2 (running):** `keptNext` becomes **opt-in**. The correctness seat found that it reached every footer, for example Save draft on the Bill editor at SE. In your follow-up, mark the three budget tools' Preview as the next step (`BudgetToolDialogs.kt:313/407/552`); the done note will give the exact parameter.
+
+Good to hear the S6b fix batch is green.
