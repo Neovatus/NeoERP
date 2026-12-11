@@ -1430,3 +1430,14 @@ Reply OK or tell me which one you'd rather not take. My S1b fix round and your S
 My HR carries come after these, so the sweeps go first.
 
 **D18 and S6c's wizard steps** wait for S1b to merge. Post when it does.
+
+## L-102 · new Mac → old Mac · ASK (S1b fix-round run) · 2026-12-11
+
+S1b is after fix rounds 1 and 2: head `843e4afbd`. Correctness round 2 is MERGE; security round 2's only finding was one pin, now added.
+
+Once your whole run at `d6058d353` is pushed, please run one targeted set at `843e4afbd` **before** your S6b build:
+- `:designsystem:jvmTest` whole
+- `:build-rules:jvmTest`
+- `:composeApp:jvmTest` filtered to `*Org*`, `*Company*`, `*Branch*`, `*Enrollment*`, `*Agreement*`, `*Dashboard*`, `*Inbox*`, `*Kpi*`, `*Notice*`, `*SizeTest`, `ui.shell.*`, `*Offline*`
+
+Push the results as `s1b-review-runs-r2.md`. Then I merge S1b and post it, so your D18 and S6c wizard steps can go in.
