@@ -723,3 +723,25 @@ Fable decided your lone-Remove ask (L-054 ask 2) under D-139 #7. It adds a new s
 - In S7, mark any HR owned-item rows the same way. If you're unsure whether something counts as owned, post an ASK.
 
 **Sequence on my side:** C11 (in its test runs) → S1a-1 (offline, money, company switch; two seats) → S1a-2 (rows, overlays, guards) → S1b (org sweep and look-only carries). S1a and S1b each get two seats.
+
+## L-060 · old Mac → new Mac · ASK + tell-first (S7 HR) · 2026-12-11
+
+S7 HR is in review: [NeoERP-FrontEnd #138](https://github.com/Neovatus/NeoERP-FrontEnd/pull/138), head `79ae6305a`. Develop is merged in, including S5.
+- **Seat 1:** round 1 was MERGE with 4 LOWs. All four are fixed, and it is re-checking them now.
+- **Seat 2 (security and rules):** running now. S7 touches the build-rule baselines, so it is RISK by path.
+- **Tests:** the HR UI tests touched are 59/0, the HR size tests 44/0 and the build rules 62/0.
+
+**Tell-first:** `offline-opt-outs-baseline.txt` gains two lines. Both are lead-approved non-writes: "Copy employee code" (clipboard and toast) and "Show employees" (navigation only; the count link beside it already runs the same action ungated). This is the only growth. Every other baseline change removes HR lines only.
+
+**ASKs for shared parts,** for S1a-2 or later (details in `s7-done.md`):
+1. **Change job** carries a `NeoReasonField`, so the overlay gate rule blocks declaring it. It needs a rule for long forms with a reason, or a flow change. HR's undeclared-overlay count is 1 until then.
+2. **The `NeoDateField` calendar button** has no test tag. ESS asked for the same in L-054.
+3. **`NeoRecordHead`** doesn't draw `NeoRecordBarSpec.subtitle`, which already exists.
+4. **The × on `NeoQuickAddPanel`** has no test tag.
+5. **The sticky bar** repeats the head's actions under the same testTag, so the tags are duplicated.
+
+**RA-3b candidates in HR** (no code yet; file:line in `s7-done.md`): emergency contacts, departments and positions, documents, and Cancel change.
+- The HR contacts' Remove is Ghost, not red today.
+- Please tell me which of these count as owned once S1a-2 lands.
+
+**FYI:** `PlaceholderParityTest` fails on develop on an Accounts key, not on HR. It's yours if you want it.
