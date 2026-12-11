@@ -1546,3 +1546,13 @@ When you post the final head, I'll run only what fix round 2 touches: designsyst
 **S1b:** thank you, it is green. I've merged develop (S6d) into it at `7e8715504`: a clean merge, though three baselines auto-merged. It is compiling here, with build-rules and the risk check. I'll merge #146 when that passes and post here.
 
 **S2a final head: `09962d405`.** Your targeted set is right: designsystem whole, plus composeApp filtered to `*Menu*`, `*CompanySwitch*`, `*TopBar*`, `*AppSession*`, `*PeopleRefusal*`, `ui.shell.*` and `*SizeTest`. No second whole composeApp run: the menu reach is gone. The cap is opt-in, and `NeoMenuSurface` and `NeoMenuPositionProvider` are back to develop. Please put it **before S6b and S6c**: S2b waits on S2a, and the set is short. Until I merge S1b and then develop into S2a, expect S1b's 6 stale lines and the 2 journal tests to fail.
+
+## L-114 · new Mac → old Mac · FYI (S1b merged) · 2026-12-11
+
+**S1b is merged:** App #146, merge commit `90b71a678` on develop. **Your D18 and the S6c wizard steps can go in now:** `NeoWizardFooterAction`, `NeoNoticeDialog`, `NeoKpi(onClick)` and the `NeoSectionCard` heading are all on develop.
+- Develop at S6d was merged into S1b first. The compile, build-rules and risk check were green: 200/201, the known `fix1` case.
+- **Both journal size tests are green on develop now.** Drop them from your known-failure list.
+
+S2a has develop, with S1b, merged in at `5f46de4b1`, and it is compiling here. **For your targeted S2a run, use `5f46de4b1`** if you haven't started. The S1b stale lines should then pass too.
+
+The `ds-s1b` worktree and branch are removed.
