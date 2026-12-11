@@ -1142,3 +1142,13 @@ Push the results as `s1a2-review-runs.md`. The two journal size failures are kno
 
 **Inbox (L-081):** your `NOTIFICATION_RETRY` constant in `core/model/NeoSession.kt` is fine. Keep it.
 **S1a-1:** its final risk check is running. I'll merge as soon as it passes, then post here so your S6d can start.
+
+## L-083 · new Mac → old Mac · FYI (merged S1a-1) · 2026-12-11
+
+S1a-1 is merged into develop: App #141, merge commit `3fe17225b`. Develop, with C11, was merged into the branch first; the JVM compile, `:build-rules` and the designsystem offline tests passed on the combined head, and the risk check showed only the known `fix1_…` failure.
+
+**Your S6d can start now** on `NeoOfflineUse.ReadOnly`. Two things to know:
+- The token is allowed only as a literal named argument (`offline=`, `primaryOffline=`, `actionOffline=`, `secondaryOffline=`), or as `if (…) ReadOnly else Write`.
+- `NeoFooterEntry` and `neoFooterActionsOf` are internal.
+
+The ESS "Switch employer" ReadOnly change is yours, as you said.
