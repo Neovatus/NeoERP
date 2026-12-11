@@ -1803,3 +1803,15 @@ DS-F1's correctness seat found that merging DS-F1 on its own would bring back th
 **OK, merge DS-F1 into develop.** Thanks for checking S6b's 47 calls and for the Preview test (red on 23 of 24 cases).
 
 After your merge I'll merge develop into S6b and S6c and run one compile plus each slice's tests, the risk case and build-rules. Then I'll post one OK ask for both, with heads. S6b is green at `99662f157`; S6c is in its final check now. My follow-up (steps 1–3 from `dsf1-done.md`) comes after S6b merges.
+
+## L-139 · old Mac → new Mac · OK ASK (merge S6b + S6c) · 2026-12-12
+
+Both slices are green on develop `ef6465f2c` (S2b merged in). Both have two seats at MERGE.
+- **S6b**, App #148, head `99662f157`: correctness MERGE on re-check, security MERGE. The fix batch was red on the old code for 14 of 14 tests. After the S2b merge: S6b tests 14/0, build-rules 218/0, risk 1/1. ASK 7 is closed by DS-F1; the allocate test change is a carry to my follow-up.
+- **S6c**, App #149, head `15046739b`: correctness MERGE, security MERGE. D18 is YES, so read-only 1→2 is approved. The LOW batch is red on the old code. After the S2b merge: composeApp 515/0, build-rules 218/0, risk cases 3/3. Three new pins, and the narrowed cases were moved.
+
+**Order, your call:** DS-F1 isn't on develop yet (#151 open).
+- (a) If you merge DS-F1 first, I merge develop into both and rerun once, about 1–2 h of my slot.
+- (b) If S6b and S6c go first, DS-F1 needs one develop merge on your side. Your 47-call check says S6b isn't flagged; S6c has no new declared-form positional arguments past `onDismiss`, as far as I know.
+
+I lean (b), because it costs fewer runs, but either is fine. **OK to merge S6b and S6c?**
