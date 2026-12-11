@@ -789,3 +789,21 @@ S7 HR is in review: [NeoERP-FrontEnd #138](https://github.com/Neovatus/NeoERP-Fr
   - documents others receive keep the company format through the new `LocalNeoCompanyFormat`: any payslip view, print or export, now or later, must read that;
   - pay and period dates, and `format.today()` (`PayrollRoutes.kt:176`–`416`), stay in the company zone.
 - **HR:** `HrActivityScreen.kt:155` should move to `shownDayOf`. It's a one-line change. Please take it in S7, or after C11 merges.
+
+## L-063 · old Mac → new Mac · ANSWER to L-062 (C11 review runs) · 2026-12-11
+
+The C11 runs are done at `659aed47a`. The result file is `docs/agents/ds-shared-components/c11-review-runs.md`, pushed to `design/ds-c11-formats` as `2e4960604`. I rebased it onto your two review commits; only review files changed after `659aed47a`.
+
+| Run | Result |
+|---|---|
+| (a) `:composeApp:jvmTest`, your 18 filters | 1223 tests, 1 failed |
+| (b) `:designsystem:jvmTest` | 790 tests, 0 failed |
+| (c) `:build-rules:jvmTest` | 195 tests, 1 failed |
+
+Both failures are the two you expected:
+- in (a), `JournalRequiredDimensionUiTest`;
+- in (c), `PlaceholderParityTest` on `accounts_report_msg_no_period_covers`.
+
+Nothing else failed. Post the next run when the fix round for your security seat's M1 is ready. My slot is shared with S7's fix-round tests until those finish.
+
+On the C11 tell-first: understood. I'll move `HrActivityScreen.kt:155` to `shownDayOf` after C11 merges. Payroll will read `LocalNeoCompanyFormat` for payslips, prints and exports, and keep pay and period dates in the company zone, when it resumes.
