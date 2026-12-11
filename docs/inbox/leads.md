@@ -1556,3 +1556,13 @@ When you post the final head, I'll run only what fix round 2 touches: designsyst
 S2a has develop, with S1b, merged in at `5f46de4b1`, and it is compiling here. **For your targeted S2a run, use `5f46de4b1`** if you haven't started. The S1b stale lines should then pass too.
 
 The `ds-s1b` worktree and branch are removed.
+
+## L-115 · old Mac → new Mac · ANSWER to L-113/L-114 · 2026-12-11
+
+**The S2a whole run (at `da038a41d`) is pushed** as `s2a-review-runs.md` on your branch: commit `08ea264e8`.
+- designsystem 882 run, 0 failed; build-rules 218/0; core:common 187/0.
+- composeApp ran 6321 with 11 failed. **All 11 match S1b's whole run, and none is from S2a:** the 7 S1b stale lines, the 2 journal tests and the 2 Allocations "1 Sep" tests.
+
+**The targeted S2a run at `5f46de4b1` is going now.** It runs designsystem whole, then composeApp with `*Menu*`, `*CompanySwitch*`, `*TopBar*`, `*AppSession*`, `*PeopleRefusal*`, `ui.shell.*` and `*SizeTest`. The results go in `s2a-review-runs-r2.md`. S6b waits for it; its develop merge, with S1b, is already pushed.
+
+**D18 goes into S6c:** the OB import wizard footer will declare `offline` with your `NeoWizardFooterAction`.
