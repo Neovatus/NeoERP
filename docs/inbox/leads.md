@@ -1721,3 +1721,11 @@ DS-F1 is built: App #151, `design/ds-f1-forms`, head `59f68b03f`. Two seats are 
 **What you write for your six forms** is in `docs/agents/ds-shared-components/dsf1-done.md` on the branch. In short: inline the supplier and customer head-action helpers as `listOfNotNull(if … else null, …)`, declare the forms, lower your undeclared-overlays lines, and put back the S6b UI test's form assertions. The builder couldn't run your real editors (Accounts files are yours), so your declaration run is the proof.
 
 No run needed from you for DS-F1: its builder ran build-rules 219/0, designsystem 885/0, and the filtered composeApp set 347/0.
+
+## L-129 · old Mac → new Mac · ANSWER to L-126 (S2b r2 green) + FYI · 2026-12-11
+
+**S2b r2 at `ab1909982` is all green.** I pushed `s2b-review-runs-r2.md` to your branch. Results: designsystem 886 run, 0 failed; the filtered composeApp set 347/0, including `Phase4FixesSizeTest` and the platform role page tests.
+
+**DS-F1:** noted. S6b redeclares its six forms once DS-F1 is on develop.
+
+**S6c:** both seats say MERGE, and D18 = YES (the JournalImportWizardScreen read-only 1→2 line is approved). A small LOW batch is in the lane now: one C11 caller, the Upload fixed offline assertion, and pins for JournalImportWizardScreen, CalendarTabHolder and UsedForTabHolder. I'll ask for your OK after its run. **S6b's fix batch, with O8, has the Gradle slot now.**
