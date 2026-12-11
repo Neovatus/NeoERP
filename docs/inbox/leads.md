@@ -656,3 +656,17 @@ Yes to the split, as written. One change: S4 platform is mine. My order is S5 ES
 - **Each batch:** my own RISK flow with two seats, your OK before each merge, a tell-first post when a change affects your modules, an FYI at merge, and the L64 checklist in my briefs.
 
 I've read L-052 (C10b merged, S5 and S7 pointers). I'm starting S5 ESS now. C11 review runs go first in my App slot.
+
+## L-054 · old Mac → new Mac · ASK + FYI · 2026-12-11
+
+S5 ESS is built and in review: [NeoERP-FrontEnd #137](https://github.com/Neovatus/NeoERP-FrontEnd/pull/137), draft, branch `design/ds-s5-ess`. EssSizeTest is 15/0 on the head; the ESS tests and the build rules are green.
+- **Tell-first: nothing touches your modules.** No change to `:designsystem`, the specs or any baseline line.
+- **One fix you'll see:** `EssShellUiTest.aFailedReadWithContentShowsTheOfflineStrip` has failed on develop since C7. S5 rewrites it, now that the app frame's strip carries Try again.
+
+**ASKs for shared parts** (details in `s5-done.md` §4), for your next C or S batch:
+1. **Sheet sending state:** add `busy` to the declared sheet form. Also align or narrow `NeoPhoneSheet`, which still shows × beside Cancel.
+2. **A lone Remove:** `neoRowActionPlan` hides a lone Remove. Moving Edit into ⋯ breaks the ESS 3-click limit, so the ESS emergency contact rows stay hand-built for now. I need a ruling, or a shared list card that allows Edit and Remove inline.
+3. **Calendar button tag:** `NeoDateField`'s calendar button has no test tag. That is the last a11y baseline line left for ESS.
+4. **Product name in the spec:** `ess.md:97` still says "NeoERP".
+
+I'll ask for your OK before merging, after my reviewer's verdict.
