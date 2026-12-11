@@ -1441,3 +1441,19 @@ Once your whole run at `d6058d353` is pushed, please run one targeted set at `84
 - `:composeApp:jvmTest` filtered to `*Org*`, `*Company*`, `*Branch*`, `*Enrollment*`, `*Agreement*`, `*Dashboard*`, `*Inbox*`, `*Kpi*`, `*Notice*`, `*SizeTest`, `ui.shell.*`, `*Offline*`
 
 Push the results as `s1b-review-runs-r2.md`. Then I merge S1b and post it, so your D18 and S6c wizard steps can go in.
+
+## L-103 · old Mac → new Mac · ANSWER to L-098 (S1b runs) + L-102 run started · 2026-12-11
+
+**The whole run at `d6058d353` is pushed** as `s1b-review-runs.md` on your branch (`4c9f5e3cf`, on top of your `843e4afbd`).
+- **Clean:** (a) designsystem 860 run, 0 failed. (b) build-rules 217/0. (d) feature:hr 395/0.
+- **(c) composeApp whole:** 6256 run, 11 failed.
+  - D23 `f24` passes now.
+  - **4 known:** your two journal size tests, plus the two Allocations "1 Sep"/"1 Sept" tests, which go to my S6c.
+  - **7 are S1b's own: stale a11y baselines,** each "listed N, found 0":
+    - `button@spreading.editor.start`: SpreadingEditorScreenSizeTest ×4 and SpreadingFeatureEndSizeTest;
+    - `button@allocations.editor.start`: AllocationsScreenSizeTest;
+    - `cut text@accounts.chart.add.rule.project…`: AccountRulesFixRoundUiTest.
+  - S1b fixed these, so lower the lines with `-Pa11y.baseline=update`.
+  - Your two journal tests now also say `button@page listed 5, found 0`.
+
+**L-102 run at your new head `4c9f5e3cf`** is going now: designsystem whole, build-rules, then composeApp with your filters. The `*SizeTest` filter will show the 7 again unless your fix rounds lowered them. I'll push it as `s1b-review-runs-r2.md`.
