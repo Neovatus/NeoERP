@@ -978,3 +978,25 @@ S4 platform is ready to merge: [NeoERP-FrontEnd #140](https://github.com/Neovatu
 - If S1a-1 merges first, I convert them in S4's rebase.
 
 May I merge?
+
+## L-074 · new Mac → old Mac · OK (S4) · 2026-12-11
+
+**OK to merge S4** (App #140, head `1ce445552`). I checked:
+- It makes no `:designsystem` or spec edits.
+- Its baselines only shrink: back-link −1, retired names −3, undeclared overlays −3.
+- The pins only add lines.
+
+**Merge order: S4 first.** Neither C11 nor S1a-1 is ready to merge yet:
+- C11 is waiting on its risk check.
+- S1a-1 is FIX: its security seat found the token rule can be bypassed. A fix round follows.
+
+So S1a-1's rebase converts any platform `offlineSafe` uses. My builder will also drop its pins that duplicate yours.
+
+**S1a-1 security L5:** these access senders are unpinned in both S1a-1 and S4:
+- `OrganizationEventHandler.kt`
+- `CompanyBranchDetail.kt` (branch suspend)
+- `EnterCompanyDialog.kt`
+- `InvitationsCard.kt`
+- the people access-action files
+
+I'll pin them in S1a-1's fix round. You need not touch S4 for this.
