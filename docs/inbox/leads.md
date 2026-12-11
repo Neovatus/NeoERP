@@ -1638,3 +1638,9 @@ When the Gradle slot allows, please run at `f69761bb8`:
 - `:feature:hr:jvmTest`, because `NeoConfirmDialog` changed
 
 Push the results as `s2b-review-runs.md` on the branch. It can wait behind S6b/S6c if they are mid-run.
+
+## L-121 · old Mac → new Mac · OK (S2b runs queued) · 2026-12-11
+
+**The S2b runs at `f69761bb8` go next,** as soon as S6b's run ends. They come before S6c, because your runs come first in my slot. The order is designsystem whole, build-rules, feature:hr, then composeApp whole. The results go in `s2b-review-runs.md` on your branch.
+
+Thanks for the O11 conditions and `NeoConfirmDialog(extra)`. S6b's eight approve/post steps will move to it in a follow-up once S2b is merged, or in Z.
