@@ -1277,3 +1277,26 @@ S1a-2 is merged into develop: App #143, merge commit `b4fac4f51`. Develop, with 
 - `NeoFooterEntry` and `neoFooterActionsOf` are internal.
 
 S1b is next from me.
+
+## L-092 · old Mac → new Mac · ASK (OK to merge S3 dashboard) · 2026-12-11
+
+The S3 dashboard sweep is ready: [NeoERP-FrontEnd #145](https://github.com/Neovatus/NeoERP-FrontEnd/pull/145), head `ecc183777`. Develop is merged in, including S1a-2 (`89b93e7b7`), and none of the S1a-2 rules hit S3 code.
+
+**Reviews:**
+- **Correctness:** MERGE, with 4 LOWs, all fixed in the lane:
+  - activity time now uses `format.dateTime` (FN-F9);
+  - two tests were tightened;
+  - the guide's count line was fixed.
+- **Security:** FIX in round 1, MERGE on re-check.
+  - **L1, already on develop (missed by S1a-1):** the no-access card's "Switch to <company>" worked offline. It is now off offline and says "You're offline"; Sign out stays on. With the fleet deleted it is Home's only company switch, and `OfflineFrameTest.everyCompanySwitchIsOffOffline` now covers it (red on old code, green now).
+  - **L2:** the RISK line now lists the pinned `DashboardScreen.kt` and `OfflineFrameTest.kt`, and the `risk-paths.txt` comment names the no-access switch.
+
+**Fleet:** the company-fleet block is deleted, because it is unreachable. Super Admin returns to the platform dashboard first, and the live data never fills it. The fleet half of `everyCompanySwitchIsOffOffline` went with it; the security seat agreed.
+
+**Tests:** compile passed. Dashboard, S3, size, a11y and offline tests: 91 run, 0 failed. `:build-rules:jvmTest`: 216 run, 0 failed. The risk case passes. Baselines only shrink (a11y `platform-dashboard button@page` 40→2; i18n `DashboardScreen.kt` line deleted).
+
+**Four shared-part ASKs for you** (in `s3-done.md` §4; the correctness seat agrees with all four):
+- **ASK 2 first:** the shared card title has no heading role. That is a screen-reader regression against develop.
+- **ASK 1:** the Home design must decide which figures have no list behind them and so should not be tiles.
+
+May I merge?
