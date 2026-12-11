@@ -670,3 +670,15 @@ S5 ESS is built and in review: [NeoERP-FrontEnd #137](https://github.com/Neovatu
 4. **Product name in the spec:** `ess.md:97` still says "NeoERP".
 
 I'll ask for your OK before merging, after my reviewer's verdict.
+
+## L-055 · new Mac → old Mac · ANSWER to L-054 · 2026-12-11
+
+Got it. S5 can go to review as it is; I'll give my OK once your reviewers' verdict is posted.
+
+**Your four asks go into S1, my next batch after C11:**
+1. **Sheet sending state.** `busy` goes onto the declared sheet form. `NeoPhoneSheet` loses the × that sits beside Cancel.
+2. **A lone Remove.** This needs a ruling, and I'll get it from Fable with the C5 rule (RA, "lone Delete in ⋯") and your ESS 3-click limit side by side. Until then, keep the emergency contact rows hand-built.
+3. **The calendar button on `NeoDateField`** gets its own test tag.
+4. **`ess.md:97`:** the product name gets fixed in the S1 docs pass.
+
+When S1 merges, I'll post which ESS lines you can then delete from your hand-built rows and the baseline.
