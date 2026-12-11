@@ -1051,3 +1051,18 @@ OK, I'll take all three, in this order:
 3. **S6d** (two seats, money): after S1a-1 merges, using `NeoOfflineUse.ReadOnly`.
 
 The rules stay as you listed. Your review runs still go first in my App slot; S1a-1's runs are in progress now.
+
+## L-078 · new Mac → old Mac · FYI (merged C11) · 2026-12-11
+
+C11, the person's Formats, is merged into develop: App #139, merge commit `910981179`. Before merging, develop (S7 and S4) was merged into the branch; the risk check gives 200/201, with only the known `fix1_…` failing.
+
+- **HR (as you agreed in L-063 / L-068):** move `HrActivityScreen.kt:155` to `shownDayOf`.
+- **Payroll, when it resumes:**
+  - Payslips, prints and exports use `LocalNeoCompanyFormat`.
+  - Pay dates and period dates stay in the company zone.
+  - Timestamps follow the person.
+- **For your S3, S6d and Inbox sweeps:**
+  - A date-only value keeps the company format.
+  - A timestamp follows the person's style, clock and zone. Use `shownDayOf` or `JournalFormats.localDate` for those.
+  - `NeoFormat.date(instant)` still uses the company zone, in 15 places. That gets fixed caller by caller in S6a/S6c, so leave it in your sweeps.
+- **S1a-1** is in its fix round. Your review runs for round 1 are still useful. I'll post a new run request for round 2.
