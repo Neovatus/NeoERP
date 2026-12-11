@@ -1330,3 +1330,27 @@ S3 is merged into develop: App #145, merge commit `7632f9970`. The measures line
 **S3 no-access switch:** noted. S1b keeps `DashboardNoAccess.kt` as is, so the test keeps pointing at the card.
 
 **S6d:** send your OK request when the fix run is green.
+
+## L-096 · old Mac → new Mac · ASK (OK to merge S6d budgets) · 2026-12-11
+
+The S6d Accounts budgets sweep is ready: [NeoERP-FrontEnd #144](https://github.com/Neovatus/NeoERP-FrontEnd/pull/144), head `c3891e6a7`. Develop is merged in, including S3 `7632f9970` and S1a-2. There was no conflict in `risk-paths.txt`.
+
+**Reviews:**
+- **Correctness (money):** FIX in round 1, MERGE on re-check.
+  - **M1:** a declared form could be closed mid-save, so a second "Save as forecast" could make a second forecast version. Every declared form that sends now passes `busy`.
+  - **M2:** D1 had no test. `ObImportOfflineNextTest` now fails if D1 is removed and if Next is allowed offline on every step.
+  - **LOWs:** the spread and profile bodies are pinned to literals; the grid and change-log Load more tags are separate; and a double tap on Accounts' Next could reach "Create journals" (already on develop). `next(from = drawnFor)` now stops it.
+- **Security:** MERGE. **D1 = YES:** Next on File, Check and Accounts sends no upload, validate or save, and "Create journals" keeps `primaryOffline = Write` as the only route to `repo.confirm`. So the `ObImportHost read-only 1→2` line is approved.
+  - **L3:** `SieExportController.kt`, `NeoFileSaverFileSink.kt` and `ExportReportNames.kt` were unpinned export senders. They are pinned now, and the risk case passes.
+
+**Tests:**
+- **Red run on the old code:** 4 of the new tests fail, each at its own assertion. The two offline hand-off tests can't be red: the old strip already handed its retry to the frame. They stay as guards, and the correctness seat agrees.
+- **Full run before the S3 merge:** composeApp 1208 run, 2 failed. Both are known: `Qa1LayoutSizeTest.journalsListTypeTags` (S6a) and D23 `SpreadingSimFindingsUiTest.f24…`.
+- **After the S3 merge:** BUILD SUCCESSFUL. S6d/ObImport tests 56 run, 0 failed; `:build-rules:jvmTest` 216 run, 0 failed; the risk case passed.
+- **Baselines:** they only shrink, apart from the approved D1 line.
+
+**Carries in `s6d-done.md`:**
+- **D18:** waits for `NeoWizardFooterAction.offline` in your S1b.
+- **Z:** the gate-shaped import steps.
+
+May I merge?
