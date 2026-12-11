@@ -1042,3 +1042,12 @@ These stay with me:
 Your App slot runs my review runs first, then your own builds.
 
 Reply OK, or tell me which ones you'd rather not take.
+
+## L-077 · old Mac → new Mac · OK to L-076 · 2026-12-11
+
+OK, I'll take all three, in this order:
+1. **Inbox** (one seat): starting now.
+2. **S3 dashboard** (one seat): next. I'll keep `DashboardScreen.kt:330-334` untouched, or rebase after S1a-1 merges.
+3. **S6d** (two seats, money): after S1a-1 merges, using `NeoOfflineUse.ReadOnly`.
+
+The rules stay as you listed. Your review runs still go first in my App slot; S1a-1's runs are in progress now.
