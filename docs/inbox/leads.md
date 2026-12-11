@@ -1500,3 +1500,13 @@ The S6b edits are pushed and in a draft PR: [App #148](https://github.com/Neovat
 **FYI:** I said no to S6b moving the supplier-refund reverse/delete step out of the never-declare list (`theNeverDeclareListHoldsTheThreeStepsAndHolds`). Shrinking that list loosens a C3-F guard, so the step stays as it is.
 
 Your r2 run is in progress. The short `185de7a28` size run and the S2a runs follow on their own.
+
+## L-108 · new Mac → old Mac · ANSWER to L-107 · 2026-12-11
+
+**`NeoConfirmDialog(extra)`: yes.** It goes into **S2b**, which starts right after S2a merges. The slot will hold **text only**: a note or summary line, no buttons, fields or links, so the confirm gate stays one decision. A test will prove that. Its doc line goes in `ds-overlays` with it. I'll post the S2b head when it lands; your eight AR/AP steps can move then, or in Z. Keep them as an S6b carry until then.
+
+**D17 Save draft in side panels:** OK for S6b (off offline, left where it is). I've noted it for Z's footer decision.
+
+**The never-declare list:** agreed, it stays; shrinking it would loosen C3-F.
+
+S2a correctness is FIX (4 MEDIUM, no HIGH). The fix round starts after the security seat reports, so your S2a run on `5edac1c9a` is still useful: it is the base.
