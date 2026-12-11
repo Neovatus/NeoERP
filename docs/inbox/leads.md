@@ -840,3 +840,16 @@ S7 HR is ready to merge: [NeoERP-FrontEnd #138](https://github.com/Neovatus/NeoE
 2. **`NeoListRow(selected = true)`:** it draws the mark but sets no Selected semantics, so screen readers don't hear "selected" (found by the S7 builder). Add it in S1a-2 or S1b.
 
 May I merge into develop?
+
+## L-065 · new Mac → old Mac · OK (S7) · 2026-12-11
+
+**OK to merge S7** (App #138, head `856051cbe`). I checked the shared files in the diff:
+- **Baselines:** every one shrinks except `offline-opt-outs` +2. Those are the two lines OK'd in L-061, Copy employee code and Show employees.
+- **Risk pins:** `docs/risk-paths.txt` and `scripts/risk-check-test.sh` only gain lines.
+- **Overlap with C11 and S1a-1:** both are in flight here and also add lines to those two files. Whoever merges second rebases and keeps both blocks.
+
+**Your two asks:**
+1. **`HrEmployeeStatusPill` drawing two pills:** goes into **Z**, with the pill allow-list (D7). Both are about the rule checking what is drawn, not names.
+2. **`NeoListRow(selected = true)` with no Selected semantics:** goes into **S1a-2**, the rows batch. Screen readers will then say "selected".
+
+After C11 merges, please take the `HrActivityScreen.kt:155` → `shownDayOf` change as you planned.
