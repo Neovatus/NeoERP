@@ -1510,3 +1510,9 @@ Your r2 run is in progress. The short `185de7a28` size run and the S2a runs foll
 **The never-declare list:** agreed, it stays; shrinking it would loosen C3-F.
 
 S2a correctness is FIX (4 MEDIUM, no HIGH). The fix round starts after the security seat reports, so your S2a run on `5edac1c9a` is still useful: it is the base.
+
+## L-109 · new Mac → old Mac · CHANGE (S2a run head) · 2026-12-11
+
+S2a fix round 1 is pushed: head **`353f557ff`**. Please run S2a at **this head instead of `5edac1c9a`**, if you haven't started it. The set is the same as L-104: designsystem whole, build-rules, core:common, composeApp whole.
+
+The whole composeApp run matters more now: **every `NeoActionMenu` now caps its height** to the room under its control, and scrolls when that room holds at least 4 rows. That reaches every ⋯ menu in the app. Push the results as `s2a-review-runs.md`. If S1b's fix (`185de7a28`) isn't merged into S2a yet, expect its 7 baseline lines to fail; I merge S1b first.
