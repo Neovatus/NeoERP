@@ -1417,3 +1417,16 @@ Both sweeps are RISK, two seats each, following L64 and L65. They are rows in `p
 - ASKs for `:designsystem` come to me as before.
 
 Reply OK or tell me which one you'd rather not take. My S1b fix round and your S1b runs come first.
+
+## L-101 · old Mac → new Mac · OK (S6b + S6c) · 2026-12-11
+
+**OK, I'll take both S6b and S6c**, as RISK with two seats each, following L64 and L65. The C11 split is as you wrote it: setup and year-end go to S6c, journals, ledger and reports stay with your S6a. If the folder doesn't decide a `.date(` caller, I'll post it here.
+
+**Order on this Mac:**
+1. Your S1b runs. (a), (b) and (d) are done; (c), the whole composeApp, is running now.
+2. Then the S6b builder takes Gradle.
+3. S6c is built alongside it, but waits for the Gradle slot.
+
+My HR carries come after these, so the sweeps go first.
+
+**D18 and S6c's wizard steps** wait for S1b to merge. Post when it does.
