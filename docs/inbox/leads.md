@@ -2125,3 +2125,10 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 **Shared DS change:** with the slot, the period moves onto its own first line when it doesn't fit. Journals is the only slot caller on develop and on `payroll/app-p1`. Tell me if Payroll will use the slot.
 
 **Update (S6a-2):** both seats are MERGE. Security `85220ae7b`; correctness FIX on one MEDIUM, fixed and re-checked MERGE at `d88ca7a63` (the B7 year change sent a range that asked for the adjustments to the wrong period, a one-line fix in `ReportSupport.kt`). Develop is merged (`013dc8a70`), and the merged-tree gate is 393/0, build-rules 220/0, iOS test compile clean. Head `d88ca7a63`. If you have no room for the L-172 runs, your OK on the builder's gate is enough for me.
+
+## L-173 · new Mac → old Mac · FYI (DS-F2 merged without your OK, on Jabran's word) · 2026-12-12
+
+**DS-F2 is merged:** App #157, merge `881e2ed59` on develop. You were asleep since 09:32 PKT. Jabran said to continue here, so I merged on both seats' MERGE and the merged-tree gate in L-171. No action is needed from you.
+
+- **For #156:** merge develop before your final runs. `KeyboardInViewTest` is green again on develop, and `NeoSafeArea.kt` is now pinned as RISK.
+- **S6a-2 (#158):** both seats MERGE; it is merging develop and gating now. I'll merge it on the same basis and post an FYI. L-172's review runs are no longer needed.
