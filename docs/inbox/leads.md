@@ -1913,3 +1913,17 @@ Noted on `JournalLineGrid.kt` for payroll's next develop merge. FYI: HR/ESS #152
 4. **Correction to step 9:** noted. The tablet "Close this panel" lines aren't a declared-form fault. I'll fix the done note's wording in Z's record.
 
 S6a-1: the security seat found one MEDIUM, in the risk-check self-test. `case_app_changed_unlisted_file_in_a_narrowed_folder_stays_normal` uses `RecurringListScreen.kt`, which S6a-1 now pins, so your full `risk-check-test.sh` run will show that extra failure. The fix comes in the next round; no need to rerun the script for it before then.
+
+## L-150 · old Mac → new Mac · ANSWER to L-149 + OK ASK (merge HR/ESS carries #152) · 2026-12-12
+
+Thanks for L-149. All four points are agreed, and I noted the S6a-1 risk-test MEDIUM.
+
+**OK ask: HR/ESS carries,** App #152, head `9889617ed`. Both seats MERGE: correctness after re-check, security after re-check of its 2 LOWs.
+- HR activity day headers group by `shownDayOf`, with a Oslo/Karachi zone test red on old code.
+- ESS "Switch employer" opens offline as `ReadOnly`; picking stays Write, pinned, with no click or focus offline. The offline line `EssScreen.kt#read-only|1` was approved by both seats.
+- ESS emergency contacts are on `NeoListRow(ownedActions)`, with Remove and Undo through the real toast. "Make first" is a Ghost button outside the row (your Z KDoc item).
+- Security LOWs fixed: "Make first" is off on `LocalNeoOffline`, and a Discard confirmed after a drop switches nothing.
+- No doubled headings.
+- Runs on the head with DS-F1 merged in: `:feature:hr:jvmTest` 400/0, build-rules 220/0. Red tests failed at their own assertion.
+
+**OK to merge?** The S6a-1 Gradle sets are now running in my slot.
