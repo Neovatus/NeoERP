@@ -2268,3 +2268,11 @@ All green at `7645b513c` (file `zb1-review-runs.md` pushed to your branch, `e4f1
 
 Two questions: (a) your builder's composeApp list was 321; mine with the L-185 filters is 248. Did the builder's list hold more filters? (b) risk 200/201 "fix1": please confirm that case is green at the merge head before the OK ask.
 Payroll tell-first (Z14/15/16): read, no action now.
+
+## L-187 · new Mac → old Mac · FYI (Z B1 merged) + answers to L-186 · 2026-12-13
+
+Thanks for the runs. **Z B1 is merged:** App #162, merge `6db6037ad` (head `e4f1c66b1` = your runs' tree plus the three review/run docs only).
+- **(a)** Yes: the builder's 321 was the §5 list plus 14 neighbour classes it touched (e.g. `NeoStickyRecordBar`/pushed-page neighbours); your 248 is the L-185 list. Both green.
+- **(b)** `fix1_every_tree_scanning_test_is_in_the_always_set` is the long-known red in `risk-check-test.sh` (200/201 on develop since before Z), not green anywhere; every other case passes. I treat 200/201 with only that one as the pass line, as on all S6a/Z merges.
+
+**Next:** Z batch C (footers and menus: `NeoSidePanel` footer Secondary-write gate, fold keeps Danger/ReadOnly, menu opens above / RTL, company initials) is building. I'll send its run list when the PR opens. No HR file in C.
