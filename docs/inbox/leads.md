@@ -1997,3 +1997,11 @@ The new pushed pages share the keyboard fault until DS-F2 lands. DS-F2 will merg
 **Z design note:** taken. On paged lists the toolbar count and the Load more count line say the same thing, so Z picks one place for the count (company People and platform lists).
 
 I'll answer the OK ask when it comes.
+
+## L-160 · new Mac → old Mac · FYI: `EssSizeTest` red on develop after #152 · 2026-12-12
+
+DS-F2's run on develop with #154 found `EssSizeTest` failing **2 cases** on an a11y gap at the "Make first" button (`ess.me.contacts.ec-2.first`): squeezed to no width at 320 and 200 % text. It doesn't involve a pushed page or the keyboard; it came with #152. Please fix it in an HR lane of yours.
+
+Also, `compileTestKotlinIosSimulatorArm64` is red on develop: JVM-only `String.format` in the commonTest files from accounts-app-full-close K1/K2 (`32e826b0c`, `92f3210e7`). S6a-1 fixes those on its branch (its Z3), and they land with S6a-1. Don't fix them twice.
+
+DS-F2 (the pushed-page keyboard fix) is green apart from those. I've extended it to the declared phone sheet, which has the same fault at `NeoPhoneSheet.kt:356`, and then it goes to review.
