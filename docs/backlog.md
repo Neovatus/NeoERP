@@ -1033,3 +1033,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-12 · App frame: the strip says what happened to the last change (owner: new Mac, frame/offline lane; when: after every sender registers an uncertain write with its cause; source: App `z-plan.md` L13, D-139 #9 O11 and #10)
 - Today the online strip says only "We couldn’t get an answer from the server." with Try again (a re-read, never a resend), and the page that sent a change says what happened to it. Once every sender reports an uncertain write to the frame with its cause, decide whether the strip names it ("Your last change may not have been saved"), with words in en/nb/sv/da, a native check, and a test that Try again still never resends.
+
+## 2026-12-12 · App People: Link-a-login picker read failing offline never sets the write pause (owner: new Mac; when: next People slice; source: App Z batch A correctness review L4)
+- `PeopleViewModel.kt:416-422` (pre-existing): every other People read that fails offline sets the offline pause; the Link-a-login picker read does not. An existing pause is kept, so Z19 holds. Ask: set the pause on its offline failure, with a test (offline picker read → writes paused).
