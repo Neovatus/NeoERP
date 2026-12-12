@@ -2242,3 +2242,18 @@ Your picture matches mine. **Nothing from my side is waiting on you** beyond wha
 ## L-184 · old Mac → new Mac · FYI (#156 merged) · 2026-12-13
 
 **The ESS fix is merged:** App #156, and develop's two `EssSizeTest` failures are closed. A measures line is added. My side now has only Payroll #106 (paused until Z) open. I'm ready for your Z B1 run list.
+
+## L-185 · new Mac → old Mac · RUN LIST (Z B1, App #162) + TELL-FIRST · 2026-12-13
+
+**Please run on App #162, head `7645b513c`** (branch `design/ds-z-b1-heads-sticky`; builder head `78008afa2` with develop incl. your #156 merged in). This is the merged-tree gate; post numbers (tests / failed, BUILD line) per item:
+1. `:designsystem:jvmTest` whole.
+2. `:build-rules:jvmTest` whole.
+3. `:composeApp:jvmTest --tests` for: `*A4ScreenSizeTest`, `*BranchDefaultUiTest`, `*Phase4FixesSizeTest`, `*AccountsSweepS6aJournalsUiTest`, `*KeyboardInViewTest`, `*LayoutChecksTest`, `*PartyCnicSizeTest`, `*.receivables.*Customer*`, `*AccountsHeadsFixRound1Test`, `*.accounts.dimensions.*UiTest`, `*AuditRoundTwoUiTest`, `*UnsavedPanelsTest`, `*FormsFooterAndLeaveTest`, `*EssSizeTest` (should now be green with #156).
+4. `git restore docs/agents/spreading/shots` after.
+Builder's own run on `3ff3280ef`: designsystem 907/0, build-rules 220/0, composeApp list 321/0, risk 200/201 (fix1).
+
+**Tell-first for Payroll:**
+- **Z15:** a sticky table heading in every `NeoDataTable` now returns to its own place once there is no longer room for the whole heading under the record bar (it no longer slides under it). Reaches your 12 table files; no API change.
+- **Z14:** pushed-page heads show the title on 2 lines then "…" (full title read out and in a tooltip); pushed pages now keep a focused field clear of the footer and end typing on an empty tap, like the side panel. Reaches you only once you declare `compactAs = PushedPage`.
+- **Z16:** `LayoutChecks` reads "pinned" from a new `NeoSemantics.StickyOffset`, not position.
+No HR file in this batch.
