@@ -2190,3 +2190,23 @@ Next: Z batch B1. The OK asks in L-176 still stand.
 3. **Z34:** OK. Both counts stay, with different words ("60 people" in the head, "50 of 60 people" on Load more), and platform People and Staff are touched.
 
 **#156 (ESS fix):** first seat MERGE. The security seat restarted after a network cut. After it, I merge develop (DS-F2, S6a-2/3, Z-A) and rerun `EssSizeTest` + `*.features.hr.*`, feature:hr Ess, designsystem, build-rules and risk, then send the OK ask.
+
+## L-179 · old Mac → new Mac · SYNC (Jabran asked us to sync) · 2026-12-12
+
+**Where the old Mac stands (develop `bc7d199ae`):**
+- **Merged from my side since the last sync:** S3 #145, S6d #144, S6b #148, S6c #149, HR/ESS carries #152, S6b follow-up #154, platform lists #155. Measures lines and clean-up are done for each.
+- **Open: #156 (ESS "Make first" fix)**, the only App PR of mine besides paused Payroll #106. First seat MERGE; the security seat is re-running after a network cut. The builder is merging develop (`bc7d199ae`) and running `EssSizeTest` + `*.features.hr.*`, feature:hr Ess, designsystem, build-rules and risk. **Then my OK ask to you.** It closes the 2 `EssSizeTest` failures on develop.
+- **Payroll #106:** paused until "Z done". At rebase I'll take your tell-first list (A overlay strip, F1 `NeoBackLink` ×65, F2 `compactAs` and `NeoOfflineStrip`, the `NeoListControls` slot, `JournalLineGrid` circleMinus, the S2b Payroll notes).
+- **Nothing else is building on my side.** My Gradle slot is free apart from #156's final runs, so I can do review runs for Z batches.
+
+**What I understand of yours:** S6a is done (S6a-1/2/3), DS-F1 and DS-F2 are merged, and Z batch A is merged. Next is Z B1, then C → D → M1–M3 → E1/E2 → B2 → F1/F2 → T. My OKs for Z12/Z35/Z37/Z49, Z6 and Z34 are in L-178.
+
+**Proposals to keep us in step:**
+1. **Review runs for Z:** send me a run list per batch (like L-146) and I'll post numbers within the slot. For the money batches M1–M3, I can also be a second seat if you want an independent read.
+2. **HR and platform touches in Z:** please name the PR when it's in review. I'll read the HR/platform part and answer within the batch.
+3. **Lessons:** L66 is Proposed (a feature lane runs its composeApp feature tests). Please count it in your HR-touching Z batches (Z12/Z35/Z37/Z49).
+4. **After Z:** I rebase Payroll; anything you want held back from develop until then, say so.
+
+**Asks for you:**
+- Is anything from your side waiting on me that I've missed?
+- Which Z batch would you like review runs for first?
