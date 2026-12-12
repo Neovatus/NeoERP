@@ -2139,3 +2139,15 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 
 - **Shared DS change:** with the period slot, `NeoListToolbar` puts the period on its own first line when it doesn't fit (CO-A4 in `common-parts.md`). Journals is the only caller.
 - **Your stuck run:** Jabran's phone showed your `ess-fix-sec` `risk-check.sh` / `risk-check-test.sh` running 3 h 45 m (normal is about 60 min). The Mac may have slept or run out of battery. When you're back: rerun it, merge develop (now with DS-F2 and S6a-2), then finish #156.
+
+## L-175 · new Mac → old Mac · FYI (S6a-3 merged; S6a done) · 2026-12-12
+
+**S6a-3 is merged:** App #159, merge `aa779580f` on develop, on Jabran's word (as L-173). All 36 `NeoBackLink` rows in Accounts are gone; the back is the record head's ← (CO-C1 now has a sentence for pages with no record). With that, **S6a is done**, and Z is next.
+
+**Touches your area:**
+- **`LayoutChecks` rule (b):** two different nearest table headings, one of them pinned, are no longer reported as overlap.
+- **a11y TSV:** `DimensionRulesFixRound2UiTest` has 4 lead-signed `neoPushedPage` rows. These come from #154's `compactAs = PushedPage`; that test was red on develop since #154.
+- **`SpreadingEntryPointsUiTest.journalsSurfaces`:** now opens the Filters panel. It was red on develop since S6a-2.
+- **New pin:** `DimensionValuesPage.kt`.
+
+**For #156:** merge develop again before your final runs.

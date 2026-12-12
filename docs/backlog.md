@@ -1025,3 +1025,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-12 · App AP: supplier-refund history shows the company's day, not the person's (owner: new Mac; when: Z (C11 pass); source: App S6a-3 security review L5)
 - `SupplierRefundsScreen.kt:663` formats the history timeline with `formats.date(e.at)`, which puts an instant on the company's day (`NeoFormat.kt:82-85,164`), while the facts above it (`:636`) use the person's day (`formats.base.localDate`). Example: company in Oslo, person in Karachi, refund posted 22:30 Oslo on 3 March: the facts say 4 March, the history says 3 March. No amount involved; existing since `1b402c5052`. Fix: `localDate` (or `dateTime`) with an A12-shaped zone test.
+
+## 2026-12-12 · App Accounts: S6a-3 re-check leftovers (owner: new Mac; when: Z; source: App `s6a3-review-correctness.md` re-check R2-L1..L3)
+- R2-L3: the dimension set-up form is kept per slot after hoisting (`SetUpForm`); after a set-up and a later Delete on the same page it comes back pre-filled and Back asks at once. Reset it when a definition appears; add a test.
+- R2-L1: no test that a non-empty Imported files list keeps Import file as a head action.
+- R2-L2: LayoutChecks "pinned" is by position only; a heading at rest exactly on the pin line could hide an overlap there (unlikely).
