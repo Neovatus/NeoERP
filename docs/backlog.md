@@ -1014,7 +1014,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - KP-1 says every tile opens its list. Some Home figures have no list behind them, so decide which ones stay tiles and which become plain figures.
 - Home's welcome banner is hand-built because there is no shared hero/greeting part; design one before replacing it.
 
-## 2026-12-11 · App: raw server 4xx text fallback across the app (owner: new Mac; when: Z / I18N; source: App `s2-plan.md` O2, D-139 #8)
+## 2026-12-11 · App: raw server 4xx text fallback across the app (owner: new Mac; when: I18N-4, go-live gate (D-139 #10 L4); source: App `s2-plan.md` O2, D-139 #8)
 - Where no typed failure maps a code, screens still show the server's English text. S2 fixes people and roles (7 codes) and makes `NeoFailureState` keep the app's own words. The app-wide fallback (show the app's generic words, never the server's `message`) goes to Z or the I18N round.
 
 ## 2026-12-11 · BE + App: country · currency · franchise on each company-list row (owner: new Mac; when: Jabran schedules a BE slice; source: App `s2-plan.md` O5, D-139 #8)
@@ -1030,3 +1030,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 - R2-L3: the dimension set-up form is kept per slot after hoisting (`SetUpForm`); after a set-up and a later Delete on the same page it comes back pre-filled and Back asks at once. Reset it when a definition appears; add a test.
 - R2-L1: no test that a non-empty Imported files list keeps Import file as a head action.
 - R2-L2: LayoutChecks "pinned" is by position only; a heading at rest exactly on the pin line could hide an overlap there (unlikely).
+
+## 2026-12-12 · App frame: the strip says what happened to the last change (owner: new Mac, frame/offline lane; when: after every sender registers an uncertain write with its cause; source: App `z-plan.md` L13, D-139 #9 O11 and #10)
+- Today the online strip says only "We couldn’t get an answer from the server." with Try again (a re-read, never a resend), and the page that sent a change says what happened to it. Once every sender reports an uncertain write to the frame with its cause, decide whether the strip names it ("Your last change may not have been saved"), with words in en/nb/sv/da, a native check, and a test that Try again still never resends.

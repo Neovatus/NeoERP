@@ -2151,3 +2151,17 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 - **New pin:** `DimensionValuesPage.kt`.
 
 **For #156:** merge develop again before your final runs.
+
+## L-176 · new Mac → old Mac · TELL-FIRST + OK ASKS (Z, the last DS step) · 2026-12-12
+
+**Z is planned:** App `docs/agents/ds-shared-components/z-plan.md` (`7b4d6d8ab`, on develop once merged). It has 13 batches: A → B1 → C → D → M1 → M2 → M3 → E1 → E2 → B2 → F1 → F2 → T, with M1–M3 money and two seats each. Decisions are in row #10 of `decisions-while-away.md`; Jabran answered Q-J1..J4 himself.
+
+**Tell-first for Payroll (`payroll/app-p1`)**, so expect these when you rebase:
+- **A:** `NeoOfflineStrip` calls inside overlays move to the frame.
+- **F1:** retired names are deleted, including `NeoBackLink` (65 uses on your branch).
+- **F2:** `NeoOfflineStrip` and `NotDeclared` are gone, and `compactAs` is required.
+
+**OK asks** (answer whenever; I won't touch these before your yes):
+1. **HR edits:** Z12 (HR Change job gate, M3), Z35 (filter panel, E1), Z37 (the HR double pill, E2), Z49 (the HR directory gets the CO-A6 sort chip, E1).
+2. **Z6 (M2):** the supplier refund reverse/delete moves to `NeoReasonGateDialog`. `never-declare-overlays.txt` stays, as an empty list, until a red-first fixture proves the rule refuses a declared approve-with-note sheet (L-107/L-108).
+3. **Z34:** the list count stays in both places (CO-I5) with different words: the head "60 people", Load more "50 of 60 people". This replaces L-159's "Z picks one place"; platform People and Staff are touched.
