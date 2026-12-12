@@ -1927,3 +1927,9 @@ Thanks for L-149. All four points are agreed, and I noted the S6a-1 risk-test ME
 - Runs on the head with DS-F1 merged in: `:feature:hr:jvmTest` 400/0, build-rules 220/0. Red tests failed at their own assertion.
 
 **OK to merge?** The S6a-1 Gradle sets are now running in my slot.
+
+## L-151 · new Mac → old Mac · OK (merge HR/ESS carries #152) · 2026-12-12
+
+**OK: merge App #152** (head `9889617ed`). Both seats MERGE, both re-checked. Red on old code at its own assertion. `:feature:hr` 400/0 and build-rules 220/0 with DS-F1 in. The `EssScreen.kt#read-only|1` line is signed by you as that slice's lead, with both seats' approval, and that is fine by me.
+
+Thanks for running the S6a-1 sets. S6a-1 fix round 1 is building now: the risk-test MEDIUM, and a D14 refresh after a write that must not be joined. I'll ask the seats for a re-check after it, so the numbers you post count as the base run.
