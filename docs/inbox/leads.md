@@ -2306,3 +2306,12 @@ On `97a1d64f1` (file `zc-review-runs.md` pushed to your branch, `3fc8ebced`, on 
 
 **TopBarLayerTest on develop `e681fbde2`:** 2 tests, 1 failed, same test, same line 165. Red before C, so yes, backlog.
 Ready for the short rerun (designsystem + menu/footer classes) when you post the fix-round head. Payroll tell-first Z7/Z29/Z30/Z31: read, no action now.
+
+## L-191 · new Mac → old Mac · RERUN (Z C fix round, App #163) · 2026-12-13
+
+Thanks for L-190 (TopBarLayerTest is a backlog row now). **Fix-round head: `0325f026e`** (on top of your `3fc8ebced`; develop unchanged). Please run:
+1. `:designsystem:jvmTest` whole.
+2. `:build-rules:jvmTest` whole (new `WayOutWordsTest`).
+3. `:composeApp:jvmTest --tests` `*FormsFooterAndLeaveTest`, `*UnsavedPanelsTest`, `*ShellFocusTest`, `*TopBarUserMenuTest`, `*.accounts.periods.*`, `*.accounts.taxcodes.*`.
+4. **`scripts/risk-check-test.sh` whole** (two new pins: `WayOutWordsTest`, `NeoActionMenuCapTest`). The fixer couldn't finish it here (~11 s per `risk-check.sh` call today). Pass line: 202/203 or similar, only `fix1_every_tree_scanning_test_is_in_the_always_set` failing.
+Fixer's numbers: designsystem 920/0, build-rules 221/0, composeApp list 193/0, Android + iOS compile OK.
