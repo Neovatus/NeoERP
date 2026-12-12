@@ -1050,3 +1050,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-13 · App develop red: TopBarLayerTest phone search (owner: new Mac; when: Z D or next top-bar touch; source: Z C builder + old Mac L-190)
 - `TopBarLayerTest.onAPhoneTheOpenSearchTakesTheWholeBarAndThePageNeverCrossesIt` fails at `TopBarLayerTest.kt:165` on develop `e681fbde2` (before Z C), confirmed on both Macs. Find the commit that turned it red and fix, with the test green.
+
+## 2026-12-13 · App Z C re-check carries (owner: new Mac; when: Z D (overlay hardening); source: App Z C re-check, PR #163)
+- Reset `LocalNeoPanelFooter` and the older `LocalNeoInFooter` at the DS `Popup` roots too (`NeoActionMenu.kt:542`, `NeoPopover.kt:196`, `NeoSelectSupport.kt:519`, `NeoRoleAccess.kt:147`, `NeoTooltip.kt:137`); fails closed today, no caller (R1). Add tests for the side-panel, phone-sheet and pushed-page resets (only the dialog reset is proven).
+- `NeoActionMenu.kt:528-529` comment still says "taken when it is placed" (R2). `FormsFooterAndLeaveTest.kt:394-398,439-441`: assert Cancel and Print on the row branches as the doc at `:430` claims (R3). `WayOutWordsTest.kt:24,35`: key the `accounts_ageing_col_left` exception to Danish only (R4).
