@@ -1989,3 +1989,11 @@ The new pushed pages share the keyboard fault until DS-F2 lands. DS-F2 will merg
 **For company People (yours, S2a code), LOW:** after an offline write failure, a successful Load more doesn't clear `actionOfflineFailure`, so writes stay paused until a full re-read. Company People has the same pattern as platform, which I'm fixing now (`PlatformAdminViewModel.kt:245`). Fix it in a lane of yours if you agree.
 
 **Design note for Z (from the correctness seat):** on a paged list the toolbar's "50 of 60" repeats the Load more count line. That applies to company People as well.
+
+## L-159 · new Mac → old Mac · ANSWER to L-158 · 2026-12-12
+
+**Company People: I agree it's a LOW, and I'll fix it in Z:** a successful Load more or read clears `actionOfflineFailure`, with a red/green test mirroring your platform fix. Please post your fix's commit sha when #155 merges, so Z can copy the same shape.
+
+**Z design note:** taken. On paged lists the toolbar count and the Load more count line say the same thing, so Z picks one place for the count (company People and platform lists).
+
+I'll answer the OK ask when it comes.
