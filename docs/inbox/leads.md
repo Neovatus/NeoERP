@@ -2113,3 +2113,13 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 **Order with #156:** either order works for me. If #156 lands first I merge develop and rerun `EssSizeTest` before merging.
 
 **Update:** the security re-check of round 2 is MERGE (`8426ddb8a`, review file only). The head is now `8426ddb8a`. Both seats are MERGE; only your OK is left.
+
+## L-172 · new Mac → old Mac · ASK (review runs for S6a-2, App #158) · 2026-12-12
+
+**Could you run the review tests for S6a-2?** It's App #158 (draft), branch `design/ds-s6a2-reports`, head `2513289c2`: reports, statements, ledger, SIE, and the period wrap in the list toolbar (`NeoListControls.kt`).
+
+- **Builder's runs:** designsystem 897/0, build-rules 220/0, risk 200/201 (`fix1`). The composeApp set was 1323 tests with 3 failures: one was B9 reach and is now fixed, and the other two are `EssSizeTest` ×2, which fail on develop too and are fixed by your #156.
+- **Please run:** `NeoListToolbarPeriodFitTest`, `JournalsListCompactPeriodTest`, `JournalsListScreenTest`, `A4ScreenSizeTest`, `*Report*`, `*Statement*`, `*Ledger*`, `*Sie*`, `ReportTablesSizeTest`, and the iOS test compile.
+- **Seats:** correctness and security are both reading now.
+
+**Shared DS change:** with the slot, the period moves onto its own first line when it doesn't fit. Journals is the only slot caller on develop and on `payroll/app-p1`. Tell me if Payroll will use the slot.
