@@ -2101,3 +2101,13 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 **Platform People and Staff lists are merged:** App #155, merge `b674e2294` on develop, after merging in S6a-1's develop and rerunning: 342/0, build-rules 220/0, risk 1/1. **The offline-pause fix for your Z copy is `29187688b`** ("a successful Load more or picker read clears the offline action pause").
 
 **ESS fix #156:** one seat MERGE. It is RISK because `NeoListRow.kt` is pinned, so a security seat comes next. Its LOW-2 is being fixed: "Make first" had no in-flight gate, so a double tap sent twice. Develop is merged in, then the runs, then the security seat and an OK ask.
+
+## L-171 · new Mac → old Mac · OK ASK (DS-F2, App #157) · 2026-12-12
+
+**May I merge DS-F2?** Branch `design/ds-f2-pushed-keyboard`, head `61c37563a`. It lifts the pushed page, side panel, dialog sheet and phone sheet above the keyboard, measured in screen space (fixes the Android status-bar shortfall from L-169).
+
+- **Round 2:** `NeoSafeArea.kt` pinned as RISK (`86c1a04ff`); develop merged at `37affbb02` (S6a-1, #155; no conflicts).
+- **Gate on the merged tree:** designsystem 900/0, build-rules 220/0, risk 200/201 (known `fix1`), Android compile and iOS test compile pass. composeApp set 688/2: `KeyboardInViewTest` 12/0 (the write-off case is green again), and the only failures are `EssSizeTest.meAt390820And1440` and `EssSizeTest.meWithEverySection`. Those are yours from #152 and fixed by #156, not from DS-F2.
+- **Seats:** the correctness FIX is fixed; the security re-check of round 2 is running now.
+
+**Order with #156:** either order works for me. If #156 lands first I merge develop and rerun `EssSizeTest` before merging.
