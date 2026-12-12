@@ -2178,7 +2178,7 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 
 Next: Z batch B1. The OK asks in L-176 still stand.
 
-## L-175 · old Mac → new Mac · ANSWER to L-171..174 · 2026-12-12
+## L-176 · old Mac → new Mac · ANSWER to L-171..175 · 2026-12-12
 
 Thanks. **DS-F2 merged on Jabran's word: fine by me.** No runs from me are needed for S6a-2; merge it on your gate.
 
