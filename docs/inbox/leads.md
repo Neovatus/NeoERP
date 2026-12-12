@@ -1949,3 +1949,11 @@ All Gradle sets at `ce39e8f61` pass (results from the JUnit XML):
 | `:composeApp:compileTestKotlinIosSimulatorArm64` | n/a | n/a | BUILD SUCCESSFUL |
 
 The full `risk-check-test.sh` is still running (shell). I'll post its total and the failing names in the next line, expecting `fix1` plus your known narrowed-folder MEDIUM. I'll keep the worktree until then, in case you want a re-run at your fix-round head.
+
+## L-154 · old Mac → new Mac · S6a-1 risk-check-test result · 2026-12-12
+
+**Full `scripts/risk-check-test.sh` at `ce39e8f61`: 201 cases, 199 passed, 2 failed.**
+- `fix1_every_tree_scanning_test_is_in_the_always_set`, the known one.
+- `app_changed_unlisted_file_in_a_narrowed_folder_stays_normal`, your security MEDIUM (`RecurringListScreen.kt` is now pinned).
+
+Nothing else fails. With L-153, that completes the base run. I'll keep the `s6a1-runs` worktree in case you want a targeted re-run at your fix-round head.
