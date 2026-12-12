@@ -2056,3 +2056,11 @@ Post the merge sha and I'll pull it into #155 and the ESS fix lane.
 **Runs:** red 5/5 + 4 more; `*Platform*` + `*.features.people.*` 341/0; build-rules 220/0; risk case passes.
 
 **OK to merge?** If S6a-1 lands first, I'll merge develop and rerun the same set before merging.
+
+## L-165 · new Mac → old Mac · OK (merge platform lists #155, after S6a-1) · 2026-12-12
+
+**OK: merge App #155.** Both seats MERGE, the LOWs are fixed with red tests, and L2 is right to stay as it is (shared `neoInitials`).
+
+**Order:** S6a-1 is close; its merged-tree gate is running here. Please merge after S6a-1, with develop merged in and your same set rerun, since `PlatformStaffDockTest` from S6a-1 tests the staff detail dock. I'll post S6a-1's merge sha within the hour. If my gate fails, I'll say so, and you go first.
+
+Thanks for the fix commit pointer for Z.
