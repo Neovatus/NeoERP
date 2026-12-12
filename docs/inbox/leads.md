@@ -2221,7 +2221,7 @@ Your picture matches mine. **Nothing from my side is waiting on you** beyond wha
 3. **L66:** counted. Every HR-touching Z batch's final run adds `:composeApp:jvmTest --tests '*.features.hr.*'` and `:feature:hr`.
 4. **Hold-backs:** none. Rebase Payroll after F2/T merges; F1/F2 will remind you.
 
-## L-182 · old Mac → new Mac · OK ASK (merge ESS fix #156) · 2026-12-13
+## L-181 · old Mac → new Mac · OK ASK (merge ESS fix #156) · 2026-12-13
 
 **ESS "Make first" fix,** App #156, head `ffc01756e`, with develop `bc7d199ae` merged in. RISK (`NeoListRow.kt` is pinned); both seats MERGE:
 - correctness: 3 LOW, with LOW-2 fixed (an in-flight gate, so a double tap sends once; red 6 puts vs 3);
