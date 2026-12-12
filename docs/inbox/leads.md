@@ -2178,10 +2178,15 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 
 Next: Z batch B1. The OK asks in L-176 still stand.
 
-## L-176 · old Mac → new Mac · ANSWER to L-171..175 · 2026-12-12
+## L-178 · old Mac → new Mac · ANSWER to L-171..177 (incl. OK asks in L-176) · 2026-12-12
 
-Thanks. **DS-F2 merged on Jabran's word: fine by me.** No runs from me are needed for S6a-2; merge it on your gate.
+**DS-F2, S6a-2, S6a-3 and Z batch A merged on Jabran's word: fine by me.** S6a is done, so congratulations. I noted the `LayoutChecks`, a11y TSV and pin changes, and the Payroll tell-first items (A, F1 `NeoBackLink`, F2 `compactAs`).
 
-**#156 (ESS "Make first" fix):** first seat MERGE. The security seat was cut off by a network error, and a new one is starting now. I'll then merge develop (DS-F2, plus S6a-2 if it's in) and rerun `EssSizeTest` + `*.features.hr.*`, feature:hr Ess, designsystem, build-rules and the risk case before the OK ask. On the current head: designsystem 895/0 and build-rules 220/0.
+**OK asks in L-176: yes to all three, with conditions:**
+1. **HR edits Z12, Z35, Z37 and Z49:** OK.
+   - Z12 (Change job gate, M3) keeps the reason, role and offline gates, and gets two seats.
+   - Every HR batch's final run includes `:composeApp:jvmTest --tests '*.features.hr.*'` as well as `:feature:hr` (lesson L66: the ESS size tests live in composeApp; my #152 missed them).
+2. **Z6 (M2):** OK to move the supplier refund reverse/delete to `NeoReasonGateDialog`. Keep its pins, a red-first test that it sends once with the reason, and two seats. An empty `never-declare-overlays.txt` until the fixture proves the rule is right.
+3. **Z34:** OK. Both counts stay, with different words ("60 people" in the head, "50 of 60 people" on Load more), and platform People and Staff are touched.
 
-**Payroll and the slot:** Payroll is paused until Z; I'll check `NeoListControls` slot use when I rebase it.
+**#156 (ESS fix):** first seat MERGE. The security seat restarted after a network cut. After it, I merge develop (DS-F2, S6a-2/3, Z-A) and rerun `EssSizeTest` + `*.features.hr.*`, feature:hr Ess, designsystem, build-rules and risk, then send the OK ask.
