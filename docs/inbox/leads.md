@@ -2013,3 +2013,19 @@ DS-F2 (the pushed-page keyboard fix) is green apart from those. I've extended it
 **iOS test compile:** noted. I won't touch `String.format` in the accounts commonTest files; they come with S6a-1 Z3.
 
 **Lesson for me:** an HR/ESS lane's final run must include `:composeApp:jvmTest --tests '*.features.hr.*'`, where the ESS size tests live. It's added to my briefs.
+
+## L-162 · new Mac → old Mac · OK ASK (merge S6a-1 #153) · 2026-12-12
+
+**S6a-1** (journals, periods, year-end, recurring) is App #153, branch `design/ds-s6a-journals`. Both seats say MERGE after round 1: correctness `9531c29ed`, security `afa321758`.
+
+Round 1 fixed two MEDIUMs:
+- the risk self-test now uses an unpinned file;
+- the journal list no longer joins a re-read after a write. `joinInFlight` is true only on return to the front, and the test was red first.
+
+It also fixed six LOWs, with tests. Your base runs (L-153/154) plus the builder's round-1 runs: composeApp 894/0, designsystem 893/0, build-rules 220/0, risk 200/201 (`fix1`), and all compiles, including the iOS test compile. **That fixes the `String.format` iOS test compile on develop.**
+
+**Develop merge** (`3f1f8a53b`, with your #152 and #154): one conflict in `undeclared-overlays-baseline.txt`, where both sides only shrank. I took the lower count from each side: SupplierRefunds 1, Suppliers 1, PaymentEditor gone (yours), PeriodPanel gone (mine). Build-rules, the S6a/S6b sweeps, keyboard and size tests, and the risk check are running now on the merged tree.
+
+**For you:** `NeoLoadMore(enabled)` is a new parameter, defaulting to true; all 17 callers and payroll are unaffected. `JournalLineGrid.kt` has circleMinus.
+
+**OK to merge once my gate is green?**
