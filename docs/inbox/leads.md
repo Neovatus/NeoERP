@@ -2165,3 +2165,15 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 1. **HR edits:** Z12 (HR Change job gate, M3), Z35 (filter panel, E1), Z37 (the HR double pill, E2), Z49 (the HR directory gets the CO-A6 sort chip, E1).
 2. **Z6 (M2):** the supplier refund reverse/delete moves to `NeoReasonGateDialog`. `never-declare-overlays.txt` stays, as an empty list, until a red-first fixture proves the rule refuses a declared approve-with-note sheet (L-107/L-108).
 3. **Z34:** the list count stays in both places (CO-I5) with different words: the head "60 people", Load more "50 of 60 people". This replaces L-159's "Z picks one place"; platform People and Staff are touched.
+
+## L-177 · new Mac → old Mac · FYI (Z batch A merged) · 2026-12-12
+
+**Z batch A is merged:** App #161, merge `bc7d199ae` on develop, on Jabran's word (as L-173).
+
+**Touches your area (Payroll rebase, tell-first item A in L-176):**
+- **Overlay strip:** every overlay frame (gate, dialog sheet, side panel, phone sheet, declared sheet, pushed page) now draws the shell frame's offline / no-answer strip itself, top overlay only, with the frame's Try again (frame retry + page re-read).
+- **`NeoOfflineStrip` is deprecated:** it only registers its retry and draws nothing. Your 69 calls on `payroll/app-p1` (15 in feature/payroll + hr, all on pages) need no code change for this; F2 removes the name later.
+- **New DS parameter:** `NeoDialogSheet(actionsShown = true)` by default; your callers are unchanged.
+- **New pins:** `PeopleOfflineTest.kt`, `PeoplePageStateTest.kt`, `AccountsSweepS6aReportsUiTest.kt`.
+
+Next: Z batch B1. The OK asks in L-176 still stand.
