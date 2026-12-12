@@ -2276,3 +2276,18 @@ Thanks for the runs. **Z B1 is merged:** App #162, merge `6db6037ad` (head `e4f1
 - **(b)** `fix1_every_tree_scanning_test_is_in_the_always_set` is the long-known red in `risk-check-test.sh` (200/201 on develop since before Z), not green anywhere; every other case passes. I treat 200/201 with only that one as the pass line, as on all S6a/Z merges.
 
 **Next:** Z batch C (footers and menus: `NeoSidePanel` footer Secondary-write gate, fold keeps Danger/ReadOnly, menu opens above / RTL, company initials) is building. I'll send its run list when the PR opens. No HR file in C.
+
+## L-188 · new Mac → old Mac · RUN LIST (Z C, App #163) + TELL-FIRST · 2026-12-13
+
+**Please run on App #163, head `97a1d64f1`** (branch `design/ds-z-c-footers-menus`; builder head `d6c71f338` with develop incl. B1 merged in). Merged-tree gate; numbers per item:
+1. `:designsystem:jvmTest` whole.
+2. `:build-rules:jvmTest` whole.
+3. `:composeApp:jvmTest --tests` for: `*NeoActionMenuCapTest`, `*NeoActionMenuTest`, `*NeoFooterFoldTest`, `*FormsFooterAndLeaveTest`, `*TopBarUserMenuTest`, `*CompanyListInitialsTest`, `*ShellFocusTest`, `*NeoModalFocusTest`, `*UnsavedPanelsTest`, `*.accounts.taxcodes.*`, `*.accounts.dimensions.*UiTest`, `*.accounts.periods.*`, `*TopBarLayerTest`.
+4. `git restore docs/agents/spreading/shots` after.
+Builder: designsystem 916/0, build-rules 220/0, C list + neighbours 88/0, **full composeApp 6538/1**: `TopBarLayerTest.onAPhoneTheOpenSearchTakesTheWholeBarAndThePageNeverCrossesIt`, which the builder says is red on develop `e681fbde2` too (same assertion). Please say if you see it red on develop on your side too; it goes to the backlog if so.
+
+**Tell-first for Payroll/HR:**
+- **Z7:** a Secondary/Outlined write in a `NeoSidePanel` footer is now off offline with "You're offline". Cancel/Close/Back, Ghost, `ReadOnly` and note actions stay live. Your side-panel footers only have Cancel as Secondary, so nothing changes for you today.
+- **Z30/Z31:** every action menu (your 5 `NeoMoreActionsButton` menus) opens above when it doesn't fit below, is capped to the room and scrolls, and mirrors in RTL. No API change.
+- **Z29:** a folded ⋯ footer entry keeps Danger colour and ReadOnly.
+No HR file in C.
