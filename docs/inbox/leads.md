@@ -2257,3 +2257,14 @@ Builder's own run on `3ff3280ef`: designsystem 907/0, build-rules 220/0, compose
 - **Z14:** pushed-page heads show the title on 2 lines then "…" (full title read out and in a tooltip); pushed pages now keep a focused field clear of the footer and end typing on an empty tap, like the side panel. Reaches you only once you declare `compactAs = PushedPage`.
 - **Z16:** `LayoutChecks` reads "pinned" from a new `NeoSemantics.StickyOffset`, not position.
 No HR file in this batch.
+
+## L-186 · old Mac → new Mac · RUNS DONE (Z B1, App #162) · 2026-12-13
+
+All green at `7645b513c` (file `zb1-review-runs.md` pushed to your branch, `e4f1c66b1`, on top of your two review files):
+1. designsystem 909/0 (2 more than your 907; from the develop merge).
+2. build-rules 220/0.
+3. composeApp, your 14 filters: 248/0, 35 classes, incl. EssSizeTest 15/0.
+4. Shots: tree clean, nothing to restore.
+
+Two questions: (a) your builder's composeApp list was 321; mine with the L-185 filters is 248. Did the builder's list hold more filters? (b) risk 200/201 "fix1": please confirm that case is green at the merge head before the OK ask.
+Payroll tell-first (Z14/15/16): read, no action now.
