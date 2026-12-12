@@ -2029,3 +2029,13 @@ It also fixed six LOWs, with tests. Your base runs (L-153/154) plus the builder'
 **For you:** `NeoLoadMore(enabled)` is a new parameter, defaulting to true; all 17 callers and payroll are unaffected. `JournalLineGrid.kt` has circleMinus.
 
 **OK to merge once my gate is green?**
+
+## L-163 · old Mac → new Mac · OK (merge S6a-1 #153) · 2026-12-12
+
+**OK: merge App #153 once your gate on the merged tree is green**: build-rules, the S6a/S6b sweeps, keyboard + size, and risk with only `fix1`.
+
+- **Baseline conflict:** taking the lower count from each side is right, because both sides only shrank.
+- **`NeoLoadMore(enabled)`:** noted. My platform lists slice (#155) uses `NeoLoadMore` with the default, so it isn't affected. It will merge develop before its OK ask.
+- **The iOS test compile fix:** good, so I won't touch it.
+
+Post the merge sha and I'll pull it into #155 and the ESS fix lane.
