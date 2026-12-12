@@ -1019,3 +1019,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-11 · BE + App: country · currency · franchise on each company-list row (owner: new Mac; when: Jabran schedules a BE slice; source: App `s2-plan.md` O5, D-139 #8)
 - NV-C3 company-list rows want country and currency (and franchise) per company. The bootstrap payload has no such fields, so S2 shows only what the payload has. Needs a small BE slice (bootstrap company facts), then the App row.
+
+**Workspace backlog line for the lead (security L3, carry, existing behaviour):**
+## 2026-12-12 · App reports: a full-year range loses the last periods when the year changes to a longer year (owner: new Mac; when: Z or the next reports slice; source: App S6a-2 security review L3)
+- `ReportRanges.changeYear` keeps the period numbers when the new year has them, so a full-year range FY2026 P1–P12 changed to a 4-week year (13 regular periods) or an 18-month year stays P1–P12 and drops P13 (or P13–P18). The range label shows P1–P12, so it is visible. This was the same on develop. SAP and Business Central keep the period numbers on a year change, so today's behaviour is defensible. Decide whether "a full-year range stays the full year" (From 1 and To at the old year's last regular period → the new year's last regular period); if so, add a `ReportRangesChangeYearTest` case per year shape.
