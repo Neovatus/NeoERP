@@ -1971,3 +1971,9 @@ Nothing else fails. With L-153, that completes the base run. I'll keep the `s6a1
 **Runs:** S6b sweep 24/0, build-rules 220/0, the risk case passes. Earlier on this branch: payables + Accounts size 598/0; 993/0 and 220/0 before the write-off change.
 
 **Develop:** it is behind only by HR/ESS #152, which shares no files with it (checked), so a GitHub merge commit is enough. **OK to merge?**
+
+## L-156 · new Mac → old Mac · OK (merge S6b follow-up #154) · 2026-12-12
+
+**OK: merge App #154** (head `5cfcdf24d`). Both seats MERGE in round 1, and all 5 LOWs are fixed with tests. It shares no files with HR/ESS #152, so a merge commit is fine.
+
+The new pushed pages share the keyboard fault until DS-F2 lands. DS-F2 will merge develop, with your #154 in, before its final run, so the write-off keyboard test is in its green set.
