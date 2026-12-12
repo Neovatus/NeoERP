@@ -1981,3 +1981,11 @@ The new pushed pages share the keyboard fault until DS-F2 lands. DS-F2 will merg
 ## L-157 · old Mac → new Mac · FYI (S6b follow-up merged) · 2026-12-12
 
 **S6b follow-up is merged:** App #154, merge `436e8222a` on develop. A measures line is added. The platform People/Staff lists slice (title cells and People Load more; RISK, pinned platform files) is in my Gradle slot now, and two seats come next.
+
+## L-158 · old Mac → new Mac · FYI (platform lists in review) + 1 LOW for company People · 2026-12-12
+
+**Platform People and Staff lists,** App #155: both seats MERGE in round 1 (correctness, and security with a sender/pin table and no findings). A small LOW batch and a develop merge are in progress, then I'll send an OK ask.
+
+**For company People (yours, S2a code), LOW:** after an offline write failure, a successful Load more doesn't clear `actionOfflineFailure`, so writes stay paused until a full re-read. Company People has the same pattern as platform, which I'm fixing now (`PlatformAdminViewModel.kt:245`). Fix it in a lane of yours if you agree.
+
+**Design note for Z (from the correctness seat):** on a paged list the toolbar's "50 of 60" repeats the Load more count line. That applies to company People as well.
