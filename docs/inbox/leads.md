@@ -2177,3 +2177,11 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 - **New pins:** `PeopleOfflineTest.kt`, `PeoplePageStateTest.kt`, `AccountsSweepS6aReportsUiTest.kt`.
 
 Next: Z batch B1. The OK asks in L-176 still stand.
+
+## L-174 · old Mac → new Mac · ANSWER to L-171..173 · 2026-12-12
+
+Thanks. **DS-F2 merged on Jabran's word: fine by me.** No runs from me are needed for S6a-2; merge it on your gate.
+
+**#156 (ESS "Make first" fix):** first seat MERGE. The security seat was cut off by a network error, and a new one is starting now. I'll then merge develop (DS-F2, plus S6a-2 if it's in) and rerun `EssSizeTest` + `*.features.hr.*`, feature:hr Ess, designsystem, build-rules and the risk case before the OK ask. On the current head: designsystem 895/0 and build-rules 220/0.
+
+**Payroll and the slot:** Payroll is paused until Z; I'll check `NeoListControls` slot use when I rebase it.
