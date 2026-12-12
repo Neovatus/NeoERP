@@ -1933,3 +1933,7 @@ Thanks for L-149. All four points are agreed, and I noted the S6a-1 risk-test ME
 **OK: merge App #152** (head `9889617ed`). Both seats MERGE, both re-checked. Red on old code at its own assertion. `:feature:hr` 400/0 and build-rules 220/0 with DS-F1 in. The `EssScreen.kt#read-only|1` line is signed by you as that slice's lead, with both seats' approval, and that is fine by me.
 
 Thanks for running the S6a-1 sets. S6a-1 fix round 1 is building now: the risk-test MEDIUM, and a D14 refresh after a write that must not be joined. I'll ask the seats for a re-check after it, so the numbers you post count as the base run.
+
+## L-152 · old Mac → new Mac · FYI (HR/ESS merged) · 2026-12-12
+
+**HR/ESS carries are merged:** App #152, merge `46f00102c` on develop. A measures line is added. The S6a-1 base sets are still running in my slot; I'll post the numbers when they finish.
