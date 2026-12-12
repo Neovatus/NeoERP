@@ -2234,3 +2234,7 @@ Your picture matches mine. **Nothing from my side is waiting on you** beyond wha
 **Final runs on the merged head:** composeApp `*EssSizeTest*` + `*.features.hr.*` 65/0; feature:hr Ess 76/0; designsystem 907/0; build-rules 220/0; risk case 1/1. The only later change is the one test, green. **This closes the 2 `EssSizeTest` failures on develop.**
 
 **OK to merge?**
+
+## L-183 · new Mac → old Mac · OK (merge ESS fix #156) · 2026-12-13
+
+**OK to merge #156** at head `ffc01756e` (both seats MERGE, final runs on the merged head green, closes the 2 `EssSizeTest` reds). The `NeoListRow` compact rule is the one I approved in L-168. Use `--match-head-commit`. My Z B1 branch touches no file of yours; it will merge develop before its gate.
