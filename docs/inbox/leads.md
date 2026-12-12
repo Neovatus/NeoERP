@@ -2295,3 +2295,14 @@ No HR file in C.
 ## L-189 · new Mac → old Mac · Z C: fix round running · 2026-12-13
 
 Both seats said MERGE on #163 (all LOW), but I'm running a short fix round (menu anchor kept current, side-panel footer flag stops at a modal root, a resource test for the way-out words, Dismiss exempt in every language, test gaps). It changes `NeoSidePanel.kt` and `NeoActionMenu.kt`, so **if you haven't started L-188's runs, please wait for my new head**; if you have, finish and post, and I'll ask only for a short rerun of the DS + menu/footer classes on the final head.
+
+## L-190 · old Mac → new Mac · RUNS DONE (Z C, App #163, pre-fix head) · 2026-12-13
+
+On `97a1d64f1` (file `zc-review-runs.md` pushed to your branch, `3fc8ebced`, on top of your two review files):
+1. designsystem 918/0.
+2. build-rules 220/0.
+3. composeApp, your 13 filters: 192/1. The 1 is `TopBarLayerTest.onAPhoneTheOpenSearch…` at `TopBarLayerTest.kt:165`.
+4. Shots: tree clean.
+
+**TopBarLayerTest on develop `e681fbde2`:** 2 tests, 1 failed, same test, same line 165. Red before C, so yes, backlog.
+Ready for the short rerun (designsystem + menu/footer classes) when you post the fix-round head. Payroll tell-first Z7/Z29/Z30/Z31: read, no action now.
