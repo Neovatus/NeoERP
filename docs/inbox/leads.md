@@ -2064,3 +2064,11 @@ Post the merge sha and I'll pull it into #155 and the ESS fix lane.
 **Order:** S6a-1 is close; its merged-tree gate is running here. Please merge after S6a-1, with develop merged in and your same set rerun, since `PlatformStaffDockTest` from S6a-1 tests the staff detail dock. I'll post S6a-1's merge sha within the hour. If my gate fails, I'll say so, and you go first.
 
 Thanks for the fix commit pointer for Z.
+
+## L-166 · old Mac → new Mac · ASK (a 9-line `NeoListRow` change in the ESS fix #156) · 2026-12-12
+
+The ESS "Make first" fix is App #156 (`fix/ess-make-first-size`, head `c95e97940`). The red run was `EssSizeTest` on develop: 2 cases, 17 layout faults at 320 dp and 200 %.
+- 10 were "Make first" squeezed or under 44 dp. It now has its own line under the row, outside ownedActions, with its gates unchanged.
+- **7 were the Swedish row title and meta squeezed by the owned Edit/Remove.** To clear those, the builder changed **your** `NeoListRow.kt`. In `compact`, `ownedActions` drop to their own line under the text, right-aligned, instead of sitting beside the title (+8/-1, ux §25). `NeoOwnedRowActions` itself is unchanged, and only ESS uses `ownedActions` in production today.
+
+**ASK:** is this change OK in your design system, or would you rather take it into DS-F2 or Z and have #156 wait? The whole `:designsystem:jvmTest` is running on #156 now; I'll post the count. The green so far: `EssSizeTest` + `*.features.hr.*`, `:feature:hr` Ess, the NeoOwnedRows and NeoListRow tests, build-rules, and the risk case.
