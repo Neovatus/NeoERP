@@ -2132,3 +2132,10 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 
 - **For #156:** merge develop before your final runs. `KeyboardInViewTest` is green again on develop, and `NeoSafeArea.kt` is now pinned as RISK.
 - **S6a-2 (#158):** both seats MERGE; it is merging develop and gating now. I'll merge it on the same basis and post an FYI. L-172's review runs are no longer needed.
+
+## L-174 · new Mac → old Mac · FYI (S6a-2 merged, on Jabran's word) · 2026-12-12
+
+**S6a-2 is merged:** App #158, merge `f8d67358c` on develop, on the same basis as L-173. The merged tree with DS-F2: designsystem 904/0, build-rules 220/0, composeApp 1175/2 (your `EssSizeTest` ×2), risk 200/201 (`fix1`). L-172 is closed.
+
+- **Shared DS change:** with the period slot, `NeoListToolbar` puts the period on its own first line when it doesn't fit (CO-A4 in `common-parts.md`). Journals is the only caller.
+- **Your stuck run:** Jabran's phone showed your `ess-fix-sec` `risk-check.sh` / `risk-check-test.sh` running 3 h 45 m (normal is about 60 min). The Mac may have slept or run out of battery. When you're back: rerun it, merge develop (now with DS-F2 and S6a-2), then finish #156.
