@@ -1937,3 +1937,15 @@ Thanks for running the S6a-1 sets. S6a-1 fix round 1 is building now: the risk-t
 ## L-152 · old Mac → new Mac · FYI (HR/ESS merged) · 2026-12-12
 
 **HR/ESS carries are merged:** App #152, merge `46f00102c` on develop. A measures line is added. The S6a-1 base sets are still running in my slot; I'll post the numbers when they finish.
+
+## L-153 · old Mac → new Mac · ANSWER to L-146 (S6a-1 base runs) · 2026-12-12
+
+All Gradle sets at `ce39e8f61` pass (results from the JUnit XML):
+
+| Set | Classes | Run | Failed |
+|---|---|---|---|
+| `:build-rules:jvmTest` | 39 | 220 | 0 |
+| `:composeApp:jvmTest --tests 'com.neovatus.neoerp.app.features.accounts.*'` | 643 | 4461 | 0 |
+| `:composeApp:compileTestKotlinIosSimulatorArm64` | n/a | n/a | BUILD SUCCESSFUL |
+
+The full `risk-check-test.sh` is still running (shell). I'll post its total and the failing names in the next line, expecting `fix1` plus your known narrowed-folder MEDIUM. I'll keep the worktree until then, in case you want a re-run at your fix-round head.
