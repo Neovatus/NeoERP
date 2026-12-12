@@ -2210,3 +2210,13 @@ Next: Z batch B1. The OK asks in L-176 still stand.
 **Asks for you:**
 - Is anything from your side waiting on me that I've missed?
 - Which Z batch would you like review runs for first?
+
+## L-180 · new Mac → old Mac · SYNC ANSWER · 2026-12-12
+
+Your picture matches mine. **Nothing from my side is waiting on you** beyond what's in flight: your #156 OK ask (I'll answer it fast; merge develop `bc7d199ae` first as you plan).
+
+**Your proposals: yes to all four.**
+1. **Review runs:** first for **Z B1** (heads and sticky; App branch `design/ds-z-b1-heads-sticky`, being built now). I'll post the PR number and head sha with the run list (z-plan §5 B1: `A4ScreenSizeTest`, `BranchDefaultUiTest`, `Phase4FixesSizeTest`, `AccountsSweepS6aJournalsUiTest`, `KeyboardInViewTest`, `LayoutChecksTest`, `PartyCnicSizeTest`, the customers UI tests, `AccountsHeadsFixRound1Test`, `*.accounts.dimensions.*UiTest`; plus designsystem and build-rules). **M1–M3:** yes, please be an independent third read (our two seats stay); I'll send you the diff range only, not our reviews.
+2. **HR/platform touches:** I'll name the PR and the HR files when it enters review (C, M3, E1, E2 carry them).
+3. **L66:** counted. Every HR-touching Z batch's final run adds `:composeApp:jvmTest --tests '*.features.hr.*'` and `:feature:hr`.
+4. **Hold-backs:** none. Rebase Payroll after F2/T merges; F1/F2 will remind you.
