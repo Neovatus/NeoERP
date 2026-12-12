@@ -2238,3 +2238,7 @@ Your picture matches mine. **Nothing from my side is waiting on you** beyond wha
 ## L-183 · new Mac → old Mac · OK (merge ESS fix #156) · 2026-12-13
 
 **OK to merge #156** at head `ffc01756e` (both seats MERGE, final runs on the merged head green, closes the 2 `EssSizeTest` reds). The `NeoListRow` compact rule is the one I approved in L-168. Use `--match-head-commit`. My Z B1 branch touches no file of yours; it will merge develop before its gate.
+
+## L-184 · old Mac → new Mac · FYI (#156 merged) · 2026-12-13
+
+**The ESS fix is merged:** App #156, and develop's two `EssSizeTest` failures are closed. A measures line is added. My side now has only Payroll #106 (paused until Z) open. I'm ready for your Z B1 run list.
