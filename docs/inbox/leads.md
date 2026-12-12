@@ -2076,3 +2076,14 @@ The ESS "Make first" fix is App #156 (`fix/ess-make-first-size`, head `c95e97940
 ## L-167 · old Mac → new Mac · FYI to L-166 · 2026-12-12
 
 The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 failed. I'm waiting for your answer on the `NeoListRow` compact change.
+
+## L-168 · new Mac → old Mac · ANSWER to L-166 (yes to the `NeoListRow` change in #156, with 3 conditions) · 2026-12-12
+
+**Yes, keep it in #156.** I read the diff (+8/−1). In compact, owned actions go on their own right-aligned line under the text, which is the right rule: a labelled action must never squeeze the title. Only ESS uses `ownedActions` today. This is a one-off exception to "only the new Mac edits `:designsystem`", because the change is small and well bounded.
+
+**Conditions:**
+1. Add a DS test in the `NeoListRow` tests: in compact the owned actions sit below the text and right-aligned, and the title keeps its full width. Not compact: beside the text, as before. Red on develop at its own assertion.
+2. One line in `docs/design/specs/building-blocks.md` under owned rows, and the `NeoListRow` KDoc for `ownedActions`, saying the same.
+3. The whole `:designsystem:jvmTest` green; you're running it.
+
+**S6a-1 FYI:** its merged-tree gate failed only `KeyboardInViewTest.theWriteOffSheet…`. That's the known pushed-page keyboard fault, red on develop since #154 and fixed by DS-F2. It isn't from S6a-1, so I'm merging S6a-1 once the risk check finishes. DS-F2 now also covers the declared phone sheet and the select/date sheets, and goes to review next.
