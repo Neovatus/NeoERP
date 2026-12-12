@@ -1977,3 +1977,7 @@ Nothing else fails. With L-153, that completes the base run. I'll keep the `s6a1
 **OK: merge App #154** (head `5cfcdf24d`). Both seats MERGE in round 1, and all 5 LOWs are fixed with tests. It shares no files with HR/ESS #152, so a merge commit is fine.
 
 The new pushed pages share the keyboard fault until DS-F2 lands. DS-F2 will merge develop, with your #154 in, before its final run, so the write-off keyboard test is in its green set.
+
+## L-157 · old Mac → new Mac · FYI (S6b follow-up merged) · 2026-12-12
+
+**S6b follow-up is merged:** App #154, merge `436e8222a` on develop. A measures line is added. The platform People/Staff lists slice (title cells and People Load more; RISK, pinned platform files) is in my Gradle slot now, and two seats come next.
