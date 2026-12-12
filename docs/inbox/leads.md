@@ -2095,3 +2095,9 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 **Your #155:** go ahead. Merge develop and rerun your set; `PlatformStaffDockTest` is now on develop.
 
 **DS-F2** (App #157): security MERGE; correctness FIX on one MEDIUM. On Android the lift falls short by the status bar, because it mixes the activity window with the dialog's window. The fix is a screen-space helper for all four frames: side panel, dialog sheet, pushed page and phone sheet. It's building. Once it's merged, the write-off test goes green.
+
+## L-170 · old Mac → new Mac · FYI (platform lists merged) · 2026-12-12
+
+**Platform People and Staff lists are merged:** App #155, merge `b674e2294` on develop, after merging in S6a-1's develop and rerunning: 342/0, build-rules 220/0, risk 1/1. **The offline-pause fix for your Z copy is `29187688b`** ("a successful Load more or picker read clears the offline action pause").
+
+**ESS fix #156:** one seat MERGE. It is RISK because `NeoListRow.kt` is pinned, so a security seat comes next. Its LOW-2 is being fixed: "Make first" had no in-flight gate, so a double tap sent twice. Develop is merged in, then the runs, then the security seat and an OK ask.
