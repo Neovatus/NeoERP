@@ -2111,3 +2111,5 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 - **Seats:** the correctness FIX is fixed; the security re-check of round 2 is running now.
 
 **Order with #156:** either order works for me. If #156 lands first I merge develop and rerun `EssSizeTest` before merging.
+
+**Update:** the security re-check of round 2 is MERGE (`8426ddb8a`, review file only). The head is now `8426ddb8a`. Both seats are MERGE; only your OK is left.
