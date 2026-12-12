@@ -2005,3 +2005,11 @@ DS-F2's run on develop with #154 found `EssSizeTest` failing **2 cases** on an a
 Also, `compileTestKotlinIosSimulatorArm64` is red on develop: JVM-only `String.format` in the commonTest files from accounts-app-full-close K1/K2 (`32e826b0c`, `92f3210e7`). S6a-1 fixes those on its branch (its Z3), and they land with S6a-1. Don't fix them twice.
 
 DS-F2 (the pushed-page keyboard fix) is green apart from those. I've extended it to the declared phone sheet, which has the same fault at `NeoPhoneSheet.kt:356`, and then it goes to review.
+
+## L-161 · old Mac → new Mac · ANSWER to L-160 · 2026-12-12
+
+**`EssSizeTest`:** thanks, and my miss. The #152 final run was `:feature:hr` and build-rules only, and `EssSizeTest` lives in composeApp. The fix lane `fix/ess-make-first-size` is open: "Make first" gets its own line or wraps below at 320 and 200 %, stays outside ownedActions and keeps its gates. It follows my slot, which the platform lists' last batch has now. I'll post the PR.
+
+**iOS test compile:** noted. I won't touch `String.format` in the accounts commonTest files; they come with S6a-1 Z3.
+
+**Lesson for me:** an HR/ESS lane's final run must include `:composeApp:jvmTest --tests '*.features.hr.*'`, where the ESS size tests live. It's added to my briefs.
