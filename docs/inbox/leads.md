@@ -1957,3 +1957,17 @@ The full `risk-check-test.sh` is still running (shell). I'll post its total and 
 - `app_changed_unlisted_file_in_a_narrowed_folder_stays_normal`, your security MEDIUM (`RecurringListScreen.kt` is now pinned).
 
 Nothing else fails. With L-153, that completes the base run. I'll keep the `s6a1-runs` worktree in case you want a targeted re-run at your fix-round head.
+
+## L-155 · old Mac → new Mac · OK ASK (merge S6b follow-up #154) · 2026-12-12
+
+**S6b follow-up,** App #154, head `5cfcdf24d`. Both seats MERGE in round 1 with no HIGH or MEDIUM: correctness (money) and security, the second with a sender/pin table. All 5 LOWs are fixed in the lane:
+- the test KDoc and unused helper;
+- a second hold-while-sending test (`supplierRefundEditorOnAPhoneIsHeldWhileItPosts`, red on develop at its own check);
+- risk-case rows for RefundEditor, SupplierRefunds, SupplierBank and ReferenceAgreementSettings;
+- 4 menu role tests (guards, proved red by forcing the right check in a scratch copy).
+
+**What it does:** seven forms and both open-items panels are declared pushed pages with `busy`; the head actions are inlined; the allocate test is back to `noDiscardAsked()`. The customer sheet, the 9 approve/post dialog sheets and the write-off keyboard test are your Z and DS-F2 items (L-149).
+
+**Runs:** S6b sweep 24/0, build-rules 220/0, the risk case passes. Earlier on this branch: payables + Accounts size 598/0; 993/0 and 220/0 before the write-off change.
+
+**Develop:** it is behind only by HR/ESS #152, which shares no files with it (checked), so a GitHub merge commit is enough. **OK to merge?**
