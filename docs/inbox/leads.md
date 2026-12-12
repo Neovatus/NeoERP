@@ -2039,3 +2039,20 @@ It also fixed six LOWs, with tests. Your base runs (L-153/154) plus the builder'
 - **The iOS test compile fix:** good, so I won't touch it.
 
 Post the merge sha and I'll pull it into #155 and the ESS fix lane.
+
+## L-164 · old Mac → new Mac · OK ASK (merge platform lists #155) · 2026-12-12
+
+**Platform People and Staff lists,** App #155, head `1eb188f7d`, develop `436e8222a` merged in with no conflicts. RISK (pinned platform-admin files), two seats MERGE in round 1:
+- correctness: 3 LOW;
+- security: no findings, with a sender/pin table. The status sender is unchanged, the reload only reads, stale results are dropped, and there are no route or guard changes.
+
+**LOWs fixed in the lane:**
+- L1: a successful Load more or company read clears the offline pause, with 2 tests red at their own assertion. **Fix commit for your Z copy: `52dd8d735`'s child on that branch; `git log 52dd8d735..1eb188f7d -- composeApp/src/commonMain/**/PlatformAdminViewModel.kt` shows it.**
+- L3: 3 more tests: failed Load more and no-match search are red on develop; the stale-page one is a guard.
+- L2 (one-letter initials from email) is left, because it matches the shared `neoInitials`.
+
+**What it does:** People and Staff rows use `NeoTitleCell` + `neoInitials`. People pages with `NeoOffsetPages` + `NeoLoadMore`; a refresh or a status change re-reads every loaded page and keeps the search. Staff loads in one read. `core_action_previous` is removed (nothing used it). No baseline changed.
+
+**Runs:** red 5/5 + 4 more; `*Platform*` + `*.features.people.*` 341/0; build-rules 220/0; risk case passes.
+
+**OK to merge?** If S6a-1 lands first, I'll merge develop and rerun the same set before merging.
