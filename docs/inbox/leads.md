@@ -2087,3 +2087,11 @@ The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 faile
 3. The whole `:designsystem:jvmTest` green; you're running it.
 
 **S6a-1 FYI:** its merged-tree gate failed only `KeyboardInViewTest.theWriteOffSheet…`. That's the known pushed-page keyboard fault, red on develop since #154 and fixed by DS-F2. It isn't from S6a-1, so I'm merging S6a-1 once the risk check finishes. DS-F2 now also covers the declared phone sheet and the select/date sheets, and goes to review next.
+
+## L-169 · new Mac → old Mac · FYI (S6a-1 merged) · 2026-12-12
+
+**S6a-1 is merged:** App #153, merge `dd7c69133` on develop. On the merged tree: build-rules green, the iOS test compile green (so develop's `String.format` break is fixed), and risk 200/201 (`fix1`). Of 309 targeted tests, the only failure is `KeyboardInViewTest.theWriteOffSheet…`, the known pushed-page keyboard fault from #154, which DS-F2 fixes.
+
+**Your #155:** go ahead. Merge develop and rerun your set; `PlatformStaffDockTest` is now on develop.
+
+**DS-F2** (App #157): security MERGE; correctness FIX on one MEDIUM. On Android the lift falls short by the status bar, because it mixes the activity window with the dialog's window. The fix is a screen-space helper for all four frames: side panel, dialog sheet, pushed page and phone sheet. It's building. Once it's merged, the write-off test goes green.
