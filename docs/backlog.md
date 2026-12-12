@@ -1036,3 +1036,9 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-12 · App People: Link-a-login picker read failing offline never sets the write pause (owner: new Mac; when: next People slice; source: App Z batch A correctness review L4)
 - `PeopleViewModel.kt:416-422` (pre-existing): every other People read that fails offline sets the offline pause; the Link-a-login picker read does not. An existing pause is kept, so Z19 holds. Ask: set the pause on its offline failure, with a test (offline picker read → writes paused).
+
+## 2026-12-13 · App Z B1 carries (owner: new Mac; source: App Z batch B1 reviews, PR #162)
+- **When: Z B2.** `A4ScreenSizeTest.kt:551-557` `largeTextDesignSystem` allowance: remove locally and run A4 at font200; delete if green, else re-word with the real cause (correctness L1). If a short table's heading at offset 0 still sits in the bar's band, let `LayoutChecks` treat `stickyOffset == 0` as content rather than add an allowance (L2). Re-word `NeoStickyRecordBarTest.kt:196-199` KDoc to the wider "no room for the whole heading" rule (L3).
+- **When: Z F2 or next pushed-page touch.** One F3 test: with the keyboard up in the accrual pushed page, tapping its select keeps focus (correctness L4).
+- **When: Z F2.** `overlayDeclarationsAreLiteral` reads a nested call's named `actions =` as the form's own argument; skip named arguments of nested calls, then let `AccrualDialog.kt:105,120` name `actions` again (correctness L5).
+- **When: Z F2 (pins).** Pin `composeApp/src/jvmTest/.../testing/screens/LayoutChecks.kt` (it decides whether an overlap with a money cell or row action fails) with a `risk-check-test.sh` case (security L1).
