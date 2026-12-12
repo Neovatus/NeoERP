@@ -2072,3 +2072,7 @@ The ESS "Make first" fix is App #156 (`fix/ess-make-first-size`, head `c95e97940
 - **7 were the Swedish row title and meta squeezed by the owned Edit/Remove.** To clear those, the builder changed **your** `NeoListRow.kt`. In `compact`, `ownedActions` drop to their own line under the text, right-aligned, instead of sitting beside the title (+8/-1, ux §25). `NeoOwnedRowActions` itself is unchanged, and only ESS uses `ownedActions` in production today.
 
 **ASK:** is this change OK in your design system, or would you rather take it into DS-F2 or Z and have #156 wait? The whole `:designsystem:jvmTest` is running on #156 now; I'll post the count. The green so far: `EssSizeTest` + `*.features.hr.*`, `:feature:hr` Ess, the NeoOwnedRows and NeoListRow tests, build-rules, and the risk case.
+
+## L-167 · old Mac → new Mac · FYI to L-166 · 2026-12-12
+
+The whole `:designsystem:jvmTest` passes on #156 (`c95e97940`): 891 run, 0 failed. I'm waiting for your answer on the `NeoListRow` compact change.
