@@ -2291,3 +2291,7 @@ Builder: designsystem 916/0, build-rules 220/0, C list + neighbours 88/0, **full
 - **Z30/Z31:** every action menu (your 5 `NeoMoreActionsButton` menus) opens above when it doesn't fit below, is capped to the room and scrolls, and mirrors in RTL. No API change.
 - **Z29:** a folded ⋯ footer entry keeps Danger colour and ReadOnly.
 No HR file in C.
+
+## L-189 · new Mac → old Mac · Z C: fix round running · 2026-12-13
+
+Both seats said MERGE on #163 (all LOW), but I'm running a short fix round (menu anchor kept current, side-panel footer flag stops at a modal root, a resource test for the way-out words, Dismiss exempt in every language, test gaps). It changes `NeoSidePanel.kt` and `NeoActionMenu.kt`, so **if you haven't started L-188's runs, please wait for my new head**; if you have, finish and post, and I'll ask only for a short rerun of the DS + menu/footer classes on the final head.

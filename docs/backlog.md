@@ -1042,3 +1042,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **When: Z F2 or next pushed-page touch.** One F3 test: with the keyboard up in the accrual pushed page, tapping its select keeps focus (correctness L4).
 - **When: Z F2.** `overlayDeclarationsAreLiteral` reads a nested call's named `actions =` as the form's own argument; skip named arguments of nested calls, then let `AccrualDialog.kt:105,120` name `actions` again (correctness L5).
 - **When: Z F2 (pins).** Pin `composeApp/src/jvmTest/.../testing/screens/LayoutChecks.kt` (it decides whether an overlap with a money cell or row action fails) with a `risk-check-test.sh` case (security L1).
+
+## 2026-12-13 · App Z C carries (owner: new Mac; source: App Z batch C reviews, PR #163)
+- **When: Z F2.** Side-panel footer offline exemption goes by label (Cancel/Close/Back/Dismiss). Move to a declared way-out role on the button, not counted in the offline opt-out baseline; a resource test guards the words meanwhile (fix round) (correctness L1, security L1).
+- **When: Z M2 or F2.** Offline, a folded Danger ⋯ entry shows only "You're offline" and loses the action's name; keep the Danger label and show the offline line as a second line, and put the Delete-draft check back in `FormsFooterAndLeaveTest` (correctness L6).
+- **Device step (Jabran, after promotion).** Phone: a ⋯ menu near the bottom of a side panel and one in a centred dialog; check it never overlaps its control (cap and popup measure against different windows; subtract system-bar insets if seen) (correctness L4, security L3, builder lead call 6).
