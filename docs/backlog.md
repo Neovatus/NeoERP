@@ -1047,3 +1047,6 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **When: Z F2.** Side-panel footer offline exemption goes by label (Cancel/Close/Back/Dismiss). Move to a declared way-out role on the button, not counted in the offline opt-out baseline; a resource test guards the words meanwhile (fix round) (correctness L1, security L1).
 - **When: Z M2 or F2.** Offline, a folded Danger ⋯ entry shows only "You're offline" and loses the action's name; keep the Danger label and show the offline line as a second line, and put the Delete-draft check back in `FormsFooterAndLeaveTest` (correctness L6).
 - **Device step (Jabran, after promotion).** Phone: a ⋯ menu near the bottom of a side panel and one in a centred dialog; check it never overlaps its control (cap and popup measure against different windows; subtract system-bar insets if seen) (correctness L4, security L3, builder lead call 6).
+
+## 2026-12-13 · App develop red: TopBarLayerTest phone search (owner: new Mac; when: Z D or next top-bar touch; source: Z C builder + old Mac L-190)
+- `TopBarLayerTest.onAPhoneTheOpenSearchTakesTheWholeBarAndThePageNeverCrossesIt` fails at `TopBarLayerTest.kt:165` on develop `e681fbde2` (before Z C), confirmed on both Macs. Find the commit that turned it red and fix, with the test green.
