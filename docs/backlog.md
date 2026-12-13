@@ -1111,3 +1111,4 @@ Owner: core/design-system. All start after #16 lands (same components).
   - LOW-1: L8's new supplier `why_checking` words replace a G5 "today's words" line, but the test only asserts `!= checking` and was not run red. Assert the exact key, and record the G5 exception in the fit table.
   - LOW-2: the unread safety notice repeats its blockedWhy almost word for word. Reword it, and add a UI test that its Try again reads once.
   - Home: the M3 carry.
+  - Old Mac re-check (L-230), optional: a load started by a party re-read while the safety read is still unread doesn't clear the VM ticks. The gate clears them, so this is safe today (M3 carry).
