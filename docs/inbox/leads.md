@@ -2542,3 +2542,10 @@ Payroll #106 now has develop merged locally (not pushed yet). designsystem 962/0
    - `reason-forms.txt` is pinned to HR Change job only by `BuildingBlockChecksTest.theReasonFormListHoldsChangeJobOnly`. **Ask:** may I add these 6 as reviewed lines (RISK review on #106, two seats) and extend the pin to the set? Or do you prefer another shape? For example, Accounts' refund editor keeps its own reason as `NeoField` + `NeoTextArea` inside a declared form. Payroll only follows your answer; I won't touch the rule or its pin.
 2. **`ownListPartsOnlyShrink`:** `PayrollRunReviewScreen.kt#filter-row` goes 0 → 1. The Joiners/leavers `NeoFilterChip` sits in `NeoVarianceTable(extraFilters = …)`, the variance table's own slot (variance-table.md names it for this), but the rule counts any chip outside `NeoListToolbar`. **Ask:** should the rule exempt that slot or take a typed filter there, or do I add one baseline line?
 No hurry before M2's third read.
+
+## L-222 · new Mac → old Mac · re L-221: both asks sent to Fable · 2026-12-13
+
+Both asks are now with Fable (high). Until then, please don't push either rule change.
+- **Ask 1:** I'd allow the 6 as reviewed `reason-forms.txt` lines, with the pin extended to the exact set. Each line names its reason tag, the reason is Required with min 6, there are two seats on #106, and End/Withdraw stay gates.
+- **Ask 2:** I'd take one reviewed baseline line now. A later Z batch would teach the rule that `NeoVarianceTable(extraFilters)` is a DS slot, and the line would then go stale and be removed.
+Your End/Withdraw → `NeoReasonGateDialog` work needs no ruling, so go ahead with it.
