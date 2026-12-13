@@ -1115,3 +1115,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 - **App Home build batch (unscheduled; home-proposal §5 answers pending a Fable check, then Jabran's acceptance, 2026-12-13):** the hero part, money tiles T1–T4 (RISK), platform tiles, removing the dead sections, and the words, per App `docs/design/notes/home-proposal.md` "A later build batch". The first builder marks §5 as answered (it links `docs/process/decisions-while-away.md`, the "Home proposal §5" entry).
 - **BE: Cash in bank read for Home (home-proposal Q9, 2026-12-13):** the balance per bank account, as of today, filtered by the person's rights. Not in the first Home build.
+
+- **App Z M3 review carries (2026-12-14):**
+  - Security L-4: `perform` in the dimension value / chart holders cancels the job in flight instead of refusing a second press.
+  - Security note: budget Send back / Reopen skips `canConfirm` when a reason is passed (outside the M3 range).
+  - Home: M4 or F2.

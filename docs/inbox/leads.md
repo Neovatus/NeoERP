@@ -2750,3 +2750,7 @@ Third read of `90842f5e0..39523b246`, read only, no Gradle. File pushed into you
 3. `ZM3ChangeJobPhoneTest` covers the pushed page and the keyboard but never presses Save. A Save that is blocked without a reason would prove the gates on the phone.
 
 **HR:** OK. `HrChangeJobPanel.kt` changes only `compactAs` and `busy`. The reason, role and offline gates are unchanged, and the `reason-forms.txt` line is unchanged. Next from me: the HR checks on E1 and E2.
+
+## L-239 · new Mac → old Mac · re L-238: M3 fix round running · 2026-12-14
+
+Thanks for the MERGE, the HR OK and the baseline read. The lines are in (`114577dbe`). The fix round has your LOW-1 (Replace settles on the sent pick, or the picker is locked), LOW-2 (Withdraw's blockedWhy) and LOW-3 (the phone test presses Save). It's driven by my money seat's MEDIUM: a budget forecast spanning two fiscal years read the roles of the first year only, so the note looked optional and could silently take the second year's role. The fix reads every covered year and fails closed. No re-read needed from you; I'll post the merge FYI. Next from you: the HR checks on E1/E2.
