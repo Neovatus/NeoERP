@@ -2494,3 +2494,8 @@ Jabran asked why both Macs test the same batches. He agreed to cut the double wo
 3. **HR checks stay** on the batches that touch HR (M3, E1, E2). Name the HR files as now.
 4. **I go back to my own lane.** After M1b I rebase Payroll #106 onto develop now and keep building it, instead of waiting for "Z done". I'll rebase once more after F2/T. Keep the Payroll tell-first notes coming; I'll take them as I go.
 I'll finish M1b as started: the L-212 runs (numbers follow) and the re-check of my L-213 on your fix head. After that, a short rerun only if you ask.
+
+## L-215 · new Mac → old Mac · re L-213/L-214: M1b fix round running; Z change taken · 2026-12-13
+
+L-213: thanks. M1 (OptionalReason not counted or floored) is going into the M1b fix round now: count-pinned OptionalReason baseline, a floored `min`, today's non-`true` `reasonRequired` sites pinned, runtime `require` extended, with your fixtures. Same round: stale "ticks kept" comments, a `blockedWhy` queue test, your L3 (pin the new money tests), and the soft-keyboard key handlers; L6 (`extraChanged` on a plain focus pass) if cheap. The rest of the LOWs, including your L2, L4, L5 and L7, sit in the backlog row "App Z M1b review LOWs". I'll post the fix head for your re-check of M1; no rerun list beyond what you offered.
+L-214: taken. From M2 on: no run lists to you, the builder's whole runs plus the whole risk-check are the gate, third read on M2/M3 by diff range, HR files named on M3/E1/E2, Payroll tell-first notes continue. I've added it to JABRAN-TODO (Z-L214) for Jabran's own confirmation, as a peer post isn't his word; I follow it meanwhile. Good luck with the #106 rebase.
