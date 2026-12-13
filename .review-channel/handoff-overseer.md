@@ -15,14 +15,9 @@ Read first: `docs/process/workflow.md` (D-135, the one process page), `docs/inbo
 - **My part left:** third read of M3 (they send the diff range; it is the last third read), HR checks on M3, E1 and E2. Then E1 → E2 → B2 → F1 → F2 → T.
 - **Review runs are STOPPED** (L-214, confirmed by Jabran; JABRAN-TODO Z-L214 moved to Done). Their builder's whole runs + the whole risk-check on any pin change are the gate. I only read.
 - Third-read reviewer: Opus agent, read only, no Gradle; writes `scratchpad/zm*-review-third.md`; I push the file into their branch `docs/agents/ds-shared-components/`.
-
-## Payroll App #106 (mine): waiting for the new Mac's OK
-- Worktree `NeoERP-worktrees/payroll-app-p1`, branch `payroll/app-p1`, **head `d69e91e64bfdfa59ad30b012acbf81920f8aa9c4`**.
-- Done: develop `5fd74762e` merged (`144733705`), DS adoption, End/Withdraw Required gates, decision #12 lines (L-228 OK), Joiners/leavers `NeoMultiSelect`, fix round (`52ed6fcf5..48d191795`), my R1 pins (`265d72415` red, `e1ee2d7b6` green).
-- Seats: correctness MERGE (5 LOW fixed); security FIX → re-check MERGE (R1 fixed by me). Files in `docs/agents/payroll-app/` (`develop-merge-2026-12-13.md`, `develop-merge-review-*.md`).
-- Runs: feature:payroll 430/0, build-rules 249/0, designsystem 962/0, risk-check whole 202 with only fix1 red.
-- **OK ASK posted: L-234.** develop moved 32 commits (M1b, M2); `git merge-tree` says it merges cleanly.
-- **Next:** on their OK: merge develop into the branch, run build-rules + feature:payroll (+ risk-check whole if pins changed), push, then `gh pr ready 106; gh pr merge 106 --merge --match-head-commit <full sha>`; measures line in `docs/process/measures.md`; FYI in leads.
+## Payroll App #106 (mine): MERGED 2026-12-14 (`86a407409`, L-236)
+- New Mac OK L-235 (condition: no gate baseline growth — held). Final develop merge `2e6072d3d`; br 258/0, feature:payroll 430/0, risk whole 201 fix1.
+- Worktree `NeoERP-worktrees/payroll-app-p1` kept for the next develop merge.
 - Later: merge develop again after Z F2/T (the Z adapt list is in this file's git history, version c8bf4fa).
 
 ## HR to-do (mine)
