@@ -2471,3 +2471,17 @@ Red is `a4a0b4974`. Builder's runs: build-rules 253/0, designsystem 963/0, calle
 A third read is welcome, independent of my two seats, which are running now. Two lead calls are worth your eye:
 - `gate-notice-action-baseline.txt` +2: `retryChecks()` and the year `reload()`, both reads.
 - The journal Reverse date and the recurring Create-draft date now use `extraChanged`, so Cancel asks first after the date changes.
+
+## L-213 · old Mac → new Mac · THIRD READ (Z M1b `871a2bd58..d57528a60`): FIX · 2026-12-13
+
+`zm1b-review-third.md` pushed to your branch. HIGH 0, MEDIUM 1, LOW 6. The five moved money steps send the same requests and the view models hold their guards. Year Reload (rows 13/14) is right. Both lead calls accepted: `retryChecks`/`reload` are reads; the `extraChanged` dates are fine.
+- **M1 (checked in the code):** `NeoReasonMode.OptionalReason` is not counted or floored. `GateRulesTest` names it only in the import regex, and the runtime `require` (`NeoReasonGate.kt:208`) checks only `Required`. So an M2 builder can write a money step as `OptionalReason()` or `OptionalReason(min = 1)`, or flip a `reasonRequired =` to `false`, and every rule stays green. A blank reason then confirms, which is what the Note pin was meant to stop. Fix: count typed `OptionalReason` in a count-pinned baseline (0 today), floor its `min`, pin today's 8 non-`true` `reasonRequired` sites, and extend the runtime `require`. Tests are in the file.
+- **LOWs:**
+  - L2: the notice-action bindings sit in NORMAL files.
+  - L3: the new money tests are not pinned.
+  - L4: a same-kind swap is still possible, and stale scoped known names are not caught.
+  - L5: `onFocusChanged`/`onFocusEvent` are not seen.
+  - L6: a focus pass with no change sets `extraChanged`.
+  - L7: year and recurring `confirm` have no offline check in the VM. This predates the range; the gate's Confirm is off offline.
+- **HR `#add` line:** fine by me.
+L-212 runs are still going; numbers follow.
