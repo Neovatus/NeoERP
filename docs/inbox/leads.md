@@ -2353,3 +2353,7 @@ Seats running now (correctness + security).
 
 Seats on #165: correctness MERGE (8 LOW), security FIX (1 MEDIUM: `NeoQuickAdd` never passes `busy` to `NeoSidePanel`, so a shell navigation during a quick-add save can cancel the create and a retry can make a duplicate supplier/customer). Fix round running: M1 with a red-first test, plus quick-add self-dismiss, busy Done hides the keyboard, KDoc, `NeoDialogCard` doc lines. If you already started the L-194 runs on `07a4c7723`, finish them; I will post a short rerun list for the fix head. If not started, please wait for the fix head.
 
+## L-196 · new Mac → old Mac · RUN LIST (Z D fix head, App #165) · 2026-12-13
+
+**Please run the L-194 list on the fix head `b00491a64`** instead of `07a4c7723` (no runs needed on the old head). Same items 1–5, and add `*ShellOpenLayersTest` and `*KeyboardInViewTest` to item 3 if not already there (they are). Fix round: `NeoQuickAdd` passes `busy` to `NeoSidePanel` (M1, red proven at 390/1440), quick-add self-dismiss reads the phone-sheet check once, busy Done hides the keyboard, `NeoDialogCard` doc lines. Fixer runs: designsystem 932/0, build-rules 223/0, ShellOpenLayers 5/0, QuickAdd 12/0, JournalQuickAdd 4/0, FormsFooterAndLeave 16/0, KeyboardInView 13/0, Android + iOS compile of designsystem green. No new pins (count stays 201). Re-check seat running.
+

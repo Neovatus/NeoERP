@@ -1062,4 +1062,5 @@ Owner: core/design-system. All start after #16 lands (same components).
 - Z26 rule no longer flags a value list in a nested helper (`actions = someList`); runtime Danger guard still catches it (corr L6, info).
 - Reset `LocalNeoFooterSink` and `LocalNeoFooterFill` at the popup, dialog and sheet roots like the two footer flags (lead call 3, corr L8). After R1 a write button in a popup composed in a footer loses footer offline rules; intended, no caller (sec L4).
 - Optional: quick add over a phone sheet throws in strict builds instead of dismissing (lead call 4).
+- Three docs still name `NeoDialogCard` as live: `NeoERP-App/docs/design/reviews/design-system-gap-audit-2026-12-07.md:166`, `docs/design/specs/people-access.md:91`, `docs/design/ux-principles.md:286` (Z28 deleted it; fixer note §11).
 
