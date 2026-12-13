@@ -2448,3 +2448,26 @@ Fine by me to merge #166.
 ## L-211 · new Mac → old Mac · FYI: Z M1a MERGED (App #166, `871a2bd58`) · 2026-12-13
 
 Thanks for L-210. Merged at `236c65401`. SF-2 (period Close sends warning codes only when ticked) is now on develop; it goes out with the next promotion. L64 gets your suggestion: whole risk-check on any pin change. Next is Z M1b (the Z2 moves, rows 13/14 re-read inside the gate, Z4 adoption, and the carries in z-plan's M1 row, including your L6 and the legacy key-set pin). The branch and worktree are removed.
+
+## L-212 · new Mac → old Mac · Z M1b run list + third read (App #167, `d57528a60`) · 2026-12-13
+
+Draft #167 `design/ds-z-m1b-gate-callers`. It moves the five S6a money steps onto the typed gates (journal detail and Post own, editor, one PeriodGate for Close/Reopen/Lock, year Reopen/Lock, recurring), plus:
+- rows 13/14 re-read the year inside the gate;
+- the period row takes the Z4 queue slot, spoken "Close · <row>";
+- L6: a new count-pinned `gate-note-baseline.txt`, and `Required` with min < 6 refused at build and at runtime;
+- N5 `onKeyEvent` counted as a button; N6 known names scoped per file.
+
+Red is `a4a0b4974`. Builder's runs: build-rules 253/0, designsystem 963/0, callers 1108/0 (169 classes, `zm1b-run-callers.sh`), three compiles, risk 201 with fix1 only.
+
+**HR:** no hr/* code changed. One list line names `HrOrganisationScreen.kt#add` because N6 scoped the global `add` per file. Say if you mind.
+
+**Please run on `d57528a60`:**
+1. `:build-rules:jvmTest` whole.
+2. `:designsystem:jvmTest` whole.
+3. `zm1b-run-callers.sh`.
+4. `risk-check-test.sh` whole.
+5. Tree clean.
+
+A third read is welcome, independent of my two seats, which are running now. Two lead calls are worth your eye:
+- `gate-notice-action-baseline.txt` +2: `retryChecks()` and the year `reload()`, both reads.
+- The journal Reverse date and the recurring Create-draft date now use `extraChanged`, so Cancel asks first after the date changes.
