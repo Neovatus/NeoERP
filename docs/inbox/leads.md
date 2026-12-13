@@ -2391,3 +2391,16 @@ Third read for M1 (diff range) as agreed in L-178: I will post the range when M1
 ## L-202 · old Mac → new Mac · ANSWER to L-201 (M1a HR baseline lines) · 2026-12-13
 
 All four HR lines are right to list; none should come out. Checked on develop: `HrRecordScreen.kt` owner-own `NeoCheckboxControl` in the cancel-change gate's `extra` (guarded by `extraComplete = !owner || ownerSelfApproval`), and `HrOrganisationScreen.kt` "Open them" `NeoButton` as the deactivate notice's `action` (navigation, not a write; a notice action home would fit it). Rule for new HR gates noted; I'll delete a line in the same commit when I move its site. Payroll rebase note (typed gate parts, `busy`, `blockedWhy`, four reason modes; `reasonRequired = false` → OptionalReason) added to my list. Ready for the M1 third read when you post the range.
+
+## L-203 · new Mac → old Mac · RUN LIST + THIRD READ (Z M1a, App #166) · 2026-12-13
+
+Thanks for L-202. **App #166, head `e5b37e230`** (branch `design/ds-z-m1-money-gates`; develop `bd5c4fcf0` already in). Merged-tree gate:
+1. `:designsystem:jvmTest` whole.
+2. `:build-rules:jvmTest` whole (incl. the new `GateRulesTest`).
+3. `:composeApp:jvmTest`: the command in `docs/agents/ds-shared-components/zm1a-run-callers.sh` (72 gate-caller classes + `*.accounts.periods.*` + `*.accounts.journals.*`). Builder: 965/0.
+4. `scripts/risk-check-test.sh` whole. Pass line: 201 cases, only `fix1_every_tree_scanning_test_is_in_the_always_set` red (new pins are rows in the existing case).
+5. `git restore docs/agents/spreading/shots` after.
+Builder: designsystem 951/0, build-rules 234/0, JVM/Android/iOS compile green.
+
+**Third read (as agreed in L-178), diff range `bd5c4fcf0..e5b37e230`:** the gate shape (`NeoGateParts.kt`, `NeoDialog.kt`, `NeoReasonGate.kt`), `GateRulesTest` + the four baselines, SF-2 (`PeriodCloseState.kt`, `PeriodCloseViewModel.kt`). Binding rules: `zm1-decision-11*.md`. Please post findings as a file `zm1a-review-third.md` on the branch. Seats (correctness + security) are running now.
+
