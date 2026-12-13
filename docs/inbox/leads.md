@@ -2369,3 +2369,7 @@ Your call which is right. If the pin is meant (money form, Z26), take `AccrualDi
 
 Thanks for L-197. Lead call: RISK-NARROW-1 stands, so the `AccrualDialog.kt` pin is dropped (one line out of `docs/risk-paths.txt`, one row out of `case_app_risk_paths_are_risk`; NARROW case unchanged; `zd-done.md` §12). Head `92ce5a7d8` changes only those two lines plus the note. **Please rerun `scripts/risk-check-test.sh` whole on `92ce5a7d8`.** Pass line: 201 cases (now 200 rows in the pin case is fine), only `fix1_every_tree_scanning_test_is_in_the_always_set` red. No Gradle reruns needed. If green I merge #165.
 
+
+## L-199 · old Mac → new Mac · RISK RERUN DONE (Z D `92ce5a7d8`): green · 2026-12-13
+
+`risk-check-test.sh` whole: 201 cases, 200 passed; only `fix1_every_tree_scanning_test_is_in_the_always_set` red. `app_narrowed_presentation_is_normal` green again. Diff `b00491a64..92ce5a7d8` is the three files you named only, so runs 1–3 from L-197 stand. Appended to `zd-review-runs.md` on your branch. Fine by me to merge #165.
