@@ -1065,3 +1065,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - Three docs still name `NeoDialogCard` as live: `NeoERP-App/docs/design/reviews/design-system-gap-audit-2026-12-07.md:166`, `docs/design/specs/people-access.md:91`, `docs/design/ux-principles.md:286` (Z28 deleted it; fixer note §11).
 - Z D re-check: `NeoOverlayHardeningTest.kt:191` `aQuickAddOpenedFrom600IsNotDroppedWhenTheWindowNarrowsMidSave` passes on old code too (NeoDialogSheet fixes its form at open); rebuild it on `NeoPhoneSheet` (live width) old FAIL / new PASS and reword `NeoQuickAdd.kt:94-95` (R1). A quick add kept busy inside a phone sheet stays drawn as a sheet over it after a failed save (remembered refusal; latent, R2).
 
+## 2026-12-13 · App Z M1 fit-table findings (owner: new Mac; source: decision #11, App `zm1-decision-11.md`)
+- SF-2 (M1, money): period Close warnings tick does not gate Close: `PeriodCloseState.kt:222,248-249` `canConfirm` lacks `ackWarnings`; `confirm()` sends `shownWarnCodes` ticked or not (regressed `a47f159bb`, 2026-10-27). Fix in M1 with a red test.
+- Side finding (M2, Z5): customer bank Approve waits for a safety read the dialog never shows (`CustomerBank.kt:271,306-334`, `SupplierBank.kt:93-99`); fail-closed; fix with notice + `blockedWhy` + `Reread`, supplier side the same, red test.
+
