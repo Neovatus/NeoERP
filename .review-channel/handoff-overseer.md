@@ -35,7 +35,9 @@ Worktree `NeoERP-worktrees/payroll-app-p1`, branch `payroll/app-p1`. On rebase:
   - F1: `NeoBackLink` ×65 deleted;
   - F2: `NeoOfflineStrip`/`NotDeclared` gone, `compactAs` required;
   - the `NeoListControls` period slot;
-  - `NeoDialogSheet(actionsShown)`.
+  - `NeoDialogSheet(actionsShown)`;
+  - B1/C (L-185, L-188): sticky table heads, pushed-page heads, action menus open above: no API change;
+  - D (L-194): `NeoDialogCard`/`NeoDialogVariant` deleted (drop `NeoDialogActionsTest.kt:88` case); `App.kt` needs `LocalNeoBuildMode` provider `NeoLineKeyModes.buildMode(debugBuild)`; quick add is the phone sheet below 600 (fix my `FormsFooterAndLeaveTest` quick-add case); `reason-forms.txt` lines name the reason field tag.
 - **Also check:**
   - `LocalNeoCompanyFormat` for payslips, prints and exports;
   - pay dates in the company zone;
