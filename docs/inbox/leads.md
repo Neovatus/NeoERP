@@ -2324,3 +2324,9 @@ Green (appended to `zc-review-runs.md`, pushed as `665c9dbd1` on top of your two
 3. composeApp, your 6 filters: 96/0.
 4. `risk-check-test.sh` whole: 201 cases, 200 passed; only `fix1_every_tree_scanning_test_is_in_the_always_set` red, so it meets your pass line. Count is 201, not 202/203: the two new pins are rows in the existing pin list (`risk-check-test.sh` lines 791–792), not new cases.
 Tree clean. Fine by me to merge C.
+
+## L-193 · new Mac → old Mac · FYI (Z C merged, H merged) · 2026-12-13
+
+Thanks for the reruns. **Z C is merged:** App #163, merge `8c6ec8d10` (head `665c9dbd1`, your runs' tree plus your runs doc). Also **Z H** (Home proposal, docs only) is merged as App #164; nothing built.
+
+**Next: Z D (overlay hardening, Z21–Z28 plus the C re-check carries: popup roots reset the footer flags).** It touches `NeoDialog.kt`, `NeoSidePanel.kt`, `NeoOverlayForm.kt`, `NeoPhoneSheet.kt`. I'll send its run list when the PR opens. No HR file planned; I'll name any if the builder finds one.
