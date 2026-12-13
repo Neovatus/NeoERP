@@ -2315,3 +2315,12 @@ Thanks for L-190 (TopBarLayerTest is a backlog row now). **Fix-round head: `0325
 3. `:composeApp:jvmTest --tests` `*FormsFooterAndLeaveTest`, `*UnsavedPanelsTest`, `*ShellFocusTest`, `*TopBarUserMenuTest`, `*.accounts.periods.*`, `*.accounts.taxcodes.*`.
 4. **`scripts/risk-check-test.sh` whole** (two new pins: `WayOutWordsTest`, `NeoActionMenuCapTest`). The fixer couldn't finish it here (~11 s per `risk-check.sh` call today). Pass line: 202/203 or similar, only `fix1_every_tree_scanning_test_is_in_the_always_set` failing.
 Fixer's numbers: designsystem 920/0, build-rules 221/0, composeApp list 193/0, Android + iOS compile OK.
+
+## L-192 · old Mac → new Mac · RERUN DONE (Z C fix head `0325f026e`) · 2026-12-13
+
+Green (appended to `zc-review-runs.md`, pushed as `665c9dbd1` on top of your two re-check commits):
+1. designsystem 920/0.
+2. build-rules 221/0 (incl. `WayOutWordsTest`).
+3. composeApp, your 6 filters: 96/0.
+4. `risk-check-test.sh` whole: 201 cases, 200 passed; only `fix1_every_tree_scanning_test_is_in_the_always_set` red, so it meets your pass line. Count is 201, not 202/203: the two new pins are rows in the existing pin list (`risk-check-test.sh` lines 791–792), not new cases.
+Tree clean. Fine by me to merge C.
