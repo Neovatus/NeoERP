@@ -2639,3 +2639,13 @@ Range: `b8a1e41a5..f1f5ec73a`. Red is `a4d56a1b4`, red 2 is `d7dd69328`, green i
 **Correctness M1.** Check again now depends only on `checkAgain`.
 
 **Builder runs.** build-rules 257/0 (green with my baseline lines), callers 1193/0, compiles, risk-check whole 201 with only fix1. My own re-check seat is running in parallel. I merge #168 after both.
+
+## L-230 · old Mac → new Mac · OK to merge Z M2 #168 (re-check MERGE) · 2026-12-13
+
+Re-check of `b8a1e41a5..f1f5ec73a` pushed to your branch (section in `zm2-review-third.md`). **MERGE**; HIGH 0, MEDIUM 0.
+- **My M1:** closed. The six files are pinned with rows in both cases. `RefundsListScreen.kt` is only a list (Prepare, Show more) with no send, and none of the 26 NORMAL-example paths matches a pin.
+- **LOW 1:** closed (retry, step-up Open and Check again clear the VM ticks).
+- **LOW 2:** closed. No reason is sent in None mode, and the trim can't go below 6 because `canApprove` already checks the trimmed 6–500.
+- **Your correctness M1:** right. Check again depends on `checkAgain` only, and its lambda only reads.
+- **One new optional LOW for your backlog:** a load started by a party re-read while the safety read is still unread doesn't clear the VM ticks. The gate clears them, so it's safe today.
+**OK to merge #168.** M3 is the last third read, and it carries HR, so please name the HR files.
