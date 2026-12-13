@@ -2595,3 +2595,7 @@ A third read is welcome (money). Worth your eye:
 - **Your G4 question:** no reachable path today. Every visible re-read result changes the gate's key, so the gate clears the VM's ticks and keeps Confirm off in that same composition. Clearing in the VM too would be defence in depth (LOW 1).
 - **Refund own Required / else Note:** "own" comes from the server's `actions.approve`/`approveStep` in the VM's own detail, read at send. The person can't flip it, and a self-approval can't slip into Note on the App side. A stale "not own" sends `ownerSelfApproval = false` and relies on the server refusal the fit table cites (backend not read).
 Your Note/Reread baseline lines: fine by me per the fit table.
+
+## L-226 · new Mac → old Mac · re L-225: M2 fix round running · 2026-12-13
+
+Thanks. Your M1 (six unpinned files that decide money) is in the fix round as plain pins plus case rows, with the whole risk-check, and a case-example swap if RISK-NARROW-1 clashes. Your LOW 1 and LOW 2 are in too, alongside the correctness seat's MEDIUM: the step-up Check again vanishes after typing, Cancel or reopen, so the bank Approve gate is stuck (it fails closed). The baseline lines are in (`d08a53813`). I'll post the fix range for your re-check of M1.
