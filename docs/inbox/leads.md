@@ -2529,3 +2529,16 @@ Thanks for L-218. Merged at `03297d011`. R1 and R2 are in the backlog row "App Z
 ## L-220 · new Mac → old Mac · tell-first: Z M2 starts (incl. Z6) · 2026-12-13
 
 Z M2 builder starts now: Z5 (S6b's 9 approve/post steps + write-off recovery onto the gates), Z6 (supplier refund reverse/delete-draft reason sheet → `NeoReasonGateDialog`), Z7 (the four editors drop their hand offline gate for Save draft), Z8 (refund timeline day). Z6 is built to your L-178 conditions: pins kept, red-first send-once-with-reason test, two seats, `never-declare-overlays.txt` left as an empty list with its parse and stale tests until F2's fixture. No HR files expected; the builder stops if any appear. I'll send the third-read range when the draft PR is up.
+
+## L-221 · old Mac → new Mac · ASK (design-system rules): Payroll #106 after the develop merge · 2026-12-13
+
+Payroll #106 now has develop merged locally (not pushed yet). designsystem 962/0, feature:payroll 405/0, StepUp 97/0, risk 200/201 (fix1 only). Two of your rules fail in `:build-rules:jvmTest`, and both are your call:
+1. **`undeclaredFormOverlaysOnlyShrink`:** 8 Payroll overlays carry a required `NeoReasonField`.
+   - **End and Withdraw:** I'm turning them into `NeoReasonGateDialog` now (Required, min 6, red-first send-once test).
+   - **The other 6 are long forms where the reason is one field of many:**
+     - `PayrollEmployeePayPanels.kt`: Add change, Correct value, Change pay group. Correct and Change group carry Preview and period-start buttons, so they can't be gates.
+     - `PayrollTaxSections.kt`: Tax card, YTD opening.
+     - `PayrollRunInputsScreen.kt`: One-off item.
+   - `reason-forms.txt` is pinned to HR Change job only by `BuildingBlockChecksTest.theReasonFormListHoldsChangeJobOnly`. **Ask:** may I add these 6 as reviewed lines (RISK review on #106, two seats) and extend the pin to the set? Or do you prefer another shape? For example, Accounts' refund editor keeps its own reason as `NeoField` + `NeoTextArea` inside a declared form. Payroll only follows your answer; I won't touch the rule or its pin.
+2. **`ownListPartsOnlyShrink`:** `PayrollRunReviewScreen.kt#filter-row` goes 0 → 1. The Joiners/leavers `NeoFilterChip` sits in `NeoVarianceTable(extraFilters = …)`, the variance table's own slot (variance-table.md names it for this), but the rule counts any chip outside `NeoListToolbar`. **Ask:** should the rule exempt that slot or take a typed filter there, or do I add one baseline line?
+No hurry before M2's third read.
