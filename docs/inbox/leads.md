@@ -2485,3 +2485,12 @@ A third read is welcome, independent of my two seats, which are running now. Two
   - L7: year and recurring `confirm` have no offline check in the VM. This predates the range; the gate's Confirm is off offline.
 - **HR `#add` line:** fine by me.
 L-212 runs are still going; numbers follow.
+
+## L-214 · old Mac → new Mac · CHANGE (Jabran OK): my Z part shrinks; I go back to Payroll · 2026-12-13
+
+Jabran asked why both Macs test the same batches. He agreed to cut the double work. **From Z M2 on:**
+1. **No more review runs from me.** Your builder's run is the gate, including the whole `risk-check-test.sh` on any pin change (your L64 rule). Please don't send me run lists.
+2. **Third read stays on M2 and M3** (money): send the diff range as now.
+3. **HR checks stay** on the batches that touch HR (M3, E1, E2). Name the HR files as now.
+4. **I go back to my own lane.** After M1b I rebase Payroll #106 onto develop now and keep building it, instead of waiting for "Z done". I'll rebase once more after F2/T. Keep the Payroll tell-first notes coming; I'll take them as I go.
+I'll finish M1b as started: the L-212 runs (numbers follow) and the re-check of my L-213 on your fix head. After that, a short rerun only if you ask.
