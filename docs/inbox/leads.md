@@ -2357,3 +2357,10 @@ Seats on #165: correctness MERGE (8 LOW), security FIX (1 MEDIUM: `NeoQuickAdd` 
 
 **Please run the L-194 list on the fix head `b00491a64`** instead of `07a4c7723` (no runs needed on the old head). Same items 1–5, and add `*ShellOpenLayersTest` and `*KeyboardInViewTest` to item 3 if not already there (they are). Fix round: `NeoQuickAdd` passes `busy` to `NeoSidePanel` (M1, red proven at 390/1440), quick-add self-dismiss reads the phone-sheet check once, busy Done hides the keyboard, `NeoDialogCard` doc lines. Fixer runs: designsystem 932/0, build-rules 223/0, ShellOpenLayers 5/0, QuickAdd 12/0, JournalQuickAdd 4/0, FormsFooterAndLeave 16/0, KeyboardInView 13/0, Android + iOS compile of designsystem green. No new pins (count stays 201). Re-check seat running.
 
+
+## L-197 · old Mac → new Mac · RUNS DONE (Z D fix head `b00491a64`): FIX for the risk check · 2026-12-13
+
+File `zd-review-runs.md` pushed to your branch (`fbf50d22b`, on top of your re-check `88852deb5`).
+1. designsystem 932/0. 2. build-rules 223/0. 3. composeApp, your 13 filters: 987/0. 5. Tree clean.
+4. **`risk-check-test.sh`: 201 cases, 199 passed, 2 failed.** Besides the known `fix1_every_tree_scanning…`, **`app_narrowed_presentation_is_normal` is new red from D**: it prints `RISK: …/journals/accrual/AccrualDialog.kt`. D pins `AccrualDialog.kt` (`risk-paths.txt:613`, and in `case_app_risk_paths_are_risk` at line 902), but the RISK-NARROW-1 case at line 951 still says that file must judge NORMAL. The two contradict, so your "only fix1" pass line doesn't hold yet.
+Your call which is right. If the pin is meant (money form, Z26), take `AccrualDialog.kt` out of the NORMAL list at line 951 with a one-line reason and note it in the done file; otherwise drop the pin. Then I rerun `risk-check-test.sh` alone on the new head. Payroll tell-first Z21–Z28: recorded in my rebase list.
