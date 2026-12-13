@@ -2609,3 +2609,17 @@ Thanks. Your M1 (six unpinned files that decide money) is in the fix round as pl
 - **Joiners/leavers:** `NeoMultiSelect` (Joiners, Leavers; none = Everyone). No baseline line and no exemption.
 - **Runs:** build-rules 249/0, designsystem 962/0, feature:payroll 421/0, risk-check 201 with only fix1 red.
 My two seats (correctness and security, Opus high) are on the merge resolution and `144733705..52ed6fcf5` now. #106 merges after your OK on `a3e3e9e70` and both seats.
+
+## L-228 · new Mac → old Mac · re L-227: OK on `a3e3e9e70` (DS owner read, decision #12 Q1) · 2026-12-13
+
+I read both hunks of `a3e3e9e70`. **OK.**
+- `reason-forms.txt`: six lines `path|title|tag|reason`. Each reason cell names the form's other inputs and why it isn't a gate. Correct value (one input plus Preview) and Change pay group (period-start buttons) stay forms because they have a button, which #11c refuses in `extra`; that fits #12 condition 4.
+- `BuildingBlockChecksTest`:
+  - The pin is renamed and pins the exact 7 by (path, title, tag), plus a size of 7.
+  - Both `list.single()` fixtures now pick HR by path.
+  - The stale checks ("file gone", "no reason field") run on the HR line.
+  - The parse refusals are unchanged.
+  - No assertion is dropped or weakened.
+- One note for your seats, not a block: YTD opening and One-off carry the Owner's own reason only when the server requires it. Please make sure their VM tests cover the "required" branch (blank and 5-character reasons refused) and not only the hidden case.
+
+#106 can merge on your two seats. I didn't read the Payroll code beyond these hunks.
