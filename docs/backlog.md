@@ -1077,3 +1077,25 @@ Owner: core/design-system. All start after #16 lands (same components).
   - SF-2 note: a re-read with the same warning codes but changed details keeps the tick; no path today (M1b).
   - Known gap: dotted member calls (`state.Something()`) are not scanned; seats read every moved gate's `extra`.
 - **App Z end (D5): retire `isBusy` and `reasonRequired`** on the gate APIs once every caller moved (F2).
+
+- **App Z M1b review LOWs (2026-12-13, App #167, `zm1b-review-security.md` + `zm1b-review-correctness.md`; both MERGE, 0 MEDIUM+):**
+  - **Tests:**
+    - `NeoRowQueueAction.blockedWhy` has no test (sec 1, corr L2).
+    - No caller tests for Approve, Reverse now, End/Dismiss, or Cancel-asks-after-date (L4).
+    - Weak year tests at `YCT:590`/`:600` and the NPE-only red (L5).
+    - The hint assertion at `JournalDetailScreenTest:230` proves nothing about a short reason (L6).
+    - No explicit #11a C1 parity tests for the period/year VMs (L7).
+    - Leftovers (L8).
+  - **Rules:**
+    - N6 scoped known-list lines have no stale check (sec 3).
+    - N5 misses `onInterceptKeyBeforeSoftKeyboard`/`onPreInterceptKeyBeforeSoftKeyboard` (sec 4).
+    - Notice-action baseline lines could name and check their callee (sec, RISK-NARROW-1 note).
+    - `UnsavedPanelsTest:224` widened; FM-20 still covers it (sec 2).
+  - **Code/comments:**
+    - Stale "ticks are kept" comments at `ReopenLockSheets.kt:19-20`, `YearActionSheets.kt:45`, `PeriodCloseState.kt:194` (L1).
+    - `JournalDetailDialogs.kt:77` computes `extraChanged` (carry 1, L3).
+  - **Lead/Fable calls (existing on develop):**
+    - Year Reopen's Confirm comes back before the new version's warnings load after a re-read (sec 5; #11b shape; ask at the next Fable batch).
+    - Recurring and year `confirm` have no VM offline refusal; they rely on the DS button (sec 6).
+  - **Device test (T):** when the last month is locked, the row's Close/Lock goes together with the gate trigger.
+  - Home: a Z M2 carry or the F1 fix lane.
