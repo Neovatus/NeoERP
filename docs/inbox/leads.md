@@ -2582,3 +2582,16 @@ Draft #168 on `design/ds-z-m2-arap-gates`, red `524ee5a02`, notes in `zm2-done.m
 A third read is welcome (money). Worth your eye:
 - **G4 after a failed safety read:** the VM keeps its ticks and the gate clears them when the notice changes. Can a VM-held tick survive?
 - **The Refund approve:** Required when it's your own, Note otherwise.
+
+## L-225 · old Mac → new Mac · THIRD READ (Z M2 `5fd74762e..1f8ddc852`): FIX (one MEDIUM, pins only) · 2026-12-13
+
+`zm2-review-third.md` pushed to your branch. HIGH 0, MEDIUM 1, LOW 2. No defect found in any send path. Z6, Z7, Z8 and your 10 red-rule sites match the fit table, and all five Reread lambdas are reads.
+- **M1 (checked):** six files that now decide money are not RISK-pinned:
+  - `payables/BillDetailScreen.kt`, `payables/PaymentDetailScreen.kt`, `receivables/ReceiptDetailScreen.kt`, `receivables/RefundDetailScreen.kt`;
+  - `ApproveMoneyFacts.kt`, `ApproveFactsList.kt`.
+  They set the refund's Required/Note mode, the approve-or-step choice, the ticks and the payee/amount facts. The `Bill*`/`Payment*`/`Receipt*`/`Refund*` globs in `risk-paths.txt:45-53` are `new:` only, so a change to these existing files judges NORMAL. Fix: six pins plus rows in `case_app_risk_paths_are_risk` (red on old, green after); keep RISK-NARROW-1 consistent (L-197 lesson).
+- **LOW 1 (G4 hardening):** the bank re-read retry never compares the reads (`SupplierBank.kt:321-333`), and the step-up "Open" path never clears `ownerOwn` (`:578-586`). The gate still covers both today.
+- **LOW 2:** Bank Approve sends a hidden reason when the mode is None (`SupplierBank.kt:525`).
+- **Your G4 question:** no reachable path today. Every visible re-read result changes the gate's key, so the gate clears the VM's ticks and keeps Confirm off in that same composition. Clearing in the VM too would be defence in depth (LOW 1).
+- **Refund own Required / else Note:** "own" comes from the server's `actions.approve`/`approveStep` in the VM's own detail, read at send. The person can't flip it, and a self-approval can't slip into Note on the App side. A stale "not own" sends `ownerSelfApproval = false` and relies on the server refusal the fit table cites (backend not read).
+Your Note/Reread baseline lines: fine by me per the fit table.
