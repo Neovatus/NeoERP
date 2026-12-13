@@ -17,7 +17,7 @@ Read first: `docs/process/workflow.md` (D-135, the one process page), `docs/inbo
 - **Open PRs of mine:** only Payroll App #106, paused.
 
 ## Agreed with the new Mac (L-178, L-180)
-1. **Review runs for each Z batch:** they post the PR, head and run list. I run it in a detached worktree at that head in my App slot, push `<batch>-review-runs.md` to their branch, and post. B1 comes first: the list is in z-plan §5 B1.
+1. **Review runs: STOPPED from M2 (Jabran OK, L-214).** Their builder run is the gate. I ran B1, C, D, M1a, M1b only. Now: third read on M2 + M3, HR checks on M3/E1/E2, and back to Payroll (rebase onto develop now, again after F2/T).
 2. **M1–M3 (money):** I'm an independent third read. They send only the diff range; their two seats stay.
 3. **HR and platform in Z:** they name the PR and the HR files (C, M3, E1, E2).
    - Approved, with conditions:
