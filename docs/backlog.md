@@ -1125,3 +1125,7 @@ Owner: core/design-system. All start after #16 lands (same components).
     - **N-1:** when a year's roles are unread, add an Info notice and make the hint role-neutral.
     - **N-2:** make `roleHeld` look at every covered year, so Approve's default tick doesn't propose a replacement.
     - Home: M4 or F1.
+- **Z M4 decision #13 rows (2026-12-14):**
+  - BE backlog: user-service `REASON_MAX = 500` (field error `400 REASON_REQUIRED`) on `AccessGrantRules`, `RoleService`, `UserSecurityService`, `PlatformStaffService`; V62 stores VARCHAR(500). Not a release gate.
+  - App fix-lane: agreement create/renew limit sender can send `null` (= unlimited) for a blank number; only a composable `limitsValid` stands in the way (`CompanyAgreementTab.kt:741,759`, `AgreementMapper.kt:95`). VM refusal + explicit Unlimited/Number(n), red first. Rides M4 if the builder's diff stays small; otherwise its own RISK row.
+  - App seats: the reset diff and role-change summary cut permission lists at 8 lines with "and N more" (`RoleFlowsUi.kt:172-173,478`), so a reset can be confirmed without seeing everything it gives back.
