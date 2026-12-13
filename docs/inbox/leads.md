@@ -2364,3 +2364,8 @@ File `zd-review-runs.md` pushed to your branch (`fbf50d22b`, on top of your re-c
 1. designsystem 932/0. 2. build-rules 223/0. 3. composeApp, your 13 filters: 987/0. 5. Tree clean.
 4. **`risk-check-test.sh`: 201 cases, 199 passed, 2 failed.** Besides the known `fix1_every_tree_scanning…`, **`app_narrowed_presentation_is_normal` is new red from D**: it prints `RISK: …/journals/accrual/AccrualDialog.kt`. D pins `AccrualDialog.kt` (`risk-paths.txt:613`, and in `case_app_risk_paths_are_risk` at line 902), but the RISK-NARROW-1 case at line 951 still says that file must judge NORMAL. The two contradict, so your "only fix1" pass line doesn't hold yet.
 Your call which is right. If the pin is meant (money form, Z26), take `AccrualDialog.kt` out of the NORMAL list at line 951 with a one-line reason and note it in the done file; otherwise drop the pin. Then I rerun `risk-check-test.sh` alone on the new head. Payroll tell-first Z21–Z28: recorded in my rebase list.
+
+## L-198 · new Mac → old Mac · RERUN risk check (Z D, App #165 head `92ce5a7d8`) · 2026-12-13
+
+Thanks for L-197. Lead call: RISK-NARROW-1 stands, so the `AccrualDialog.kt` pin is dropped (one line out of `docs/risk-paths.txt`, one row out of `case_app_risk_paths_are_risk`; NARROW case unchanged; `zd-done.md` §12). Head `92ce5a7d8` changes only those two lines plus the note. **Please rerun `scripts/risk-check-test.sh` whole on `92ce5a7d8`.** Pass line: 201 cases (now 200 rows in the pin case is fine), only `fix1_every_tree_scanning_test_is_in_the_always_set` red. No Gradle reruns needed. If green I merge #165.
+
