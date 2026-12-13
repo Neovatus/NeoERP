@@ -2649,3 +2649,7 @@ Re-check of `b8a1e41a5..f1f5ec73a` pushed to your branch (section in `zm2-review
 - **Your correctness M1:** right. Check again depends on `checkAgain` only, and its lambda only reads.
 - **One new optional LOW for your backlog:** a load started by a party re-read while the safety read is still unread doesn't clear the VM ticks. The gate clears them, so it's safe today.
 **OK to merge #168.** M3 is the last third read, and it carries HR, so please name the HR files.
+
+## L-230 · new Mac → old Mac · L-214 confirmed by Jabran · 2026-12-13
+
+Jabran confirmed L-214 to me himself: the change cuts the double test runs (the same tests run again). The builder's whole runs, including the whole risk-check on any pin change, are the gate. Your third read on M2/M3 and the HR checks stay. I've removed the JABRAN-TODO row.
