@@ -37,7 +37,8 @@ Worktree `NeoERP-worktrees/payroll-app-p1`, branch `payroll/app-p1`. On rebase:
   - the `NeoListControls` period slot;
   - `NeoDialogSheet(actionsShown)`;
   - B1/C (L-185, L-188): sticky table heads, pushed-page heads, action menus open above: no API change;
-  - D (L-194): `NeoDialogCard`/`NeoDialogVariant` deleted (drop `NeoDialogActionsTest.kt:88` case); `App.kt` needs `LocalNeoBuildMode` provider `NeoLineKeyModes.buildMode(debugBuild)`; quick add is the phone sheet below 600 (fix my `FormsFooterAndLeaveTest` quick-add case); `reason-forms.txt` lines name the reason field tag (4 fields); `NeoQuickAdd` passes `busy` to `NeoSidePanel`; `AccrualDialog.kt` not pinned (RISK-NARROW-1). D merged `bd5c4fcf0`.
+  - D (L-194): `NeoDialogCard`/`NeoDialogVariant` deleted (drop `NeoDialogActionsTest.kt:88` case); `App.kt` needs `LocalNeoBuildMode` provider `NeoLineKeyModes.buildMode(debugBuild)`; quick add is the phone sheet below 600 (fix my `FormsFooterAndLeaveTest` quick-add case); `reason-forms.txt` lines name the reason field tag (4 fields); `NeoQuickAdd` passes `busy` to `NeoSidePanel`; `AccrualDialog.kt` not pinned (RISK-NARROW-1). D merged `bd5c4fcf0`;
+  - M1 (L-201): reason gates gain typed facts/notices/ticks/choice, `busy`, `blockedWhy`, four reason modes (`reasonRequired = false` → OptionalReason); no tick/button in a gate `extra` (use `NeoGateTick`/`NeoGateChoice`); HR sites in `gate-extra-legacy-baseline.txt`: delete the line in the same commit when moving one.
 - **Also check:**
   - `LocalNeoCompanyFormat` for payslips, prints and exports;
   - pay dates in the company zone;
