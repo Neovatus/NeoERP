@@ -29,3 +29,16 @@ Each line: a decision that would have gone to Jabran, decided by Fable (high) on
 **#4 follow-up (2026-12-10, Fable, C9 round-2 correctness R2-M1):** app amounts use no-break group spaces, so "wraps at a space" broke between digits. Ruling: step the KPI grid columns down (all → 2 → 1) while the widest formatted value does not fit the compact tile; if one per row still does not fit, break only after a prefix currency / before a suffix currency, then after the format's own group mark (Nordic space, International `,`, Continental `.`), never inside a group, never at the decimal mark, never between the minus and its first group; break points built in the tile only, `NeoNumberFormat` output and the tile's semantics text unchanged; no text shrink (WCAG 1.4.4). Test all three formats at 320/358/470/520 × 100/130/200 % plus four KPIs at 1000 × 200 %.
 
 **#11c follow-up (2026-12-13, lead pick, for Fable's next batched check):** the M1a fix round clears the period-Close warnings tick on any re-read through Try again (the sheet passes through Loading), stricter than #11c's "clear when the facts or notices change". Lead keeps it: it fails closed (the user ticks again after a failed read), and no send can go out on an old tick. Reasons and any objection from the re-check seat or the old Mac's third read go with the next Fable batch; reversible in one line.
+
+**Home proposal §5, Jabran's own word (2026-12-13, "Accept all" to the nine recommendations in App `docs/design/notes/home-proposal.md` §5, App #164):**
+1. The hero is plain on the page (no accent card).
+2. Open requests are urgent only past an agreed age; never urgent until the read carries an age.
+3. Platform Branches fold into the Companies tile note.
+4. "Updated hh:mm" shows only after a failed refresh.
+5. Home shows the selected company only, never group totals.
+6. Recent activity and Action items are removed from the tenant Home.
+7. No hero on the platform overview for now.
+8. Heading semantics are added to `NeoPageHeader` in the same batch.
+9. No Cash in bank tile in the first build; a backend backlog row covers it.
+
+These set the later Home build batch (not yet scheduled).

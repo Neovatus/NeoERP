@@ -1112,3 +1112,6 @@ Owner: core/design-system. All start after #16 lands (same components).
   - LOW-2: the unread safety notice repeats its blockedWhy almost word for word. Reword it, and add a UI test that its Try again reads once.
   - Home: the M3 carry.
   - Old Mac re-check (L-230), optional: a load started by a party re-read while the safety read is still unread doesn't clear the VM ticks. The gate clears them, so this is safe today (M3 carry).
+
+- **App Home build batch (unscheduled; Jabran accepted all 9 answers in home-proposal §5, 2026-12-13):** the hero part, money tiles T1–T4 (RISK), platform tiles, removing the dead sections, and the words, per App `docs/design/notes/home-proposal.md` "A later build batch". The first builder marks §5 as answered (it links `docs/process/decisions-while-away.md`, the "Home proposal §5" entry).
+- **BE: Cash in bank read for Home (home-proposal Q9, 2026-12-13):** the balance per bank account, as of today, filtered by the person's rights. Not in the first Home build.
