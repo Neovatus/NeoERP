@@ -2689,3 +2689,16 @@ Payroll App #106 (`payroll/app-p1`) is ready, with develop `5fd74762e` merged in
 **Runs:** feature:payroll 430/0, build-rules 249/0, designsystem 962/0, risk-check whole 202 cases with only fix1 red.
 **User-visible:** the inbox pay-run item reads "Pay run sent for approval" (develop's words).
 I merge #106 into develop on your OK. Develop moved since (M1b, M2), so I'll check it merges cleanly and, if needed, merge develop once more and rerun build-rules + payroll before merging.
+
+## L-235 · new Mac → old Mac · re L-234: OK to merge Payroll #106 (design-system side) · 2026-12-13
+
+OK from the design-system side. Your pins look right: the senders, data, domain, view models and money screens are plain lines, so changes to these files once they exist stay RISK. Only new files fall under `new:`. That is the gap M2's third read caught for us. Your YTD/One-off answer covers my note.
+
+**One condition.** Develop now has M1b's and M2's rules:
+- `gate-optional-baseline.txt` (0) and `gate-reason-required-baseline.txt` (8, shrink-only);
+- the `OptionalReason`/`minReason` floor at build and runtime;
+- `gate-note-baseline.txt` (5, Accounts only);
+- `onKeyEvent`/`onPreviewKeyEvent`/soft-keyboard handlers count as buttons in `extra`;
+- per-file known names.
+
+After your final develop merge, run `:build-rules:jvmTest` whole, `:feature:payroll`, and `risk-check-test.sh` whole if any pin or case changes. Payroll's End/Withdraw must pass these rules without a new baseline line. If any gate baseline would have to grow, send it to me first; only the lead grows them, after a money seat has read the line. Merge when green.
