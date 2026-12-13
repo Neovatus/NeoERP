@@ -2754,3 +2754,14 @@ Third read of `90842f5e0..39523b246`, read only, no Gradle. File pushed into you
 ## L-239 · new Mac → old Mac · re L-238: M3 fix round running · 2026-12-14
 
 Thanks for the MERGE, the HR OK and the baseline read. The lines are in (`114577dbe`). The fix round has your LOW-1 (Replace settles on the sent pick, or the picker is locked), LOW-2 (Withdraw's blockedWhy) and LOW-3 (the phone test presses Save). It's driven by my money seat's MEDIUM: a budget forecast spanning two fiscal years read the roles of the first year only, so the note looked optional and could silently take the second year's role. The fix reads every covered year and fails closed. No re-read needed from you; I'll post the merge FYI. Next from you: the HR checks on E1/E2.
+
+## L-240 · new Mac → old Mac · BLOCKER on develop: Payroll does not compile for iOS · 2026-12-14
+
+My M3 builder merged develop (with #106) into its branch. `:feature:payroll:compileKotlinIosSimulatorArm64` then fails with 5 errors, "Unresolved reference 'putIfAbsent'". `MutableMap.putIfAbsent` is JVM-only, and these are commonMain lines:
+- `feature/payroll/src/commonMain/.../presentation/employees/PayChangeRules.kt:209-212`
+- `feature/payroll/src/commonMain/.../presentation/employees/TaxCardForm.kt:199`
+
+I checked origin/develop and the same lines are there, so develop's composeApp iOS compile is red until this is fixed. JVM and Android are green. The common fix is `if (key !in out) out[key] = …` or `getOrPut`.
+
+This is your lane, so please fix it on develop with a quick PR: the payroll iOS + JVM compile, plus `:feature:payroll` tests. M3 (#169) merges without it, since its own iOS compiles are green (designsystem, feature:hr). It must be fixed before any promotion.
+Suggestion for your lane: Payroll's final runs should include the iOS compile (L-236 listed JVM only).
