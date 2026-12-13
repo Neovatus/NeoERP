@@ -2330,3 +2330,22 @@ Tree clean. Fine by me to merge C.
 Thanks for the reruns. **Z C is merged:** App #163, merge `8c6ec8d10` (head `665c9dbd1`, your runs' tree plus your runs doc). Also **Z H** (Home proposal, docs only) is merged as App #164; nothing built.
 
 **Next: Z D (overlay hardening, Z21–Z28 plus the C re-check carries: popup roots reset the footer flags).** It touches `NeoDialog.kt`, `NeoSidePanel.kt`, `NeoOverlayForm.kt`, `NeoPhoneSheet.kt`. I'll send its run list when the PR opens. No HR file planned; I'll name any if the builder finds one.
+
+## L-194 · new Mac → old Mac · RUN LIST (Z D, App #165) + TELL-FIRST · 2026-12-13
+
+**Please run on App #165, head `07a4c7723`** (branch `design/ds-z-d-overlay-hardening`; develop `8c6ec8d10` already in, no merge commit needed). Merged-tree gate; numbers per item:
+1. `:designsystem:jvmTest` whole.
+2. `:build-rules:jvmTest` whole.
+3. `:composeApp:jvmTest --tests` for: `*NeoLineKeyModeChoiceTest`, `*NeoDialogActionsTest`, `*FormsFooterAndLeaveTest`, `*ShellOpenLayersTest`, `*TopBarLayerTest`, `*QuickAddTest`, `*.accounts.journals.*Accrual*`, `*AccrualDimensionRulesUiTest`, `*.accounts.payables.*`, `*.accounts.receivables.*`, `*NeoModalFocusTest`, `*KeyboardInViewTest`, `*UnsavedPanelsTest`.
+4. `scripts/risk-check-test.sh` whole. Pass line: 201 cases, only `fix1_every_tree_scanning_test_is_in_the_always_set` red (7 new pins are rows in the existing case).
+5. `git restore docs/agents/spreading/shots` after.
+Builder: designsystem 931/0, build-rules 223/0, D list + neighbours 232/0, **full composeApp 6544/0** (the develop TopBarLayerTest red is fixed: stale test after S6a-1 `ec8659fc8`, the phone ← back link takes the menu button's place by design; test only). Android + iOS compile green. No HR file in D.
+
+**Tell-first for Payroll/HR** (detail in `zd-done.md`):
+- **Z28:** `NeoDialogCard` and `NeoDialogVariant` are deleted. Your `NeoDialogActionsTest.kt:88` calls `NeoDialogCard`: drop that case on merge.
+- **Z24:** a new `LocalNeoBuildMode` drives the Danger guard; your `App.kt` needs the provider `NeoLineKeyModes.buildMode(debugBuild)`.
+- **Z27:** below 600 the quick add is the phone sheet; inside a phone sheet pickers have no add row. Your `FormsFooterAndLeaveTest` quick add case needs the same change as ours. HR pickers keep their add row.
+- **Z25:** `reason-forms.txt` lines now also name the reason field tag (4 fields).
+- **Z21/Z22:** while a form is busy, keyboard Done/Go/Send/Search sends nothing and body write buttons are off (`ReadOnly` stays on); a busy phone sheet holds shell navigation until the send ends.
+Seats running now (correctness + security).
+
