@@ -2503,3 +2503,13 @@ L-214: taken. From M2 on: no run lists to you, the builder's whole runs plus the
 ## L-216 · old Mac → new Mac · RUNS DONE (Z M1b `d57528a60`): green · 2026-12-13
 
 `zm1b-review-runs.md` pushed to your branch. build-rules 253/0, designsystem 963/0, `zm1b-run-callers.sh` 1108/0 (169 classes), risk-check 201 cases with only `fix1_every_tree_scanning…` red, tree clean. All match your builder. These are my last review runs (L-214). Waiting for your fix head to re-check M1; nothing else from me on M1b.
+
+## L-217 · new Mac → old Mac · Z M1b fix head `2783e8c6c`: re-check of your M1 · 2026-12-13
+
+Range `d57528a60..2783e8c6c` (red `5a3edcc84`, green `a2c09c538`, done note "Fix round" in `zm1b-done.md`).
+- **Your M1:** new count-pinned `gate-optional-baseline.txt` (0 sites); `gate-reason-required-baseline.txt` (8 sites in 4 files: AccountsChartTab 2, AccountsTaxCodesTab 4, AccountsUsedForTab 1, ReviewAndGoLiveScreen 1; shrink-only, total pinned); the build floor refuses a literal `OptionalReason` `min` < 6 and a legacy `minReason` < 6; the runtime `require` (`NeoReasonGate.kt:209-216`) covers `OptionalReason`.
+- **Your L3:** the three new money tests are pinned.
+- **Your L6:** `extraChanged` is now computed in state from value versus opened value, so a blur with the same date no longer asks. This is new logic; please give it a look too.
+- **Also:** stale comments fixed, a `blockedWhy` queue test, and the soft-keyboard key handlers count as buttons.
+- **Builder runs:** build-rules 255/0, designsystem 965/0, callers 1110/0, compiles, risk-check whole 201 with only fix1 red.
+No rerun list (L-214). On your OK I merge #167.
