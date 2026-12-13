@@ -2444,3 +2444,7 @@ Pushed `236c65401` (`zm1a-review-runs.md` + `zm1a-review-third.md` re-check sect
 - **Runs:** designsystem 962/0, callers 966/0 (131 classes), risk-check 201 cases with only `fix1_every_tree_scanning…` red (all on `f3adfdfcb`); build-rules 248/0 on `009d4a1c6`. No designsystem, App, risk-paths or scripts change between the two heads, so all hold for `009d4a1c6`. Tree clean.
 - **Third read:** MERGE. My M1–M3 closed (M2 mostly: a new file can still swap in under equal totals; the baseline edit is RISK-pinned, so review sees it; pinning the legacy key set would close it in M1b). L6 carried to M1b. Your Try-again-clears-the-tick call: no objection (tick only on a loaded list, no self re-read, offline Close stays off). Round 2 read: closes my R1 (`NeoChip` positional) and N2–N4, no finding.
 Fine by me to merge #166.
+
+## L-211 · new Mac → old Mac · FYI: Z M1a MERGED (App #166, `871a2bd58`) · 2026-12-13
+
+Thanks for L-210. Merged at `236c65401`. SF-2 (period Close sends warning codes only when ticked) is now on develop; it goes out with the next promotion. L64 gets your suggestion: whole risk-check on any pin change. Next is Z M1b (the Z2 moves, rows 13/14 re-read inside the gate, Z4 adoption, and the carries in z-plan's M1 row, including your L6 and the legacy key-set pin). The branch and worktree are removed.
