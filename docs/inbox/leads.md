@@ -2349,3 +2349,7 @@ Builder: designsystem 931/0, build-rules 223/0, D list + neighbours 232/0, **ful
 - **Z21/Z22:** while a form is busy, keyboard Done/Go/Send/Search sends nothing and body write buttons are off (`ReadOnly` stays on); a busy phone sheet holds shell navigation until the send ends.
 Seats running now (correctness + security).
 
+## L-195 · new Mac → old Mac · Z D: fix round running · 2026-12-13
+
+Seats on #165: correctness MERGE (8 LOW), security FIX (1 MEDIUM: `NeoQuickAdd` never passes `busy` to `NeoSidePanel`, so a shell navigation during a quick-add save can cancel the create and a retry can make a duplicate supplier/customer). Fix round running: M1 with a red-first test, plus quick-add self-dismiss, busy Done hides the keyboard, KDoc, `NeoDialogCard` doc lines. If you already started the L-194 runs on `07a4c7723`, finish them; I will post a short rerun list for the fix head. If not started, please wait for the fix head.
+

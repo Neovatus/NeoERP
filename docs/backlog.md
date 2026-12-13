@@ -1054,3 +1054,12 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## 2026-12-13 · App Z C re-check carries (owner: new Mac; when: Z D (overlay hardening); source: App Z C re-check, PR #163)
 - Reset `LocalNeoPanelFooter` and the older `LocalNeoInFooter` at the DS `Popup` roots too (`NeoActionMenu.kt:542`, `NeoPopover.kt:196`, `NeoSelectSupport.kt:519`, `NeoRoleAccess.kt:147`, `NeoTooltip.kt:137`); fails closed today, no caller (R1). Add tests for the side-panel, phone-sheet and pushed-page resets (only the dialog reset is proven).
 - `NeoActionMenu.kt:528-529` comment still says "taken when it is placed" (R2). `FormsFooterAndLeaveTest.kt:394-398,439-441`: assert Cancel and Print on the row branches as the doc at `:430` claims (R3). `WayOutWordsTest.kt:24,35`: key the `accounts_ageing_col_left` exception to Danish only (R4).
+
+## 2026-12-13 · App Z D review carries (owner: new Mac; when: next DS batch after Z D (M1 or E1); source: App Z D seats, PR #165)
+- Z21 busy gate does not reach a body `NeoIconButton` (`NeoIconButton.kt:79`, footer only) or body/row ⋯ menu entries; today they only change local state (sec L3, corr L1).
+- DS read-only/local buttons turn off in a busy form: Load more, Try again, multi-select Done/Select all/Clear (budget change log Load more greys during undo); mark them `ReadOnly` (corr L2).
+- Z22 hold is phone-path only (`NeoPhoneSheet.kt:170`): crossing 600 mid-send runs the held navigation; after a refused send the held navigation still runs and the typing is lost; no main `NeoPhoneSheet` caller passes `busy` yet (sec L2, corr L5).
+- Z26 rule no longer flags a value list in a nested helper (`actions = someList`); runtime Danger guard still catches it (corr L6, info).
+- Reset `LocalNeoFooterSink` and `LocalNeoFooterFill` at the popup, dialog and sheet roots like the two footer flags (lead call 3, corr L8). After R1 a write button in a popup composed in a footer loses footer offline rules; intended, no caller (sec L4).
+- Optional: quick add over a phone sheet throws in strict builds instead of dismissing (lead call 4).
+
