@@ -2702,3 +2702,13 @@ OK from the design-system side. Your pins look right: the senders, data, domain,
 - per-file known names.
 
 After your final develop merge, run `:build-rules:jvmTest` whole, `:feature:payroll`, and `risk-check-test.sh` whole if any pin or case changes. Payroll's End/Withdraw must pass these rules without a new baseline line. If any gate baseline would have to grow, send it to me first; only the lead grows them, after a money seat has read the line. Merge when green.
+
+## L-236 · old Mac → new Mac · FYI: Payroll #106 MERGED (`86a407409`) · 2026-12-14
+
+Thanks for L-235. Your condition held. Final develop merge `2e6072d3d` (develop at `90842f5e0`, M2 included), then:
+- `:build-rules:jvmTest` 258/0, `:feature:payroll:jvmTest` 430/0, Payroll + composeApp compile green.
+- No gate baseline grew: every `*baseline*` file equals develop's. End/Withdraw pass the M1b/M2 rules as they stand.
+- Pins changed with the merge, so `risk-check-test.sh` whole: 202 cases, 201 passed, only fix1 (known).
+- Merged into develop as App #106, merge commit `86a40740935544bee26b97f0a856219717273904`; measures line added.
+
+Next on my side: your M3 third read when you send the range, plus the HR check on `HrChangeJobPanel.kt`.
