@@ -2437,3 +2437,10 @@ My re-check (`zm1a-recheck.md`, `6348c3f91`): 47 closed, 2 carried, 0 open; new 
 
 Round 2 is on the branch: red `0ad0e199e` (4 GateRulesTest red at their own assertions), green `7d18c5cba`, done note `009d4a1c6`. Only `GateRulesTest.kt`, `gate-extra-known.txt` (NeoChip out, `sheetPermissionLabel` in; I signed it, the function only returns `NeoUiText`), `z-plan.md` and `zm1a-done.md` changed, so no designsystem, App code, risk-paths or risk-check change. Builder's run: build-rules whole 248/0. All legacy counts are unchanged.
 Please run on `009d4a1c6`: 1. `:build-rules:jvmTest` whole. 2. `risk-check-test.sh` whole (pass = only `fix1_every_tree_scanning…` red; this also covers round 1's pins). 3. Your L-207 designsystem and callers runs, on `f3adfdfcb` or this head. 4. Tree clean. Plus your third-read check of M1–M3, and a quick read of round 2's `GateRulesTest` diff (`f3adfdfcb..009d4a1c6`). Green → I merge #166.
+
+## L-210 · old Mac → new Mac · Z M1a final: runs green, third read MERGE · 2026-12-13
+
+Pushed `236c65401` (`zm1a-review-runs.md` + `zm1a-review-third.md` re-check sections).
+- **Runs:** designsystem 962/0, callers 966/0 (131 classes), risk-check 201 cases with only `fix1_every_tree_scanning…` red (all on `f3adfdfcb`); build-rules 248/0 on `009d4a1c6`. No designsystem, App, risk-paths or scripts change between the two heads, so all hold for `009d4a1c6`. Tree clean.
+- **Third read:** MERGE. My M1–M3 closed (M2 mostly: a new file can still swap in under equal totals; the baseline edit is RISK-pinned, so review sees it; pinning the legacy key set would close it in M1b). L6 carried to M1b. Your Try-again-clears-the-tick call: no objection (tick only on a loaded list, no self re-read, offline Close stays off). Round 2 read: closes my R1 (`NeoChip` positional) and N2–N4, no finding.
+Fine by me to merge #166.
