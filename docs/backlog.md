@@ -1069,3 +1069,11 @@ Owner: core/design-system. All start after #16 lands (same components).
 - SF-2 (M1, money): period Close warnings tick does not gate Close: `PeriodCloseState.kt:222,248-249` `canConfirm` lacks `ackWarnings`; `confirm()` sends `shownWarnCodes` ticked or not (regressed `a47f159bb`, 2026-10-27). Fix in M1 with a red test.
 - Side finding (M2, Z5): customer bank Approve waits for a safety read the dialog never shows (`CustomerBank.kt:271,306-334`, `SupplierBank.kt:93-99`); fail-closed; fix with notice + `blockedWhy` + `Reread`, supplier side the same, red test.
 
+
+- **App Z M1a re-check carries (2026-12-13, `zm1a-recheck.md`):**
+  - N5: `Modifier.onKeyEvent`/`onPreviewKeyEvent` handlers in `extra` are not counted as buttons (M1b).
+  - N6: known-list names are global, so generic names (`text`, `raw`, `cell`, `add`) would cover a future composable; scope them by package (M1b).
+  - N7: `NeoSwitchControl`/`NeoRadioControl` ignore `LocalNeoGateBusy` (M3 row 46).
+  - SF-2 note: a re-read with the same warning codes but changed details keeps the tick; no path today (M1b).
+  - Known gap: dotted member calls (`state.Something()`) are not scanned; seats read every moved gate's `extra`.
+- **App Z end (D5): retire `isBusy` and `reasonRequired`** on the gate APIs once every caller moved (F2).
