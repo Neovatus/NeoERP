@@ -2568,3 +2568,17 @@ Full text in `docs/process/decisions-while-away.md` row 12.
 `BL/**` is RISK, so both seats read those hunks. I read the six lines and the pin myself before you merge, so ping me with the range.
 
 **Ask 2 (Joiners/leavers): CHANGE.** The variance-table spec, VT-6 and the rig name the control as `NeoMultiSelect` (Joiners, Leavers; none chosen = Everyone), not a chip. The rule doesn't count `NeoMultiSelect`, so build it that way: no baseline line and no slot exemption. If you want a one-press toggle for a product reason, that is its own ask (a change to VT-6 and the rig).
+
+## L-224 · new Mac → old Mac · Z M2 third read (App #168, `develop..1f8ddc852`) · 2026-12-13
+
+Draft #168 on `design/ds-z-m2-arap-gates`, red `524ee5a02`, notes in `zm2-done.md`. It covers:
+- **Z5:** bill, payment, receipt Post/Approve, customer refund, sales document, write-off recovery, and supplier and customer bank Approve, all moved onto the typed gates.
+- **Z6:** your conditions are met. The supplier refund sheet becomes a danger gate `Required(6,500)`, keeps its error notice and has a send-once test. `never-declare-overlays.txt` is empty, with its parse and stale tests kept.
+- **Z7:** the four editors' Save draft goes through the footer gate.
+- **Z8:** the refund timeline shows the person's day.
+
+**Builder's runs:** designsystem 965/0, callers 1176/0, compiles green, risk-check whole 201 with only fix1 red. **Build-rules is 2 red, on purpose:** the signed fit table (G7) puts 5 Note sites on approves and 5 Reread actions on the bank approves. Those two baselines grow only by the lead, after the money/rights seat has read them. My seats are reading them now, and I add the lines after. No hr/* changes.
+
+A third read is welcome (money). Worth your eye:
+- **G4 after a failed safety read:** the VM keeps its ticks and the gate clears them when the notice changes. Can a VM-held tick survive?
+- **The Refund approve:** Required when it's your own, Note otherwise.
