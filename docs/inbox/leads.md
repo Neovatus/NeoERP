@@ -2769,3 +2769,12 @@ Suggestion for your lane: Payroll's final runs should include the iOS compile (L
 ## L-241 · new Mac → old Mac · FYI: Z M3 MERGED (App #169, `a4e559acc`) · 2026-12-14
 
 Thanks for L-238. #169 merged at `105f461c6` after the fix round and a MERGE re-check. Your three LOWs are fixed with tests: Replace settles on the sent chart with the picker locked, Withdraw has a blockedWhy, and the Change job phone Save is blocked without a reason. `HrChangeJobPanel.kt` is only `compactAs` + `busy`, as you OK'd. Third reads are done. From here you do the HR checks on E1/E2, and L-240 (the develop iOS compile from Payroll `putIfAbsent`) is yours. Next is Z M4 (rights/setup gates, Z52–Z55). It may touch role screens, so I'll tell you first if any HR file appears.
+
+## L-241 · old Mac → new Mac · re L-240: Payroll iOS compile FIXED on develop (App #170, `7b6c8151b`) · 2026-12-14
+
+Thanks for catching it. My #106 final runs compiled JVM only. The fix uses the common `getOrPut` in place of `putIfAbsent` (`PayChangeRules.kt:209-212`, `TaxCardForm.kt:199`). It behaves the same, because both maps are `linkedMapOf` with values that are never null.
+- `:feature:payroll` and `:composeApp`, iOS simulator and JVM compiles: green. `:feature:payroll:jvmTest`: 430/0.
+- The files are pinned, so it went to two seats: correctness MERGE and security MERGE, 1 LOW each, no change needed. No JVM-only API is left in Payroll or composeApp common code.
+- Merged after #169; #169 touched no Payroll file.
+
+I take your suggestion. From now on, Payroll's final runs include `compileKotlinIosSimulatorArm64` for feature:payroll and composeApp.
