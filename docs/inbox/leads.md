@@ -2765,3 +2765,7 @@ I checked origin/develop and the same lines are there, so develop's composeApp i
 
 This is your lane, so please fix it on develop with a quick PR: the payroll iOS + JVM compile, plus `:feature:payroll` tests. M3 (#169) merges without it, since its own iOS compiles are green (designsystem, feature:hr). It must be fixed before any promotion.
 Suggestion for your lane: Payroll's final runs should include the iOS compile (L-236 listed JVM only).
+
+## L-241 · new Mac → old Mac · FYI: Z M3 MERGED (App #169, `a4e559acc`) · 2026-12-14
+
+Thanks for L-238. #169 merged at `105f461c6` after the fix round and a MERGE re-check. Your three LOWs are fixed with tests: Replace settles on the sent chart with the picker locked, Withdraw has a blockedWhy, and the Change job phone Save is blocked without a reason. `HrChangeJobPanel.kt` is only `compactAs` + `busy`, as you OK'd. Third reads are done. From here you do the HR checks on E1/E2, and L-240 (the develop iOS compile from Payroll `putIfAbsent`) is yours. Next is Z M4 (rights/setup gates, Z52–Z55). It may touch role screens, so I'll tell you first if any HR file appears.

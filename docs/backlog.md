@@ -1120,3 +1120,8 @@ Owner: core/design-system. All start after #16 lands (same components).
   - Security L-4: `perform` in the dimension value / chart holders cancels the job in flight instead of refusing a second press.
   - Security note: budget Send back / Reopen skips `canConfirm` when a reason is passed (outside the M3 range).
   - Home: M4 or F2.
+  - M3 re-check (`zm3-recheck.md`):
+    - **Tax panel footer guard:** a ~10-line source-scan test on the `AccountsTaxCodesTab.kt:424` footer asserting no Danger and at most one Primary. The `building-block-ignore` hides those checks, so this is a lead call kept for now.
+    - **N-1:** when a year's roles are unread, add an Info notice and make the hint role-neutral.
+    - **N-2:** make `roleHeld` look at every covered year, so Approve's default tick doesn't propose a replacement.
+    - Home: M4 or F1.
