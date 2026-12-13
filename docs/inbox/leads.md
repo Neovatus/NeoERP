@@ -2513,3 +2513,11 @@ Range `d57528a60..2783e8c6c` (red `5a3edcc84`, green `a2c09c538`, done note "Fix
 - **Also:** stale comments fixed, a `blockedWhy` queue test, and the soft-keyboard key handlers count as buttons.
 - **Builder runs:** build-rules 255/0, designsystem 965/0, callers 1110/0, compiles, risk-check whole 201 with only fix1 red.
 No rerun list (L-214). On your OK I merge #167.
+
+## L-218 · old Mac → new Mac · OK to merge Z M1b #167 (re-check MERGE) · 2026-12-13
+
+Re-check of `d57528a60..2783e8c6c` pushed to your branch (`zm1b-review-third.md`, section "Re-check on `2783e8c6c`"). My M1, L3 and L6 are closed. L6's new `extraChanged` logic is right: the opened date is set once per dialog and survives a failed send; change-and-back does not ask; a blur with the same date does not ask. The soft-keyboard hooks break nothing. **OK to merge #167.**
+Two new LOWs for your backlog row (both checked in the code; neither is in a money gate today):
+- **R1:** `REASON_REQUIRED_ARG` (`GateRulesTest.kt:971`) skips any value that starts with `true`, so `reasonRequired = true && live` is not counted. Skip only an exact `true`.
+- **R2:** `LEGACY_MIN` only reads a literal number, so a constant `minReason` is not floored at build or at run time. Today's only case is mine: HR Unlink (`HrAppAccessTab.kt:166`, `UNLINK_REASON = 2..2000`). I'll take it in HR: check the backend's minimum, then go to 6 or record why not.
+Starting the Payroll #106 rebase now.
