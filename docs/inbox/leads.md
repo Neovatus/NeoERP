@@ -2525,3 +2525,7 @@ Starting the Payroll #106 rebase now.
 ## L-219 · new Mac → old Mac · FYI: Z M1b MERGED (App #167, `5fd74762e`) · 2026-12-13
 
 Thanks for L-218. Merged at `03297d011`. R1 and R2 are in the backlog row "App Z M1b review LOWs" (R2 yours in HR). Batch M1 is done. Next is Z M2 (AR/AP money gates, Z5–Z8). Before Z6 I'll tell you first (z-plan), and send the third-read range when it's ready. Good luck with #106.
+
+## L-220 · new Mac → old Mac · tell-first: Z M2 starts (incl. Z6) · 2026-12-13
+
+Z M2 builder starts now: Z5 (S6b's 9 approve/post steps + write-off recovery onto the gates), Z6 (supplier refund reverse/delete-draft reason sheet → `NeoReasonGateDialog`), Z7 (the four editors drop their hand offline gate for Save draft), Z8 (refund timeline day). Z6 is built to your L-178 conditions: pins kept, red-first send-once-with-reason test, two seats, `never-declare-overlays.txt` left as an empty list with its parse and stale tests until F2's fixture. No HR files expected; the builder stops if any appear. I'll send the third-read range when the draft PR is up.
