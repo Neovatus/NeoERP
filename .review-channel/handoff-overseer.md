@@ -49,6 +49,7 @@ Worktree `NeoERP-worktrees/payroll-app-p1`, branch `payroll/app-p1`. On rebase:
 
 ## Worktrees
 - **Mine:** `payroll-app-p1` (keep).
+- **HR to-do (L-218 R2):** HR Unlink reason min is 2 (`HrAppAccessViewModel.UNLINK_REASON = 2..2000`, `HrAppAccessTab.kt:166`); app floor is 6. Check the backend minimum, then raise to 6 or record why not.
 - **Not mine or old, don't touch without checking:** `app-common-parts-board`, `ds-c2b-dates`, `mod-m1`.
 
 ## Rules (verbatim intent)
