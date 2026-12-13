@@ -1113,8 +1113,8 @@ Owner: core/design-system. All start after #16 lands (same components).
   - Home: the M3 carry.
   - Old Mac re-check (L-230), optional: a load started by a party re-read while the safety read is still unread doesn't clear the VM ticks. The gate clears them, so this is safe today (M3 carry).
 
-- **App Home build batch (unscheduled; home-proposal §5 answers pending a Fable check, then Jabran's acceptance, 2026-12-13):** the hero part, money tiles T1–T4 (RISK), platform tiles, removing the dead sections, and the words, per App `docs/design/notes/home-proposal.md` "A later build batch". The first builder marks §5 as answered (it links `docs/process/decisions-while-away.md`, the "Home proposal §5" entry).
-- **BE: Cash in bank read for Home (home-proposal Q9, 2026-12-13):** the balance per bank account, as of today, filtered by the person's rights. Not in the first Home build.
+- **App Home build batch (unscheduled; home-proposal §5 answered by Jabran after a Fable check, 2026-12-14, see the decisions log "Home proposal §5"; the first builder updates §5 and §2.1 for Fable's five T1–T4 findings before the money tiles):** the hero part, money tiles T1–T4 (RISK), platform tiles, removing the dead sections, and the words, per App `docs/design/notes/home-proposal.md` "A later build batch". The first builder marks §5 as answered (it links `docs/process/decisions-while-away.md`, the "Home proposal §5" entry).
+- **BE: Cash in bank read for Home (home-proposal Q9, 2026-12-14):** the **book** balance from the ledger, labelled as such (not the bank's balance); per bank account in its own currency plus a company-currency total from posted base amounts, as of today; its own read right; depends on the bank-accounts slice (the tile's list must exist first). Not in the first Home build.
 
 - **App Z M3 review carries (2026-12-14):**
   - Security L-4: `perform` in the dimension value / chart holders cancels the job in flight instead of refusing a second press.

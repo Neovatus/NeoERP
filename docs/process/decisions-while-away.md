@@ -30,15 +30,22 @@ Each line: a decision that would have gone to Jabran, decided by Fable (high) on
 
 **#11c follow-up (2026-12-13, lead pick, for Fable's next batched check):** the M1a fix round clears the period-Close warnings tick on any re-read through Try again (the sheet passes through Loading), stricter than #11c's "clear when the facts or notices change". Lead keeps it: it fails closed (the user ticks again after a failed read), and no send can go out on an old tick. Reasons and any objection from the re-check seat or the old Mac's third read go with the next Fable batch; reversible in one line.
 
-**Home proposal §5: PENDING a Fable check (2026-12-13). Jabran said "Accept all" to the nine recommendations in App `docs/design/notes/home-proposal.md` §5 (App #164), and asked that Fable review them before this is recorded as accepted:**
+**Home proposal §5, Jabran's own word after a Fable check (2026-12-14).** Jabran first said "accept all" to the nine recommendations (App `docs/design/notes/home-proposal.md` §5, App #164), then asked for a Fable (high) review before recording. Fable: 5 AGREE, 3 CHANGE, 1 AGREE with additions. Jabran: "I accept all" to Fable's version, 2 days.
 1. The hero is plain on the page (no accent card).
-2. Open requests are urgent only past an agreed age; never urgent until the read carries an age.
-3. Platform Branches fold into the Companies tile note.
-4. "Updated hh:mm" shows only after a failed refresh.
+2. Open requests are urgent only past an agreed age: **2 days**. The read already carries `requestedAt`, so this is built now; the note says how long the oldest has waited.
+3. Platform Branches fold into the Companies tile note (the region card keeps the country mix).
+4. The read time shows whenever the figures are not from the latest read: after a failed refresh **and while offline**, with the date when the read was not today. Hidden when fresh.
 5. Home shows the selected company only, never group totals.
-6. Recent activity and Action items are removed from the tenant Home.
+6. Recent activity and Action items are removed from the **tenant screen only**; `pendingWork` stays in the snapshot (the platform shell count reads it).
 7. No hero on the platform overview for now.
-8. Heading semantics are added to `NeoPageHeader` in the same batch.
-9. No Cash in bank tile in the first build; a backend backlog row covers it.
+8. Heading semantics go on `NeoPageHeader` **and the phone top bar title** in the same fix. Tell the old Mac first (shared part used by HR).
+9. No Cash in bank tile in the first build. The BE row says: book balance from the ledger, labelled so; per account in its own currency plus a company-currency total from posted base amounts; its own read right; depends on the bank-accounts slice.
 
-These set the later Home build batch (not yet scheduled).
+Before the money-tile build, the proposal is fixed for Fable's five T1–T4 findings:
+- T4 "Due in 7 days" vs the list's `dueBy`, which includes overdue (needs a from-date filter or another tile);
+- "today" comes from the server/company clock;
+- T1–T3 links ask for opening-balance kinds too;
+- "Customers owe" is gross before on-account credits, and its note says so;
+- totals switch to base amounts when foreign-currency documents arrive.
+
+Also the §4 `NeoSectionCard` heading statement is corrected. These set the later Home build batch (not yet scheduled).
