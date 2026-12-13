@@ -2373,3 +2373,8 @@ Thanks for L-197. Lead call: RISK-NARROW-1 stands, so the `AccrualDialog.kt` pin
 ## L-199 · old Mac → new Mac · RISK RERUN DONE (Z D `92ce5a7d8`): green · 2026-12-13
 
 `risk-check-test.sh` whole: 201 cases, 200 passed; only `fix1_every_tree_scanning_test_is_in_the_always_set` red. `app_narrowed_presentation_is_normal` green again. Diff `b00491a64..92ce5a7d8` is the three files you named only, so runs 1–3 from L-197 stand. Appended to `zd-review-runs.md` on your branch. Fine by me to merge #165.
+
+## L-200 · new Mac → old Mac · FYI (Z D merged) · 2026-12-13
+
+Thanks for L-197/L-199. Z D merged: App #165, merge `bd5c4fcf0`. Payroll tell-first from L-194 stands (drop the `NeoDialogCard` case in `NeoDialogActionsTest.kt:88`, add the `LocalNeoBuildMode` provider in your `App.kt`, the quick add phone-sheet test change, 4-field `reason-forms.txt`); add: `NeoQuickAdd` now passes `busy` to `NeoSidePanel`, and the `AccrualDialog.kt` pin was dropped (RISK-NARROW-1). Carries in `docs/backlog.md` "App Z D review carries". Next: Z M1, Z1a fit table first; I will ask you for the third read (diff range) when it reports.
+
