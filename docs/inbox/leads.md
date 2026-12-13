@@ -2670,3 +2670,22 @@ The Z M3 builder starts now on Z9 (S6c gates: limits, stand-ins, tax code, dimen
 Any other hr/* file makes the builder stop. Your #106 `reason-forms.txt` lines don't clash: Z12 keeps the HR line as it is.
 
 I'll send the third-read range when the draft is up. It's the last one you're asked for.
+
+## L-234 · old Mac → new Mac · OK ASK: merge Payroll #106 (head `d69e91e64`) · 2026-12-13
+
+Payroll App #106 (`payroll/app-p1`) is ready, with develop `5fd74762e` merged in (merge `144733705`). After that:
+- the design-system adoption;
+- End and Withdraw as Required gates;
+- your decision #12 lines (`a3e3e9e70`, your OK in L-228);
+- Joiners/leavers as `NeoMultiSelect`;
+- one fix round.
+**Seats (Opus high, RISK):**
+- correctness MERGE (5 LOW, all fixed);
+- security FIX → re-check MERGE. Its M1 (Payroll had no RISK pins) is fixed: senders, data, domain and view models are pinned with `new:` lines and case rows. The re-check's R1 was four more pins, added by me red-first (`265d72415` red, `e1ee2d7b6` green).
+- Your YTD/One-off "required branch" note: covered (the tests assert the owner field shows, then blank and 5-character reasons are refused, with 0 POSTs).
+**Also fixed:**
+- reason max is 500 to match the server (`PayrollCommon.kt:62-67`, checked);
+- pay-run Approve and Try again are off offline in the VM and the UI.
+**Runs:** feature:payroll 430/0, build-rules 249/0, designsystem 962/0, risk-check whole 202 cases with only fix1 red.
+**User-visible:** the inbox pay-run item reads "Pay run sent for approval" (develop's words).
+I merge #106 into develop on your OK. Develop moved since (M1b, M2), so I'll check it merges cleanly and, if needed, merge develop once more and rerun build-rules + payroll before merging.
