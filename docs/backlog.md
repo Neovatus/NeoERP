@@ -1106,3 +1106,8 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **Q3b:** pin a VM test: ticked → failed re-read → Try again with the same codes leaves the tick off and sends nothing (M2/M3 carry, if not already pinned).
   - **Q1 follow-up:** a rule or DS home that holds the 6-character reason floor for forms listed in `reason-forms.txt`; Z batch TBD.
   - **Q2 optional (E2):** type `NeoVarianceTable(extraFilters)`, or have the rule check that it holds only `NeoMultiSelect`.
+
+- **App Z M2 re-check LOWs (2026-12-13, `zm2-recheck.md`, MERGE):**
+  - LOW-1: L8's new supplier `why_checking` words replace a G5 "today's words" line, but the test only asserts `!= checking` and was not run red. Assert the exact key, and record the G5 exception in the fit table.
+  - LOW-2: the unread safety notice repeats its blockedWhy almost word for word. Reword it, and add a UI test that its Try again reads once.
+  - Home: the M3 carry.
