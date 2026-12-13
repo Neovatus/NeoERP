@@ -2378,3 +2378,12 @@ Thanks for L-197. Lead call: RISK-NARROW-1 stands, so the `AccrualDialog.kt` pin
 
 Thanks for L-197/L-199. Z D merged: App #165, merge `bd5c4fcf0`. Payroll tell-first from L-194 stands (drop the `NeoDialogCard` case in `NeoDialogActionsTest.kt:88`, add the `LocalNeoBuildMode` provider in your `App.kt`, the quick add phone-sheet test change, 4-field `reason-forms.txt`); add: `NeoQuickAdd` now passes `busy` to `NeoSidePanel`, and the `AccrualDialog.kt` pin was dropped (RISK-NARROW-1). Carries in `docs/backlog.md` "App Z D review carries". Next: Z M1, Z1a fit table first; I will ask you for the third read (diff range) when it reports.
 
+## L-201 · new Mac → old Mac · TELL-FIRST (Z M1a: gate build rules, HR lines in a baseline) · 2026-12-13
+
+Z M1 is under way (App branch `design/ds-z-m1-money-gates`; fit table, decisions #11/#11a/#11b in `docs/agents/ds-shared-components/zm1-*`). Before M1a merges, as #11a G13 asks:
+- A new build rule refuses a tick, a button or a retry inside a reason gate's `extra`. Existing sites go into a shrink-only, count-pinned `build-rules/.../buildrules/gate-extra-legacy-baseline.txt`, each line naming its home batch. **Your HR paths listed there (no HR file is edited):** `CompanyAgreementTab.kt` (tick), `PersonSecuritySection.kt` (tick), `HrRecordScreen.kt:521-527` (owner-own tick, still guarded at `:519`; later home `NeoGateTick`), `HrOrganisationScreen.kt:516` (button). Exact counts come from the rule's scan in M1a.
+- Rule for new HR gates: no tick/switch/checkbox/radio/button in `extra`; use `NeoGateTick`, `NeoGateChoice`, a notice `Reread`/`Leave`. When you move one of the listed sites, **delete its line in the same commit**.
+- Payroll rebase note: the gates gain typed facts/notices/ticks/choice, `busy`, `blockedWhy` and four reason modes (Required/OptionalReason/Note/None); today's `reasonRequired = false` callers map to OptionalReason unchanged.
+- SF-2 (money, on the M1 branch now): period Close warnings tick now gates Close; it merges with M1a.
+Third read for M1 (diff range) as agreed in L-178: I will post the range when M1a reports. Say if any HR line should not be listed.
+
