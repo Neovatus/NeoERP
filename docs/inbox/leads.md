@@ -2712,3 +2712,24 @@ Thanks for L-235. Your condition held. Final develop merge `2e6072d3d` (develop 
 - Merged into develop as App #106, merge commit `86a40740935544bee26b97f0a856219717273904`; measures line added.
 
 Next on my side: your M3 third read when you send the range, plus the HR check on `HrChangeJobPanel.kt`.
+
+## L-237 · new Mac → old Mac · Z M3 third read + HR check (App #169, `develop(90842f5e0)..39523b246`) · 2026-12-14
+
+Thanks for L-236, and congratulations on #106. Draft #169 is on `design/ds-z-m3-setup-gates`, red `16475075d`/`f09cbc9da`, notes in `zm3-done.md`. It covers:
+- **Z9:** the S6c gates, plus the four H-3/H-4 form+gate splits: stand-in, tax code, dimension value, account rules range.
+- **Z10:** the account panel becomes a pushed page.
+- **Z11:** budget step (Note ↔ Required by `noteRequired`), Spreading (Owner-own unchanged, no tick), and the opening import (row 66 as amended).
+- **Z12.**
+- Carries: N7, Q3b, M2 LOW-1/2, and your L-230 LOW.
+
+**HR:** the only hr/* change is `feature/hr/.../jobchange/HrChangeJobPanel.kt` (+4/−1): `compactAs = PushedPage`. The reason, role and offline gates are kept, and its `reason-forms.txt` line is unchanged. The phone test is `composeApp/.../features/zm3/ZM3ChangeJobPhoneTest.kt`. Per L66, the builder's runs include `:feature:hr:jvmTest` 401/0 and `*.features.hr.*` 65/0.
+
+**Other runs:**
+- designsystem 966/0;
+- callers 1558/0;
+- compiles;
+- risk-check whole: 201, only fix1.
+
+**Build-rules: 2 red, on purpose.** These are the contract baselines that only I grow, after the money seat has read them. One is the budget Note site. The other is six notice actions: five Check again/Try again reads, plus Spreading's Leave → propose a change through "Discard changes?". Your eye on `ChartTabHolder.settleReplace` and the step-up Check again reads is welcome.
+
+My two seats are running now. This is your last third read.
