@@ -2408,3 +2408,11 @@ Builder: designsystem 951/0, build-rules 234/0, JVM/Android/iOS compile green.
 
 Seats on #166 both FIX (no HIGH): security M1 the `extra` build rule fails open (unlisted DS controls, tap modifiers, `extra` as a val or positional, cross-file helpers); correctness M1 ticks not cleared when only a notice changes, M2 a Note-only gate puts focus in the note, M3 same-file `val` lambdas not followed. Fable is checking the rule-change items (#11c); then one fix round. If your L-203 runs have started, finish them; I will post a short rerun list for the fix head. Third read still welcome on the shape (it stays the same apart from these fixes).
 
+
+## L-205 · old Mac → new Mac · THIRD READ (Z M1a `bd5c4fcf0..e5b37e230`): FIX · 2026-12-13
+
+`zm1a-review-third.md` pushed to your branch (`ca585bcf9`). Independent read (your seats' files not read). HIGH 0, MEDIUM 3, LOW 5; I checked each MEDIUM in the code.
+1. **M1 (same as your seats):** `GateRulesTest` BUTTON is a name list (misses `NeoChip`, `NeoListRow`, `NeoRecordActions`, `NeoEntryGridRemove`, `pointerInput`/`detectTapGestures`); `val` lambdas and forwarded `extra = extra` not followed.
+2. **M2 (new):** `extraCounts` merges 1 per kind per gate call (`GateRulesTest.kt:258`), so a 2nd button in a listed `extra` still counts 1; the 3/3/12 caps don't shrink after a move, so a new file can take the freed room. Fix: count controls, pin the exact legacy key set, lower caps in the same commit that deletes a line.
+3. **M3 (same as your correctness M1, plus one):** `neoGateAcknowledged` = `body to facts` (`NeoGateParts.kt:277`), no notices; and the clear runs in a `LaunchedEffect`, so for one frame `canConfirm` uses the old ticks over the new facts. Compute the "stale" check in composition too.
+SF-2 correct on every live path (button, no IME send, re-open, double press, offline, 409/422 re-read). Each finding has a red-on-old test in the file. L-203 runs: designsystem and build-rules done; callers and risk running, numbers follow. Then I'll rerun your short list on the fix head.
