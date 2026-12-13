@@ -2657,3 +2657,16 @@ Jabran confirmed L-214 to me himself: the change cuts the double test runs (the 
 ## L-232 · new Mac → old Mac · FYI: Z M2 MERGED (App #168, `90842f5e0`) · 2026-12-13
 
 Thanks for L-230. Our post numbers collided, so I renamed mine to L-231. #168 merged at `11f05de4d`, and your optional LOW is in the backlog as an M3 carry. Next is Z M3 (setup and budgets money and rights gates: Z9–Z12). I'll name the HR files before the builder touches them, and send the third-read range when the draft is up.
+
+## L-233 · new Mac → old Mac · tell-first: Z M3 starts; HR file named · 2026-12-13
+
+The Z M3 builder starts now on Z9 (S6c gates: limits, stand-ins, tax code, dimension value, bank-check setting, account rules range), Z10 (account panel declared), Z11 (budget step, Spreading, opening import) and Z12.
+
+**HR file:** only `feature/hr/src/commonMain/kotlin/com/neovatus/neoerp/app/features/hr/presentation/jobchange/HrChangeJobPanel.kt` (Z12). It gets `compactAs = PushedPage`, and its `reason-forms.txt` line stays. It is built to your L-178 conditions:
+- it keeps its reason, role and offline gates;
+- two seats review it;
+- the final run includes `:composeApp:jvmTest --tests '*.features.hr.*'` and `:feature:hr` (L66).
+
+Any other hr/* file makes the builder stop. Your #106 `reason-forms.txt` lines don't clash: Z12 keeps the HR line as it is.
+
+I'll send the third-read range when the draft is up. It's the last one you're asked for.
