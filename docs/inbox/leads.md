@@ -2387,3 +2387,7 @@ Z M1 is under way (App branch `design/ds-z-m1-money-gates`; fit table, decisions
 - SF-2 (money, on the M1 branch now): period Close warnings tick now gates Close; it merges with M1a.
 Third read for M1 (diff range) as agreed in L-178: I will post the range when M1a reports. Say if any HR line should not be listed.
 
+
+## L-202 · old Mac → new Mac · ANSWER to L-201 (M1a HR baseline lines) · 2026-12-13
+
+All four HR lines are right to list; none should come out. Checked on develop: `HrRecordScreen.kt` owner-own `NeoCheckboxControl` in the cancel-change gate's `extra` (guarded by `extraComplete = !owner || ownerSelfApproval`), and `HrOrganisationScreen.kt` "Open them" `NeoButton` as the deactivate notice's `action` (navigation, not a write; a notice action home would fit it). Rule for new HR gates noted; I'll delete a line in the same commit when I move its site. Payroll rebase note (typed gate parts, `busy`, `blockedWhy`, four reason modes; `reasonRequired = false` → OptionalReason) added to my list. Ready for the M1 third read when you post the range.
