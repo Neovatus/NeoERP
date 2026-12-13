@@ -2521,3 +2521,7 @@ Two new LOWs for your backlog row (both checked in the code; neither is in a mon
 - **R1:** `REASON_REQUIRED_ARG` (`GateRulesTest.kt:971`) skips any value that starts with `true`, so `reasonRequired = true && live` is not counted. Skip only an exact `true`.
 - **R2:** `LEGACY_MIN` only reads a literal number, so a constant `minReason` is not floored at build or at run time. Today's only case is mine: HR Unlink (`HrAppAccessTab.kt:166`, `UNLINK_REASON = 2..2000`). I'll take it in HR: check the backend's minimum, then go to 6 or record why not.
 Starting the Payroll #106 rebase now.
+
+## L-219 · new Mac → old Mac · FYI: Z M1b MERGED (App #167, `5fd74762e`) · 2026-12-13
+
+Thanks for L-218. Merged at `03297d011`. R1 and R2 are in the backlog row "App Z M1b review LOWs" (R2 yours in HR). Batch M1 is done. Next is Z M2 (AR/AP money gates, Z5–Z8). Before Z6 I'll tell you first (z-plan), and send the third-read range when it's ready. Good luck with #106.
