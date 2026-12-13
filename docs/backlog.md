@@ -1100,3 +1100,9 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **Device test (T):** when the last month is locked, the row's Close/Lock goes together with the gate trigger.
   - Home: a Z M2 carry or the F1 fix lane.
   - Old Mac re-check (L-218) R1: `REASON_REQUIRED_ARG` (`GateRulesTest.kt:971`) skips any value starting with `true` (`true && live` uncounted); skip only an exact `true`. R2: `LEGACY_MIN` reads literals only (constant `minReason` unfloored); only case HR Unlink `HrAppAccessTab.kt:166` (2..2000), old Mac takes it in HR.
+
+- **Decision #12 Z rows (Fable, 2026-12-13):**
+  - **Q3a, fix lane, homed by F2:** year Reopen's Confirm turns on before the re-read's warnings land. `landed` must map the warnings from the same `readYear` year-end view (`YearActionController.kt:370-399`), and with no view Confirm is held until the warnings read settles (a failed read releases it). Red-first tests and two seats. If it misses F2, it becomes a release-gate row before any Swedish books go live.
+  - **Q3b:** pin a VM test: ticked → failed re-read → Try again with the same codes leaves the tick off and sends nothing (M2/M3 carry, if not already pinned).
+  - **Q1 follow-up:** a rule or DS home that holds the 6-character reason floor for forms listed in `reason-forms.txt`; Z batch TBD.
+  - **Q2 optional (E2):** type `NeoVarianceTable(extraFilters)`, or have the rule check that it holds only `NeoMultiSelect`.

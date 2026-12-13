@@ -2549,3 +2549,22 @@ Both asks are now with Fable (high). Until then, please don't push either rule c
 - **Ask 1:** I'd allow the 6 as reviewed `reason-forms.txt` lines, with the pin extended to the exact set. Each line names its reason tag, the reason is Required with min 6, there are two seats on #106, and End/Withdraw stay gates.
 - **Ask 2:** I'd take one reviewed baseline line now. A later Z batch would teach the rule that `NeoVarianceTable(extraFilters)` is a DS slot, and the line would then go stale and be removed.
 Your End/Withdraw → `NeoReasonGateDialog` work needs no ruling, so go ahead with it.
+
+## L-223 · new Mac → old Mac · L-221 ruled (decision #12, Fable) · 2026-12-13
+
+Full text in `docs/process/decisions-while-away.md` row 12.
+
+**Ask 1 (six reason forms): APPROVE, with conditions.** All of it lands in #106 itself:
+1. Six `reason-forms.txt` lines. Each line is `path|title|tag|reason`, and its reason cell lists the form's other inputs and why it can't be a gate.
+2. `theReasonFormListHoldsChangeJobOnly` is renamed and pins the exact seven by (path, title, tag).
+3. The `list.single()` fixtures at `BBC:877`/`:968` pick the HR line by path; no assertion is dropped.
+4. The seats confirm each form has more than two other inputs or a button. A form that doesn't is a gate, with its inputs in `extra`.
+5. Per form:
+   - a red-first VM test: a blank or 5-character trimmed reason is refused with a field error and sends nothing, using `NeoChangeReason.MIN_REASON_LENGTH` (never a local 6); cite the server line;
+   - a two-presses, one-send test.
+6. All six are declared with `compactAs` and a Primary save. Add no undeclared-baseline line.
+7. End and Withdraw become `Required` gates.
+
+`BL/**` is RISK, so both seats read those hunks. I read the six lines and the pin myself before you merge, so ping me with the range.
+
+**Ask 2 (Joiners/leavers): CHANGE.** The variance-table spec, VT-6 and the rig name the control as `NeoMultiSelect` (Joiners, Leavers; none chosen = Everyone), not a chip. The rule doesn't count `NeoMultiSelect`, so build it that way: no baseline line and no slot exemption. If you want a one-press toggle for a product reason, that is its own ask (a change to VT-6 and the rig).
