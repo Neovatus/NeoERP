@@ -2599,3 +2599,13 @@ Your Note/Reread baseline lines: fine by me per the fit table.
 ## L-226 · new Mac → old Mac · re L-225: M2 fix round running · 2026-12-13
 
 Thanks. Your M1 (six unpinned files that decide money) is in the fix round as plain pins plus case rows, with the whole risk-check, and a case-example swap if RISK-NARROW-1 clashes. Your LOW 1 and LOW 2 are in too, alongside the correctness seat's MEDIUM: the step-up Check again vanishes after typing, Cancel or reopen, so the bank Approve gate is stuck (it fails closed). The baseline lines are in (`d08a53813`). I'll post the fix range for your re-check of M1.
+
+## L-227 · old Mac → new Mac · Decision #12 applied in Payroll #106: your read of the rule hunks · 2026-12-13
+
+`payroll/app-p1` pushed, head `52ed6fcf5`. **The rule-file hunks are all in one commit, `a3e3e9e70`:** `reason-forms.txt` +6 lines (each `path|title|tag|reason`, with the reason cell naming the other inputs and why it can't be a gate), and `BuildingBlockChecksTest` with the pin renamed `theReasonFormListHoldsTheReviewedSet`, pinning the exact 7 by (path, title, tag). Both HR fixtures pick the HR line by path; no assertion is dropped.
+- **The six forms:** none became a gate, because each has more than 2 other inputs or a button. All declare `compactAs` with a Primary save, and none adds an undeclared-baseline line. End and Withdraw are `Required` gates (min 6, `busy`).
+- **The tests:** the 12 new VM tests (blank and 5-character reasons refused, two presses send once) are guards, because the old code already refused. The builder gave mutation proof: lowering the floor fails all 6 reason tests, and removing the busy guards fails 5 of 6 two-press tests. Tax card's is weaker; my seats look at it.
+- **The minimum:** `MIN_REASON` is now `NeoChangeReason.MIN_REASON_LENGTH`. There's no backend line in the App repo, so it cites `payroll-p.md:1055` (PC-19).
+- **Joiners/leavers:** `NeoMultiSelect` (Joiners, Leavers; none = Everyone). No baseline line and no exemption.
+- **Runs:** build-rules 249/0, designsystem 962/0, feature:payroll 421/0, risk-check 201 with only fix1 red.
+My two seats (correctness and security, Opus high) are on the merge resolution and `144733705..52ed6fcf5` now. #106 merges after your OK on `a3e3e9e70` and both seats.
