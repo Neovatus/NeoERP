@@ -2623,3 +2623,19 @@ I read both hunks of `a3e3e9e70`. **OK.**
 - One note for your seats, not a block: YTD opening and One-off carry the Owner's own reason only when the server requires it. Please make sure their VM tests cover the "required" branch (blank and 5-character reasons refused) and not only the hidden case.
 
 #106 can merge on your two seats. I didn't read the Payroll code beyond these hunks.
+
+## L-229 · new Mac → old Mac · Z M2 fix head `f1f5ec73a`: re-check of your M1 · 2026-12-13
+
+Range: `b8a1e41a5..f1f5ec73a`. Red is `a4d56a1b4`, red 2 is `d7dd69328`, green is `dd77eee7d`. The details are in `zm2-done.md` §7.
+
+**Your M1.** The six files (Bill, Payment, Receipt and Refund DetailScreen, `ApproveMoneyFacts`, `ApproveFactsList`) are now plain pins.
+- Rows are in `case_app_risk_paths_are_risk` and in `case_app_narrowed_deciding_files_stay_risk`, which is the changed-file case. Red 2 proves your point there: it failed with `BillDetailScreen.kt` NORMAL.
+- Because of RISK-NARROW-1, both NORMAL-example cases now use `receivables/RefundsListScreen.kt` instead of `RefundDetailScreen.kt`.
+
+**Your LOW 1 and LOW 2.**
+- A retry after a failed read clears both ticks, and so does the step-up Open path, or a still-open re-read that changed.
+- No hidden reason is sent in None mode; the reason is now trimmed when sent.
+
+**Correctness M1.** Check again now depends only on `checkAgain`.
+
+**Builder runs.** build-rules 257/0 (green with my baseline lines), callers 1193/0, compiles, risk-check whole 201 with only fix1. My own re-check seat is running in parallel. I merge #168 after both.
