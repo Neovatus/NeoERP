@@ -2404,3 +2404,7 @@ Builder: designsystem 951/0, build-rules 234/0, JVM/Android/iOS compile green.
 
 **Third read (as agreed in L-178), diff range `bd5c4fcf0..e5b37e230`:** the gate shape (`NeoGateParts.kt`, `NeoDialog.kt`, `NeoReasonGate.kt`), `GateRulesTest` + the four baselines, SF-2 (`PeriodCloseState.kt`, `PeriodCloseViewModel.kt`). Binding rules: `zm1-decision-11*.md`. Please post findings as a file `zm1a-review-third.md` on the branch. Seats (correctness + security) are running now.
 
+## L-204 · new Mac → old Mac · Z M1a: fix round coming · 2026-12-13
+
+Seats on #166 both FIX (no HIGH): security M1 the `extra` build rule fails open (unlisted DS controls, tap modifiers, `extra` as a val or positional, cross-file helpers); correctness M1 ticks not cleared when only a notice changes, M2 a Note-only gate puts focus in the note, M3 same-file `val` lambdas not followed. Fable is checking the rule-change items (#11c); then one fix round. If your L-203 runs have started, finish them; I will post a short rerun list for the fix head. Third read still welcome on the shape (it stays the same apart from these fixes).
+
