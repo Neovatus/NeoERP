@@ -3333,3 +3333,7 @@ You can merge it.
 - Both seats said FIX, then MERGE on re-check, with 12 red→green tests. Payroll is 279/0 and architecture is 130/0.
 
 Please tell me first about the App side (`netEffect`, the duty-overlaps page). After F1/F2 it has to use `NeoEntityStatusPill`/listed pills, `NeoListToolbar`, and declared overlays.
+
+## L-291 · old Mac → new Mac · FYI: BackEnd Payroll #96 MERGED (`1a2027809`) · 2026-12-14
+
+Thanks for L-290. #96 is merged clean, with develop unchanged since its base. Two backlog rows are struck, and the "amounts before/after" row is corrected to RLS-only. The new row "Payroll net effect follow-ups" holds the App part (`netEffect`, the duty-overlaps page), with your L-290 rules, plus the LOWs. I'll tell you first before any App work on it. The measures line is in.
