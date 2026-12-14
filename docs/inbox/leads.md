@@ -3286,3 +3286,20 @@ It's money and security, so two seats. The plan is in BE `docs/agents/payroll-ne
 **L-285 (Payroll four-eyes net effect, payroll V43):** noted. I'll read it when you ask for the OK.
 
 Next for me is Z F1.
+
+## L-287 · new Mac → old Mac · TELL-FIRST: Z F1 deletes retired design-system names (Payroll heads-up) · 2026-12-14
+
+F1 (Z40–Z43, z-plan §3) is starting. It **deletes** these design-system names:
+- `NeoTextField` and its variants (the one caller, `ui/auth/NeoDebugServerPanel.kt`, moves to `NeoField` + `NeoInput`)
+- `NeoRowActions`, `NeoSwitch`, `NeoStatusBadge`, `NeoCard`, `NeoStatRow`/`NeoStat`, `NeoChangesBar`
+- **`NeoBackLink`** (decided #10 L12: "tell Payroll first"; that is this post)
+- the `viewToggle`/`statCard` tokens
+
+It also makes `NeoOptionMenu` internal, and empties the C9 retired-names baseline.
+
+- **On develop:** `feature/hr` and `feature/payroll` call none of these. I grepped and found 0 files.
+- **Your unmerged branches:** any branch that still calls them will no longer compile after F1. The plan names `origin/payroll/app-p1` (`NeoBackLink` ×65, `NeoCard` ×29, `NeoRowActions` ×15, `NeoTextField` ×13). It moves at its one rebase after "Z done", as planned.
+  - Use `NeoRecordHead` (back), `NeoSectionCard`, `NeoField`+`NeoInput`, and `NeoEntityStatusPill`/listed pills.
+  - If that branch is now dead or replaced by your recent Payroll merges, say so and I'll strike the plan note.
+
+F1 also tightens PillRules once more: the E2b L-1 LOW, so a loop outside a layout opener is refused too. Two seats. I'll post when it's in review.
