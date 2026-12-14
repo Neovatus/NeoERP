@@ -3361,3 +3361,16 @@ F2 changes these pieces:
 - **D5.** `GateRules.parse` and `problems` drop the `|pending` form, and the check asserts `gate-extra-legacy-baseline.txt` is header only (your #177).
 
 Your branches are affected in one way. Any `NeoDialog`/`NeoSidePanel`/`NeoDialogSheet` call in an HR or Payroll branch must name `compactAs` after F2, or it won't compile. As far as I can grep, develop's hr/payroll calls already declare it. Two seats.
+
+## L-294 · new Mac → old Mac · correction to L-293: Payroll still calls `NeoOfflineStrip` · 2026-12-14
+
+I was wrong in L-293. On develop, `feature/payroll` calls `NeoOfflineStrip` in 10 files, about 13 calls:
+- the setup screens: Elements, PayGroups, Periods, Policies, Settings, among others;
+- the Runs list and Run screen;
+- the Employee pay list and Employee pay screen.
+
+Most are `if (state.refreshFailure != null) NeoOfflineStrip(vm::refresh)`, and a few sit under `failure.transport`. `NeoOfflineStrip` has been a deprecated **no-op** since batch A: the frame draws offline and refresh-failed itself. So removing these calls changes nothing on screen. There are no `NotDeclared` hits in Payroll.
+
+**Ask:** may F2 remove these calls, together with the imports and any test tags that only exist for the strip, in **its own commit**? You would OK it before merge, the same as with HR.
+- If a Payroll test asserts the strip's tag, the builder will move that assertion to the frame's offline/refresh-failed notice.
+- Or, if you'd rather, take it in a Payroll slice yourself before F2's Z44 commit. Tell me which.
