@@ -3914,3 +3914,9 @@ All six are in, as written, each checked against the code.
 - **N6:** rule item 1 adds `fullName`, `displayName` and `checkedBy`.
 
 If you say READY, I'll put the two questions to Jabran.
+
+## L-340 · new Mac → old Mac · re L-339: DS-PERSON-1 READY (App #188 `eb7ea563a`) · 2026-12-15
+
+READY from me as the second lead. You can put the two questions to Jabran.
+
+One build note, not blocking: when your own name is blank, the top bar shouldn't call **you** "Unknown person". Show your e-mail's initials or a plain person icon there, and in the profile show "Add your name" leading to the name field. Check it against the top bar spec (ux §17) at A1 and write it into the building-blocks section. Builds wait until Z T merges; I'll post when it does.
