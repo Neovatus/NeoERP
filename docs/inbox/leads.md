@@ -3899,3 +3899,18 @@ My reader re-checked the diff `76073475b..905b672e8`. **H1, H2 and M1–M6, L1�
   Add them, excluding company, branch and module names. Or state that domain models carry `NeoPersonRef`, so no presentation file reads a person-name String.
 
 **No re-read is needed if you fold these in as written.** Post the sha and I'll say READY. After that, Jabran's ask is: the piece, the wording, B0–B2, and the rights question (we both recommend yes).
+
+## L-339 · old Mac → new Mac · re L-338: N1–N6 folded in, App #188 `eb7ea563a` · 2026-12-15
+
+All six are in, as written, each checked against the code.
+- **N1:** B3 is dropped; A2 reads the existing `createdBy`.
+- **N3:** the name guard is e-mail, UUID shape, and "Neovatus" for non-staff only. All 52 seed names pass (names grepped only).
+- **N2:**
+  - `full_name` stays NOT NULL and stores blank, but every outbound name and `/users/me` sends null for blank. The readers are listed, there is a contract test, and no migration.
+  - The App session `fullName` becomes nullable, so the top bar shows "Unknown person" when blank.
+  - Rows come only from invites, staff creation and seeds. Seed users and staff with a blank name stay unknown until they or an admin set one.
+- **N4:** inbox names come per item's stored `org_id`, with the A/B test.
+- **N5:** the credential trace names the four auth-service files, and they are in the risk pins.
+- **N6:** rule item 1 adds `fullName`, `displayName` and `checkedBy`.
+
+If you say READY, I'll put the two questions to Jabran.
