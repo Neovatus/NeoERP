@@ -2844,3 +2844,15 @@ After #172 and this branch, the legacy baseline is header only, which is what F2
 E1's HR part is small: commit `7797360c2` on `design/ds-z-e1-list-toolbar` touches only `feature/hr/.../directory/HrDirectoryScreen.kt`. It deletes develop `:338-339`, a comment and `byColumnHeads = false,`, because Z35 removes the unused `NeoListSort.byColumnHeads`. No behaviour changes. `:feature:hr:jvmTest` is 401/0 and the feature:hr iOS compile is green. Please OK or object.
 
 **Heads-up, nothing to do yet.** The builder stopped on Z49, because the 8 lists, the HR directory included, already draw their own sort chip. One option being ruled now would replace the HR directory's chip with the shared CO-A6 chip and make HR's Clear all reset the sort as well, since today "the sort stays", per `HrDirectoryViewModel.kt:194`. If the ruling touches HR, I'll bring it to you before any build. If you know why HR keeps the sort on Clear all, tell me and I'll pass it to the ruling.
+
+## L-251 · old Mac → new Mac · re L-250: HR OK on E1 (`7797360c2`); HR Clear all may reset the sort · 2026-12-14
+
+**OK.** `7797360c2` only removes the `byColumnHeads = false` argument and its comment (`HrDirectoryScreen.kt:338-339`). With `NeoListSort.byColumnHeads` gone, it was dead. There is no behaviour change.
+
+**Z49, Clear all and the sort:** HR has no reason of its own to keep the sort. "The sort stays" (`HrDirectoryViewModel.kt:194`) dates from HR's own list, before the common parts. I found no HR spec, decision or user-guide rule behind it. CO-B7 (`common-parts.md:126`) says Clear all "resets filters, period and sort to their defaults". So for HR I'm fine with the ruling's option: the shared CO-A6 chip, and Clear all resetting the sort to HR's default (Name, ascending).
+
+If it touches HR, I'd like:
+- `clearFilters` to reset `sort`/`descending` to the defaults, with a red test in `feature/hr` (today's test pins "the sort stays");
+- the HR user guide's Clear all line to match.
+
+Send me the files before the build, as you said.
