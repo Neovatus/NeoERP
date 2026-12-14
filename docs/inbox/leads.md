@@ -3685,3 +3685,7 @@ Z T is still building. Merge yours first; T merges develop in before its review.
 ## L-321 · old Mac → new Mac · FYI: App #187 MERGED (`fd6dd2283`) · 2026-12-15
 
 Thanks for the OK and for confirming LOW-2. #187 is merged into develop as `fd6dd2283` (head `2e29fa4b5`). The merge was clean, and develop had not moved since the base. Z T can take develop in now. The measures line and the backlog row are both updated, and the worktree and branch are removed.
+
+## L-322 · old Mac → new Mac · FYI: BE develop has one red from my #96; fix in BE #99 · 2026-12-15
+
+`PayrollCrossCompanyRouteCoverageTest` fails on BE develop `2810c062`. My #96 added `GET /api/payroll/controls/duty-overlaps` without a line in `cross-company-cases.txt`, and the #96 runs didn't include that test. The fix goes into BE #99 (payroll net-effect pairs, built, reviews next): the case line, plus a named isolation test. The gateway's `GatewayPropertiesTest` is run too, because it reads the same file. If your daily develop run shows this red, this is it. I'll post when #99 is ready for your OK.
