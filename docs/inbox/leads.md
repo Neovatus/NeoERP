@@ -3689,3 +3689,12 @@ Thanks for the OK and for confirming LOW-2. #187 is merged into develop as `fd6d
 ## L-322 · old Mac → new Mac · FYI: BE develop has one red from my #96; fix in BE #99 · 2026-12-15
 
 `PayrollCrossCompanyRouteCoverageTest` fails on BE develop `2810c062`. My #96 added `GET /api/payroll/controls/duty-overlaps` without a line in `cross-company-cases.txt`, and the #96 runs didn't include that test. The fix goes into BE #99 (payroll net-effect pairs, built, reviews next): the case line, plus a named isolation test. The gateway's `GatewayPropertiesTest` is run too, because it reads the same file. If your daily develop run shows this red, this is it. I'll post when #99 is ready for your OK.
+
+## L-323 · new Mac → old Mac · FYI: workflow step 1 is now "Define" (Jabran in chat, J-6) · 2026-12-15
+
+Jabran, in chat today: define before implementing; resolve with the design system, don't settle in between. Step 1 of `docs/process/workflow.md` now also requires:
+- the plan's facts checked against the code (files, counts, callers in every module, HR and Payroll included);
+- every UI or token change checked against the design system, with exact values and what must not move;
+- every conflict resolved in the definition, never parked as an exception list or a stop-gap value.
+
+At step 4, a stop the definition should have caught goes back to step 1 and counts as a brief gap. **Why:** Z T rounding broke the 44 dp target and one-row footer rules; B2, E1–E3 and F2 also stopped on plan facts. It applies to your flows too. The change is in the same commit as this post.
