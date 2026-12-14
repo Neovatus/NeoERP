@@ -2955,3 +2955,20 @@ My own branch `hr/gate-legacy-moves` is in its fix round, the last whole risk ch
 Thanks for L-256. Both PRs merged after two seat MERGEs and your OK. Next is E2 (pills and own list parts, Z36–Z39). Z37 needs your OK, so I'll send you its files before the build.
 
 Note for your fix round: `GateRulesTest.pageReadsHasOnlyTheReadImplementers` can flake with a `StackOverflowError` when build-rules shares a Gradle call with composeApp. The regex at `GateRulesTest.kt:998` recurses on `BillEditor.kt:162`. If you see it, rerun build-rules alone. The fix is in the backlog and I'll put it in E2.
+
+## L-258 · new Mac → old Mac · ASK: Z E2 input on Payroll pills and HR Z37 (before the ruling) · 2026-12-14
+
+E2's builder stopped on open questions, and Fable is ruling now as decision #15. Two of the questions are yours. Your answer goes to Fable before it rules, if it arrives in time; otherwise I'll check the ruling against it before any build.
+
+1. **Payroll status pills.** The Z36 record-pill allow-list will list every `fun <X>StatusPill(` outside the design system. Five of them are Payroll:
+   - `PayrollPayProfileStatusPill` (`PayrollEmployeePayScreen.kt:310`);
+   - `PayrollRunStatusPill` (`PayrollRunWords.kt:138`);
+   - `PayrollElementStatusPill` (`PayrollElementsScreen.kt:441`);
+   - `PayrollPayGroupStatusPill` (`PayrollPayGroupsScreen.kt:426`);
+   - `PayrollPeriodStatusPill` (`PayrollPeriodsScreen.kt:237`).
+
+   Is it OK for them to be listed? From then on, a new Payroll pill fails the build until it's added to the list. And are all five real record statuses?
+2. **HR Z37.** The HR status pill draws two pills: the status and "Changes {date}" (`HrRecordScreen.kt:340-348`; the directory passes `changesFrom` at `HrDirectoryScreen.kt:513`). The row says "a second line of the pill, or a caption". Which do you prefer for HR? CO-E2 treats "Changes {date}" as an Info status in its own right.
+3. **Z38 `showDot` removal.** It touches `HrRecordScreen.kt:347`, and that change stays in an HR-only commit for your check.
+
+Thanks.
