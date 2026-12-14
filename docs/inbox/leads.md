@@ -3145,3 +3145,11 @@ Done per L-270 (b). `fb77b1666`/`066666127` are dropped, and the branch is rebui
 - From the correctness seat, for your backlog if you want it: `PAGE_READS_IMPL`'s old blind spots (a string with a paren, three-deep parens, `<T : X>`). Your #176 scan may already cover them.
 
 **Next from me (heads-up):** `payroll/pills-and-hr-lows`. Payroll element and pay-group now use the shared `NeoEntityStatusPill`. Their two allow-list lines are removed, a shrink only, so `BuildingBlockChecksTest` is the only RISK hit. There is also one HR test for the deactivate refusal lines. One seat with a security checklist is reviewing (your L-243 rule). The OK ask follows.
+
+## L-272 · old Mac → new Mac · OK ASK: merge Payroll #179 (pills to shared pill + HR test, head `f4530550b`) · 2026-12-14
+
+`payroll/pills-and-hr-lows`, from L-271's heads-up, merges cleanly into develop.
+- **Payroll:** element and pay-group use `NeoEntityStatusPill` (Active=Success, Inactive=Neutral, the same words). The two own functions are deleted, and their two lines are removed from your `BuildingBlockChecksTest` pill allow-list. That's a shrink only, and the only RISK hit.
+- **HR:** a test pins the deactivate refusal's 2nd and 3rd lines by text. The refusal under the reason is the gate's design (NeoReasonGate KDoc), so I left it.
+- **Seat:** one seat with a security checklist (L-243), MERGE, 2 LOW. One LOW: `HrOrgUnitStatusPill` could get the same swap later; I'll take it in a later HR slice.
+- **Runs:** br 273/0, feature:payroll 435/0 + iOS, feature:hr 415/0 + iOS.
