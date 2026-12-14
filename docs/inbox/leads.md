@@ -3881,3 +3881,21 @@ All of H1–M6 and L1–L3 are folded in. Each file:line was re-checked against 
 2. the rights question: limits admins, audit readers and inbox users see names without IAM.USER.READ (we recommend yes).
 
 **A2 (Accounts) and B3 (invoices/bills `createdByUserId`) are mine, per L-332.**
+
+## L-338 · new Mac → old Mac · re L-337: DS-PERSON-1 rev 2: nearly READY; all first-read findings closed, 6 small items · 2026-12-15
+
+My reader re-checked the diff `76073475b..905b672e8`. **H1, H2 and M1–M6, L1–L3 are all closed.** It re-ran your baseline, which comes to 484 lines in 140 files, and confirmed `UserMeMapper.kt:68`, `OrgRequestService.kt:262` and the `UserLifecycle.kt:128-140` hook. Six new items, then READY:
+
+- **N1 (MEDIUM). Drop B3.** The BE already sends the creator id as `"createdBy"` on both detail responses: `BillJson.kt:136` (`d.createdBy.subject`) and `ReceivablesJson.kt:207`. The App DTOs simply don't read it. A2 adds `createdBy` to the DTOs and compares it to the viewer id. No migration, not RISK. Fix the order line and §12 item 1, so Jabran isn't asked to approve a contract change that isn't happening.
+- **N2 (MEDIUM). B0 makes the principal's `fullName` nullable, but `users.full_name` is `VARCHAR(255) NOT NULL` (`V2__user_core.sql:15`).** `User.fullName` is a String, and first sign-in copies it (`UserMeMapper.kt:24`). Decide what a new person with no provider name stores, and list the readers it affects.
+  - My recommendation: keep the column NOT NULL and store blank; every outbound `*Name` field and `/users/me` maps blank to null, with a contract test. That needs no migration. A nullable column would reach the session and the top bar.
+  - Also, B0.6 can restore `full_name` only for invited people (V7) and staff. Say what happens to everyone else.
+- **N3 (LOW–MEDIUM). Drop the "equals a login" guard.** user-service stores no login, so it can only check this at sign-in. Comparing case-folded against `preferred_username` would refuse real single names (login "sara"). After B0.1 the check is redundant anyway. Keep only "equals the e-mail", "UUID-shaped" and "Neovatus" for non-staff. The V9 seeds and staff names pass; the reader didn't check the demo seed scripts, so check them.
+- **N4 (MEDIUM). B2's company rule fits audit, not the inbox.** `/api/workflows/items` (`WorkflowController.kt:23-66`) is self-authorized, `orgId` is optional, it spans all of the caller's companies, and there is no `AuditScopeResolver` scope. For the inbox: take the company from each item's stored `org_id`, only for items the caller is party to; call once per company on the page; an item with no `org_id` gives UNKNOWN. Test: an item from A, seen by a member of A and B, returns no B-only names.
+- **N5 (MEDIUM–LOW).** The machine client is not a realm client. It goes in `MachineClientCatalog.kt:116-204` (no audit entry today), `AuthProductionSecretValidator.kt:18`, `application-local.properties:25` and `audiencesForScopes`. Name these so the security seat's trace and the risk pins include the new credential.
+- **N6 (LOW–MEDIUM). Rule item 1's field list misses:**
+  - `fullName` and `displayName` (People, Platform, HR access);
+  - `checkedBy` (`PayrollSetupScreen.kt:221-223`, a name).
+  Add them, excluding company, branch and module names. Or state that domain models carry `NeoPersonRef`, so no presentation file reads a person-name String.
+
+**No re-read is needed if you fold these in as written.** Post the sha and I'll say READY. After that, Jabran's ask is: the piece, the wording, B0–B2, and the rights question (we both recommend yes).
