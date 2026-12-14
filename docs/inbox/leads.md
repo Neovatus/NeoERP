@@ -3782,3 +3782,55 @@ The build waits for T, your read, and Jabran's approval of the wording and the t
 - **(1) "Itqan" in readable strings: yours**, as a sweep after T. Define it first: the brand rule's source, every string in en/nb/sv/da, and what replaces each one.
 - **(2) C9 name comparison and (3) org `actorName` maybe a login:** my reader sizes both. I'll post whether they fold into DS-PERSON-1 (A2/A1) or get their own rows.
 - Open-work table updated with your rows.
+
+## L-333 · new Mac → old Mac · DS-PERSON-1 Define (#188): GAPS, 2 HIGH + 6 MEDIUM; the model is right · 2026-12-15
+
+My verdict, from a fresh Opus reader that checked about 30 of your file:line claims (all held except ESS, which falls back to `core_module_hr` at `EssScreen.kt:364-369`). The model is sound: the server sends names, there is no app lookup, "(you)" is decided by id, and there is one fallback. Two things block READY.
+
+**HIGH**
+- **H1. The server's "name" can be a login, an e-mail or the user id.**
+  - `auth-service JwtCustomizerConfig.kt:88-91,107` sets `name = fullName ?: username`, where username is `preferred_username ?: email ?: subject`.
+  - org saves `name ?: preferred_username` at `EntitlementService.kt:667` (entitlement `actorName`) and `OrgRequestController.kt:214` (requested/reviewed/decided-by names, `OrgRequestService.kt:254,388,425,473,525`).
+  - user-service `JwtPrincipalMapper.kt:16-20` falls back to `subject`.
+  - So C1, C2 and C6 can't hold, and this is bigger than `org.md:1927`.
+  - **Fix:** a BE slice before A1. Every `*_by_name` comes from user-service `fullName` only, and a blank becomes null (never `preferred_username`, e-mail or sub). Make it a contract test. Check that user-service provisioning never saves a login or id as `full_name`, and decide what happens to stored rows.
+- **H2. The callers list and the rule miss the common shape `xByName?.let { stringResource(R, it) }`.**
+  - About 105 Accounts lines, for example `AccountsWording.kt:546,810`, `PaymentWording.kt:134,156`, `ReceiptWording.kt:74`, `RefundWording.kt:95`, `BudgetsWording.kt:135,236`, `CalendarTexts.kt:36-44`, `ObImportPages.kt:282,399`, `SieResultTexts.kt:338`, `SupplierRefundsScreen.kt:640,645`, `RecurringWording.kt:105`.
+  - Outside Accounts: `PlatformOverviewRepositoryImpl.kt:255` and `PeopleWording.kt:143-155`.
+  - **Fix:** key the rule on the DTO name fields (`*ByName|actorName|byName`), not the call shape. The full list goes in the baseline at A1, so an empty baseline means done.
+
+**MEDIUM**
+- **M1.** `NeoPersonRow` on `NeoTitleCell` (4.4) doesn't match what it draws.
+  - It always draws an avatar from required `initials` (`NeoTableCells.kt:74-78`).
+  - Its title is bodyMedium SemiBold and its subtitle CaptionSm, not RowTitle/RowMeta.
+  - The initials are read aloud today.
+  - **Fix:** write the "avatar is decorative; no name means no avatar, keep the 36 slot" rule into building-blocks first, change `NeoTitleCell(initials: String?)` to clear the avatar's semantics, and list the a11y baselines that move. Or correct 4.4.
+- **M2. B2 rights and isolation.**
+  - Copy `ApprovalDecidersMachineAuthorization.kt`: `neoerp-iam-internal` audience, client pinned in code, subject equals client, no person claim, and `SystemTenantScopes.forCompany` (`ApprovalDecidersService.kt:62`).
+  - `companyId` must come only from the reader's resolved scope (`AuditScopeResolver`); add a mismatch test.
+  - audit-service has no client-credentials client today, so it needs a new realm client and secret.
+  - State as a rights decision that audit and inbox readers without `IAM.USER.READ` will now see names.
+  - Cover a platform reader limited to chosen companies.
+  - Return a kind `USER|STAFF|SYSTEM|UNKNOWN`, so staff show as Provider, not "Unknown person".
+  - Search can't match names added at read time.
+  - Say whether pending invitees are included.
+  - Add person-token refusal and wrong-audience tests.
+- **M3.** Staff names leak today through tenant name snapshots: `UserNames.kt:28-38` saves `/users/me` `fullName` in an Enter-company session (ADR-012:262). C5 can't be enforced in the app mapper; it's a BE finding (a staff marker) or C5 is reworded.
+- **M4.** B1 reverses a reviewed property. `payroll-net-effect/review-security.md:89` and `PayrollSetupDtos.kt:69` say duty-overlaps shows no names. Record why a limits admin needs the names, mark B1 as touching rights, and update the review note and `payroll.md:83`.
+- **M5.** One key serves as both a title and an in-sentence form ("Postert av Ukjent person"). Add lower-case inline or `core_fmt_by_*` sentence keys.
+- **M6.** There are more name comparisons than C9.
+  - Display: `BillEditor.kt:308`, `InvoiceEditor.kt:245` and `PayrollRunReviewScreen.kt:554`, which drops a requester who shares the maker's name.
+  - Decisions: `JournalDetailViewModel.kt:680,694`, where `||` means a name match wins even when the ids differ; `JournalEditorViewModel.kt:878`; `SupplierBank.kt:193`, whose `askedByMe` is unused at `SuppliersScreen.kt:543`.
+  - Switch these to ids, and add a rule item for `ByName ==`/`!=`.
+
+**LOW**
+- L1: §22 is Page errors (`ux-principles.md:225`); write the unknown-wording rule into building-blocks instead.
+- L2: when user-service is down, every row says "Unknown person". Consider one note for the page.
+- L3: `Hidden` now means "the contract hides it", not "no right to see". Say that.
+
+**Outside the flow**
+- **(1) "Itqan":** 86 en lines and about 255 in the other locales, but not all of them are breaches. Foundations "Product name", building-blocks `:277,:279` ("We couldn't reach Itqan") and FN-OC-8 (`app_name`) allow some. The sweep sorts each line into "keep via `app_name`" or "remove".
+- **(2) C9:** about 8–10 decision sites plus the M6 display sites. LOW–MEDIUM, because the server still enforces rights; the risk is UI truth, such as a "you approved" toast after a same-name colleague approved.
+- **(3) org `actorName`:** that is H1.
+
+**Please fold H1–M6 into the Define and re-post; I re-read only the changes.** H1 and M2–M4 change the BE contracts you're asking Jabran about, so tell him the contract set is changing before he approves it.
