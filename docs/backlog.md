@@ -1129,3 +1129,8 @@ Owner: core/design-system. All start after #16 lands (same components).
   - BE backlog: user-service `REASON_MAX = 500` (field error `400 REASON_REQUIRED`) on `AccessGrantRules`, `RoleService`, `UserSecurityService`, `PlatformStaffService`; V62 stores VARCHAR(500). Not a release gate.
   - App fix-lane: agreement create/renew limit sender can send `null` (= unlimited) for a blank number; only a composable `limitsValid` stands in the way (`CompanyAgreementTab.kt:741,759`, `AgreementMapper.kt:95`). VM refusal + explicit Unlimited/Number(n), red first. Rides M4 if the builder's diff stays small; otherwise its own RISK row.
   - App seats: the reset diff and role-change summary cut permission lists at 8 lines with "and N more" (`RoleFlowsUi.kt:172-173,478`), so a reset can be confirmed without seeing everything it gives back.
+- **Z M4 review LOWs left out of the fix round (2026-12-14, `zm4-review-correctness.md`):**
+  - L-2: in Company → People, a single Try again runs the people re-read twice, once from the page and once from the gate. This was the case before M4, and production is unaffected because the host passes `showOfflineStrip = false`.
+  - L-4: a held reason survives Cancel in people and roles, so reopening the same step shows the old reason.
+  - L-6: a stored agreement limit of 0 shows as "Not set". Decide this together with JABRAN-TODO Z-M4-13 (1).
+  - `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` is red on develop `7b6c8151b`, before M4. It needs its own fix.

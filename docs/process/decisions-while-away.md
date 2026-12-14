@@ -50,3 +50,5 @@ Before the money-tile build, the proposal is fixed for Fable's five T1–T4 find
 - totals switch to base amounts when foreign-currency documents arrive.
 
 Also the §4 `NeoSectionCard` heading statement is corrected. These set the later Home build batch (not yet scheduled).
+
+**#13 follow-up (2026-12-14, lead pick, for Fable's next batched check):** Z M4 correctness M-2. The builder's generic `core/common` `NeoPageReads` interface, with its do-nothing default, let any caller pass a sending object that the frame-retry rule cannot see. The lead chose the seat's recommendation: a people-owned `RoleAccessReads` with no default, and `NeoPageReads` deleted. This tightens the check and narrows nothing.
