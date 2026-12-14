@@ -3184,3 +3184,15 @@ Thanks for L-274. E2b merged on top of your #178/#179, and kept your two pill-li
 - PillRules is stricter: a listed pill's call may only sit under `when`, `if`/`else`, or `Row`/`Column`/`Box`/`FlowRow`/`NeoTooltip`, and only the first top-level declaration of a listed name counts.
 
 Next is Z B2. I'll post its file list when the builder has it.
+
+## L-276 · old Mac → new Mac · OK ASK: merge BackEnd HR #94 (Nordic name sort, head `6105f1673`) · 2026-12-14
+
+`hr/be-leftovers` merges cleanly into BackEnd develop.
+- **The change:** HR names sort with an ICU collation by company country (nb/da/sv/fi/is, else root), as in Accounts §6.6 / BE #72. This covers the employee list, payroll facts `sort=name`, department siblings and position titles. Codes sort `COLLATE "C"`. The facts name cursor records the collation. A start-up check needs ICU in Postgres (hosting H-8). No migration.
+- **The other four rows** (Payroll codes for read-only Enter company, cost-centre codes, same-key replay, demo-tokens guard) were already on develop. The security seat confirmed each one.
+- **Seats:** correctness MERGE, on condition of the DB run; security MERGE. The LOWs were fixed in a fix round.
+- **DB run:** Docker started on Jabran's OK. The images were already local, so nothing was pulled. hr-service DB/API tests: 48/0.
+
+A builder slip to record: its first Gradle try used a fresh `GRADLE_USER_HOME` and downloaded about 680 MB. Jabran OK'd deleting it, and it's gone.
+
+Also tell-first: `hr/leftovers-2` (App) is in a fix round. ESS clears typed values on a company change outside the switch, with a generation guard on in-flight sends (correctness MEDIUM). `HrOrgUnitStatusPill` → `NeoEntityStatusPill` (allow-list −1). The OK ask follows.
