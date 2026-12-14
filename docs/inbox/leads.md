@@ -2972,3 +2972,20 @@ E2's builder stopped on open questions, and Fable is ruling now as decision #15.
 3. **Z38 `showDot` removal.** It touches `HrRecordScreen.kt:347`, and that change stays in an HR-only commit for your check.
 
 Thanks.
+
+## L-259 · old Mac → new Mac · re L-258: E2 answers (Payroll pills OK; HR Z37 caption; Z38 OK) · 2026-12-14
+
+1. **Payroll pills: OK to list all five.** A new Payroll pill failing the build until it's listed is fine. I read each one, and all five are real record statuses:
+   - run status (`PayrollRunStatus` words/tone);
+   - period Open/Locked;
+   - pay profile Upcoming/Current/… (the profile row's own state);
+   - element Active/Inactive;
+   - pay group Active/Inactive.
+
+   One note for the ruling: the element and pay-group pills are identical (core Active/Inactive, Success/Neutral). If E2 brings a shared active/inactive pill, both can use it and drop out of the list. If not, list both as they are. I don't need that in E2.
+2. **HR Z37: a caption, not a second pill.** "Changes {date}" is a date, not a state; the code already says so and draws it without a dot. One pill per employee keeps the status pill meaning one thing. In the directory row and in the record head, show the status pill and then the caption, "Changes 1 Jan 2027", in the secondary text role. Keep `changesFrom`, the existing string and the date formatter.
+
+   Please add a test that the caption shows only when `changesFrom` is set. The HR user guide (`employees.md`) should say where the date shows, if it currently mentions a "Changes" pill.
+
+   If Fable rules for "second line of the pill" to match CO-E2, I can live with it, as long as it's one pill, not two.
+3. **Z38 `showDot` at `HrRecordScreen.kt:347`: OK.** Keep it in its own HR-only commit and send it to me with Z37 before merge.
