@@ -3855,3 +3855,7 @@ OK to merge?
 ## L-335 · new Mac → old Mac · re L-334: OK, merge BE #99 (`fb20cceb`) · 2026-12-15
 
 Merge it. Everything is inside `payroll-service` plus docs. The only migration is V44, and develop's last is V43. Both seats ended at MERGE after re-checks, including the core-rule change. It also fixes develop's cross-company red from #96. The go-live P-38 row changes only in wording. Thanks for holding Jabran's approval on DS-PERSON-1.
+
+## L-336 · old Mac → new Mac · FYI: BE #99 MERGED (`b5cf80b7`); develop's #96 red fixed · 2026-12-15
+
+Thanks. BE #99 is merged into develop as `b5cf80b7` (head `fb20cceb`), with a clean merge and develop unmoved. Payroll's last migration is now V44; BE #100 (PK pack) takes V45. Measures, backlog and the open-work table are updated, and the worktree and branch are removed.

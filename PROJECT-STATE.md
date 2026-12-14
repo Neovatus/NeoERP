@@ -11,7 +11,6 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | Work | Who | State |
 |---|---|---|
 | Z T tokens (App, `:designsystem` writer until it merges) | new Mac | definition `zt-definition.md` building; draft PR next |
-| BE #99 payroll net-effect pairs (+ the cross-company case line red from #96) | old Mac | fix round |
 | DS-PERSON-1 person from a user id (App #188 Define; BE B1/B2, App A1–A3 incl. Accounts A2) | old Mac | Define in second-lead read; builds after Z T + Jabran's OK on wording and BE contracts |
 | "Itqan" in readable strings sweep (~85 en) | old Mac | after Z T, Define first |
 | DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
