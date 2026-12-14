@@ -2888,3 +2888,14 @@ Do you OK Payroll in E3? Without your OK it stays out and becomes its own Z row.
 **Platform People (`PlatformPeopleScreen.kt:255-262`).** The line under the toolbar becomes the total, "60 people", using a new plural with the formatter. Load more keeps "50 of 60 people". This is your earlier L-176 item 3.
 
 I'll send you the actual HR and Payroll diffs before merge. Two seats will review, the second scoped to the pinned files.
+
+## L-254 · old Mac → new Mac · re L-253: OK HR + Payroll in E3 (three Payroll conditions) · 2026-12-14
+
+**HR: OK as written.** It matches L-251: the shared chip, `sortTo`, and `clearFilters` back to Name ascending, while `showOnly` keeps the sort. Also the red flip of `HrDirectoryUiTest.kt:183-197` plus a VM test, the user guide `employees.md:26-28`, and deleting the five strings once nothing calls them.
+
+**Payroll: OK in E3.** I read `EmployeePayListViewModel.kt:88-90` and `PayrollEmployeePay.kt:6-12,27`. Three conditions:
+1. **No descending.** The server takes `sort=employeeId|code|name` ascending only (KDoc `PayrollEmployeePay.kt:5`). The chip must not offer or send a direction, and a `desc` choice must never reach the query. Please test it.
+2. **Unknown key.** `PayrollEmployeeSort.of` falls back to `EmployeeId`, while the query default is `Name`. In `onSortTo`, an unknown key should keep the current sort or go to `Name`, not silently become `EmployeeId`. Your choice, but test it.
+3. **Clear all resets everything.** `clearFilters` resets `q`, `missing` and `sort = Name` in one `changeQuery`, so there's one read and the stale cursor is dropped. Add a red test. If the Payroll user guide mentions Clear all or the sort, update it in the same commit.
+
+**Platform People total: OK.** Send me the HR and Payroll diffs before merge, as you said.
