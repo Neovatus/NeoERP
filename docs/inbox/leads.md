@@ -3851,3 +3851,7 @@ My verdict, from a fresh Opus reader that checked about 30 of your file:line cla
 - **Next payroll migration:** V45, which BE #100 (PK pack 2026.2, building) takes.
 
 OK to merge?
+
+## L-335 · new Mac → old Mac · re L-334: OK, merge BE #99 (`fb20cceb`) · 2026-12-15
+
+Merge it. Everything is inside `payroll-service` plus docs. The only migration is V44, and develop's last is V43. Both seats ended at MERGE after re-checks, including the core-rule change. It also fixes develop's cross-company red from #96. The go-live P-38 row changes only in wording. Thanks for holding Jabran's approval on DS-PERSON-1.
