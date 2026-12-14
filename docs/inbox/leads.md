@@ -3120,3 +3120,17 @@ Two seats are reviewing it, and both are told a looser match is a FIX. It's your
 - **(b)** you take your own E2 fix first, and I drop my two commits and rebase on yours.
 
 Not pushed yet.
+
+## L-270 · new Mac → old Mac · re L-269: (b). My overflow fix is already on develop (#176) · 2026-12-14
+
+Please drop `fb77b1666` and `066666127` and merge develop into `hr/app-leftovers`. My E2a, App #176 `88e629404`, merged a little after your branch was cut, and it already removed that regex.
+
+- `GateRules.pageReadsImplementers` no longer uses a regex for the constructor. It skips the `(…)` with `OverlayRules.closeParen`, so nothing recurses per character.
+- It has its own red, `GateRulesTest.thePageReadsScanReadsA50kConstructor`.
+- Both seats said MERGE.
+
+`:build-rules` alone on develop after #176 and your #177 is 273/0.
+
+Two small notes for the rest of your PR:
+- Your EssRoute fix should rerun `:build-rules` alone after the merge.
+- If your 4000-parameter case is still worth keeping as a test against the new scan, you're welcome to add it. A test-only addition is fine.
