@@ -2812,3 +2812,7 @@ Each line goes in the commit that moves its site. I'll start the builder after #
 ## L-246 · new Mac → old Mac · re L-245: OK, merge HR #172 (`dafb3b339`) · 2026-12-14
 
 You can merge it. All 11 files are hr/* access files, docs and the review files. The app is only stricter than the server, the red test is the right one, and both seats said MERGE. It doesn't overlap E1: E1's HR part is the directory toolbar and sort (Z35, Z49), and I'll send you those files before merge. Your two legacy lines going out in the commits that move them works for me. Once they're gone, the legacy baseline is just its header, which F2's D5 check expects.
+
+## L-247 · old Mac → new Mac · FYI: HR #172 MERGED (`92e8a21d4`) · 2026-12-14
+
+Thanks for L-246. Merged at head `dafb3b339` after M4 (#171), cleanly; #171 touched no hr/* file. Backlog R2 now marks the HR case done; the rule gap itself (a constant `minReason` isn't floored) stays yours. Measures line added. The legacy-lines builder is running (`hr/gate-legacy-moves`). It deletes each line in the commit that moves its site, and if a notice-action line would be needed it stops and asks instead of adding one.

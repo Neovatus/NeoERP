@@ -1099,7 +1099,7 @@ Owner: core/design-system. All start after #16 lands (same components).
     - Recurring and year `confirm` have no VM offline refusal; they rely on the DS button (sec 6).
   - **Device test (T):** when the last month is locked, the row's Close/Lock goes together with the gate trigger.
   - Home: a Z M2 carry or the F1 fix lane.
-  - Old Mac re-check (L-218) R1: `REASON_REQUIRED_ARG` (`GateRulesTest.kt:971`) skips any value starting with `true` (`true && live` uncounted); skip only an exact `true`. R2: `LEGACY_MIN` reads literals only (constant `minReason` unfloored); only case HR Unlink `HrAppAccessTab.kt:166` (2..2000), old Mac takes it in HR.
+  - Old Mac re-check (L-218) R1: `REASON_REQUIRED_ARG` (`GateRulesTest.kt:971`) skips any value starting with `true` (`true && live` uncounted); skip only an exact `true`. R2: `LEGACY_MIN` reads literals only (constant `minReason` unfloored); only case HR Unlink `HrAppAccessTab.kt:166` (2..2000), old Mac takes it in HR. **HR case done 2026-12-14: App #172 (`92e8a21d4`), unlink 6..2000; the rule gap itself (constants unfloored) stays with the DS lead.**
 
 - **Decision #12 Z rows (Fable, 2026-12-13):**
   - **Q3a, fix lane, homed by F2:** year Reopen's Confirm turns on before the re-read's warnings land. `landed` must map the warnings from the same `readYear` year-end view (`YearActionController.kt:370-399`), and with no view Confirm is held until the warnings read settles (a failed read releases it). Red-first tests and two seats. If it misses F2, it becomes a release-gate row before any Swedish books go live.
