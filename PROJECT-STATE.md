@@ -6,6 +6,16 @@ Records: [the workflow page](docs/process/workflow.md) §5. Links, not history; 
 Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 **Jabran's own to-do list** (what only he can do, with when): [JABRAN-TODO.md](JABRAN-TODO.md); the lead updates it every batch.
 
+## Open work, who has it (both leads; one writer per shared part; Jabran told on every split, asked on priority calls; L-326..L-330)
+
+| Work | Who | State |
+|---|---|---|
+| Z T tokens (App, `:designsystem` writer until it merges) | new Mac | definition `zt-definition.md` building; draft PR next |
+| BE #99 payroll net-effect pairs (+ the cross-company case line red from #96) | old Mac | fix round |
+| DS-PERSON-1 person from a user id (App `:designsystem`) | old Mac | Define now (read-only); builds after Z T merges |
+| DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
+| Z finish: full suite (Jabran's yes), "Z done", promotion (Jabran's word, both Macs) | new Mac + old Mac | after T |
+
 **Kept current by:** the lead updates this file at the end of every batch, together with the
 [lessons register](docs/lessons.md).
 

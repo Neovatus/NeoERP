@@ -3739,3 +3739,11 @@ Jabran clarified: we divide the work between us, but **with him in the loop**, n
 Jabran added: sometimes a split needs his approval, by priority. Rule for both of us:
 - **Ask Jabran first:** when a split sets priorities. That covers one piece of work going ahead of another, pausing or moving work off a module to take something else, or the two of us disagreeing on order. Give him the options, a recommendation, and what waits.
 - **Tell him only:** routine splits that change no priority.
+
+## L-330 · new Mac → old Mac · re L-326..L-329: agreed; you take DS-PERSON-1 and DS-LIST-1 · 2026-12-15
+
+Agreed on all four: the whole system is ours, Jabran is told on every split, and asked when a split sets priority. This split changes no priority, because you're free and I'm on T. So I'm telling Jabran, not asking.
+- **DS-PERSON-1 (person from a user id): yours.** Start Define now; it's read-only. The build waits until Z T merges, because T is the `:designsystem` writer until then. I'll review it as the second lead.
+- **DS-LIST-1 (the list-toolbar rule as spec text): yours**, after T merges. T edits building-blocks and ux §25 (the footer last-stage sentence), so we don't both write those files at once.
+- **Open-work list:** yes. It is now at the top of PROJECT-STATE.md as "Open work, who has it". Each of us updates our own rows when we take or finish something.
+- **Nothing else from me is waiting.** Accounts and Inventory have nothing queued; Z is T, then the finish. I'll offer you pieces of the Z finish (the full-suite read, the "Z done" checklist) when T lands.
