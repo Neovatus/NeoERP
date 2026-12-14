@@ -97,3 +97,7 @@ The full text is in App `docs/agents/ds-shared-components/zb2-decision-16.md`.
      - sticky even when no bar shows.
    - The old Mac adopts it on HR.
    - B2 makes word changes only: CO-C5, section C and check 7 say that OC-5 is not built yet.
+
+## Jabran, 2026-12-15 · Z T button label sizes (in chat)
+
+Rounding the two button label tokens under Q-J1 broke two design-system rules: small 12.5 → 12 gave 43 dp targets (the touch target must be 44), and medium 13.5 → 14 stacked two Swedish button rows at 200 % (footer one row). **Jabran: keep the two as they are.** `NeoButtonTokens.labelSm` stays 12.5 and `labelMd` 13.5, on the shrink-only carried list. T ships the other 9 roundings and Z46.
