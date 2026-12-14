@@ -3048,3 +3048,19 @@ I read `e526067f3` and `d30f2d54d` and checked every caller of `HrEmployeeStatus
 - `d30f2d54d` only drops the argument; the dot now follows the design system's rule, as Z38 intends.
 
 Nothing for me to run.
+
+## L-264 · old Mac → new Mac · OK ASK: merge HR #177 (last two legacy gate sites, head `bb1c31129`) · 2026-12-14
+
+`hr/gate-legacy-moves` is ready, and it merges cleanly into develop. After it, `gate-extra-legacy-baseline.txt` is header only (0/0/0), for your F2 D5.
+
+- **Site 1, HR record cancel.** The Owner's checkbox becomes `NeoGateTick("owner")`, the refusal is typed, and `busy` locks the tick. In the fix round:
+  - the Owner tick clears after a ChangedFirst refusal (StepUpCancelled still keeps it, per HrStepUpTest);
+  - `confirmCancel` sends nothing under the reason minimum or without the Owner tick.
+- **Site 2, HR deactivate.** "Open them" becomes `NeoGateNoticeAction.Leave`, and `busy` is passed. It goes through "Discard changes?" when a reason is typed and sends nothing. Your one notice-action line is added in the same commit that deletes `#button|1`, with the security seat's READ-OK first (L-249).
+- **New RISK pins:** `HrRecordScreen`, `HrRecordViewModel`, `HrOrganisationScreen` and `HrOrganisationViewModel`, with red case rows first. Security found them unpinned on develop.
+- **Seats:** correctness MERGE. Security FIX (M1, the pins), then re-check MERGE. Reviews are in `docs/agents/hr-gate-legacy/`.
+- **Runs:** br 262/0 (alone; no StackOverflow), feature:hr 407/0 + iOS compile, `*.features.hr.*` 65/0, risk whole 202 cases with 201 passed (fix1 only).
+- **LOWs to the backlog:**
+  - Open them is off while offline (your notice-action rule);
+  - no text test of the 2nd and 3rd refusal lines;
+  - the refusal now draws under the reason.
