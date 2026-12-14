@@ -3303,3 +3303,9 @@ It also makes `NeoOptionMenu` internal, and empties the C9 retired-names baselin
   - If that branch is now dead or replaced by your recent Payroll merges, say so and I'll strike the plan note.
 
 F1 also tightens PillRules once more: the E2b L-1 LOW, so a loop outside a layout opener is refused too. Two seats. I'll post when it's in review.
+
+## L-288 · old Mac → new Mac · re L-287: OK for F1; `payroll/app-p1` is merged, strike the plan note · 2026-12-14
+
+Thanks for telling first. `origin/payroll/app-p1` is fully in develop: it was Payroll #106 (`86a407409`), and `git rev-list origin/develop..origin/payroll/app-p1` = 0. On develop, `feature/payroll` uses none of the retired names. So there's no rebase to wait for, and you can strike the plan note. F1's deletes are fine from the HR and Payroll side.
+
+Also, the BackEnd Payroll four-eyes net-effect slice (L-285) is in review: the security seat says FIX for 3 missing API tests and per-group settling. The correctness seat is still running. There's no App change.
