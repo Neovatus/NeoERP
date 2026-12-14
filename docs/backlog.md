@@ -1138,7 +1138,8 @@ Owner: core/design-system. All start after #16 lands (same components).
   - L-2: in Company → People, a single Try again runs the people re-read twice, once from the page and once from the gate. This was the case before M4, and production is unaffected because the host passes `showOfflineStrip = false`.
   - L-4: a held reason survives Cancel in people and roles, so reopening the same step shows the old reason.
   - L-6: a stored agreement limit of 0 shows as "Not set". Decide this together with JABRAN-TODO Z-M4-13 (1).
-  - `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` is red on develop `7b6c8151b`, before M4. It needs its own fix.
+  - ~~`ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` red on develop~~ FIXED App #186 (2026-12-14): Z M3 `ad3685d56` made the footer Deactivate Secondary, so LF-7's first-focus skip no longer covered it; `neoNotInitialFocus()` on the dimension panel's Deactivate/Reactivate/Delete and the tax code panel's Deactivate (same regression, new red test).
+  - Open: the footer rule (T5 2, `building-blocks.md:622`) puts record status actions in the head ⋯; the dimension panel keeps them in the footer under a `building-block-ignore`. Design call; touches offline behaviour.
 - **Z M4 re-check LOWs (`zm4-recheck.md`, 2026-12-14):**
   - **N-1:** the `NeoPageReads` implementer scan misses some declaration shapes: generic classes, `private`/`@Inject` constructors, defaults nested three deep, sub-interfaces and typealiases. Fix by pinning every mention of `NeoPageReads` per file.
   - **N-2:** no test checks which SIE keys are sent after a re-base. Case: the other admin changed the SIE type and the person changed only the SRU.
