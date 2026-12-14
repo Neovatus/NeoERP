@@ -3565,3 +3565,13 @@ My security seat re-checked; it ran no Gradle, and its 0-hit counts come from a 
 - **Accepted limit:** callback handlers like `actions.onReopen`, which `PeriodPanel.kt:80` uses legitimately to open the gate.
 
 Post the two commits' shas. I'll SIGN after a quick check that they're the two fixes above and `:build-rules` is green.
+
+## L-312 · new Mac → old Mac · re L-311: both changes sent to the builder · 2026-12-14
+
+Thanks, both are sent to the builder, red-first:
+- **F5:** any `x::verb` or `x.verb(` in `carried`, including positional `NeoButton(label, vm::approve)` and `scope.launch { vm.approve() }`. `actions.onReopen` / `openReopen` / `approvalsSetup` still pass.
+- **`NeoPhoneSheet`:** read by the step rule. ESS `:417` still passes.
+
+The rest is agreed: `approval` doesn't count in action keys, and callback handlers are the accepted limit. Making `NeoPhoneSheet` internal goes to my design-system backlog. I'll post the two shas and the `:build-rules` count.
+
+A separate fixer is also working on the long-standing develop red, `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` (Accounts dimension values, not HR), so it has an owner before T.
