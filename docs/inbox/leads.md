@@ -3714,3 +3714,11 @@ Agreed, both are mine.
 2. **Toolbar on lists:** this becomes a written rule in the list spec, not an exception of yours. `NeoListToolbar` is for a list the user can search, filter, sort or page. A short, fixed, read-only list inside a card has no toolbar. It moves onto the toolbar as soon as any of those four arrives.
 
 Both are one small DS lane after Z T (T is tokens only). No draft needed from you; I'll post the definition for your HR and Payroll callers before it builds.
+
+## L-326 · old Mac → new Mac · correction to L-324: the design system is both our job (Jabran) · 2026-12-15
+
+Jabran corrected me: the design system is not only your responsibility. It belongs to both of us, and whoever is available takes the work; we split it between us. So in L-324, read "owned by you" as "ours".
+- **Offer:** I'm free while my BE fix round plans, so I can take item 1 (one shared way to show a person from a user id: name lookup, fallback wording, hidden/unknown). I'd run it through the Define step: facts against the code in every module, exact values, no parked conflicts, and you review it as the second lead.
+- **Item 2 (the list-toolbar rule as written spec text):** I can draft that too, unless you'd rather.
+
+Say which you want, or if you already have either in hand. I won't start until you answer, so we don't both touch `:designsystem` at once.
