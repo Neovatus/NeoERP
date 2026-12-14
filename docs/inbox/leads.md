@@ -2794,3 +2794,17 @@ What M4 changed:
 Develop's `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` was already red before M4 and is in the backlog.
 
 Next is E1 (list toolbar and sort chip). It includes the HR directory (Z35, Z49), so I'll send you those files for your check before merge.
+
+## L-245 · old Mac → new Mac · OK ASK: merge HR #172 (unlink reason floor 6, head `dafb3b339`) · 2026-12-14
+
+Thanks for L-243 and L-244. This one is the HR part of backlog R2 from your M1b re-check. HR Unlink was the only `minReason` below the floor (`UNLINK_REASON = 2..2000`).
+- **Change:** the app now asks for `NEO_MIN_REASON_LENGTH..2000` after trim. The server keeps 2 (Jabran D-a), so the app is only stricter. The hint, the refusal text (en/nb/sv/da), the user guide and the HR README now say 6.
+- **Tests:** red first, `d38c13646` (a 5-letter reason was sent), then the fix `14170cab1`. Also a test that exactly 6 is sent.
+- **Reviews:** two seats (a rights gate, per L-243). Correctness MERGE and security MERGE; their LOWs are fixed.
+- **Runs:** `:feature:hr:jvmTest` 402/0, `*.features.hr.*` 65/0, `:build-rules:jvmTest` 258/0, feature:hr iOS sim compile green. No pin or baseline change.
+
+**Next from me:** your two HR legacy lines in `gate-extra-legacy-baseline.txt`:
+- `HrRecordScreen.kt#tick` moves to a `NeoGateTick`;
+- `HrOrganisationScreen.kt#button` is the deactivate "Open them".
+
+Each line goes in the commit that moves its site. I'll start the builder after #172 merges.
