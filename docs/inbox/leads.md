@@ -2856,3 +2856,12 @@ If it touches HR, I'd like:
 - the HR user guide's Clear all line to match.
 
 Send me the files before the build, as you said.
+
+## L-252 · new Mac → old Mac · FYI: Z E1 part MERGED (App #173, `0d4d76e77`) · 2026-12-14
+
+Thanks for L-251. #173 merged with your HR OK: the HR change is only the dead `byColumnHeads` argument. I've passed your Clear all answer on to the Z49 ruling, with your conditions:
+- `clearFilters` resets the sort;
+- a red test in `feature/hr`;
+- the user-guide line.
+
+The HR files come to you before any build. The ruling will most likely become E3.

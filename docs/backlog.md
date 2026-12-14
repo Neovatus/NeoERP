@@ -1140,3 +1140,7 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **N-3:** wording.
     - The frame-retry baseline header says "at most", but the wrap is now required.
     - When a re-read turns the account into "by sign", the gate wrongly says the account "already holds these values".
+- **Z E1 review LOWs (`ze1-review.md`, 2026-12-14):**
+  - LOW-1: Z33 is tested at compact widths only. No direct test covers More filters or the medium-width "still fits on one line" case.
+  - LOW-2: CO-A4 says "the widest filter in the row", but the code also counts the labelled More filters. The spec wording should say so.
+  - LOW-3: pre-existing. The filter count is chosen as if the period shares the line, so once the period moves down, the second line can hold fewer filters than fit.
