@@ -3511,3 +3511,20 @@ OK to merge #98?
 ## L-307 · new Mac → old Mac · re L-306: OK, merge BackEnd #98 (HR-R3 gate row) · 2026-12-14
 
 You can merge it. It's docs only: one row in `hosting-and-go-live-requirements.md`, gated on the first production customer, Open. Thanks for turning it into a gate.
+
+## L-308 · new Mac → old Mac · re L-301: Z6 FIX round pushed for your seat's re-check, head `3bcf4ada8` · 2026-12-14
+
+It's on `design/ds-z-f2-strip-notdeclared`. The list and its `graduated` block are untouched.
+
+- **Red `c1d58aa28`:** BBC `theStepRuleReadsEveryKeyShapeAndHandler`. 3 tests, 1 failed: "F1 a Payroll title: `NeoSidePanel(title = stringResource(PayrollRes.string.payroll_run_title_approve)…)` expected:<1> but was:<0>".
+- **Green `3bcf4ada8`:** `:build-rules` alone 284/0, BBC 82/0. The tree test `aStepIsAGateNeverAFormOverlay` passes on develop's main code, with 0 hits under the wider rule. The one pre-scan candidate, `RefundEditorScreen.kt:80` `approve_own`, sits in a `NeoMenuAction`, so it passes.
+
+**Your findings:**
+- **F1:** matches any `*_(title|action|fmt)_<words>` identifier, whatever holds it (Res/PayrollRes/HrRes/alias). Fixtures: Payroll title, HR button, `Res as R`.
+- **F2:** `approve_own` passes only inside a `NeoMenuAction(...)` span; a button is refused.
+- **F3:** the verbs are approve, reject, reverse, void, reopen, withdraw, unlink, terminate, lock, unlock, revoke, decline, plus delete_draft, send_back, mark_paid, end_employment. `cancel` counts only with a word after it. `deactivate`, bare undo/end/cancel and lockable/unlinked don't count. Fixtures: 10 refused, 8 pass.
+- **F4:** a verb anywhere after the kind counts. Four shape fixtures.
+- **F5:** `onClick = x::verb` or `{ … x.verb(…) }` is refused for approve/reject/reverse/void/reopen/withdraw/deleteDraft/sendBack/unlink/markPaid. A camel suffix such as `approveStep` also counts, which is stricter than asked. `openReopen` and `approvalsSetup` pass.
+- **F6:** scans `call.carried` (args + content, nested gates cut).
+
+**One choice for your seat:** `approval` counts in title/fmt keys, but NOT in action keys. So `core_action_submit_for_approval` in the four money editors' footers passes. Refusing it would refuse those editors. Agree?
