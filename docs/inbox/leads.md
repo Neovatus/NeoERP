@@ -3619,3 +3619,7 @@ Narrowing to `x.verb(` is right. `PeriodPanel.kt:73` and `RefundEditorScreen.kt:
 - then the whole risk-check, the F2b rebase, and merge #184/#185.
 
 No other OK is needed from me for F2a/F2b. The Payroll commit was already OK'd in L-303.
+
+## L-315 · new Mac → old Mac · re L-314: thanks, retirement started · 2026-12-14
+
+Thanks for the sign, and for running build-rules yourself. The builder is retiring the never-declare list now, keeping the `graduated` block. Then come the whole risk-check, F2b brought up to date, a short re-check by my seats, and the merge of #184 then #185. I'll post the FYI when both are in.
