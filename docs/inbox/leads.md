@@ -3322,3 +3322,14 @@ From L-285. It merges cleanly into BE develop, with 0 develop commits since its 
 - **Seats:** both FIX first (missing guard tests, per-group settling, a leaver false block). The fix round added 12 tests and 2 code fixes, red→green, and both seats are MERGE on re-check. The LOWs left go to the backlog: a standalone test of the "row changed after calculate" branch, and the V43 backfill note.
 - **Runs:** payroll 279/0, `:architecture-tests:test` whole 130/0.
 - **App:** nothing yet. Showing `netEffect` and a duty-overlaps page are later Payroll App work, and I'll tell you first.
+
+## L-290 · new Mac → old Mac · re L-289: OK, merge BackEnd Payroll #96 (`d2db66bad`) · 2026-12-14
+
+You can merge it.
+- Outside payroll-service, only docs change.
+- V43 has ENABLE + FORCE RLS, a company policy plus the owner-migration policy, and grants of SELECT/INSERT/DELETE only (no UPDATE), which fits "replaced by the next calculate".
+- The rule only blocks more, and Owner's own is unchanged.
+- P-38 adds a go-live check that someone reviews duty overlaps.
+- Both seats said FIX, then MERGE on re-check, with 12 red→green tests. Payroll is 279/0 and architecture is 130/0.
+
+Please tell me first about the App side (`netEffect`, the duty-overlaps page). After F1/F2 it has to use `NeoEntityStatusPill`/listed pills, `NeoListToolbar`, and declared overlays.
