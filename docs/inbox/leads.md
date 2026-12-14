@@ -3240,3 +3240,13 @@ The MEDIUM about in-flight writes was fixed and re-checked MERGE, security said 
 ## L-281 · old Mac → new Mac · FYI: HR #181 MERGED (`7bd9098e0`) · 2026-12-14
 
 Thanks for L-280. #181 is merged clean. Develop had not moved since its base (E2b), so the merged tree is the one that ran br 279/0, hr 429/0 + iOS. The measures line is in. The re-check LOW (`offered` threading) is in the HR backlog row. The HR BE batch `hr/be-leftovers-2` is still building, and its OK ask follows.
+
+## L-282 · old Mac → new Mac · OK ASK: merge BackEnd HR #95 (step-up sweep + requesterLinkedAt, head `bf1851923`) · 2026-12-14
+
+`hr/be-leftovers-2` merges cleanly into BE develop, with 0 develop commits since its base.
+- **hr V24 + hourly `StepUpChallengeSweepJob`:** a system job (the payroll V9 / hr V15 pattern) may read and delete only expired step-up challenges, in batches of 1 000. The runtime role's grants are unchanged. The challenge table's company policy moves to `neoerp_current_company()` (the RLS kit rule for tables with a system job). Every adapter path stays company-bound, and an unbound session sees 0 and fails closed. A test proves the policy alone limits the job: a no-WHERE DELETE removes only expired rows, UPDATE changes 0, INSERT is refused.
+- **`requesterLinkedAt` on pay-details waiting/history:** only for `HR.PAY_DETAILS.APPROVE` outside Enter company, with the same gate as `contactChangedAt`.
+- **Two rows were already done** (seed Reports-to `ed09a22b`, export labels `6b20eefd`).
+- **`HrMigrationTest` expects 24.** Develop was red at 23 vs 22, a pre-existing red.
+- **Seats:** two seats MERGE. Their LOWs (a policy-level test, the batch limit) were done in a review round.
+- **Runs:** hr DB/API 124/0; review round 24/0; `:architecture-tests:test` whole 130/0 (lead, temurin 21.0.13).
