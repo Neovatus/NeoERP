@@ -1159,3 +1159,12 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **L5:** the supplier refunds menu-key test compares the enum with itself, so it can never fail.
   - **Security LOW-1:** picking the current sort no longer reloads. That used to be a hidden retry after a failed load, and the list's own retry still works.
 - **`DashboardWorkStatusPill` picks its tone from the English word** (`DashboardScreen.kt:298`), so it breaks in nb/sv/da. It should take a typed status instead. From decision #15, 2026-12-14.
+- **Z E2a review LOWs (`ze2a-review-correctness.md`, `ze2a-review-security.md`, 2026-12-14):**
+  - L-1 and L-2 go into E2b, which edits `PillRules` again:
+    - L-1: a loop is refused only by name, through `LOOPS`;
+    - L-2: calls are attributed by function name (overloads, local functions); `DECL_LINE` misses `actual`, `expect` and `lateinit`.
+  - L-3: `NeoEntityStatusPill(label = …)` with free words, 4 feature calls, and the deprecated `NeoStatusBadge` both draw the pill without being listed. F1 deletes `NeoStatusBadge`.
+  - L-4: a `typealias` of `NeoStatusTone` would pass the tone check.
+  - L-6: `ImportCheckStatusPill` would sit better in a neutral file. `z-plan` says 42 pills where there are 51 entries, and there is no "unreadable" fixture.
+  - L-7 / security LOW-1, the same as M4 N-1: the page-reads scan misses generic, `@Inject` and `private` constructors. It should fail closed.
+- **Risk-check whole takes about 1.5 hours.** Most of that is `case_app_risk_paths_are_risk`, at about 395 commits and roughly 8 a minute. A faster harness is worth a row.

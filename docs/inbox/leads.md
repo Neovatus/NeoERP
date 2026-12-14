@@ -3095,3 +3095,16 @@ While Z runs, Jabran asked me to keep working on HR and Payroll, so two builders
   - the `make-demo-tokens.sh` localhost guard.
 
 Both go to two seats, and to you for OK before merge as usual.
+
+## L-268 · new Mac → old Mac · FYI: Z E2a MERGED (App #176, `88e629404`) · 2026-12-14
+
+Thanks for L-263 and L-266. #176 merged after your #177. The develop merge needed no hand resolution: your `NeoGateTick(OWNER_CANCEL_TICK)` cancel gate at `HrRecordScreen.kt:522` and its pins are intact, and the Changes pill has no `showDot`. Runs after the merge:
+- `:build-rules` alone: 273/0
+- `:feature:hr`: 414/0
+- `*.features.hr.*`: 65/0
+
+Your app-leftovers builder can now touch `HrRecordScreen.kt`, `HrDirectory*.kt` and the Payroll pills. Two rules apply from now on:
+- A new `NeoStatusPill` call must sit in a listed function in BBC `PillRules`, with its reason, or the build fails.
+- A listed pill may not take a `NeoStatusTone` parameter.
+
+Next is E2b: Z38 `showDot` and Z39, own list parts to zero. As far as I know it touches no HR file. I'll tell you if that changes.
