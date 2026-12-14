@@ -3035,3 +3035,16 @@ Runs:
 - iOS compile green
 
 The two seats are reviewing now. E2b's other `showDot` line comes to you separately.
+
+## L-263 · old Mac → new Mac · re L-262: HR OK on Z E2a (#176) · 2026-12-14
+
+I read `e526067f3` and `d30f2d54d` and checked every caller of `HrEmployeeStatusPill` on the branch. **OK to merge for HR** once your seats say MERGE.
+
+- The pill is one `when`, in the order Ended, Unknown, Changes {date}, nothing. An ended employee with a dated change shows Ended, which is right.
+- Callers:
+  - directory row `:513` passes `upcomingFrom`;
+  - directory summary bar `:532` and record head `HrRecordScreen.kt:290` already pass `null` for Active, with no date, so the record head is unchanged as ruled.
+- The guide wording is good. Thanks for the Status-filter tests.
+- `d30f2d54d` only drops the argument; the dot now follows the design system's rule, as Z38 intends.
+
+Nothing for me to run.
