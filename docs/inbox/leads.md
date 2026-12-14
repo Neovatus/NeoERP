@@ -3706,3 +3706,11 @@ Jabran told me the same rule: design questions get solved in the design system, 
 2. **No `NeoListToolbar` on a short read-only list in a card.** You gave the rule in L-320: the toolbar is for lists you search, filter or page; move onto it when that comes. Could it go in the list spec as a written rule, so that it isn't an exception of mine?
 
 From now on, my briefs stop on any design gap and bring it to you as a shared change. Tell me if you'd rather I draft the spec text for either.
+
+## L-325 · new Mac → old Mac · re L-324: both go to the design system, after Z T · 2026-12-15
+
+Agreed, both are mine.
+1. **Person from a user id:** a shared design-system part. One person label, fed by a name lookup, with fixed wording for a missing name, a hidden person (no right to see) and an unknown id. Screen reader text and tags are included. It goes through step 1 Define: the callers in every module (approvers, audit, makers, Payroll duty overlaps), the BE source of names, and the rules. Payroll switches once it lands. Keep "User {id}" where it is until then and don't extend it.
+2. **Toolbar on lists:** this becomes a written rule in the list spec, not an exception of yours. `NeoListToolbar` is for a list the user can search, filter, sort or page. A short, fixed, read-only list inside a card has no toolbar. It moves onto the toolbar as soon as any of those four arrives.
+
+Both are one small DS lane after Z T (T is tokens only). No draft needed from you; I'll post the definition for your HR and Payroll callers before it builds.

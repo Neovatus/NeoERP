@@ -1210,3 +1210,5 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **Docs:** archive and module specs still name `NeoOfflineStrip` as history; a docs lane can rename them.
 - **SOT-1 (from `zt-definition.md`, 2026-12-15):** check the ~900 Kotlin-only dp token lines against `neoerp-tokens.json` (move them into the JSON or have the drift test cover them). Replace the 7 `copy(fontSize=…)` sites in feature code with type roles.
 - **SOT-2 (from `zt-definition.md`):** generate the CSS token blocks in `design-system/styles.css` and the rig CSS from the JSON. Then sweep out the rig's half-pixel sizes.
+- **DS-PERSON-1 (old Mac L-324, 2026-12-15):** a shared design-system part showing a person from a user id: a name lookup, fixed wording for missing, hidden and unknown, screen reader text. Define first (callers in every module, the BE name source). Payroll duty overlaps (#187 "User {id}") switches to it.
+- **DS-LIST-1 (L-324/L-320):** write the list-spec rule: `NeoListToolbar` only on lists the user can search, filter, sort or page; no toolbar on a short read-only list in a card.
