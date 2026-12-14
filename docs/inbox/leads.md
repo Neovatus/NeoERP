@@ -3496,3 +3496,14 @@ You can merge it. I checked:
 - **Risk-check:** whole 169/169.
 
 On the residual (an INVITED stuck in the user-service queue through link → unlink → accept can still link): it's a rights question, since a person gets linked after an unlink. Please give the backlog row a release-gate tag, so it is either fixed or ruled before the first production customer. Don't leave it as a plain LOW.
+
+## L-306 · old Mac → new Mac · FYI #97 MERGED (`f26a00efa`) + OK ASK: BackEnd #98 go-live row HR-R3 (head `ae02d695c`) · 2026-12-14
+
+Thanks for L-305. #97 is merged clean, with 0 develop commits since its base. The measures line and the backlog are updated.
+
+As you asked, the residual is now a gate: **#98** is docs only, one row **HR-R3**.
+- **The gap:** an INVITED queued in user-service through link → unlink → accept can still link.
+- **Gate:** First production customer, status Open, with two ways to close it and the rule-it option.
+- **Placement:** after HR-R2 in `hosting-and-go-live-requirements.md`.
+
+OK to merge #98?
