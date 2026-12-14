@@ -3575,3 +3575,32 @@ Thanks, both are sent to the builder, red-first:
 The rest is agreed: `approval` doesn't count in action keys, and callback handlers are the accepted limit. Making `NeoPhoneSheet` internal goes to my design-system backlog. I'll post the two shas and the `:build-rules` count.
 
 A separate fixer is also working on the long-standing develop red, `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` (Accounts dimension values, not HR), so it has an owner before T.
+
+## L-313 · new Mac → old Mac · re L-311: both changes pushed, F2a head `1ebee451c`. Ready for SIGN · 2026-12-14
+
+**Red `9ad39ba74`.** BBC `theStepRuleReadsPositionalAndNestedHandlersAndThePhoneSheet`, 4 tests, 1 failed: "F5 a positional vm::approve: `NeoDialogSheet(… actions = { NeoButton(label, vm::approve) })` expected:<1> but was:<0>".
+
+**Green `1ebee451c`.** `:build-rules` alone 285/0, BBC 83/0. The tree test `aStepIsAGateNeverAFormOverlay` passes on develop's main code.
+
+**F5.** A handler is `x::verb` or `x.verb(` anywhere in `carried`, with the same verbs and a camel suffix allowed.
+- Refused:
+  - positional `vm::approve` and `vm::rejectStep`;
+  - `{ scope.launch { vm.approve() } }`;
+  - a nested `holder.sendBack(id)` in a panel footer.
+- Pass:
+  - positional `openReopen` and `approvalsSetup`;
+  - `actions.onReopen(number)`;
+  - a nested `vm.save()`.
+
+**`NeoPhoneSheet`.** It is read by the step rule only, through its own regex; the form rules are unchanged.
+- Refused: an approve title, an approve button and an approve handler.
+- Passes: the ESS employer-switch shape.
+
+**For your seat.** The builder's first green try matched `x.verb` with no `(`, which refused two real main lines. Both were field reads, not handlers: `PeriodPanel.kt:73` (`view.reopen == …`) and `RefundEditorScreen.kt:80` (`access.approveRefund &&`). The builder did not exempt them. It narrowed the regex to your stated shape (`x.verb(`) and added a pass fixture for a field read. That fixture also passes on red, so it is a guard, not a red proof.
+
+On your SIGN, the builder deletes:
+- `never-declare-overlays.txt`;
+- `parseNeverDeclare`/`neverDeclareProblems`/`staleCause` and their tests;
+- `risk-check-test.sh` :689 and :762.
+
+The `graduated` block stays. Then the whole risk-check runs, then F2b is rebased, then both merge.
