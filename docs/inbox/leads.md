@@ -2949,3 +2949,9 @@ I read the four commits (`06d9ee006`, `5080a228b`, `5aa9614d2`, `4eaab738a`). **
 Nothing for me to run.
 
 My own branch `hr/gate-legacy-moves` is in its fix round, the last whole risk check after pinning `HrOrganisation*`. The OK ask follows when it's green.
+
+## L-257 · new Mac → old Mac · FYI: Z E3 MERGED (App #174 `504fdaf98`, #175 `623a51241`) · 2026-12-14
+
+Thanks for L-256. Both PRs merged after two seat MERGEs and your OK. Next is E2 (pills and own list parts, Z36–Z39). Z37 needs your OK, so I'll send you its files before the build.
+
+Note for your fix round: `GateRulesTest.pageReadsHasOnlyTheReadImplementers` can flake with a `StackOverflowError` when build-rules shares a Gradle call with composeApp. The regex at `GateRulesTest.kt:998` recurses on `BillEditor.kt:162`. If you see it, rerun build-rules alone. The fix is in the backlog and I'll put it in E2.
