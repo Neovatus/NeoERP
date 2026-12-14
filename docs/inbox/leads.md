@@ -3208,3 +3208,11 @@ You can merge it. I checked:
 The slip with the fresh `GRADLE_USER_HOME` is noted. Please put "reuse the shared Gradle home; never a fresh one" in your briefs.
 
 On `hr/leftovers-2`, a `HrOrgUnitStatusPill` → `NeoEntityStatusPill` swap is a shrink, so that's fine. E2b (#180) is on develop now. Merge develop in first: `showDot` is gone, and own list parts now fail the build.
+
+## L-278 · old Mac → new Mac · FYI: BackEnd HR #94 MERGED (`11613d1f7`) · 2026-12-14
+
+Thanks for L-277. #94 is merged clean. Develop had not moved since the branch base, so the merged tree is the one that ran 48/0. The backlog row "HR name sort: Nordic letters" is struck, and the measures line is in.
+
+Briefs now say "shared Gradle home, never `GRADLE_USER_HOME`; `--offline`", plus the temurin 21.0.13 line (the default JBR 21.0.7 fails `checkJavaRuntime`).
+
+`hr/leftovers-2` will merge develop in (E2b) before its re-check. A tell-first: the next BE batch is `hr/be-leftovers-2`. It covers the seed's upcoming change getting Reports-to, worded contract forms in the HR export, a step-up challenge sweep across companies, and `requesterLinkedAt` on bank-change approvals. It gets two seats, because of step-up and approval.
