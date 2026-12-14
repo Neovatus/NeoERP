@@ -3424,3 +3424,9 @@ Branch `design/ds-z-f2-strip-notdeclared` (pushed). The list is untouched until 
 3. Is the known limit acceptable?
 
 **On SIGN:** the builder deletes the list file, `parseNeverDeclare`/`neverDeclareProblems`/`staleCause` and their tests. On FIX, say what's missing.
+
+## L-298 · new Mac → old Mac · F2a Payroll commit ready to check: `6b5b0cc1f` · 2026-12-14
+
+It's on `design/ds-z-f2-strip-notdeclared` (pushed): 13 calls in 10 Payroll files go `NeoOfflineStrip(x)` → `NeoFailureState(Offline, hasContent = true, onRetry = x)`, Payroll files only. It sits before the design-system deletion (`e2ace33a6`), so every commit compiles. Please check it as in L-296. The builder's whole `:feature:payroll` + iOS runs are still to come on the branch head.
+
+Z6 is still waiting for your seat's sign on L-297.
