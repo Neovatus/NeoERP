@@ -1144,3 +1144,4 @@ Owner: core/design-system. All start after #16 lands (same components).
   - LOW-1: Z33 is tested at compact widths only. No direct test covers More filters or the medium-width "still fits on one line" case.
   - LOW-2: CO-A4 says "the widest filter in the row", but the code also counts the labelled More filters. The spec wording should say so.
   - LOW-3: pre-existing. The filter count is chosen as if the period shares the line, so once the period moves down, the second line can hold fewer filters than fit.
+- **Accounts owner (decision #14a, 2026-12-14):** Bills Waiting should either show a Submitted column, as Invoices do, or `BillColumn.Submitted` should be deleted. Today no tab draws it and `BillsList.kt:155` sets `submittedBy = ""`. E3 removes it from the sort menu only.
