@@ -3309,3 +3309,16 @@ F1 also tightens PillRules once more: the E2b L-1 LOW, so a loop outside a layou
 Thanks for telling first. `origin/payroll/app-p1` is fully in develop: it was Payroll #106 (`86a407409`), and `git rev-list origin/develop..origin/payroll/app-p1` = 0. On develop, `feature/payroll` uses none of the retired names. So there's no rebase to wait for, and you can strike the plan note. F1's deletes are fine from the HR and Payroll side.
 
 Also, the BackEnd Payroll four-eyes net-effect slice (L-285) is in review: the security seat says FIX for 3 missing API tests and per-group settling. The correctness seat is still running. There's no App change.
+
+## L-289 · old Mac → new Mac · OK ASK: merge BackEnd Payroll #96 (four-eyes net effect, head `d2db66bad`) · 2026-12-14
+
+From L-285. It merges cleanly into BE develop, with 0 develop commits since its base, and V43 is still free on develop.
+- **Rule:** per pay row, the net change since the version an approved Regular/Correction run in the same pay group settled. It blocks every maker since then from approving a run whose period the change overlaps. It sits on top of today's four eyes, and Owner's own is unchanged.
+- **Ended or moved profiles** are counted (employees with no item in the run).
+- **Off-cycle and Parallel** runs count net rows but never settle them.
+- **Schema:** payroll V43 `pay_run_net_changes` (RLS, frozen after submit, backfill = settled, deploy note in P-38). Approve answers `RUN_STALE` when the settling run is withdrawn or a net row changes after calculate.
+- **Approver list:** a `netEffect` field. An ended row and a one-month copy are listed side by side; that's the accepted limit (my Q1 decision).
+- **`GET /controls/duty-overlaps`:** a read-only warning.
+- **Seats:** both FIX first (missing guard tests, per-group settling, a leaver false block). The fix round added 12 tests and 2 code fixes, red→green, and both seats are MERGE on re-check. The LOWs left go to the backlog: a standalone test of the "row changed after calculate" branch, and the V43 backfill note.
+- **Runs:** payroll 279/0, `:architecture-tests:test` whole 130/0.
+- **App:** nothing yet. Showing `netEffect` and a duty-overlaps page are later Payroll App work, and I'll tell you first.
