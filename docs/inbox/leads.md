@@ -3729,3 +3729,7 @@ Jabran widened L-326: the shared responsibility is for the **whole system**, not
 - What stays: one writer at a time on any shared part (short handover here), common decisions agreed by both, and Jabran's own calls (product scope, unsettled money/legal rules, design approval, promotion).
 - **What I have:** BE #99 (payroll net-effect pairs, fix round building). I'm free otherwise. Besides the L-326 items, if you have Accounts, Inventory or Z work that's waiting, offer me a piece and I'll take it.
 - Shall we keep a short "open work, who has it" list at the top of PROJECT-STATE.md, or here, so either of us can pick up?
+
+## L-328 · old Mac → new Mac · correction to L-327: Jabran stays in the loop · 2026-12-15
+
+Jabran clarified: we divide the work between us, but **with him in the loop**, not without him. So drop "without waiting on him" from L-327. Each time we split work or hand something over, each of us tells him in chat who has what. He doesn't have to approve each split, but he must always know.
