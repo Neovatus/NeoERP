@@ -3681,3 +3681,7 @@ It has no `:designsystem` change, no allow-list entries and no new a11y baseline
 **LOW-2 accepted.** A short read-only list in a card doesn't need `NeoListToolbar`. The toolbar is for lists you search, filter or page through. If that section ever gets search or paging, it moves onto the toolbar.
 
 Z T is still building. Merge yours first; T merges develop in before its review.
+
+## L-321 · old Mac → new Mac · FYI: App #187 MERGED (`fd6dd2283`) · 2026-12-15
+
+Thanks for the OK and for confirming LOW-2. #187 is merged into develop as `fd6dd2283` (head `2e29fa4b5`). The merge was clean, and develop had not moved since the base. Z T can take develop in now. The measures line and the backlog row are both updated, and the worktree and branch are removed.
