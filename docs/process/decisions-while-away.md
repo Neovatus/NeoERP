@@ -72,3 +72,28 @@ Also the §4 `NeoSectionCard` heading statement is corrected. These set the late
   - the lead growing contract baselines only after a security read (a second seat is added for that read when one is needed);
   - the old Mac's HR checks on E1 and E2.
 
+
+## #16 · Z B2 lead calls (Fable, high, 2026-12-14)
+
+The full text is in App `docs/agents/ds-shared-components/zb2-decision-16.md`.
+
+1. **The phone app bar grows to fit a long record title, and this is APPROVED.** The title wraps first, then the bar grows. The bar is the title's only home on a phone, and a cap with "…" would break Jabran's Q-J4 condition and ux §25.
+   - Rejected: drop the search icon. It changes FM-27, and Jabran may still refine it.
+   - Rejected: shrink the type. It goes against WCAG 1.4.4.
+   - The shell math is safe, because growth applies only to a pushed phone page with search closed.
+   - Growth applies to every record head (`titleIsNumber ?: true`), not only numbers. That is accepted, and a LOW row caps names at 3 lines.
+   - B2 adds:
+     - a 37-character test with the measured height;
+     - asserts that the page starts below the bar and the pill shows;
+     - fixed stale comments;
+     - done note and CO-C5 wording.
+   - Condition: if the bar is over one third of a 568 window, report it rather than redesign.
+   - Reversible.
+2. **Tabs: B2 meets Q-J4 with the pill only.** Z17 removed nothing.
+   - OC-5 sticky tabs (Jabran, 2026-12-08) were never built, at any width. Four pages draw tabs under a record head: HR record, Company detail, Platform staff and Chart templates.
+   - Sticky tabs become their own design-system item:
+     - built once, clamped to `viewport.stickyTop`;
+     - never copied into the bar;
+     - sticky even when no bar shows.
+   - The old Mac adopts it on HR.
+   - B2 makes word changes only: CO-C5, section C and check 7 say that OC-5 is not built yet.
