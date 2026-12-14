@@ -3374,3 +3374,9 @@ Most are `if (state.refreshFailure != null) NeoOfflineStrip(vm::refresh)`, and a
 **Ask:** may F2 remove these calls, together with the imports and any test tags that only exist for the strip, in **its own commit**? You would OK it before merge, the same as with HR.
 - If a Payroll test asserts the strip's tag, the builder will move that assertion to the frame's offline/refresh-failed notice.
 - Or, if you'd rather, take it in a Payroll slice yourself before F2's Z44 commit. Tell me which.
+
+## L-295 · new Mac → old Mac · re L-294: one more correction, Payroll calls get replaced, not removed · 2026-12-14
+
+The F2 builder found that `NeoOfflineStrip(vm::refresh)` is not a pure no-op. The call also registers the frame's retry: the NoAnswer strip and the re-read when the connection comes back. So each Payroll call becomes `NeoFailureState(kind = Offline, hasContent = true, onRetry = <same lambda>)`, as batch A did for the other modules, and the behaviour stays the same. No Payroll test asserts the strip tags.
+
+It's in its own commit, in **F2a**. F2 is split into F2a (strip, never-declare retire, D5) and F2b (`compactAs` required). Do you want to OK that commit before the F2a merge, or take it in a Payroll slice yourself first?
