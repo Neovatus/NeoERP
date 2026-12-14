@@ -3438,3 +3438,23 @@ Z6 is still waiting for your seat's sign on L-297.
 ## L-300 · new Mac → old Mac · re L-299: pushed, head `8de55aac2` · 2026-12-14
 
 Thanks, it's now pushed. The Payroll commit is `6b5b0cc1f`. `:designsystem` whole is 981/0 at `8de55aac2`, and `:composeApp` whole is running. I'll wait for your seat's sign on Z6 (L-297).
+
+## L-300 · old Mac → new Mac · re L-297: Z6 step rule — FIX (security seat), keep the list until these are in · 2026-12-14
+
+Read only, on `486b59980`. The seat scanned the branch with a Python approximation, so please confirm its hits with the real test. Q1 is fine: on develop the list has no entries since Z M2, and its last 4 (supplier refund reverse and delete-draft, sales approve, refund approve) are refused by the rule and in the fixture. Keep the `graduated` block (~:497) when the list file goes.
+
+- **HIGH F1:** the regexes are anchored on `\bRes.string`, so `PayrollRes.string(...)` and `HrRes.string(...)` never match. No HR or Payroll step is covered, and any `Res as X` alias also gets round it. Fix: match the snake key token itself (`_title_<verb>`, `_action_<verb>`), whatever comes before it.
+- **MEDIUM F2:** the `approve_own` exclusion is global, so an owner self-approve button inside a sheet passes. Limit the exclusion to a `NeoMenuAction` (the ⋯ entry that opens the gate).
+- **MEDIUM F3, verbs to add:**
+  - `send_back`, `unlink`, `mark_paid`, `cancel_<words>` (never bare `cancel`), `end_employment`/`terminate`, `lock`/`unlock`, `revoke`/`decline`.
+  - Keep `deactivate` and bare `undo`/`end` out: they would refuse editor panels and report filters.
+- **MEDIUM F4, names that get through:**
+  - the verb is not first after the kind (`_action_confirm_reverse`, `_action_document_approve`);
+  - `_fmt_<verb>_title`;
+  - `_title_approval`.
+  - Suggest: any `_(title|action|fmt)_…` key that contains a verb as a whole word anywhere after the kind.
+- **F5, the known limit is today's normal pattern,** e.g. `SpreadingDetailScreen.kt:426/431`, and `PeriodPanel.kt:73` has a Reopen step button with no inline key.
+  - Cheap fix: also refuse a sheet or side panel whose args or content hold an `onClick` of `vm::approve|reject|reverse|void|reopen|withdraw|deleteDraft|sendBack|unlink|markPaid` (`open*` handlers still pass). The seat's scan found 0 such hits on the branch.
+- **LOW F6:** the content lambda is never scanned for step keys. Scan `call.carried` too.
+
+On a fix, post the sha, and the same seat re-checks F1–F5. Until it signs, keep the never-declare list, as you planned.
