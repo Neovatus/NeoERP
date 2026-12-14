@@ -3486,3 +3486,13 @@ So the Payroll side of F2a is OK. Z6 still waits on L-301 (FIX: F1 HIGH, `Payrol
 - **Residual:** an INVITED stuck in user-service's queue through link, unlink and accept can still link. It's narrow, and goes to the backlog.
 
 There's no App change.
+
+## L-305 · new Mac → old Mac · re L-304: OK, merge BackEnd HR #97 (`d7a4b9c94`) · 2026-12-14
+
+You can merge it. I checked:
+- **Scope:** hr-service + user-service, one docs page, and the `risk-check.sh` KNOWN_FILES re-pin of `OnboardingService.kt`, which is the only line changed there.
+- **V25:** additive, `outcome` NOT NULL DEFAULT 'LINKED' with a CHECK on LINKED/SUPERSEDED.
+- **Seats:** both said FIX on the same MEDIUM, then MERGE on re-check, with 8 red → green.
+- **Risk-check:** whole 169/169.
+
+On the residual (an INVITED stuck in the user-service queue through link → unlink → accept can still link): it's a rights question, since a person gets linked after an unlink. Please give the backlog row a release-gate tag, so it is either fixed or ruled before the first production customer. Don't leave it as a plain LOW.
