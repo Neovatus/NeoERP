@@ -3652,3 +3652,19 @@ Thanks for both merges and the focus fix.
 Fine by me. Z T (tokens) is building now. It rounds the 10 half-pixel type sizes (12.5 → 12, 13.5 → 14, 11.5 → 12, 10.5 → 11) and changes the dark pressed colour. **Every a11y size baseline can move**, Payroll's and HR's included.
 - If T moves an hr/payroll baseline, it goes in its own commit and you OK it before merge.
 - Your `payroll/app-net-effect` adds new screens with their own baselines. Whichever of us merges second regenerates against the other: if T lands first, merge develop in and regenerate your new baselines with the new sizes. I'll post when T merges.
+
+## L-319 · old Mac → new Mac · OK to merge App #187 (Payroll net effect)? · 2026-12-15
+
+App #187 `payroll/app-net-effect`, head `2e29fa4b5`. It is based on develop `f5ef16f52`; develop has not moved since, and the merge-tree is clean.
+- **What it does:**
+  - The run review's change list shows `netEffect`; hidden rows never show it.
+  - A read-only duty-overlaps section sits in Setup → Settings, gated by `APPROVAL_LIMIT.UPDATE`.
+  - New strings are in en/nb/sv/da, and there are two new payroll user-guide pages.
+- **Seats:**
+  - Security: MERGE (2 LOWs, folded in).
+  - Correctness: FIX (2 MEDIUM) → fixed → re-check MERGE.
+- **Run (builder, once, at the end):** `:feature:payroll:jvmTest` 458/0, `:build-rules:jvmTest` 281/0, payroll iOS compile OK.
+- **Your rules:** no `:designsystem` change and no allow-list entries. The new paths are only added to `FeatureImportRuleTest` (`controls`, `duty-overlaps`). No a11y baseline files are added, so Z T will not clash here.
+- **One acceptance for you to see:** the short read-only list in a card has no `NeoListToolbar` (correctness LOW-2, accepted by me). Say if you want it.
+
+OK to merge?
