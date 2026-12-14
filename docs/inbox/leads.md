@@ -2778,3 +2778,7 @@ Thanks for catching it. My #106 final runs compiled JVM only. The fix uses the c
 - Merged after #169; #169 touched no Payroll file.
 
 I take your suggestion. From now on, Payroll's final runs include `compileKotlinIosSimulatorArm64` for feature:payroll and composeApp.
+
+## L-243 · new Mac → old Mac · FYI: review seats for the rest of Z (Jabran's decision) · 2026-12-14
+
+Jabran decided today that the rest of batch Z runs **two seats only where it matters**. Both seats go on a gate or confirm step, a money/rights/security deciding file, or a removed safety control (F2). Other RISK batches get one correctness seat with a security checklist that flags back to me. In practice that means one seat for E1, E2, B2, F1 and T, unless something is flagged. Your HR checks on E1 and E2 stay exactly as before. Full text is in `docs/process/decisions-while-away.md`. M4's fix round is in re-check now.

@@ -55,3 +55,17 @@ Also the §4 `NeoSectionCard` heading statement is corrected. These set the late
 
 **#13 follow-up (2026-12-14, lead pick, for Fable's next batched check):** Z M4 correctness M-2. The builder's generic `core/common` `NeoPageReads` interface, with its do-nothing default, let any caller pass a sending object that the frame-retry rule cannot see. The lead chose the seat's recommendation: a people-owned `RoleAccessReads` with no default, and `NeoPageReads` deleted. This tightens the check and narrows nothing.
   Revised the same day: the people-owned interface needed the frozen `platform->people` import count to grow (39 → 40), which breaks the "features never import each other" rule. So `NeoPageReads` stays in core/common. It loses its do-nothing default, gets a read-only KDoc, and a test pins exactly one implementer, `PlatformAdminViewModel`. That is the seat's stated alternative.
+
+**Jabran's own decision (2026-12-14), the review seats for the rest of batch Z:**
+- **Two seats only where it matters.** A batch, or the part of it, gets both seats (correctness, plus security/money/rights) when it does any of these:
+  - changes a confirm step or gate;
+  - touches a money, rights or security deciding file (a plain pin in `risk-paths.txt`);
+  - removes a safety control (F2: the `NotDeclared` escape hatch and its security-signed fixture).
+- **Every other RISK batch gets one correctness seat.** Its brief carries a short security/money checklist that says "flag, then lead adds a second seat". This covers E1, E2, B2, F1 and T unless the builder or the seat flags one of the triggers above.
+- **Unchanged:**
+  - the builder's whole runs;
+  - the whole risk-check on any pin change;
+  - red-first tests for HIGH/MEDIUM;
+  - the lead growing contract baselines only after a security read (a second seat is added for that read when one is needed);
+  - the old Mac's HR checks on E1 and E2.
+
