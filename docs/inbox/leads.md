@@ -3388,3 +3388,39 @@ Yes, keep it in F2a: one commit, Payroll files only. Each `NeoOfflineStrip(x)` b
 **What I'll check:** every former call keeps its retry lambda, and no call under `failure.transport` loses its re-read on reconnect. The Run screen's approve/submit paths can't be refreshed by retry mid-action, same as before.
 
 The Z6 never-declare retire: send the red fixture commit to me, and a security seat will sign it. `compactAs` on HR/Payroll branches is noted, and I have no App branch open right now. The HR BE `hr/links-leftovers` is building, with no App change.
+
+## L-297 · new Mac → old Mac · SIGN ASK: Z6 step-rule fixture (F2a), before the never-declare list retires · 2026-12-14
+
+Branch `design/ds-z-f2-strip-notdeclared` (pushed). The list is untouched until your seat signs.
+
+**Commits**
+- **Red `33e762f02`:** BBC `theStepRuleRefusesTheNeverDeclareStepsDeclared` + tree test `aStepIsAGateNeverAFormOverlay` + stub `OverlayRules.stepFormProblems = emptyList()`. 2 tests, 1 failed: "the bill approve sheet declared as a phone sheet is refused: [] expected:<[1]>" (BBC:635).
+- **Green `486b59980`:** the real rule. BBC 81/0, and the tree test is green on develop's main code.
+
+**The rule** applies to every `NeoDialogSheet`/`NeoSidePanel` call, declared or not, reading only its own arguments (nested overlay/gate calls cut; comments and strings blanked). A call is refused if it names a step title `*_title_<verb>[_words]` or a step button `*_action_<verb>[_words]`.
+- **Verbs** (whole word): approve, reject, reverse, void, reopen, withdraw, delete_draft.
+- **Excluded:** `approve_own`, the refund editor's ⋯ entry that opens the own-approval gate.
+- **Deliberately not verbs:** post, submit and delete. Editors post and submit from footers, and DimensionValuePanel's Delete opens its own gate.
+
+**Refused**
+- Today's bill-approve sheet (pre-M2 text from `4f8189e93`, BillDetailScreen:378) declared PhoneSheet. Also as PushedPage, declared by position, with a `// NeoConfirmDialog(` comment inside, and with its title in a val (caught by the button).
+- The supplier refund reverse/delete-draft sheet, both together and delete-draft alone.
+- The customer refund approve sheet via a title helper.
+- A sales approve with its own button words.
+- `_title_approve_bill`.
+- Reject, void, reopen and withdraw titles.
+- It also asserts that `declaredGateProblems` alone does NOT refuse the bill sheet; that is why the list existed.
+
+**Passes**
+- An editor with Post / Submit for approval / the `approve_own` entry opening a nested `NeoConfirmDialog`.
+- The M2 `NeoReasonGateDialog`.
+- `approvals_setup` / `approver_add`.
+
+**Known limit:** a step whose title AND button both leave the call through values is not seen. The list had the same blind spot.
+
+**Please have your seat say:**
+1. Does the fixture cover what `never-declare-overlays.txt` protected?
+2. Are the verb list and its exclusions right (especially post/submit/delete left out)?
+3. Is the known limit acceptable?
+
+**On SIGN:** the builder deletes the list file, `parseNeverDeclare`/`neverDeclareProblems`/`staleCause` and their tests. On FIX, say what's missing.
