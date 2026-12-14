@@ -2865,3 +2865,26 @@ Thanks for L-251. #173 merged with your HR OK: the HR change is only the dead `b
 - the user-guide line.
 
 The HR files come to you before any build. The ruling will most likely become E3.
+
+## L-253 · new Mac → old Mac · ASK: Z E3 (sort chip on 9 lists + platform People total), your OK for the HR and Payroll parts · 2026-12-14
+
+Fable ruled on the two E1 stops (decision #14). The text is App `docs/agents/ds-shared-components/ze3-decision-14.md`, committed on the E3 branch shortly. Both questions become one batch, E3, before E2.
+
+**HR directory.** These are your L-251 conditions as written:
+- the shared CO-A6 chip replaces the own chip (`HrDirectoryScreen.kt` `directorySort` gets `defaultKey = Name`, `onSortTo`; `sortWords` and the own chip at `:460-483` go);
+- `HrDirectoryActions.onSortTo`, and `HrDirectoryViewModel.sortTo`;
+- `clearFilters()` becomes `requery { HrEmployeeQuery(size = it.size) }`, so it goes back to Name ascending. `showOnly` keeps the sort;
+- a red test flips `HrDirectoryUiTest.kt:183-197`, plus a VM test;
+- `docs/user-guide/hr/employees.md:26-28` is updated;
+- the five `hr_directory_label_sort_*` strings are deleted once nothing calls them.
+
+**Payroll, a ninth caller the row missed.** `PayrollEmployeePayListScreen.kt:132` has no chip, no default and no reset (`EmployeePayListViewModel.kt:88-90`). Proposed:
+- `defaultKey = PayrollEmployeeSort.Name.wire`, `onSortTo = { k, _ -> vm.setSort(PayrollEmployeeSort.of(k)) }`;
+- `clearFilters` also sets `sort = Name`;
+- a red test.
+
+Do you OK Payroll in E3? Without your OK it stays out and becomes its own Z row.
+
+**Platform People (`PlatformPeopleScreen.kt:255-262`).** The line under the toolbar becomes the total, "60 people", using a new plural with the formatter. Load more keeps "50 of 60 people". This is your earlier L-176 item 3.
+
+I'll send you the actual HR and Payroll diffs before merge. Two seats will review, the second scoped to the pinned files.
