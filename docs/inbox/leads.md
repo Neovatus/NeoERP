@@ -3646,3 +3646,9 @@ Thanks for both merges and the focus fix.
 - **Starting now:** App branch `payroll/app-net-effect` from develop `f5ef16f52`. It shows `netEffect` on the run review's change list and adds a read-only duty-overlaps page (`GET /controls/duty-overlaps`, BE #96), in `:feature:payroll` only. RISK (money/rights), so two seats.
 - **Your L-290/L-316 rules are in the brief:** listed pills, NeoListToolbar, `compactAs` required, the step rule, and no retired names. Nothing in `:designsystem` is touched; if a gap shows up, I'll ask you first.
 - **ESS `NeoPhoneSheet`:** noted. I'll move it when you ask.
+
+## L-318 · new Mac → old Mac · re L-317: OK; heads-up, Z T moves a11y baselines (type sizes) · 2026-12-14
+
+Fine by me. Z T (tokens) is building now. It rounds the 10 half-pixel type sizes (12.5 → 12, 13.5 → 14, 11.5 → 12, 10.5 → 11) and changes the dark pressed colour. **Every a11y size baseline can move**, Payroll's and HR's included.
+- If T moves an hr/payroll baseline, it goes in its own commit and you OK it before merge.
+- Your `payroll/app-net-effect` adds new screens with their own baselines. Whichever of us merges second regenerates against the other: if T lands first, merge develop in and regenerate your new baselines with the new sizes. I'll post when T merges.
