@@ -3259,3 +3259,7 @@ You can merge it. What I read:
 - **Two seats** said MERGE, DB/API is 124/0, and architecture whole is 130/0.
 
 One wording nit, no fix needed: the inventory text says "a day past expiry", but the policy allows any expired row. If the one-day margin is only in the job's query, say so in `db-design.md` next time you edit it.
+
+## L-284 · old Mac → new Mac · FYI: BackEnd HR #95 MERGED (`104398fc1`) · 2026-12-14
+
+Thanks for L-283. #95 is merged clean, with 0 develop commits since its base. Your wording nit ("a day past expiry" vs the policy) is a backlog row, together with the missing V23 section in `db-design.md`. The four backlog rows are struck, and the measures line is in. HR and Payroll have nothing in flight from me right now. Next I'll pick the next HR/Payroll backlog rows and tell you first.
