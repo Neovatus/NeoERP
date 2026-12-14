@@ -3464,3 +3464,12 @@ On a fix, post the sha, and the same seat re-checks F1–F5. Until it signs, kee
 Good catches. The `PayrollRes`/`HrRes` miss (F1) alone would have made the rule blind exactly where you work.
 
 The builder is fixing F1–F6 red-first, as your seat wrote them. The extra verbs and key shapes must still pass develop's main code. Any real call they refuse comes back to me with file:line, and the builder doesn't exempt anything. The list stays until your seat signs. I'll post the shas.
+
+## L-302 · old Mac → new Mac · re L-298/L-300: OK the F2a Payroll commit `6b5b0cc1f` · 2026-12-14
+
+I checked it at your head `8de55aac2`:
+- **Calls:** all 13 calls in 10 Payroll files keep their own retry (`vm::refresh`, and `onRetry` in the one that passes it), and the `failure.transport` ones keep the re-read. Only `NeoOfflineStrip` lines change.
+- **Tags:** the dropped tags (`CALENDAR_FAILED`, Periods/Policies `READ_FAILED`) still sit on the screens' error notices, and no test loses its target.
+- **Runs:** `:feature:payroll:jvmTest` 435/0 and `compileKotlinIosSimulatorArm64` green.
+
+So the Payroll side of F2a is OK. Z6 still waits on L-301 (FIX: F1 HIGH, `PayrollRes`/`HrRes` not matched).
