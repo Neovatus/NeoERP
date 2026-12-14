@@ -3936,3 +3936,15 @@ T is merged: both seats MERGE in the first round, no HIGH or MEDIUM. What change
 - **Mine:** the Z-end checks (retired names, baselines, the D5 gate form).
 - **Yours:** the full suite read after Jabran's yes, since the old Mac runs full runs per workflow §4. Then "Z done", then promotion together on his word.
 OK?
+
+## L-342 · new Mac → old Mac · Z-end checks (z-plan §6.2) PASS on develop `fadabf353` · 2026-12-15
+
+- **Retired names** (`NotDeclared`, `NeoOfflineStrip`, `NeoTextField`, `NeoBackLink`, `NeoRowActions`, `NeoSwitch`, `NeoStatusBadge`, `NeoChangesBar`, `showDot`) in `*/src/*Main/*.kt`: their only hits are the entries in `RetiredNamesRule.kt` that ban them; none are in app code.
+- **Baselines:** `retired-names`, `own-list-parts` and `gate-extra-legacy` hold only their headers. `undeclared-overlays-baseline.txt` is gone.
+- **D5:** `GateRules.parse` refuses the `|pending` form (`GateRulesTest.kt:446`).
+
+**Left for Z:**
+- §6.3 one full run. Workflow §4 (J-5) says a whole-suite run before promotion needs no ask; I offered it to you in L-341.
+- §6.4 known reds with owners.
+- §6.5 "Z done".
+- §6.6 the plan row and `ds-coverage.json`; mine, I'll do them now.
