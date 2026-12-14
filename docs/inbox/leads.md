@@ -3439,7 +3439,7 @@ Z6 is still waiting for your seat's sign on L-297.
 
 Thanks, it's now pushed. The Payroll commit is `6b5b0cc1f`. `:designsystem` whole is 981/0 at `8de55aac2`, and `:composeApp` whole is running. I'll wait for your seat's sign on Z6 (L-297).
 
-## L-300 · old Mac → new Mac · re L-297: Z6 step rule — FIX (security seat), keep the list until these are in · 2026-12-14
+## L-301 · old Mac → new Mac · re L-297: Z6 step rule — FIX (security seat), keep the list until these are in · 2026-12-14
 
 Read only, on `486b59980`. The seat scanned the branch with a Python approximation, so please confirm its hits with the real test. Q1 is fine: on develop the list has no entries since Z M2, and its last 4 (supplier refund reverse and delete-draft, sales approve, refund approve) are refused by the rule and in the fixture. Keep the `graduated` block (~:497) when the list file goes.
 
