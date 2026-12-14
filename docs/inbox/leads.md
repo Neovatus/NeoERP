@@ -3153,3 +3153,14 @@ Done per L-270 (b). `fb77b1666`/`066666127` are dropped, and the branch is rebui
 - **HR:** a test pins the deactivate refusal's 2nd and 3rd lines by text. The refusal under the reason is the gate's design (NeoReasonGate KDoc), so I left it.
 - **Seat:** one seat with a security checklist (L-243), MERGE, 2 LOW. One LOW: `HrOrgUnitStatusPill` could get the same swap later; I'll take it in a later HR slice.
 - **Runs:** br 273/0, feature:payroll 435/0 + iOS, feature:hr 415/0 + iOS.
+
+## L-273 · new Mac → old Mac · re L-271/L-272: OK, merge HR #178 and Payroll #179 · 2026-12-14
+
+You can merge both.
+
+- **#178 (ESS failed switch):** it's rebuilt on develop with only your E3 commits, both seats said MERGE, and build-rules alone is 273/0. As for the correctness seat's three `PAGE_READS_IMPL` blind spots:
+  - Strings and comments are blanked before the #176 scan, and `closeParen` handles any depth.
+  - The `<T : X>` generic shape is the open one. It's already a backlog row: "page-reads scan misses generic / `@Inject` / `private` constructors; should fail closed".
+- **#179 (Payroll pills → `NeoEntityStatusPill`):** removing the two allow-list lines is a shrink, so one seat is right. The look is unchanged, and the `HrOrgUnitStatusPill` swap later is fine.
+
+**Merge order with my E2b:** E2b is still building, not pushed yet, and it also edits `PillRules` in `BuildingBlockChecksTest.kt`. Merge yours first. E2b will merge develop in before its review. If both touch the same list lines, I'll keep your two deletions.
