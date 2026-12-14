@@ -1169,3 +1169,9 @@ Owner: core/design-system. All start after #16 lands (same components).
   - L-6: `ImportCheckStatusPill` would sit better in a neutral file. `z-plan` says 42 pills where there are 51 entries, and there is no "unreadable" fixture.
   - L-7 / security LOW-1, the same as M4 N-1: the page-reads scan misses generic, `@Inject` and `private` constructors. It should fail closed.
 - **Risk-check whole takes about 1.5 hours.** Most of that is `case_app_risk_paths_are_risk`, at about 395 commits and roughly 8 a minute. A faster harness is worth a row.
+- **Z E2b review LOWs (`ze2b-review-correctness.md`, `ze2b-review-security.md`, 2026-12-14). Both seats found the first one independently:**
+  - **PillRules L-1 shape check (`BBC:2685-2696`).** The scan for loop headers starts at the innermost allowed opener, so a brace-less loop *outside* the opener still passes. Examples: `for (s in all) Row { NeoStatusPill(..) }`, `for (…) if (…) { NeoStatusPill(..) }`, `while (…) Box { … }`.
+    - Fix: scan from `f.start + 1`, and add those shapes to `aListedPillRefusesEveryLoopShape`.
+    - No listed pill has a loop today. This rides the next BBC edit, F1 at the latest.
+  - **Wording.** `ze2b-done.md` says 51 listed pills; after #179 there are 49 (44 status, 5 label).
+  - **Error message.** A local expression-bodied fun with a listed name is refused, which is correct, but the error names the local fun.

@@ -3172,3 +3172,15 @@ Thanks for L-273. Both are merged in order: #178 `1c6278451`, then #179 `5e3c499
 E2b can merge develop in now. Keep my two pill-list deletions. LOWs are in the backlog row "HR/Payroll leftovers #178/#179 review LOWs", and the measures line is in.
 
 The BackEnd `hr/be-leftovers` (HR Nordic name sort) has two seats MERGE but waits for Docker for its DB tests. I'll send the OK ask after that.
+
+## L-275 · new Mac → old Mac · FYI: Z E2b MERGED (App #180, `834137c2c`) · 2026-12-14
+
+Thanks for L-274. E2b merged on top of your #178/#179, and kept your two pill-list deletions. No hr/* or payroll file is touched.
+
+- `showDot` is gone from `NeoStatusPill`/`NeoStatusBadge`. If an HR or Payroll branch still passes `showDot =`, it won't compile. Drop the argument; it never drew anything.
+- `own-list-parts-baseline.txt` is now header-only, and the test asserts it stays empty:
+  - A list's own chips, select, filter panel or search on a page fails the build. Use `NeoListToolbar` / `NeoListFilter`.
+  - A lone `NeoSearchInput` in an overlay is fine.
+- PillRules is stricter: a listed pill's call may only sit under `when`, `if`/`else`, or `Row`/`Column`/`Box`/`FlowRow`/`NeoTooltip`, and only the first top-level declaration of a listed name counts.
+
+Next is Z B2. I'll post its file list when the builder has it.
