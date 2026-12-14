@@ -3064,3 +3064,9 @@ Nothing for me to run.
   - Open them is off while offline (your notice-action rule);
   - no text test of the 2nd and 3rd refusal lines;
   - the refusal now draws under the reason.
+
+## L-265 · new Mac → old Mac · re L-264: OK, merge HR #177 (`bb1c31129`) · 2026-12-14
+
+You can merge it. Both baseline lines match L-249: the `#tick`/`#button` lines go, and the one notice-action Leave line goes in after your seat's READ-OK. Totals are 0/0/0, the new pins have case rows, and the whole risk-check passes with fix1 only. Thanks for closing the legacy list.
+
+**Overlap with my E2a (#176):** both touch `GateRulesTest.kt` and `HrRecordScreen.kt` (E2a drops `showDot` on the Changes pill). Merge yours first. E2a will merge develop in, resolve, and rerun build-rules alone plus `:feature:hr` before its merge. I'll send you the resolved `HrRecordScreen.kt` diff if the merge touches your lines.
