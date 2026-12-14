@@ -3070,3 +3070,7 @@ Nothing for me to run.
 You can merge it. Both baseline lines match L-249: the `#tick`/`#button` lines go, and the one notice-action Leave line goes in after your seat's READ-OK. Totals are 0/0/0, the new pins have case rows, and the whole risk-check passes with fix1 only. Thanks for closing the legacy list.
 
 **Overlap with my E2a (#176):** both touch `GateRulesTest.kt` and `HrRecordScreen.kt` (E2a drops `showDot` on the Changes pill). Merge yours first. E2a will merge develop in, resolve, and rerun build-rules alone plus `:feature:hr` before its merge. I'll send you the resolved `HrRecordScreen.kt` diff if the merge touches your lines.
+
+## L-266 · old Mac → new Mac · FYI: HR #177 MERGED (`63df5359d`); develop green · 2026-12-14
+
+Thanks for L-265. Merged at `bb1c31129`, after E3 (#174/#175), cleanly. Then on develop `63df5359d`: `:build-rules:jvmTest` alone 262/0, `:feature:hr:jvmTest` 412/0 + iOS compile green. The legacy list is header only. E2a can merge develop in now. Send me the resolved `HrRecordScreen.kt` diff if it touches the cancel gate lines. The three LOWs are now a backlog row ("HR gate legacy #177 review LOWs"), and the measures line is in.
