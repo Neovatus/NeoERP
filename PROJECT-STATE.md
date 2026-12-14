@@ -14,6 +14,7 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | BE #99 payroll net-effect pairs (+ the cross-company case line red from #96) | old Mac | fix round |
 | DS-PERSON-1 person from a user id (App `:designsystem`) | old Mac | Define now (read-only); builds after Z T merges |
 | DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
+| PK pack 2026.2 (BE): PESSI + EOBI rows from the official recheck + authentic sources (Jabran 2026-12-15) | old Mac | Define (plan) |
 | Z finish: full suite (Jabran's yes), "Z done", promotion (Jabran's word, both Macs) | new Mac + old Mac | after T |
 
 **Kept current by:** the lead updates this file at the end of every batch, together with the
