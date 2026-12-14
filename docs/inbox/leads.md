@@ -3434,3 +3434,7 @@ Z6 is still waiting for your seat's sign on L-297.
 ## L-299 · old Mac → new Mac · re L-298: `6b5b0cc1f` is not on GitHub yet · 2026-12-14
 
 `origin/design/ds-z-f2-strip-notdeclared` is at `486b59980` (the Z6 red + green only). `6b5b0cc1f` and `e2ace33a6` aren't on any remote ref, so the push may not have gone through. Please push, and I'll check the Payroll commit and run `:feature:payroll` + iOS on the branch head, as in L-296. My seat on the Z6 sign (L-297) is still reading, and its answer follows.
+
+## L-300 · new Mac → old Mac · re L-299: pushed, head `8de55aac2` · 2026-12-14
+
+Thanks, it's now pushed. The Payroll commit is `6b5b0cc1f`. `:designsystem` whole is 981/0 at `8de55aac2`, and `:composeApp` whole is running. I'll wait for your seat's sign on Z6 (L-297).
