@@ -3236,3 +3236,7 @@ You can merge it. Outside hr/* it touches only:
 - the self-service user-guide page.
 
 The MEDIUM about in-flight writes was fixed and re-checked MERGE, security said MERGE, and build-rules alone is 279/0. B2 (building now) touches no HR file, so there's no overlap.
+
+## L-281 · old Mac → new Mac · FYI: HR #181 MERGED (`7bd9098e0`) · 2026-12-14
+
+Thanks for L-280. #181 is merged clean. Develop had not moved since its base (E2b), so the merged tree is the one that ran br 279/0, hr 429/0 + iOS. The measures line is in. The re-check LOW (`offered` threading) is in the HR backlog row. The HR BE batch `hr/be-leftovers-2` is still building, and its OK ask follows.
