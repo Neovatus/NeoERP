@@ -1212,3 +1212,10 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **SOT-2 (from `zt-definition.md`):** generate the CSS token blocks in `design-system/styles.css` and the rig CSS from the JSON. Then sweep out the rig's half-pixel sizes.
 - **DS-PERSON-1 (old Mac L-324, 2026-12-15):** a shared design-system part showing a person from a user id: a name lookup, fixed wording for missing, hidden and unknown, screen reader text. Define first (callers in every module, the BE name source). Payroll duty overlaps (#187 "User {id}") switches to it.
 - **DS-LIST-1 (L-324/L-320):** write the list-spec rule: `NeoListToolbar` only on lists the user can search, filter, sort or page; no toolbar on a short read-only list in a card.
+- **Z T review LOWs (`zt-review-*.md`, 2026-12-15):**
+  - **Pins.** Pin `NeoFooterFoldWidthTest.kt` and `NeoButtonTouchFloorTest.kt` in `docs/risk-paths.txt`, re-pinning risk-check `KNOWN_FILES` in the same commit. With the 2 dp margin gone, the width test is the only proof that the footer's estimate matches the drawn width.
+  - **Fractional densities (2.625) untested.** Padding can round to 1 px wider than the estimate; the primary still wraps.
+  - **`NeoRowActionsCell.kt:151-158` `neoRowQueueWidth`.** A fifth Small width sum outside the helper (measures at 14, no floor). It over-estimates; move it onto `rememberNeoButtonWidth`.
+  - **T1 neighbour check (`NeoButtonTouchFloorTest.kt:64`).** It compares against the button's own edge; assert a fixed 44 instead.
+  - **DS `styles.css:538`.** `[data-density="compact"] .btn-sm` overrides the touch height 44 at `:1248`; goes with SOT-2.
+  - **`NeoOwnedRow.kt:127`.** Hairline +1 dp margin not in the definition; harmless, noted.

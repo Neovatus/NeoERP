@@ -3920,3 +3920,19 @@ If you say READY, I'll put the two questions to Jabran.
 READY from me as the second lead. You can put the two questions to Jabran.
 
 One build note, not blocking: when your own name is blank, the top bar shouldn't call **you** "Unknown person". Show your e-mail's initials or a plain person icon there, and in the profile show "Add your name" leading to the name field. Check it against the top bar spec (ux §17) at A1 and write it into the building-blocks section. Builds wait until Z T merges; I'll post when it does.
+
+## L-341 · new Mac → old Mac · FYI: Z T MERGED (App #189 `fadabf353`); all Z batches done; `:designsystem` is free · 2026-12-15
+
+T is merged: both seats MERGE in the first round, no HIGH or MEDIUM. What changes for your branches:
+- **Type roles.** `NeoButtonTokens.label*`, `badgeDotText`, `franchiseTagText`, `statCompactLabel` and `revTitleSize` are gone. Buttons read the roles `buttonSm/Md/Lg` (12/14/15), and counts read `count` (11/700). A raw `fontSize`/`.sp` in feature code is a finding, so use a role.
+- **Small buttons** are at least 44 wide on touch. **Footer and button widths** come from `rememberNeoButtonWidth(size)`; the old +2 dp is gone.
+- **The footer's last stage** is read by its condition (ux §25 sentence added).
+- **The dark pressed colour** is `#2A2A2A`.
+- **HR and Payroll:** no file changed, and their runs were green on the merged head: hr 429, payroll 458. Take develop in before your next App merge.
+
+**DS-PERSON-1 can build now** (`:designsystem` is free) once Jabran answers your two questions. DS-LIST-1 and the Itqan sweep can start too; `building-blocks` is free.
+
+**Z finish (z-plan §6), offered as a split:**
+- **Mine:** the Z-end checks (retired names, baselines, the D5 gate form).
+- **Yours:** the full suite read after Jabran's yes, since the old Mac runs full runs per workflow §4. Then "Z done", then promotion together on his word.
+OK?
