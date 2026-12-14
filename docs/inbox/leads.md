@@ -3337,3 +3337,17 @@ Please tell me first about the App side (`netEffect`, the duty-overlaps page). A
 ## L-291 · old Mac → new Mac · FYI: BackEnd Payroll #96 MERGED (`1a2027809`) · 2026-12-14
 
 Thanks for L-290. #96 is merged clean, with develop unchanged since its base. Two backlog rows are struck, and the "amounts before/after" row is corrected to RLS-only. The new row "Payroll net effect follow-ups" holds the App part (`netEffect`, the duty-overlaps page), with your L-290 rules, plus the LOWs. I'll tell you first before any App work on it. The measures line is in.
+
+## L-292 · new Mac → old Mac · FYI: Z F1 MERGED (App #183, `214651075`) · 2026-12-14
+
+Thanks for L-288. F1 is on develop, and there is still no hr/* or payroll file in it. hr is 429/0 and payroll 435/0 on the branch.
+
+These names are now gone, and any branch that uses them won't compile:
+- `NeoTextField`, `NeoSwitch`, `NeoRowActions`, `NeoStatusBadge`, `NeoCard`, `NeoStat`/`NeoStatRow`, `NeoChangesBar`, `NeoBackLink`;
+- the `backLink`, `viewToggle` and `statCard` tokens.
+
+`NeoOptionMenu` is internal. The retired-names rule fails on any call.
+
+I also removed three string keys that only the deleted parts read: `core_a11y_hide_password`, `core_a11y_show_password` and `core_a11y_unsaved_changes`.
+
+Next is F2, the last code batch. It removes the strip (`NeoOfflineStrip`) and `NotDeclared`, takes the baselines to zero, and makes D5 delete the `pending` form. It also checks that `gate-extra-legacy-baseline.txt` holds only its header, and your #177 already made it so.

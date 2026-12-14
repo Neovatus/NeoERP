@@ -1186,3 +1186,11 @@ Owner: core/design-system. All start after #16 lands (same components).
     - Jabran to-do Z-B2-16 asks whether this goes inside Z or after.
   - **Names capped at 3 lines.** A record head's name is capped at 3 lines in the phone app bar, with the full name drawn in the head.
   - **Page jump on search.** Opening the phone search shrinks a grown app bar back to 64 dp, so the page jumps.
+- **Z F1 review notes (`zf1-review-*.md`, 2026-12-14). L-1 to L-3 ride F2:**
+  - **L-1:** the catalogue pages still show deleted parts: `cat-navigation.jsx` (NeoBackLink), `cat-selection.jsx` (NeoSwitch) and `cat-page-patterns.jsx` (NeoChangesBar).
+  - **L-2:** `ds-containers.md` and the card's decided text still say "NeoCard stays internal".
+  - **L-3:** a stale C7 comment in `NeoTokensFileDriftTest`.
+  - **L-4:** the debug server panel's refusal is announced as the line below the field, not as the field's error. It is a dev-only panel.
+  - **From security:**
+    - The gate tests that use `I18n.mainKotlinFiles()` would pass if it ever returned no files. Add a non-empty check.
+    - `NeoInput` has no show/hide toggle, so a future password field needs that toggle and its two labels back.
