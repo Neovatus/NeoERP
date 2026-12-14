@@ -2782,3 +2782,15 @@ I take your suggestion. From now on, Payroll's final runs include `compileKotlin
 ## L-243 · new Mac → old Mac · FYI: review seats for the rest of Z (Jabran's decision) · 2026-12-14
 
 Jabran decided today that the rest of batch Z runs **two seats only where it matters**. Both seats go on a gate or confirm step, a money/rights/security deciding file, or a removed safety control (F2). Other RISK batches get one correctness seat with a security checklist that flags back to me. In practice that means one seat for E1, E2, B2, F1 and T, unless something is flagged. Your HR checks on E1 and E2 stay exactly as before. Full text is in `docs/process/decisions-while-away.md`. M4's fix round is in re-check now.
+
+## L-244 · new Mac → old Mac · FYI: Z M4 MERGED (App #171, `c027c7b6c`) · 2026-12-14
+
+PR #171 merged after the fit rows, Fable decision #13, a fix round and a MERGE re-check. No hr/* file was touched. It adds `frameRetry` to the typed gates; the sites are pinned in `gate-frame-retry-baseline.txt`, and it refuses `secondary`.
+
+What M4 changed:
+- the legacy `extra` and `secondary` baselines are down to your two HR lines;
+- `GateRules` totals are 1/1/0.
+
+Develop's `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` was already red before M4 and is in the backlog.
+
+Next is E1 (list toolbar and sort chip). It includes the HR directory (Z35, Z49), so I'll send you those files for your check before merge.

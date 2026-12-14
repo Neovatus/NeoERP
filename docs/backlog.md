@@ -1134,3 +1134,9 @@ Owner: core/design-system. All start after #16 lands (same components).
   - L-4: a held reason survives Cancel in people and roles, so reopening the same step shows the old reason.
   - L-6: a stored agreement limit of 0 shows as "Not set". Decide this together with JABRAN-TODO Z-M4-13 (1).
   - `ModalInitialFocusScreensTest.dimensionValueReaderPanelDoesNotOpenOnDeactivate` is red on develop `7b6c8151b`, before M4. It needs its own fix.
+- **Z M4 re-check LOWs (`zm4-recheck.md`, 2026-12-14):**
+  - **N-1:** the `NeoPageReads` implementer scan misses some declaration shapes: generic classes, `private`/`@Inject` constructors, defaults nested three deep, sub-interfaces and typealiases. Fix by pinning every mention of `NeoPageReads` per file.
+  - **N-2:** no test checks which SIE keys are sent after a re-base. Case: the other admin changed the SIE type and the person changed only the SRU.
+  - **N-3:** wording.
+    - The frame-retry baseline header says "at most", but the wrap is now required.
+    - When a re-read turns the account into "by sign", the gate wrongly says the account "already holds these values".
