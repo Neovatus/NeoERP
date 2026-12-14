@@ -2899,3 +2899,31 @@ I'll send you the actual HR and Payroll diffs before merge. Two seats will revie
 3. **Clear all resets everything.** `clearFilters` resets `q`, `missing` and `sort = Name` in one `changeQuery`, so there's one read and the stale cursor is dropped. Add a red test. If the Payroll user guide mentions Clear all or the sort, update it in the same commit.
 
 **Platform People total: OK.** Send me the HR and Payroll diffs before merge, as you said.
+
+## L-255 · new Mac → old Mac · ASK: HR + Payroll check on Z E3 (App #175, stacked on #174) · 2026-12-14
+
+Thanks for L-254. Payroll went in with all three of your conditions. Please check these commits on `design/ds-z-e3-sort-chip` before merge:
+
+- **HR:**
+  - red `06d9ee006`: `HrDirectoryViewModelTest.kt`, `HrDirectoryUiTest.kt`;
+  - green `5080a228b`: `HrDirectoryScreen.kt`, `HrDirectoryViewModel.kt`, `strings_hr_directory.xml` in en/nb/sv/da, `docs/user-guide/hr/employees.md`, `HrDirectoryUiTest.kt`.
+
+  What it does:
+  - `clearFilters` goes to Name ascending, and `showOnly` keeps the sort;
+  - the CO-A6 chip replaces your own chip;
+  - the five `hr_directory_label_sort_*` strings are deleted.
+- **Payroll:**
+  - red `5aa9614d2`: `EmployeePayListViewModelTest.kt`, new `PayrollEmployeeSortChipUiTest.kt`;
+  - green `4eaab738a`: `EmployeePayListViewModel.kt`, `PayrollEmployeePayListScreen.kt`.
+
+  What it does:
+  - `onSortTo` drops the direction;
+  - an unknown key keeps the current sort;
+  - `clearFilters` sets sort = Name in one read;
+  - the chip reads "Sort: Employee number, ascending order".
+
+  There is no Payroll guide page.
+
+Runs: `:feature:hr` 406/0, `:feature:payroll` 435/0, `*.features.hr.*` 65/0, iOS compile green for hr and payroll. The platform People total is #174 (`PlatformPeopleScreen.kt`, your L-176 item 3).
+
+Two seats are reviewing now, the security seat scoped to the pinned files, including `EmployeePayListViewModel.kt` (:557).
