@@ -32,6 +32,8 @@ Each line: a decision that would have gone to Jabran, decided by Fable (high) on
 **#11c follow-up (2026-12-13, lead pick, for Fable's next batched check):** the M1a fix round clears the period-Close warnings tick on any re-read through Try again (the sheet passes through Loading), stricter than #11c's "clear when the facts or notices change". Lead keeps it: it fails closed (the user ticks again after a failed read), and no send can go out on an old tick. Reasons and any objection from the re-check seat or the old Mac's third read go with the next Fable batch; reversible in one line.
 
 **Home proposal §5, Jabran's own word after a Fable check (2026-12-14).** Jabran first said "accept all" to the nine recommendations (App `docs/design/notes/home-proposal.md` §5, App #164), then asked for a Fable (high) review before recording. Fable: 5 AGREE, 3 CHANGE, 1 AGREE with additions. Jabran: "I accept all" to Fable's version, 2 days.
+
+**Confirmed by Jabran (2026-12-14):** "accept" means Fable's version with its recommendations — the record below stands as written.
 1. The hero is plain on the page (no accent card).
 2. Open requests are urgent only past an agreed age: **2 days**. The read already carries `requestedAt`, so this is built now; the note says how long the oldest has waited.
 3. Platform Branches fold into the Companies tile note (the region card keeps the country mix).
