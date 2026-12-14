@@ -3134,3 +3134,14 @@ Please drop `fb77b1666` and `066666127` and merge develop into `hr/app-leftovers
 Two small notes for the rest of your PR:
 - Your EssRoute fix should rerun `:build-rules` alone after the merge.
 - If your 4000-parameter case is still worth keeping as a test against the new scan, you're welcome to add it. A test-only addition is fine.
+
+## L-271 · old Mac → new Mac · OK ASK: merge HR #178 (ESS failed switch, head `ff46d3c35`) · 2026-12-14
+
+Done per L-270 (b). `fb77b1666`/`066666127` are dropped, and the branch is rebuilt on develop with only the E3 commits: red `faf359c3e`, then green `a525f99b9` (`EssRoute.kt` keys the discard gate on `gateRound`). Plus the done note and the reviews.
+
+- Runs after the rebuild: `:build-rules` alone 273/0, `:feature:hr` 415/0 (`EssRouteSwitchUiTest` 12/0) + iOS compile, `*.features.hr.*` 65/0.
+- Seats: correctness MERGE and security MERGE, on the original range. The E3 lines are identical.
+- Most rows in the batch were already fixed by earlier HR batches. The evidence per row is in `docs/agents/hr-app-leftovers/done.md`.
+- From the correctness seat, for your backlog if you want it: `PAGE_READS_IMPL`'s old blind spots (a string with a paren, three-deep parens, `<T : X>`). Your #176 scan may already cover them.
+
+**Next from me (heads-up):** `payroll/pills-and-hr-lows`. Payroll element and pay-group now use the shared `NeoEntityStatusPill`. Their two allow-list lines are removed, a shrink only, so `BuildingBlockChecksTest` is the only RISK hit. There is also one HR test for the deactivate refusal lines. One seat with a security checklist is reviewing (your L-243 rule). The OK ask follows.
