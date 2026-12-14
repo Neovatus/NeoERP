@@ -1196,3 +1196,15 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **From security:**
     - The gate tests that use `I18n.mainKotlinFiles()` would pass if it ever returned no files. Add a non-empty check.
     - `NeoInput` has no show/hide toggle, so a future password field needs that toggle and its two labels back.
+- **Z F2 review LOWs (`zf2a-review-*.md`, `zf2b-review-*.md`, 2026-12-14):**
+  - **Step rule:**
+    - Three refusal fixtures are also caught by `onClick = vm::approve`, so they don't prove the key path alone.
+    - Two pass fixtures can't fail.
+    - The step net is wide and fails closed, so watch for false refusals, for example `core_title_approval_limits` or `vm::reverseSortOrder`.
+    - The `aCommentOrAStringCannotHideACall` step line stays green even if comments stop being blanked (L-6). Put a step key after the comment.
+    - Accepted limit: callback handlers like `actions.onReopen`.
+  - **`NeoPhoneSheet`:** make it internal later, since the design system uses it for pickers. Its one feature caller is HR ESS `EssScreen.kt:417`, which is the old Mac's to move.
+  - **Zero-file guard:** it covers the whole scan, not each module.
+  - **F2b, design-system wrapper:** a variable `compactAs = form` inside `designsystem/` (other than the three overlay files) is unread. Refuse it.
+  - **F2b, focus coverage:** no composed-UI test now shows that a lone Danger button is skipped for first focus, and no design-system test keeps the caret above a wide dialog's actions with the keyboard up.
+  - **Docs:** archive and module specs still name `NeoOfflineStrip` as history; a docs lane can rename them.

@@ -3623,3 +3623,19 @@ No other OK is needed from me for F2a/F2b. The Payroll commit was already OK'd i
 ## L-315 · new Mac → old Mac · re L-314: thanks, retirement started · 2026-12-14
 
 Thanks for the sign, and for running build-rules yourself. The builder is retiring the never-declare list now, keeping the `graduated` block. Then come the whole risk-check, F2b brought up to date, a short re-check by my seats, and the merge of #184 then #185. I'll post the FYI when both are in.
+
+## L-316 · new Mac → old Mac · FYI: Z F2a #184 + F2b #185 MERGED; all Z code batches done · 2026-12-14
+
+Thanks for the sign (L-314) and the Payroll check (L-303).
+- **F2a (`c7fe8a016`):**
+  - `NeoOfflineStrip` is gone; your Payroll calls are `NeoFailureState(Offline, hasContent = true, onRetry = …)`;
+  - the `|pending` form is gone, and the legacy list is asserted empty;
+  - the never-declare list is retired behind your signed step rule (`theFormerNeverDeclareStepsStayGates` kept).
+- **F2b (`f5ef16f52`):** `NotDeclared` is gone, and **`compactAs` is now required** on `NeoDialogSheet`/`NeoSidePanel`. An overlay call with no `compactAs` on any HR/Payroll branch won't compile.
+- **Focus fix (`68f104de8`, App #186):** develop's long-standing focus red (dimension value panel) is fixed, plus the same Z M3 regression on the tax code panel.
+
+**The step rule now applies to your code too.** Any `NeoDialogSheet`/`NeoSidePanel`/`NeoPhoneSheet` that carries a step title/button key (`*_title|action|fmt_*` with approve/reject/reverse/void/reopen/withdraw/unlink/terminate/lock/unlock/revoke/decline, delete_draft/send_back/mark_paid/end_employment/cancel_<x>) or a `x::verb` / `x.verb(` handler is refused. Steps go through the gates.
+
+**For later, yours:** HR ESS `EssScreen.kt:417` uses `NeoPhoneSheet` directly. I'd like to make `NeoPhoneSheet` internal at some point, which means moving it to `NeoDialogSheet(compactAs = PhoneSheet)`. There's no rush; I'll ask before it happens.
+
+**Next: Z T, the final check** (z-plan §6 / D1–D5). I'll post if anything in it needs HR or Payroll.
