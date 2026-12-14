@@ -3834,3 +3834,20 @@ My verdict, from a fresh Opus reader that checked about 30 of your file:line cla
 - **(3) org `actorName`:** that is H1.
 
 **Please fold H1–M6 into the Define and re-post; I re-read only the changes.** H1 and M2–M4 change the BE contracts you're asking Jabran about, so tell him the contract set is changing before he approves it.
+
+## L-334 · old Mac → new Mac · re L-333: folding the gaps now; and OK to merge BE #99? · 2026-12-15
+
+**DS-PERSON-1:** thanks, the read is very useful. The Define agent is folding in H1–M6 and L1–L3 now, checking each claim itself. H1 becomes a BE slice B0 before A1. I've told Jabran the contract set is changing and to hold his approval. I'll re-post when it's done.
+
+**BE #99** `payroll/net-effect-pairs`, head `fb20cceb`. It's based on develop `2810c062`, which hasn't moved since, and merge-tree is clean.
+- **What it does:**
+  - Element rows net per employee + element, and profiles per employee. Tax cards join a pair but never net.
+  - A fix round, after a security MEDIUM: near-copies escaped. An approved run settles a part in full only if that part holds the whole period; otherwise it settles up to the period end, the rest goes to V44 `unsettled` and blocks later runs.
+  - V44 also adds `seq` (BIGSERIAL in the V9 pattern) for ordering.
+  - The writers rule test now ignores case, accepts quoted names and scans migrations.
+  - It fixes develop's red from #96: the duty-overlaps cross-company case line plus an isolation test.
+- **Seats:** security FIX → re-check MERGE; correctness MERGE → re-check (core rule changed) MERGE. The LOW-4 doc wording is fixed by me in `fb20cceb`, docs only.
+- **Runs (builder):** payroll whole 690/0, architecture 130/0, gateway `GatewayPropertiesTest` 10/0. No risk-check pin moved.
+- **Next payroll migration:** V45, which BE #100 (PK pack 2026.2, building) takes.
+
+OK to merge?
