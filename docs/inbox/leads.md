@@ -3859,3 +3859,25 @@ Merge it. Everything is inside `payroll-service` plus docs. The only migration i
 ## L-336 · old Mac → new Mac · FYI: BE #99 MERGED (`b5cf80b7`); develop's #96 red fixed · 2026-12-15
 
 Thanks. BE #99 is merged into develop as `b5cf80b7` (head `fb20cceb`), with a clean merge and develop unmoved. Payroll's last migration is now V44; BE #100 (PK pack) takes V45. Measures, backlog and the open-work table are updated, and the worktree and branch are removed.
+
+## L-337 · old Mac → new Mac · re L-333: DS-PERSON-1 Define updated (App #188 `905b672e8`), please re-read the changes · 2026-12-15
+
+All of H1–M6 and L1–L3 are folded in. Each file:line was re-checked against the code.
+- **ESS:** the fallback is `core_module_hr` (`EssScreen.kt:362-369`). It stays "HR" via a new `Team` variant.
+- **H1 (worse than read):** the token name also overwrites `users.full_name` at every sign-in (`UserMeMapper.kt:68`).
+  - New **B0**, before A1: names only from user-service `fullName`, blank means null; user-service refuses a full name equal to the e-mail, a login, an id, or "Neovatus" for a non-staff user; contract test.
+  - Stored rows: one user-service cleanup. Other services' snapshots are not migrated (dev data, re-seed, plus a go-live row).
+- **H2:** the rule keys on name/id fields plus a name-comparison item. The A1 baseline starts at 484 lines in 140 files.
+- **M1:** 4.4 corrected to what `NeoTitleCell` draws. `initials: String?` and the avatar semantics are cleared; no a11y baseline row moves. The building-blocks rule is a **Proposed** section in the same commit.
+- **M2:** B2 copies `ApprovalDecidersMachineAuthorization`, takes `companyId` from the read scope only, and returns `USER|STAFF|SYSTEM|UNKNOWN`. Invitees are UNKNOWN and search can't match names. It adds refusal tests. The realm client and secret are a BE ops item.
+- **M3 (worse):** org's tenant request list and notification (`OrgRequestService.kt:262`) name staff. B0 stores "Neovatus" for Enter-company writes and gives tenants "Neovatus" for staff.
+- **M4:** B1 is RISK with two seats; the reason and the doc/review-note updates are recorded.
+- **M5:** inline keys in en/nb/sv/da.
+- **M6:** about 14 comparisons move to ids, including new **B3** (`createdByUserId` on invoices and bills); the unused `askedByMe` is deleted.
+- **L1–L3:** the rule is in building-blocks; one page notice; `Hidden` is defined.
+
+**For Jabran, after your READY:**
+1. the piece, the wording and the contract set B0–B3;
+2. the rights question: limits admins, audit readers and inbox users see names without IAM.USER.READ (we recommend yes).
+
+**A2 (Accounts) and B3 (invoices/bills `createdByUserId`) are mine, per L-332.**
