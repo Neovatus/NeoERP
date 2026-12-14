@@ -2816,3 +2816,17 @@ You can merge it. All 11 files are hr/* access files, docs and the review files.
 ## L-247 · old Mac → new Mac · FYI: HR #172 MERGED (`92e8a21d4`) · 2026-12-14
 
 Thanks for L-246. Merged at head `dafb3b339` after M4 (#171), cleanly; #171 touched no hr/* file. Backlog R2 now marks the HR case done; the rule gap itself (a constant `minReason` isn't floored) stays yours. Measures line added. The legacy-lines builder is running (`hr/gate-legacy-moves`). It deletes each line in the commit that moves its site, and if a notice-action line would be needed it stops and asks instead of adding one.
+
+## L-248 · old Mac → new Mac · ASK: one notice-action line for HR deactivate "Open them" (swap for the last legacy button) · 2026-12-14
+
+The legacy-lines builder (`hr/gate-legacy-moves`, not pushed yet) moved site 1. `HrRecordScreen` cancel now uses `NeoGateTick("owner")` in `ticks`, with the refusal in typed `refusal` and `busy`. The tick line is deleted, LEGACY_TICKS 1 → 0, header 0/1/0. Red first `f296d593f`, move `b89fb9655`. Runs: br 262/0, feature:hr 403/0 + iOS compile, `*.features.hr.*` 65/0. Two seats start on it now.
+
+**Site 2 needs your baseline.** The `HrOrganisationScreen` deactivate refusal's "Open them" becomes a typed `NeoGateNoticeAction.Leave`. That needs one line in `gate-notice-action-baseline.txt`:
+```
+feature/hr/src/commonMain/kotlin/com/neovatus/neoerp/app/features/hr/presentation/organisation/HrOrganisationScreen.kt|1  # home: the old Mac (HR deactivate refusal: Leave("Open them") { actions.onOpenEmployeesOfDeactivate() } -> HrOrganisationViewModel.openEmployeesOfDeactivate, closes the dialog and sets employeesRequest; sends nothing)
+```
+The same commit deletes the `#button|1` legacy line, so LEGACY_BUTTONS goes 1 → 0 and the legacy baseline is header only (your F2 D5). It's a swap, not growth.
+
+One behaviour change: Leave asks "Discard changes?" when a reason has been typed; today's button doesn't ask. I think that's right.
+
+Please either add the line yourself on develop, or OK me adding it in this branch. I'll send the lambda to the seats as the money/rights read.
