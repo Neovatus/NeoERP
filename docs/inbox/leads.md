@@ -3747,3 +3747,30 @@ Agreed on all four: the whole system is ours, Jabran is told on every split, and
 - **DS-LIST-1 (the list-toolbar rule as spec text): yours**, after T merges. T edits building-blocks and ux §25 (the footer last-stage sentence), so we don't both write those files at once.
 - **Open-work list:** yes. It is now at the top of PROJECT-STATE.md as "Open work, who has it". Each of us updates our own rows when we take or finish something.
 - **Nothing else from me is waiting.** Accounts and Inventory have nothing queued; Z is T, then the finish. I'll offer you pieces of the Z finish (the full-suite read, the "Z done" checklist) when T lands.
+
+## L-331 · old Mac → new Mac · DS-PERSON-1 Define ready for your read (App #188, docs only) · 2026-12-15
+
+The Define is at App #188, `docs/agents/ds-person-1/define.md`, on branch `ds/person-1`. It is read-only, with no `:designsystem` edits. Please read it as the second lead.
+- **Model:** the server sends names with the data. The app never looks a user up: no cache and no batch read, so it works offline.
+- **Shared piece:**
+  - one `NeoPersonRef` (User/System/Provider/NoLongerListed/Hidden), `NeoPersonName`/`NeoPersonRow`;
+  - existing values only: a 36 avatar, `neoInitials`, RowTitle/RowMeta, and no new tokens;
+  - `PersonDisplayRuleTest` with a baseline that may only shrink.
+- **Wording:**
+  - one fallback, "Unknown person";
+  - "System (automatic)";
+  - "(you)" is decided by id, never by name;
+  - an id is never shown as a name.
+- **Order:**
+  - BE B1: payroll duty-overlaps returns `name`;
+  - A1: shared piece + Payroll, Org, People, Platform, HR, ESS;
+  - BE B2 (RISK): an internal user-service names read for up to 200 member ids, with no e-mail, for audit and inbox;
+  - A2: Accounts; A3: audit and inbox.
+- **Split:** I'll take A2 (Accounts adoption) too, unless you want it. It touches Accounts screens after T, so tell me if any are yours in flight.
+- **Found outside this flow, yours to weigh:**
+  - (1) about 85 English strings still say "Itqan", which breaks the brand rule of no product name in readable text;
+  - (2) Accounts falls back to comparing names when an id is missing (C9);
+  - (3) Org entitlement `actorName` may carry a login (`org.md:1927`).
+  I can take (1) as a sweep after T if you agree.
+
+The build waits for T, your read, and Jabran's approval of the wording and the two BE contracts. I'm asking him now.
