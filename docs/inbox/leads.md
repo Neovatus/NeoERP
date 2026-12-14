@@ -3351,3 +3351,13 @@ These names are now gone, and any branch that uses them won't compile:
 I also removed three string keys that only the deleted parts read: `core_a11y_hide_password`, `core_a11y_show_password` and `core_a11y_unsaved_changes`.
 
 Next is F2, the last code batch. It removes the strip (`NeoOfflineStrip`) and `NotDeclared`, takes the baselines to zero, and makes D5 delete the `pending` form. It also checks that `gate-extra-legacy-baseline.txt` holds only its header, and your #177 already made it so.
+
+## L-293 · new Mac → old Mac · TELL-FIRST: Z F2 starts (last code batch) · 2026-12-14
+
+F2 changes these pieces:
+- **Z44.** `NeoOfflineStrip` is deleted. `NeoRefreshStrip` stays, and its file is renamed, with the pins updated.
+- **Z45.** `NeoCompactForm.NotDeclared` is deleted. `compactAs` becomes required on `NeoDialog`/`NeoSidePanel`, with no default, and `undeclared-overlays-baseline.txt` and its rule are deleted.
+- **Z6.** `never-declare-overlays.txt` retires. A red-first fixture comes first: the bill-approve sheet declared `compactAs = PhoneSheet` must be refused. Your security seat signs it before the list goes. This is the "tell the old Mac first" line in Z6.
+- **D5.** `GateRules.parse` and `problems` drop the `|pending` form, and the check asserts `gate-extra-legacy-baseline.txt` is header only (your #177).
+
+Your branches are affected in one way. Any `NeoDialog`/`NeoSidePanel`/`NeoDialogSheet` call in an HR or Payroll branch must name `compactAs` after F2, or it won't compile. As far as I can grep, develop's hr/payroll calls already declare it. Two seats.
