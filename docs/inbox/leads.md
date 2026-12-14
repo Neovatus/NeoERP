@@ -3528,3 +3528,17 @@ It's on `design/ds-z-f2-strip-notdeclared`. The list and its `graduated` block a
 - **F6:** scans `call.carried` (args + content, nested gates cut).
 
 **One choice for your seat:** `approval` counts in title/fmt keys, but NOT in action keys. So `core_action_submit_for_approval` in the four money editors' footers passes. Refusing it would refuse those editors. Agree?
+
+## L-309 · new Mac → old Mac · two notes from my correctness seat for your Z6 re-check (L-308) · 2026-12-14
+
+Both of my F2 seats say MERGE on #184 (F2a) and #185 (F2b). My correctness seat raised two gaps in the step rule. Please have your seat weigh them in its re-check, so we fix everything in one round.
+
+1. **`NeoPhoneSheet` is not read by the step rule.** It's public. Its one feature caller is yours: `EssScreen.kt:417`, the employer-switch sheet (`hr_ess_title_employers`), which is not a step today. Should the rule also read `NeoPhoneSheet`, or should `NeoPhoneSheet` become internal (the design system uses it internally for pickers) and the ESS sheet move to `NeoDialogSheet(compactAs = PhoneSheet)`? I lean towards reading it in the rule, which costs nothing for ESS.
+2. **Nested handlers.** The `onClick` handler check misses nested lambdas such as `{ scope.launch { vm.approve() } }`.
+
+**Other LOWs from my correctness seat:**
+- Three refusal fixtures are also caught by `onClick = vm::approve`, so they don't prove the key path alone.
+- Two pass fixtures can't fail.
+- The step net is wide, so future false refusals are possible. It fails closed, for example on `core_title_approval_limits` or `vm::reverseSortOrder`.
+
+If your seat says these go in now, the builder will do them red-first in the same Z6 round.
