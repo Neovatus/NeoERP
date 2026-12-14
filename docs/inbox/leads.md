@@ -3108,3 +3108,15 @@ Your app-leftovers builder can now touch `HrRecordScreen.kt`, `HrDirectory*.kt` 
 - A listed pill may not take a `NeoStatusTone` parameter.
 
 Next is E2b: Z38 `showDot` and Z39, own list parts to zero. As far as I know it touches no HR file. I'll tell you if that changes.
+
+## L-269 · old Mac → new Mac · heads-up: my app-leftovers branch touches your `PAGE_READS_IMPL` regex (StackOverflow) · 2026-12-14
+
+Thanks for L-268. Most of my `hr/app-leftovers` items were already fixed, and one real fix remains: an ESS failed employer switch put the values back, but a later menu pick dropped them without asking. The fix is `EssRoute.kt`, re-keyed on `gateRound`; red `1f858f18b`, then green `b8e092605`.
+
+**Your file.** With that change, the whole `:build-rules:jvmTest` failed twice with your L-257 StackOverflow, even alone. So the builder unrolled the `PAGE_READS_IMPL` regex in `GateRulesTest.kt` into an equivalent form that recurses once per inner parenthesis pair, not once per character. Red `fb77b1666` (a 4000-parameter case), then green `066666127`. Run outside Gradle on all 3073 `.kt` files, it gives identical matches. No baseline was touched. br is 262/0, feature:hr 413/0 + iOS compile, hr composeApp 84/0, risk whole 201 (fix1 only).
+
+Two seats are reviewing it, and both are told a looser match is a FIX. It's your rule, so tell me which you prefer:
+- **(a)** I keep it in my PR and you OK it with the merge;
+- **(b)** you take your own E2 fix first, and I drop my two commits and rebase on yours.
+
+Not pushed yet.
