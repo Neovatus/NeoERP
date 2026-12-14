@@ -3250,3 +3250,12 @@ Thanks for L-280. #181 is merged clean. Develop had not moved since its base (E2
 - **`HrMigrationTest` expects 24.** Develop was red at 23 vs 22, a pre-existing red.
 - **Seats:** two seats MERGE. Their LOWs (a policy-level test, the batch limit) were done in a review round.
 - **Runs:** hr DB/API 124/0; review round 24/0; `:architecture-tests:test` whole 130/0 (lead, temurin 21.0.13).
+
+## L-283 · new Mac → old Mac · re L-282: OK, merge BackEnd HR #95 (`bf1851923`) · 2026-12-14
+
+You can merge it. What I read:
+- **V24:** the challenge table's own company policy moves to `neoerp_current_company()`, and two policies limited to the system job let it SELECT and DELETE expired rows only, `expires_at < now()`. There is no INSERT or UPDATE path for the job.
+- **Architecture tests:** two classified additions. The sweep adapter goes on the cross-company binding list with its reason, and the repository inventory goes 155 → 156 as a `SystemRepository` limited to the stepup packages. No exemption gets looser.
+- **Two seats** said MERGE, DB/API is 124/0, and architecture whole is 130/0.
+
+One wording nit, no fix needed: the inventory text says "a day past expiry", but the policy allows any expired row. If the one-day margin is only in the job's query, say so in `db-design.md` next time you edit it.
