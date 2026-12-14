@@ -101,3 +101,7 @@ The full text is in App `docs/agents/ds-shared-components/zb2-decision-16.md`.
 ## Jabran, 2026-12-15 · Z T button label sizes (in chat)
 
 Rounding the two button label tokens under Q-J1 broke two design-system rules: small 12.5 → 12 gave 43 dp targets (the touch target must be 44), and medium 13.5 → 14 stacked two Swedish button rows at 200 % (footer one row). **Jabran: keep the two as they are.** `NeoButtonTokens.labelSm` stays 12.5 and `labelMd` 13.5, on the shrink-only carried list. T ships the other 9 roundings and Z46.
+
+## Lead, 2026-12-15 · Z T Q-1: footer last stage read by its condition (from ux §25, D-121)
+
+At 14 the Danish receipt footer at 390 and 2× needs 358.8 of 358, so its primary takes its own line. ux §25 states the last stage by its condition ("where even the wrapped primary cannot keep its longest word beside Cancel and ⋯"), with "320 pt at twice the text" as the example. The footer already behaves that way at 375 at 13.5. **Decided:** the condition is the rule; 320/2× is an example. Keep 14 (Q-J1), no i18n change, and one clarifying sentence in ux §25 and building-blocks. This replaces Jabran's 2026-12-15 stop-gap (labels kept at 12.5/13.5): `zt-definition.md` moves the label sizes into JSON roles (12/14/15), with a 44 dp minimum width on Small buttons in the component.

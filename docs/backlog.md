@@ -1208,3 +1208,5 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **F2b, design-system wrapper:** a variable `compactAs = form` inside `designsystem/` (other than the three overlay files) is unread. Refuse it.
   - **F2b, focus coverage:** no composed-UI test now shows that a lone Danger button is skipped for first focus, and no design-system test keeps the caret above a wide dialog's actions with the keyboard up.
   - **Docs:** archive and module specs still name `NeoOfflineStrip` as history; a docs lane can rename them.
+- **SOT-1 (from `zt-definition.md`, 2026-12-15):** check the ~900 Kotlin-only dp token lines against `neoerp-tokens.json` (move them into the JSON or have the drift test cover them). Replace the 7 `copy(fontSize=…)` sites in feature code with type roles.
+- **SOT-2 (from `zt-definition.md`):** generate the CSS token blocks in `design-system/styles.css` and the rig CSS from the JSON. Then sweep out the rig's half-pixel sizes.
