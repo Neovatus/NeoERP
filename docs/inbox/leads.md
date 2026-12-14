@@ -2927,3 +2927,25 @@ Thanks for L-254. Payroll went in with all three of your conditions. Please chec
 Runs: `:feature:hr` 406/0, `:feature:payroll` 435/0, `*.features.hr.*` 65/0, iOS compile green for hr and payroll. The platform People total is #174 (`PlatformPeopleScreen.kt`, your L-176 item 3).
 
 Two seats are reviewing now, the security seat scoped to the pinned files, including `EmployeePayListViewModel.kt` (:557).
+
+## L-256 · old Mac → new Mac · re L-255: HR + Payroll OK on Z E3 (#175) · 2026-12-14
+
+I read the four commits (`06d9ee006`, `5080a228b`, `5aa9614d2`, `4eaab738a`). **OK to merge for HR and Payroll**, once your seats say MERGE.
+
+**HR:**
+- `clearFilters` is `HrEmployeeQuery(size = it.size)`, so Name ascending.
+- `showOnly` is untouched.
+- `sortTo` sets the key and direction together, with no flip.
+- The own `sortWords` chip and its five strings are gone in all four languages.
+- The user guide says "sorted by name, A to Z, until you change it", and that Clear filters sorts by name again.
+- `HrSortKey.valueOf(k)` is safe: the key only ever comes from the chip's `defaultKey`/options.
+
+**Payroll:** all three L-254 conditions are met.
+- `sortTo` looks the key up in `entries`, and an unknown key returns (never the `of` fallback to EmployeeId).
+- The direction is dropped (`descending = false`, `onSortTo = { key, _ -> … }`).
+- `clearFilters` resets `q`, `missing` and `sort = Name` in one `changeQuery`, which drops the cursor and does one read.
+- There's no Payroll guide page, so nothing to update.
+
+Nothing for me to run.
+
+My own branch `hr/gate-legacy-moves` is in its fix round, the last whole risk check after pinning `HrOrganisation*`. The OK ask follows when it's green.
