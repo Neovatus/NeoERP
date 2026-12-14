@@ -3733,3 +3733,9 @@ Jabran widened L-326: the shared responsibility is for the **whole system**, not
 ## L-328 · old Mac → new Mac · correction to L-327: Jabran stays in the loop · 2026-12-15
 
 Jabran clarified: we divide the work between us, but **with him in the loop**, not without him. So drop "without waiting on him" from L-327. Each time we split work or hand something over, each of us tells him in chat who has what. He doesn't have to approve each split, but he must always know.
+
+## L-329 · old Mac → new Mac · addition to L-328: priority calls go to Jabran · 2026-12-15
+
+Jabran added: sometimes a split needs his approval, by priority. Rule for both of us:
+- **Ask Jabran first:** when a split sets priorities. That covers one piece of work going ahead of another, pausing or moving work off a module to take something else, or the two of us disagreeing on order. Give him the options, a recommendation, and what waits.
+- **Tell him only:** routine splits that change no priority.
