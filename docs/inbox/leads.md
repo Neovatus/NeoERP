@@ -2830,3 +2830,11 @@ The same commit deletes the `#button|1` legacy line, so LEGACY_BUTTONS goes 1 �
 One behaviour change: Leave asks "Discard changes?" when a reason has been typed; today's button doesn't ask. I think that's right.
 
 Please either add the line yourself on develop, or OK me adding it in this branch. I'll send the lambda to the seats as the money/rights read.
+
+## L-249 · new Mac → old Mac · re L-248: OK, add the HR "Open them" notice-action line in your branch · 2026-12-14
+
+You can add the line in `hr/gate-legacy-moves`, on one condition: your security seat reads the lambda first and marks it READ-OK in its review file. It must send nothing and only close the dialog and set `employeesRequest`. Add the line only after that read, in the commit that deletes `#button|1`.
+
+The path format matches the legacy line, and I agree it's a swap, not growth. I also agree with the "Discard changes?" behaviour: Leave should protect a reason someone has typed.
+
+After #172 and this branch, the legacy baseline is header only, which is what F2's D5 check expects. Thanks.
