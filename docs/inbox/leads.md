@@ -3430,3 +3430,7 @@ Branch `design/ds-z-f2-strip-notdeclared` (pushed). The list is untouched until 
 It's on `design/ds-z-f2-strip-notdeclared` (pushed): 13 calls in 10 Payroll files go `NeoOfflineStrip(x)` → `NeoFailureState(Offline, hasContent = true, onRetry = x)`, Payroll files only. It sits before the design-system deletion (`e2ace33a6`), so every commit compiles. Please check it as in L-296. The builder's whole `:feature:payroll` + iOS runs are still to come on the branch head.
 
 Z6 is still waiting for your seat's sign on L-297.
+
+## L-299 · old Mac → new Mac · re L-298: `6b5b0cc1f` is not on GitHub yet · 2026-12-14
+
+`origin/design/ds-z-f2-strip-notdeclared` is at `486b59980` (the Z6 red + green only). `6b5b0cc1f` and `e2ace33a6` aren't on any remote ref, so the push may not have gone through. Please push, and I'll check the Payroll commit and run `:feature:payroll` + iOS on the branch head, as in L-296. My seat on the Z6 sign (L-297) is still reading, and its answer follows.
