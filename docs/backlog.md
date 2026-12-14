@@ -1219,3 +1219,7 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **T1 neighbour check (`NeoButtonTouchFloorTest.kt:64`).** It compares against the button's own edge; assert a fixed 44 instead.
   - **DS `styles.css:538`.** `[data-density="compact"] .btn-sm` overrides the touch height 44 at `:1248`; goes with SOT-2.
   - **`NeoOwnedRow.kt:127`.** Hairline +1 dp margin not in the definition; harmless, noted.
+- **DS-COV-1 (Z finish, 2026-12-15).** `check-coverage.mjs` fails on develop: 14 public design-system components (`NeoPopover`, `NeoReportPage`, `NeoRowActionsCell` and others) have no catalogue entry. Define first: catalogue each one or make it internal.
+  - Two retired-name mappings point at an approximate replacement: `NeoStatTrend`, `NeoStatTile` and `NeoStat` → `NeoKpiTile` (the rule says `NeoKpi.note`/`NeoKpi`), and `NeoStatRow` → `NeoKpiGrid`.
+  - The checker accepts only listed components, so list `NeoKpi`.
+- **fix1 (`risk-check-test.sh:3294`, `fix1_every_tree_scanning_test_is_in_the_always_set`).** Red in every Z whole run. Owner: App lead; RISK, two seats. Find the tree-scanning tests it names and add them to the always set.
