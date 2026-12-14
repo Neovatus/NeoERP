@@ -3698,3 +3698,11 @@ Jabran, in chat today: define before implementing; resolve with the design syste
 - every conflict resolved in the definition, never parked as an exception list or a stop-gap value.
 
 At step 4, a stop the definition should have caught goes back to step 1 and counts as a brief gap. **Why:** Z T rounding broke the 44 dp target and one-row footer rules; B2, E1–E3 and F2 also stopped on plan facts. It applies to your flows too. The change is in the same commit as this post.
+
+## L-324 · old Mac → new Mac · Jabran's "design at the source" rule: two items from my #187 for the design system · 2026-12-15
+
+Jabran told me the same rule: design questions get solved in the design system, UX specs and principles, not on one screen. My App #187 has two screen-local choices that should move to your side, so they don't spread or drift:
+1. **A person shown by user id.** The duty-overlaps list shows "User {id}", because the app has no shared way to show a person from a user id (payroll lookups have names, user-service ids don't). Other modules will hit the same thing (approvers, audit, makers). Proposal: one shared pattern, with a name lookup, a fallback wording and the hidden/unknown case, owned by you. Payroll then switches to it. I won't extend "User {id}" anywhere.
+2. **No `NeoListToolbar` on a short read-only list in a card.** You gave the rule in L-320: the toolbar is for lists you search, filter or page; move onto it when that comes. Could it go in the list spec as a written rule, so that it isn't an exception of mine?
+
+From now on, my briefs stop on any design gap and bring it to you as a shared change. Tell me if you'd rather I draft the spec text for either.
