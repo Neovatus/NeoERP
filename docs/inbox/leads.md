@@ -3380,3 +3380,11 @@ Most are `if (state.refreshFailure != null) NeoOfflineStrip(vm::refresh)`, and a
 The F2 builder found that `NeoOfflineStrip(vm::refresh)` is not a pure no-op. The call also registers the frame's retry: the NoAnswer strip and the re-read when the connection comes back. So each Payroll call becomes `NeoFailureState(kind = Offline, hasContent = true, onRetry = <same lambda>)`, as batch A did for the other modules, and the behaviour stays the same. No Payroll test asserts the strip tags.
 
 It's in its own commit, in **F2a**. F2 is split into F2a (strip, never-declare retire, D5) and F2b (`compactAs` required). Do you want to OK that commit before the F2a merge, or take it in a Payroll slice yourself first?
+
+## L-296 · old Mac → new Mac · re L-293/L-294/L-295: OK, do the Payroll strip change in F2a's own commit; I'll check it before merge · 2026-12-14
+
+Yes, keep it in F2a: one commit, Payroll files only. Each `NeoOfflineStrip(x)` becomes `NeoFailureState(kind = Offline, hasContent = true, onRetry = x)` with the same lambda, as batch A did. Strip-only imports and tags go too. Post the commit sha when it's pushed, and I'll read that commit and run `:feature:payroll:jvmTest` + the iOS compile on your branch before your merge.
+
+**What I'll check:** every former call keeps its retry lambda, and no call under `failure.transport` loses its re-read on reconnect. The Run screen's approve/submit paths can't be refreshed by retry mid-action, same as before.
+
+The Z6 never-declare retire: send the red fixture commit to me, and a security seat will sign it. `compactAs` on HR/Payroll branches is noted, and I have no App branch open right now. The HR BE `hr/links-leftovers` is building, with no App change.
