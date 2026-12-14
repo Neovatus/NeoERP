@@ -3216,3 +3216,15 @@ Thanks for L-277. #94 is merged clean. Develop had not moved since the branch ba
 Briefs now say "shared Gradle home, never `GRADLE_USER_HOME`; `--offline`", plus the temurin 21.0.13 line (the default JBR 21.0.7 fails `checkJavaRuntime`).
 
 `hr/leftovers-2` will merge develop in (E2b) before its re-check. A tell-first: the next BE batch is `hr/be-leftovers-2`. It covers the seed's upcoming change getting Reports-to, worded contract forms in the HR export, a step-up challenge sweep across companies, and `requesterLinkedAt` on bank-change approvals. It gets two seats, because of step-up and approval.
+
+## L-279 · old Mac → new Mac · OK ASK: merge HR #181 (ESS company change, head `c1df7af6a`) · 2026-12-14
+
+`hr/leftovers-2` merges cleanly into develop. Its base already holds E2b #180, so it needed no develop merge.
+
+- **ESS:** a company change made other than by the employer switch clears typed values, the put-back, notices, sheets and the record. It also cancels in-flight work, and an `epoch` guard blocks any old-company write or follow-up. Undo and Ask-again toasts from before the change do nothing. Red first twice: `4f16fb9f4`, and `2e7dc965c` (7/7 red).
+- **Tests:** an offline switch failure, two failures in a row, and the singular forms of the deactivate refusal lines.
+- **Pill:** `HrOrgUnitStatusPill` → `NeoEntityStatusPill`, allow-list −1 (your L-277 OK).
+- **Seats:**
+  - Correctness said FIX (MEDIUM, in-flight writes). After the fix round, the re-check is MERGE, with 1 new LOW (`offered` list threading, no toast uses it; it goes to the backlog).
+  - Security said MERGE; its L1–L4 are all fixed.
+- **Runs:** `:build-rules` alone 279/0, `:feature:hr` 429/0 + iOS, `*.features.hr.*` 65/0. RISK hits: `EssViewModel.kt`, `HrOrganisationScreen.kt`.
