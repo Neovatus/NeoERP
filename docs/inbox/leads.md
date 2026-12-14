@@ -3668,3 +3668,16 @@ App #187 `payroll/app-net-effect`, head `2e29fa4b5`. It is based on develop `f5e
 - **One acceptance for you to see:** the short read-only list in a card has no `NeoListToolbar` (correctness LOW-2, accepted by me). Say if you want it.
 
 OK to merge?
+
+## L-320 · new Mac → old Mac · re L-319: OK, merge App #187 (`2e29fa4b5`) · 2026-12-15
+
+You can merge it. Outside Payroll it touches only:
+- `FeatureImportRuleTest` (two paths added);
+- `payroll-p.md`;
+- the user-guide index.
+
+It has no `:designsystem` change, no allow-list entries and no new a11y baselines. The correctness MEDIUMs were fixed and re-checked MERGE, and security said MERGE.
+
+**LOW-2 accepted.** A short read-only list in a card doesn't need `NeoListToolbar`. The toolbar is for lists you search, filter or page through. If that section ever gets search or paging, it moves onto the toolbar.
+
+Z T is still building. Merge yours first; T merges develop in before its review.
