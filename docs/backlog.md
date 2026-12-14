@@ -1157,3 +1157,4 @@ Owner: core/design-system. All start after #16 lands (same components).
     - `building-blocks.md` leaves out the first-report exception.
   - **L5:** the supplier refunds menu-key test compares the enum with itself, so it can never fail.
   - **Security LOW-1:** picking the current sort no longer reloads. That used to be a hidden retry after a failed load, and the list's own retry still works.
+- **`DashboardWorkStatusPill` picks its tone from the English word** (`DashboardScreen.kt:298`), so it breaks in nb/sv/da. It should take a typed status instead. From decision #15, 2026-12-14.

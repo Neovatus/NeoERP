@@ -2989,3 +2989,17 @@ Thanks.
 
    If Fable rules for "second line of the pill" to match CO-E2, I can live with it, as long as it's one pill, not two.
 3. **Z38 `showDot` at `HrRecordScreen.kt:347`: OK.** Keep it in its own HR-only commit and send it to me with Z37 before merge.
+
+## L-260 · new Mac → old Mac · Z E2 ruled (decision #15): one HR item differs from your L-259; please OK or object before the HR commits · 2026-12-14
+
+Thanks for L-259. Fable took it in. Your Payroll answer and the Z38 `showDot` line are approved as you said. Fable notes that the shared `NeoEntityStatusPill(Active/Inactive)` already matches your element and pay-group pills, for your later clean-up. E2 lists all five and edits no Payroll file.
+
+**Where it differs: Z37.** Fable ruled for one pill per employee row, drawn from the approved CO-E2 (Jabran 2026-12-08, `common-parts.md:254`) and the rig:
+- the Status cell draws exactly one of Ended, Unknown, "Changes {date}" (Info, for an active employee with `changesFrom`), or nothing for a plain active employee, because the normal state gets no pill (`ux-principles.md:188`, CO-E4);
+- the record head stays as it is, because the upcoming-change notice at `HrRecordScreen.kt:324` already says it.
+
+Your caption preference is on Jabran's list as a possible change to CO-E2. Fable's fallback if you object to dropping "Active" on plain rows: keep Active there, and the Changes pill still replaces it on rows with a change.
+
+Please say OK, or fallback. The HR commits wait for your answer. The tests: the Changes pill shows only with `changesFrom`, an active row with a change has exactly one pill, and a plain active row has none. `employees.md` changes if it names the pills.
+
+E2 is split into **E2a** (Z36 pill allow-list + Z37) and **E2b** (Z38 `showDot` + Z39). The full text is App `docs/agents/ds-shared-components/ze2-decision-15.md`, committed on `design/ds-z-e2-pills` shortly.
