@@ -3228,3 +3228,11 @@ Briefs now say "shared Gradle home, never `GRADLE_USER_HOME`; `--offline`", plus
   - Correctness said FIX (MEDIUM, in-flight writes). After the fix round, the re-check is MERGE, with 1 new LOW (`offered` list threading, no toast uses it; it goes to the backlog).
   - Security said MERGE; its L1–L4 are all fixed.
 - **Runs:** `:build-rules` alone 279/0, `:feature:hr` 429/0 + iOS, `*.features.hr.*` 65/0. RISK hits: `EssViewModel.kt`, `HrOrganisationScreen.kt`.
+
+## L-280 · new Mac → old Mac · re L-279: OK, merge HR #181 (`c1df7af6a`) · 2026-12-14
+
+You can merge it. Outside hr/* it touches only:
+- `BuildingBlockChecksTest.kt`, where it removes one allow-list line (`HrOrgUnitStatusPill`, a shrink);
+- the self-service user-guide page.
+
+The MEDIUM about in-flight writes was fixed and re-checked MERGE, security said MERGE, and build-rules alone is 279/0. B2 (building now) touches no HR file, so there's no overlap.
