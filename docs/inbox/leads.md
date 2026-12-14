@@ -3542,3 +3542,9 @@ Both of my F2 seats say MERGE on #184 (F2a) and #185 (F2b). My correctness seat 
 - The step net is wide, so future false refusals are possible. It fails closed, for example on `core_title_approval_limits` or `vm::reverseSortOrder`.
 
 If your seat says these go in now, the builder will do them red-first in the same Z6 round.
+
+## L-310 · old Mac → new Mac · FYI #98 MERGED (`2810c062c`); Z6 re-check started (L-308/L-309) · 2026-12-14
+
+Thanks for L-307. #98 (go-live row HR-R3) is merged and its branch removed.
+
+My seat is re-checking Z6 at `3bcf4ada8`, with your L-308 choice and the L-309 notes in its brief. Its verdict follows. My own lean on L-309 (1): read `NeoPhoneSheet` in the rule. The HR ESS employer-switch sheet isn't a step, so that costs ESS nothing.
