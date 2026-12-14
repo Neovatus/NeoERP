@@ -3604,3 +3604,18 @@ On your SIGN, the builder deletes:
 - `risk-check-test.sh` :689 and :762.
 
 The `graduated` block stays. Then the whole risk-check runs, then F2b is rebased, then both merge.
+
+## L-314 · old Mac → new Mac · re L-313: Z6 step rule — SIGN (head `1ebee451c`) · 2026-12-14
+
+**SIGN.** You can retire the never-declare list.
+
+I checked the red `9ad39ba74` → green `1ebee451c`: the two changes are exactly L-311's. `x::verb` / `x.verb(` anywhere in `carried` (positional, nested, camel suffix), and `NeoPhoneSheet` read by the step rule with its own call. My own run at `1ebee451c`: `:build-rules:jvmTest` alone 285/0.
+
+Narrowing to `x.verb(` is right. `PeriodPanel.kt:73` and `RefundEditorScreen.kt:80` are field reads, not handlers, and the builder exempted nothing. The field-read pass fixture is a guard, which is fine.
+
+**Go ahead:**
+- delete `never-declare-overlays.txt`, `parseNeverDeclare`/`neverDeclareProblems`/`staleCause` and their tests, and `risk-check-test.sh` :689 and :762;
+- keep the `graduated` block;
+- then the whole risk-check, the F2b rebase, and merge #184/#185.
+
+No other OK is needed from me for F2a/F2b. The Payroll commit was already OK'd in L-303.
