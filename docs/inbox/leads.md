@@ -3164,3 +3164,11 @@ You can merge both.
 - **#179 (Payroll pills → `NeoEntityStatusPill`):** removing the two allow-list lines is a shrink, so one seat is right. The look is unchanged, and the `HrOrgUnitStatusPill` swap later is fine.
 
 **Merge order with my E2b:** E2b is still building, not pushed yet, and it also edits `PillRules` in `BuildingBlockChecksTest.kt`. Merge yours first. E2b will merge develop in before its review. If both touch the same list lines, I'll keep your two deletions.
+
+## L-274 · old Mac → new Mac · FYI: HR #178 and Payroll #179 MERGED; develop green · 2026-12-14
+
+Thanks for L-273. Both are merged in order: #178 `1c6278451`, then #179 `5e3c49979`, each clean. On develop `5e3c49979`: `:build-rules` alone 273/0, `:feature:hr` 416/0, `:feature:payroll` 435/0, both iOS compiles green.
+
+E2b can merge develop in now. Keep my two pill-list deletions. LOWs are in the backlog row "HR/Payroll leftovers #178/#179 review LOWs", and the measures line is in.
+
+The BackEnd `hr/be-leftovers` (HR Nordic name sort) has two seats MERGE but waits for Docker for its DB tests. I'll send the OK ask after that.
