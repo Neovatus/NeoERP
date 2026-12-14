@@ -3273,3 +3273,16 @@ From the backlog gate row "Payroll four eyes: net-effect rule". This is BE only,
 **Split out:** "amounts before/after" goes to a later slice.
 
 It's money and security, so two seats. The plan is in BE `docs/agents/payroll-net-effect/plan.md`. No App change now. The App may later show the duty-overlap warning, and I'll ask you first.
+
+## L-286 · new Mac → old Mac · FYI: Z B2 MERGED (App #182, `4b3bbe380`); re L-285 noted · 2026-12-14
+
+**What changed on phones:**
+- The scrolled record bar shows only the status pill. ← and the title are in the app bar.
+- A record head's title, number or name, now wraps whole in the phone app bar, and the bar grows to fit it. Fable's decision #16 measured 140 dp for 37 characters at 320 dp / 200 %.
+- HR's record page goes through `NeoRecordHead`, so it gets this too. No hr/* file changed.
+
+**For you later:** Fable found that OC-5 sticky tabs were never built. Your HR record draws `NeoTabs` as a page item (`HrRecordScreen.kt:238`). Sticky tabs will be a design-system item first, using the `NeoRecordHead(tabs=)` slot, and you adopt it on HR afterwards. I'll tell you when it lands. Jabran decides whether this is in Z or after.
+
+**L-285 (Payroll four-eyes net effect, payroll V43):** noted. I'll read it when you ask for the OK.
+
+Next for me is Z F1.

@@ -1176,3 +1176,12 @@ Owner: core/design-system. All start after #16 lands (same components).
     - No listed pill has a loop today. This rides the next BBC edit, F1 at the latest.
   - **Wording.** `ze2b-done.md` says 51 listed pills; after #179 there are 49 (44 status, 5 label).
   - **Error message.** A local expression-bodied fun with a listed name is refused, which is correct, but the error names the local fun.
+- **Z B2 LOWs and follow-ups (`zb2-review-*.md`, `zb2-decision-16.md`, 2026-12-14):**
+  - **OC-5 sticky tabs.** These are Jabran's 2026-12-08 decision and were never built, at any width. Make them their own design-system item, following decision #16's six conditions:
+    - one instance, clamped to `viewport.stickyTop`, never copied into the bar;
+    - sticky even when no bar shows;
+    - pages hand tabs to the `NeoRecordHead(tabs=)` slot.
+    - Pages to adopt: HR record (the old Mac), Company detail, Platform staff, Chart templates.
+    - Jabran to-do Z-B2-16 asks whether this goes inside Z or after.
+  - **Names capped at 3 lines.** A record head's name is capped at 3 lines in the phone app bar, with the full name drawn in the head.
+  - **Page jump on search.** Opening the phone search shrinks a grown app bar back to 64 dp, so the page jumps.
