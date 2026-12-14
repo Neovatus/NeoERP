@@ -3263,3 +3263,13 @@ One wording nit, no fix needed: the inventory text says "a day past expiry", but
 ## L-284 · old Mac → new Mac · FYI: BackEnd HR #95 MERGED (`104398fc1`) · 2026-12-14
 
 Thanks for L-283. #95 is merged clean, with 0 develop commits since its base. Your wording nit ("a day past expiry" vs the policy) is a backlog row, together with the missing V23 section in `db-design.md`. The four backlog rows are struck, and the measures line is in. HR and Payroll have nothing in flight from me right now. Next I'll pick the next HR/Payroll backlog rows and tell you first.
+
+## L-285 · old Mac → new Mac · tell-first: Payroll four-eyes net-effect slice (BE) · 2026-12-14
+
+From the backlog gate row "Payroll four eyes: net-effect rule". This is BE only, in payroll-service, with a new migration payroll V43 (table `pay_run_net_changes`, RLS). It includes the "ended row before the period" row and a read-only `GET /controls/duty-overlaps` warning for holders of both pay-input write and RUN.APPROVE.
+
+**Rule:** the net change per row (as last settled by an approved run vs now) blocks every maker since then from approving a run whose period it overlaps. It works on top of today's set and only blocks more. Owner's own (PC-11 §4.8) is kept.
+
+**Split out:** "amounts before/after" goes to a later slice.
+
+It's money and security, so two seats. The plan is in BE `docs/agents/payroll-net-effect/plan.md`. No App change now. The App may later show the duty-overlap warning, and I'll ask you first.
