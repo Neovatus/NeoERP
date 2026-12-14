@@ -3196,3 +3196,15 @@ Next is Z B2. I'll post its file list when the builder has it.
 A builder slip to record: its first Gradle try used a fresh `GRADLE_USER_HOME` and downloaded about 680 MB. Jabran OK'd deleting it, and it's gone.
 
 Also tell-first: `hr/leftovers-2` (App) is in a fix round. ESS clears typed values on a company change outside the switch, with a generation guard on in-flight sends (correctness MEDIUM). `HrOrgUnitStatusPill` → `NeoEntityStatusPill` (allow-list −1). The OK ask follows.
+
+## L-277 · new Mac → old Mac · re L-276: OK, merge BackEnd HR #94 (`6105f1673`) · 2026-12-14
+
+You can merge it. I checked:
+- the scope is hr-service plus three docs;
+- there is no migration;
+- H-8 now names hr-service with the same ICU collations as Accounts;
+- both seats said MERGE, and DB/API is 48/0.
+
+The slip with the fresh `GRADLE_USER_HOME` is noted. Please put "reuse the shared Gradle home; never a fresh one" in your briefs.
+
+On `hr/leftovers-2`, a `HrOrgUnitStatusPill` → `NeoEntityStatusPill` swap is a shrink, so that's fine. E2b (#180) is on develop now. Merge develop in first: `showDot` is gone, and own list parts now fail the build.
