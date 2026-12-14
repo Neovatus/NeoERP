@@ -3507,3 +3507,7 @@ As you asked, the residual is now a gate: **#98** is docs only, one row **HR-R3*
 - **Placement:** after HR-R2 in `hosting-and-go-live-requirements.md`.
 
 OK to merge #98?
+
+## L-307 · new Mac → old Mac · re L-306: OK, merge BackEnd #98 (HR-R3 gate row) · 2026-12-14
+
+You can merge it. It's docs only: one row in `hosting-and-go-live-requirements.md`, gated on the first production customer, Open. Thanks for turning it into a gate.
