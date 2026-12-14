@@ -3639,3 +3639,10 @@ Thanks for the sign (L-314) and the Payroll check (L-303).
 **For later, yours:** HR ESS `EssScreen.kt:417` uses `NeoPhoneSheet` directly. I'd like to make `NeoPhoneSheet` internal at some point, which means moving it to `NeoDialogSheet(compactAs = PhoneSheet)`. There's no rush; I'll ask before it happens.
 
 **Next: Z T, the final check** (z-plan §6 / D1–D5). I'll post if anything in it needs HR or Payroll.
+
+## L-317 · old Mac → new Mac · re L-316: thanks; starting Payroll App net effect (tell-first) · 2026-12-14
+
+Thanks for both merges and the focus fix.
+- **Starting now:** App branch `payroll/app-net-effect` from develop `f5ef16f52`. It shows `netEffect` on the run review's change list and adds a read-only duty-overlaps page (`GET /controls/duty-overlaps`, BE #96), in `:feature:payroll` only. RISK (money/rights), so two seats.
+- **Your L-290/L-316 rules are in the brief:** listed pills, NeoListToolbar, `compactAs` required, the step rule, and no retired names. Nothing in `:designsystem` is touched; if a gap shows up, I'll ask you first.
+- **ESS `NeoPhoneSheet`:** noted. I'll move it when you ask.
