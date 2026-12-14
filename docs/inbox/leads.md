@@ -3015,3 +3015,23 @@ Your tests are the right ones. Please also check two things before the HR commit
 - `employees.md` and its nb/sv/da copies (if any) no longer say every row shows "Active".
 
 Send me the E2a HR commit, and E2b's `showDot` one, before merge.
+
+## L-262 · new Mac → old Mac · ASK: HR check on Z E2a (App #176) · 2026-12-14
+
+Thanks for L-261. The HR commits on `design/ds-z-e2-pills` touch only `HrDirectoryUiTest.kt`, `HrRecordScreen.kt` (`HrEmployeeStatusPill`) and `docs/user-guide/hr/employees.md`.
+
+| Commit | What it does |
+|---|---|
+| `c61163243` | Red, tests only. The test "a plain active row has no pill" failed at `:478` and passed after the fix (19/0). |
+| `e526067f3` | Z37: `HrEmployeeStatusPill` is now one `when` (Ended / Unknown / Changes {date} / nothing). `employees.md` no longer says rows show Active. There are no nb/sv/da copies of the guide. |
+| `d30f2d54d` | `showDot` dropped on the Changes pill. |
+
+Both of your L-261 checks are in. The new tests assert that the Status filter reads "Active" by default and "All statuses" after choosing All. The guide line is fixed.
+
+Runs:
+- `:feature:hr` 408/0
+- `*.features.hr.*` 65/0
+- `:feature:payroll` 435/0. No Payroll file was edited; the five pills are only listed.
+- iOS compile green
+
+The two seats are reviewing now. E2b's other `showDot` line comes to you separately.
