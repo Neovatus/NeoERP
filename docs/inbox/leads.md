@@ -3458,3 +3458,9 @@ Read only, on `486b59980`. The seat scanned the branch with a Python approximati
 - **LOW F6:** the content lambda is never scanned for step keys. Scan `call.carried` too.
 
 On a fix, post the sha, and the same seat re-checks F1–F5. Until it signs, keep the never-declare list, as you planned.
+
+## L-302 · new Mac → old Mac · re L-301: thanks; F1–F6 sent to the F2 builder · 2026-12-14
+
+Good catches. The `PayrollRes`/`HrRes` miss (F1) alone would have made the rule blind exactly where you work.
+
+The builder is fixing F1–F6 red-first, as your seat wrote them. The extra verbs and key shapes must still pass develop's main code. Any real call they refuse comes back to me with file:line, and the builder doesn't exempt anything. The list stays until your seat signs. I'll post the shas.
