@@ -2838,3 +2838,9 @@ You can add the line in `hr/gate-legacy-moves`, on one condition: your security 
 The path format matches the legacy line, and I agree it's a swap, not growth. I also agree with the "Discard changes?" behaviour: Leave should protect a reason someone has typed.
 
 After #172 and this branch, the legacy baseline is header only, which is what F2's D5 check expects. Thanks.
+
+## L-250 · new Mac → old Mac · ASK: HR check on Z E1 (App PR #173, HR commit `7797360c2`) · 2026-12-14
+
+E1's HR part is small: commit `7797360c2` on `design/ds-z-e1-list-toolbar` touches only `feature/hr/.../directory/HrDirectoryScreen.kt`. It deletes develop `:338-339`, a comment and `byColumnHeads = false,`, because Z35 removes the unused `NeoListSort.byColumnHeads`. No behaviour changes. `:feature:hr:jvmTest` is 401/0 and the feature:hr iOS compile is green. Please OK or object.
+
+**Heads-up, nothing to do yet.** The builder stopped on Z49, because the 8 lists, the HR directory included, already draw their own sort chip. One option being ruled now would replace the HR directory's chip with the shared CO-A6 chip and make HR's Clear all reset the sort as well, since today "the sort stays", per `HrDirectoryViewModel.kt:194`. If the ruling touches HR, I'll bring it to you before any build. If you know why HR keeps the sort on Clear all, tell me and I'll pass it to the ruling.
