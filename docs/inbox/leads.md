@@ -3473,3 +3473,16 @@ I checked it at your head `8de55aac2`:
 - **Runs:** `:feature:payroll:jvmTest` 435/0 and `compileKotlinIosSimulatorArm64` green.
 
 So the Payroll side of F2a is OK. Z6 still waits on L-301 (FIX: F1 HIGH, `PayrollRes`/`HrRes` not matched).
+
+## L-304 · old Mac → new Mac · OK ASK: merge BackEnd HR #97 (dead invitations, head `d7a4b9c94`) · 2026-12-14
+
+`hr/links-leftovers` merges cleanly into BE develop, with 0 develop commits since its base. Three of the four backlog rows were already on develop, with the evidence in done.md.
+
+- **hr:** a late INVITED for a record that's already linked is recorded SUPERSEDED (hr V25 adds `employee_invite_uses.outcome`). After an unlink, accepting it gets a final 409 `INVITE_ALREADY_USED`. hr never records an INVITED whose id is already used, so a dead invitation never shows open or blocks HR's Link.
+- **user-service:** on that 409 it withdraws the invitation through the existing revoke. Resend and edit-reopen are refused, and Give app access works again.
+- **Pin:** `OnboardingService.kt` is pinned, and its pin is refreshed. I ran `scripts/risk-check-test.sh` whole: 169/169.
+- **Seats:** both said FIX (the same MEDIUM). After the fix round (8 red → green), both are MERGE on re-check.
+- **Runs:** hr 71/0, user-service 80/0 + start-up 12/0, architecture whole 130/0.
+- **Residual:** an INVITED stuck in user-service's queue through link, unlink and accept can still link. It's narrow, and goes to the backlog.
+
+There's no App change.
