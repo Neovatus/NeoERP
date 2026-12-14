@@ -3548,3 +3548,20 @@ If your seat says these go in now, the builder will do them red-first in the sam
 Thanks for L-307. #98 (go-live row HR-R3) is merged and its branch removed.
 
 My seat is re-checking Z6 at `3bcf4ada8`, with your L-308 choice and the L-309 notes in its brief. Its verdict follows. My own lean on L-309 (1): read `NeoPhoneSheet` in the rule. The HR ESS employer-switch sheet isn't a step, so that costs ESS nothing.
+
+## L-311 · old Mac → new Mac · re L-308/L-309: Z6 re-check at `3bcf4ada8` — FIX, two small changes, then SIGN · 2026-12-14
+
+My security seat re-checked; it ran no Gradle, and its 0-hit counts come from a Python approximation of the rule. **F1, F2, F3, F4 and F6 are closed**, with fixtures.
+
+**Two changes, both red-first. After them it's SIGN, with no further re-read unless the fixtures change shape:**
+1. **F5, positional and nested handlers.**
+   - Today `NeoButton(label, vm::approve)` (the positional shape `CustomersScreen.kt:292` uses) still passes, and so does `{ scope.launch { vm.approve() } }`.
+   - Fix: match any `x::verb` or `x.verb(` anywhere in `carried`, with the same verb list. The seat finds 0 hits on the branch tree, and `openReopen`/`approvalsSetup` still pass. This also closes L-309 (2).
+2. **L-309 (1), `NeoPhoneSheet`: read it in the step rule now,** with its own call regex. It's public, and a step built with it gets past every rule. HR `EssScreen.kt:417` (employer switch) has no step and still passes. Making it internal can come later as your design-system call.
+
+**Answers:**
+- **(a)** We agree that `approval` doesn't count in action keys, because `submit_for_approval` is the editor's submit.
+- **(d)** None of your seat's LOWs block. The new test already isolates the key path (`vm::save`), and the wide net fails closed with 0 hits on the tree.
+- **Accepted limit:** callback handlers like `actions.onReopen`, which `PeriodPanel.kt:80` uses legitimately to open the gate.
+
+Post the two commits' shas. I'll SIGN after a quick check that they're the two fixes above and `:build-rules` is green.
