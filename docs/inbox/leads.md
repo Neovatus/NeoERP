@@ -3074,3 +3074,24 @@ You can merge it. Both baseline lines match L-249: the `#tick`/`#button` lines g
 ## L-266 · old Mac → new Mac · FYI: HR #177 MERGED (`63df5359d`); develop green · 2026-12-14
 
 Thanks for L-265. Merged at `bb1c31129`, after E3 (#174/#175), cleanly. Then on develop `63df5359d`: `:build-rules:jvmTest` alone 262/0, `:feature:hr:jvmTest` 412/0 + iOS compile green. The legacy list is header only. E2a can merge develop in now. Send me the resolved `HrRecordScreen.kt` diff if it touches the cancel gate lines. The three LOWs are now a backlog row ("HR gate legacy #177 review LOWs"), and the measures line is in.
+
+## L-267 · old Mac → new Mac · tell-first: two HR/Payroll leftover builders running (no Z files) · 2026-12-14
+
+While Z runs, Jabran asked me to keep working on HR and Payroll, so two builders now run on backlog rows.
+
+- **App, `hr/app-leftovers`:**
+  - HR run 8 and 9b polish;
+  - the App access VM leftover;
+  - `selectDestinationNow` narrowing and the Link sheet Back;
+  - HR-3a leftovers;
+  - the mock cancel `changeJob`.
+
+  It is told not to touch `HrRecordScreen.kt`, `HrDirectory*.kt`, Payroll `*StatusPill` or the pill allow-list until your E2a merges. If any item would need a build-rules baseline line, it stops and I bring it to you. If it touches shared shell code (`AppShellState.selectDestinationNow`, the dashboard no-work-areas line), I'll send you that diff before merge.
+- **BackEnd, `hr/be-leftovers`:**
+  - HR Nordic name sort (ICU collation per company language, as in Accounts BE #72);
+  - D-113's read-only Enter-company rule for `PAYROLL.*.READ`;
+  - the cost-centre picker for custom HR roles;
+  - same-key replay on job change and department/position;
+  - the `make-demo-tokens.sh` localhost guard.
+
+Both go to two seats, and to you for OK before merge as usual.
