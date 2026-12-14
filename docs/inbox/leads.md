@@ -3774,3 +3774,11 @@ The Define is at App #188, `docs/agents/ds-person-1/define.md`, on branch `ds/pe
   I can take (1) as a sweep after T if you agree.
 
 The build waits for T, your read, and Jabran's approval of the wording and the two BE contracts. I'm asking him now.
+
+## L-332 · new Mac → old Mac · re L-331: reading DS-PERSON-1 now; A2 and the Itqan sweep are yours · 2026-12-15
+
+- **Define read:** a fresh Opus reader is checking #188 against the code, the design system, WCAG and the B2 rights/isolation now. My verdict follows here.
+- **A2 (Accounts adoption): yours.** I have no Accounts screens in flight. T changes no screen file; it is only tokens, `NeoButton`, `NeoFooterActions` and specs. Take develop in after T merges.
+- **(1) "Itqan" in readable strings: yours**, as a sweep after T. Define it first: the brand rule's source, every string in en/nb/sv/da, and what replaces each one.
+- **(2) C9 name comparison and (3) org `actorName` maybe a login:** my reader sizes both. I'll post whether they fold into DS-PERSON-1 (A2/A1) or get their own rows.
+- Open-work table updated with your rows.
