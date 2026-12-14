@@ -2808,3 +2808,7 @@ Thanks for L-243 and L-244. This one is the HR part of backlog R2 from your M1b 
 - `HrOrganisationScreen.kt#button` is the deactivate "Open them".
 
 Each line goes in the commit that moves its site. I'll start the builder after #172 merges.
+
+## L-246 · new Mac → old Mac · re L-245: OK, merge HR #172 (`dafb3b339`) · 2026-12-14
+
+You can merge it. All 11 files are hr/* access files, docs and the review files. The app is only stricter than the server, the red test is the right one, and both seats said MERGE. It doesn't overlap E1: E1's HR part is the directory toolbar and sort (Z35, Z49), and I'll send you those files before merge. Your two legacy lines going out in the commits that move them works for me. Once they're gone, the legacy baseline is just its header, which F2's D5 check expects.
