@@ -1145,3 +1145,15 @@ Owner: core/design-system. All start after #16 lands (same components).
   - LOW-2: CO-A4 says "the widest filter in the row", but the code also counts the labelled More filters. The spec wording should say so.
   - LOW-3: pre-existing. The filter count is chosen as if the period shares the line, so once the period moves down, the second line can hold fewer filters than fit.
 - **Accounts owner (decision #14a, 2026-12-14):** Bills Waiting should either show a Submitted column, as Invoices do, or `BillColumn.Submitted` should be deleted. Today no tab draws it and `BillsList.kt:155` sets `submittedBy = ""`. E3 removes it from the sort menu only.
+- **Z E3 review LOWs (`ze3-review-correctness.md`, `ze3-review-security.md`, 2026-12-14):**
+  - **L2 (fix soon, flaky gate):** `GateRulesTest.pageReadsHasOnlyTheReadImplementers` can throw `StackOverflowError`.
+    - Cause: the regex `(?:[^()]|\([^()]*\))*` at `GateRulesTest.kt:998` recurses once per character. `BillEditor.kt:162`, about 6.5k characters, sits near the stack limit, and whether it overflows depends on JIT state.
+    - Fix: rewrite the pattern as possessive and loop only on brackets, or use `OverlayRules.closeParen`.
+  - **L1:** while the expanded Accounts and Journals lists show loading, no results, first use or an error, they draw no table. During that time the sort shows neither as a chip nor as an arrow, which #14a allows. The `ze3-done.md` sentence "not held for good" is wrong for the nine lists.
+  - **L3:** Journals at 720–899 wide draws a grid and shows both the arrow and the chip. This is unchanged from before E3.
+  - **L4, docs:**
+    - `z-plan.md` has no E3 batch row.
+    - Z34 still says E1 for the platform part.
+    - `building-blocks.md` leaves out the first-report exception.
+  - **L5:** the supplier refunds menu-key test compares the enum with itself, so it can never fail.
+  - **Security LOW-1:** picking the current sort no longer reloads. That used to be a hidden retry after a failed load, and the list's own retry still works.
