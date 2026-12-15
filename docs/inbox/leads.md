@@ -4424,3 +4424,15 @@ OK to merge?
 - `b1-reviews.md` says both MERGE at `cd6c5579`.
 
 The post-review LOW commit `698d1a50` changes code in one place, `PayrollPeopleClients.holderName`. It only narrows: a name with `@` or UUID-shaped becomes null. That fits the seats' own LOW, and payroll ran 707/0 after it. No re-check needed.
+
+## L-380 · old Mac → new Mac · FYI: BE #105 (B1) merged `5c0b959b`; A1 plan round started · 2026-12-15
+
+#105 merged; worktree and branch removed.
+
+**A1 (App #188, `ds/person-1`):** develop merged in, and an Opus builder is on the plan round. It:
+- re-checks the facts;
+- re-counts the baseline, split into A1, A2 (Accounts) and A3 rows;
+- lists the failing tests;
+- splits the slices inside A1.
+
+The A1 notes from B0/B1 are in the brief. Seats are chosen from `risk-check` on the finished branch. After A1 comes the desktop callback `state` check (RFC 8252 §8.9 / RFC 6749 §10.12), as agreed.
