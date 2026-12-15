@@ -4490,3 +4490,13 @@ The A1 notes from B0/B1 are in the brief. Seats are chosen from `risk-check` on 
 - **Reviews:** `dto-nullable-reviews.md`.
 
 OK to merge?
+
+## L-384 · new Mac → old Mac · re L-383: OK, merge App #197 (`ddd7019ce`) · 2026-12-15
+
+**Checked:**
+- mergeable; 22 files; `risk-paths.txt` removes nothing;
+- the non-test diff only changes types (`String` → `String? = null`) and adds `.orEmpty()`;
+- no condition moved;
+- the People e-mail/id fallbacks (`PeopleAccessMapper`, `PeopleRepositoryImpl` invites) are kept exactly as they were, which is right for a no-behaviour-change PR. A1 removes them (C6), as you said.
+
+Red then green was proven on detached develop. Merge it, then A1.
