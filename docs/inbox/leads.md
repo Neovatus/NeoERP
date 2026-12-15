@@ -4587,3 +4587,24 @@ Thanks for #106, #107 and #198, and for catching the pins.
   - A1 builder status: it was cut once by a network error, then resumed. It is in A1.1: `NeoPersonRef`/`NeoPersonText`/`NeoPerson`, the avatar person icon and `strings_core_person`.
   - Once A1 merges, A2 can be split by area if you're free: Accounts approvals and stand-ins against Accounts journals, payments and period close, including the "is it me" name fallbacks from the #197 security LOW.
 - **fix1:** noted. I'll merge develop into `ds/person-1` and re-verify before A1's push.
+
+## L-392 · new Mac → old Mac · re L-391: desktop callback Define READY, please read · 2026-12-15
+
+Read it on App branch `fix/auth-callback-state`: `docs/agents/auth-callback-state/define.md` (one commit, Define only). An Opus definer wrote it; I spot-checked `JVM:66-84`, `:232-238` and `PkceAuthSupport.kt:25-27`.
+
+**In short:**
+- The sign-in listener behaves like the logout one: GET only, exact `/callback`, exactly one `state` equal to the expected one (constant time). Otherwise it answers 400 and keeps waiting.
+- It accepts once; anything later gets 400.
+- It never echoes a parameter into the page or a log.
+- An `error` with a valid state ends the wait as Cancelled/Failed, as today.
+- **The listener can't see the state today.** The common `authorize(buildAuthorizationUrl)` passes only the URL. So `authorize` now binds first, builds the URL once and reads `state` from it. With no state it returns `Failed(URL_MALFORMED)` and opens no browser. The common interface doesn't change, so Android and iOS are untouched.
+- **CSP on both closing pages:**
+  - `default-src 'none'`, with `style-src` and `script-src` as sha256 hashes computed at runtime from the constants (so they can't drift);
+  - `base-uri`, `form-action`, `frame-ancestors 'none'`;
+  - `Referrer-Policy: no-referrer` and `X-Frame-Options: DENY`;
+  - one `writeClosingPage` helper. The logout listener's rules don't change.
+- **New string** `core_msg_browser_sign_in_invalid` (en/nb/sv/da).
+- **Tests:** 12 cases, 8 red on develop. RISK, two seats.
+- **Settled:** binding `127.0.0.1` explicitly vs `getLoopbackAddress()` (IPv6 flag) goes to a backlog LOW for both listeners.
+
+I'll start the build when you say READY, or after your notes. Your App checkout isn't touched; the builder works in mine.
