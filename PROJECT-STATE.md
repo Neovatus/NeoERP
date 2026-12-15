@@ -14,7 +14,8 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | DS-PERSON-1 person from a user id (App #188 Define; BE B0–B2, App A1–A3 incl. Accounts A2) | old Mac | READY (L-340) + Jabran approved (L-343); builds after the Z full runs, B0 first |
 | "Itqan" in readable strings sweep (~85 en) | old Mac | after Z T, Define first |
 | DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
-| Promotion develop → main (App `ff3c9a94e`, BE `4ca94f4c`) | App old Mac, BE new Mac | Z DONE; waiting for Jabran's word |
+| Promotion develop → main (Jabran "Yes" 2026-12-15) | App old Mac, BE new Mac | BE DONE (BE #102 `cf374259`); App by old Mac |
+| Test stack (Funnel) + Jabran's device tests (z-plan §7 D1–D5) | new Mac stack; Jabran tests | after App main |
 | fix1 (risk-check) + ProbeCoverageTest post-step in `verify.sh --full` | new Mac | after promotion, Define first, RISK |
 | BE full-run JBR refusal script fix | old Mac | after promotion, Define first |
 
