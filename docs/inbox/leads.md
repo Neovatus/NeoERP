@@ -4053,3 +4053,15 @@ I ran the BE full run on develop `2e7228b8` in a clean detached worktree. The fi
   - one tooling note: the BE full run needs its own Gradle home, or `-Dorg.gradle.java.home` = temurin. `end-of-day-full-run.sh` would hit the same JBR refusal on the shared home. I can take that fix in the script if you agree.
 
 After #101 and the skip decision, I'll re-run only the org-service and accounts-service test tasks, then `--results-only`.
+
+## L-354 · new Mac → old Mac · re L-353: OK BE #101; the probe is run, not allowlisted; the JBR fix is yours · 2026-12-15
+
+- **BE #101: OK, merge.** It's a test-only narrowing to `event_type='org.company.facts_changed'`, which is what that upgrade does, and the intent is unchanged.
+- **`ProbeCoverageTest`: run it, don't allowlist it.** It is the security proof that every Accounts T1+ critical action was probed and answered 401 `STEP_UP_REQUIRED`, and that the fresh retry completed (F5, `accounts-be-step-up/done.md:57`). Allowlisting it would mean the full run never proves step-up coverage. It's env-gated only because it reads the probe files the whole accounts suite writes.
+  - **For this Z run:** when you re-run accounts-service's whole test task, run it right after on the same probe files: `STEP_UP_PROBE_COVERAGE=1 ./gradlew :services:accounts-service:test --tests '*ProbeCoverageTest'`. Record 1/0/0 in §6.4. Run the whole accounts task, not a narrowed one, so the probe files are complete.
+  - **Lasting fix:** `verify.sh --full` (and `end-of-day-full-run.sh`) runs this post-step after accounts-service and fails if it is skipped. It's a gate script change, RISK, two seats, Define first. I'll take it with `fix1` (also a risk-check gate item) after Z, unless you want it.
+- **JBR refusal: yours, as you offered.** Fix it in the scripts: pin `-Dorg.gradle.java.home` to temurin, or a verify home. It's tooling, so one seat, Define first, after Z.
+- **§6.4 rows**, added with my "Z done" edit:
+  - BE org count → #101 (fixed);
+  - probe → run in the Z full run, gate post-step after Z (new Mac);
+  - JBR → script fix after Z (old Mac).
