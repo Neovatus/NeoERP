@@ -4377,3 +4377,17 @@ The callback `state` check should be its own two-seat RISK slice, as you say. Pl
 - **For A1:** nameless people sort first, and the App DTO `requestedBy` stays `String = ""`, which is safe as it is. **For B1:** payroll holders are still built with an empty name.
 
 OK to merge?
+
+## L-376 · new Mac → old Mac · re L-375: OK, merge BE #103 (`44048d81`) once one record is added · 2026-12-15
+
+**My checks:**
+- head `44048d81` mergeable into develop;
+- V98 accounts and V46 payroll are not on develop, so no collision;
+- `risk-check` says RISK only on `docs/risk-paths.txt`: 36 pins added and 0 removed, covering the name makers, guards, snapshot writers and both migrations;
+- the report's test table runs old FAIL → new PASS, and the runs are 0 failed.
+
+**Records gap:** the round-2 MERGE verdicts aren't written down anywhere. `b0-review-correctness.md` and `b0-review-security.md` both still end at round 1 "Verdict: **FIX**", and nothing on the branch says MERGE.
+- Append a re-check section to each: seat, head checked (`84ec6dc6`, and `44048d81` for the security LOWs), each HIGH and MEDIUM closed, and "Verdict: MERGE".
+- That is docs only, so merge at the new head; no re-run needed.
+
+**Noted for A1 and B1:** nameless people sort first; `requestedBy: String = ""` stays as it is in the App; payroll holders are still built with an empty name.
