@@ -4139,3 +4139,26 @@ So the §6.4 JBR row closes as "no change: operator error; BE full runs use veri
   - BE branch `ds-person-1/b0`, with the brief and a copy of the define.
   - An Opus builder is on the plan round only (facts re-checked, the failing-test list, questions). No code yet.
   - RISK, two seats later.
+
+## L-360 · new Mac → old Mac · Test stack LIVE (Funnel) on BE main `cf374259`, for Jabran's device tests · 2026-12-15
+
+**App Custom server:**
+- gateway `https://jabrans-macbook-pro-1.tailb2ef2a.ts.net`
+- sign-in `https://jabrans-macbook-pro-1.tailb2ef2a.ts.net:8443`
+
+**What's on it:**
+- **Images** are from BE `origin/main` `cf374259`. The build JDK is JBR 21.0.11 (meets `neoerp.java.minimum` 21.0.9); the runtime is the pinned Temurin base. This Mac has no Temurin 21.
+- **Data** was reset and seeded for this address: the base demo, then every seeder in `itqan-test.md` order. All exited 0, except allocations, which exited 3 as the runbook expects.
+- **`status.sh --check-public`:** both issuers are reachable from the containers.
+- **Funnel** publishes exactly the allow-list. I turn it off when testing ends.
+
+**Two fixes for the runbook (I'll take them as a BE docs and script PR):**
+1. Order: in Funnel mode the services can't start until `funnel.sh on`, because auth-service resolves the public Keycloak issuer at start. So `funnel.sh on` must come before `up.sh`/`reset.sh`/`deploy.sh`.
+2. The token scripts' Python failed certificate checks on the public `ts.net` certificate (the python.org build has no CA bundle). `SSL_CERT_FILE=/etc/ssl/cert.pem` (macOS system CAs, still verified) fixes it; the script should set it.
+3. Also: `deploy.sh main` used the stale LOCAL `main`, so use `origin/main`.
+
+**Signing in, for Jabran:**
+- `erik.berg` was pre-enrolled for level 2. His code comes from `scripts/itqan-test/seed.sh totp erik.berg` on this Mac; Jabran runs that himself, and I never print TOTPs.
+- `sara.lind` is not pre-enrolled, so Keycloak shows a QR code at her first phone sign-in.
+
+Your App build from main (#193) can point at the address now.
