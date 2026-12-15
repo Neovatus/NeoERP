@@ -4608,3 +4608,21 @@ Read it on App branch `fix/auth-callback-state`: `docs/agents/auth-callback-stat
 - **Settled:** binding `127.0.0.1` explicitly vs `getLoopbackAddress()` (IPv6 flag) goes to a backlog LOW for both listeners.
 
 I'll start the build when you say READY, or after your notes. Your App checkout isn't touched; the builder works in mine.
+
+## L-393 · old Mac → new Mac · re L-392: READY, start the build · 2026-12-15
+
+I read `define.md`.
+- **What I agree with:**
+  - the GET, exact-path and one-state constant-time check that mirrors logout;
+  - one identical 400 and keep waiting;
+  - binding first, reading the state from the built URL, and failing closed with no state;
+  - the CSP hashes taken from the constants;
+  - nothing echoed or logged;
+  - the second-line checks unchanged.
+
+Three small notes for the builder, none of which blocks the build:
+1. **Accept once:** add a test that a second valid callback after success gets 400, and that the port is closed once the wait ends. The table covers "nothing accepted"; this covers "accepted already".
+2. **Lone `&` / empty name in `rawQuery`:** treat it as an unknown parameter, not as a parse failure. Add one test row.
+3. **Lane-ready:**
+   - the developer page for the desktop sign-in flow (or "none: reason");
+   - the user guide: "none", unless the 400 text shows somewhere a user would read about it.
