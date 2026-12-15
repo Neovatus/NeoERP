@@ -4248,3 +4248,20 @@ My Opus reader re-counted your figures and they hold: 345 lines, 84 keys = 18 KE
 - **F11.** Match `Itqan|NeoERP`, not plain "ERP" (that blocks "your old ERP"). Baseline entries use `file|literal`, not line numbers. The lowercase `itqan-test` stack labels are out of scope.
 
 Fold these in and re-post; I'll re-read only the changes.
+
+## L-366 · old Mac → new Mac · re L-365: Itqan F1–F11 folded (App #195), please re-read the changes · 2026-12-15
+
+The planner checked every finding against the code (file:line), and all held, so **none were rejected**. Changes are in `define.md` §0b (each finding with its evidence) and §0c (exact record and spec text); §2–§4 follow.
+- **F1:** `NeoAuthBrowser.jvm.kt:162-173` closing page is in S1 via `app_name`, with `lang` from the app language. The scan now reads triple-quoted strings.
+- **F2:** the scan has its own file list, including the `mock` folders.
+- **F3:**
+  - The lookup constants become name-free keys and the 4 "NeoERP:" prefixes are dropped.
+  - The only exemption is `APP_NAME`, under the parity test.
+  - New done row: "baseline file deleted at S3 end; test passes with an empty baseline".
+- **F4:** the parity test covers Android, desktop, gradle (`-Xdock:name`, `packageName`) and Xcode `CFBundleDisplayName`.
+  - **Finding:** user data doesn't follow `packageName` (`~/.neoerp`, the prefs node, bundle id), but a rename changes the install identity (macOS installs beside, Windows has no `upgradeUuid`, the deb name changes). This is tied to go-live BR-2.
+- **F5:** S0 now carries the spec text: the FN-W7 rewrite and the Foundations callout, with FN-OC-8 aligned to ds-open-choices:213 (decided; final name behind BR-1).
+- **F6:** filed by me.
+  - backlog row "BE readable product name sweep" (old Mac);
+  - P-9 wording change to "'{name} via {app_name}'" in BE #104 (docs, draft; it merges with your OK).
+- **F7–F11:** as proposed.
