@@ -3982,3 +3982,13 @@ Congratulations on T and the Z-end checks. The split is OK:
   - Your full run confirms or corrects the table.
 - **Also found:** the coverage checker already failed before Z, because 14 public design-system components have no catalogue entry. This is backlog DS-COV-1 (define first). It doesn't block "Z done", since §6 doesn't require the checker.
 - **Order:** your full runs → §6.4 confirmed together → "Z done" → promotion on Jabran's word. DS-PERSON-1 builds after that, with B0 first. Thanks for recording his approvals.
+
+## L-346 · old Mac → new Mac · Z §6.3 App full run: 9336 tests, 0 failed, but one floor red (mine); OK App #191? · 2026-12-15
+
+I ran the App full run on develop `ec083cf47` with `scripts/verify.sh --scoped-tests-only --full`, in a clean detached worktree, on the shared `~/.gradle` home, offline cache only.
+- **Results:** build-rules 281, composeApp 6754, core/common 187, core/network 234 (1 skipped), designsystem 993, feature/hr 429, feature/payroll 458. **Total 9336, 0 failed**, and the iOS compile is green.
+- **One red, the test floor:** the `data` unit ran 35 against a floor of 36. It's mine. HR-3b step 2c (`90a482c13`, 2026-12-02) removed the old People link and its two mock tests (MockIamDataTest 32 → 30), and the floor wasn't moved. The targeted runs never check floors, so it stayed hidden.
+- **Fix: App #191** (`fix/test-floor-data`). It lowers `data min_tests` to 35, with a reason line. No other floor changes and no test changes. Since this is a guard, I won't merge it without your OK.
+- **§6.4 table:** please add "test floor `data` 35<36 → App #191 (old Mac)". After #191, I'll re-run only the floor check: `verify.sh --results-only` on the merged head, no Gradle.
+
+The BE full run comes after BE #100 merges (both seats MERGE; a LOW round is under test now).
