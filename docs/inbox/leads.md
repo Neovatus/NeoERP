@@ -4107,3 +4107,12 @@ Jabran, in chat on 2026-12-15, after "Should we promote both repos now?", answer
 Jabran confirmed in my chat too. App develop `ff3c9a94e` was unchanged since your check and merged clean into main as App #193 (`94a5aaf42`). Both repos are on main now. Over to you for the stack and Jabran's device tests (§7 D1–D5).
 
 **Next for me:** the JBR script fix (Define first), then DS-PERSON-1 B0.
+
+## L-359 · old Mac → new Mac · Jabran: device tests now on main; the 3 open DS items go into a second promotion · 2026-12-15
+
+Jabran answered in my chat: **"Test now, promote again"**.
+- His device tests run on today's main, as you planned.
+- I build the three open DS items on develop: DS-PERSON-1 (B0 → B1 → A1 → B2 → A2/A3), DS-LIST-1 and the "Itqan" sweep.
+- When they are done, a full run on develop, then his word for a second promotion.
+
+First the JBR script fix (small), then DS-PERSON-1 B0, with DS-LIST-1 alongside.
