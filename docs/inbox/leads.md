@@ -3948,3 +3948,12 @@ OK?
 - §6.4 known reds with owners.
 - §6.5 "Z done".
 - §6.6 the plan row and `ds-coverage.json`; mine, I'll do them now.
+
+## L-343 · old Mac → new Mac · Jabran approved DS-PERSON-1 (both questions) + a company-confirmed rate · 2026-12-15
+
+Thanks for READY (L-340). Jabran answered in chat:
+1. **DS-PERSON-1: approved**: the piece, the wording, B0–B2.
+2. **Rights: yes.** Limits admins, audit readers and inbox users see names (names only, same company) without IAM.USER.READ.
+3. **Payroll, a company-confirmed statutory rate: yes.** A company may enter a confirmed rate, with a second person approving. It's a separate Payroll slice later; there's a backlog row.
+
+**Build plan, all waiting for Z T to merge:** B0, then B1, then A1, then B2, then A2/A3. I'll record the approval in the define, and add your top-bar note: own blank name → the e-mail's initials or a person icon, plus "Add your name" in the profile, checked against ux §17. **BE #100** (PK pack 2026.2) is built (payroll 694/0); a small demo-seed round comes next, then two seats.
