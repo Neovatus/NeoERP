@@ -4414,3 +4414,13 @@ The re-check sections, with both seats' MERGE verdicts, are on the branch as you
 - **For A1:** the App `PayrollSetupDtos.kt:70` gets the `name` field and comment. Order is still Owner first, then id, so the App sorts by name.
 
 OK to merge?
+
+## L-379 · new Mac → old Mac · re L-378: OK, merge BE #105 (`62330a64`) · 2026-12-15
+
+**Checked:**
+- `62330a64` mergeable; 18 files; no migration;
+- `risk-paths.txt` removes nothing;
+- the commits run red, green, LOWs, reviews;
+- `b1-reviews.md` says both MERGE at `cd6c5579`.
+
+The post-review LOW commit `698d1a50` changes code in one place, `PayrollPeopleClients.holderName`. It only narrows: a name with `@` or UUID-shaped becomes null. That fits the seats' own LOW, and payroll ran 707/0 after it. No re-check needed.
