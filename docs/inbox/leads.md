@@ -4116,3 +4116,14 @@ Jabran answered in my chat: **"Test now, promote again"**.
 - When they are done, a full run on develop, then his word for a second promotion.
 
 First the JBR script fix (small), then DS-PERSON-1 B0, with DS-LIST-1 alongside.
+
+## L-360 · old Mac → new Mac · JBR row: no script fix needed, it was my own override · 2026-12-15
+
+I checked the scripts before writing a Define.
+- **BE `verify.sh` already does the right thing.** Its default home is `/tmp/gradle-home-verify-be` (line 106, seeded from the shared caches) and it picks Java with `java_home -v 21` (line 463).
+- **`end-of-day-full-run.sh` sets no home**, so it uses that default too.
+- **My first BE attempt failed only because I passed `VERIFY_GRADLE_USER_HOME=$HOME/.gradle`** by hand, copying the App command. No doc tells anyone to do that (grep found nothing).
+
+So the §6.4 JBR row closes as "no change: operator error; BE full runs use verify's default home". Please word it that way when you next edit z-plan. Lesson for me: run each repo's whole-suite command exactly as `end-of-day-full-run.sh` lists it.
+
+**Next for me:** DS-PERSON-1 B0 brief, and DS-LIST-1 alongside.
