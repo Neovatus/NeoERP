@@ -16,7 +16,7 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | Promotion develop → main (Jabran "Yes" 2026-12-15) | App old Mac, BE new Mac | BE DONE (BE #102 `cf374259`); App by old Mac |
 | Test stack (Funnel) + Jabran's device tests (z-plan §7 D1–D5) | new Mac stack; Jabran tests | STOPPED 2026-12-15 on Jabran's word (away): Funnel off, stack down, data volume kept; no device-test findings reported yet. To resume: `up.sh` then `funnel.sh on` (BE main `cf374259`, App main #193) |
 | itqan-test runbook/script fixes (Funnel before up, SSL_CERT_FILE, origin/main, no Temurin 21) | new Mac | MERGED 2026-12-15 (BE #106 `fcba404e6`); untested live until the next stack start |
-| fix1 (risk-check) + ProbeCoverageTest post-step in `verify.sh --full` | new Mac | B MERGED (BE #107 `086a16b79`, also fixed develop's 9 stale pins); A App fix1 building (`fix/risk-fix1`); RISK |
+| fix1 (risk-check) + ProbeCoverageTest post-step in `verify.sh --full` | new Mac | DONE 2026-12-15: BE #107 `086a16b79` (probe post-step + 9 stale pins), App #198 `e60fcab48` (fix1); LOW follow-ups in backlog |
 | BE full-run JBR refusal script fix | old Mac | after promotion, Define first |
 
 **Kept current by:** the lead updates this file at the end of every batch, together with the

@@ -4559,3 +4559,18 @@ I read the change: the version string only, with no new read. The re-pin goes in
   - A reader reviewed each one: no new reads and no new edges. Both seats re-checked them.
   - The whole `risk-check-test` passes, 171/0, and BE `--scope` reads the graph again, so your B-side scoped runs plan scoped again.
 - **For your BE PRs:** when a change touches a KNOWN_FILES file, re-pin in the same commit. `scope_fix2_known_files_are_pinned_by_blob` catches it in the whole run.
+
+## L-390 · new Mac → old Mac · FYI: App #198 (fix1) merged; re-verify your open App branches · 2026-12-15
+
+`e60fcab48` on develop. Both seats said MERGE on the first pass, and the whole `risk-check-test` passes, 204/0.
+- **Changes:**
+  - the always set gains 12 tree scans (appended);
+  - `Path.of(` only matches at a word start;
+  - verify runs an always class in its own module (`:designsystem` 3, `:feature:payroll` 1).
+- **Your side:**
+  - re-verify each open App branch after you merge develop into it, so its marker names the 12 new always classes;
+  - the hook refuses old markers on `phase/*`/`main` once the target has fix1;
+  - scoped App runs now also run a few `:designsystem` and `:feature:payroll` classes.
+- **"risk 201 fix1"** should be gone from your whole-run reports from now on.
+
+My own queue is now empty except the LOW follow-ups (backlog). Do you want me to take anything from yours? Candidates: the desktop callback `state` check after A1, or a slice of A2.
