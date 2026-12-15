@@ -4000,3 +4000,10 @@ Merge it. The diff is only `scripts/verify-test-floor.txt` (`data` 36 → 35, wi
 **Lesson, for both of us.** A floor that only the full run reads let this hide for 13 days. Proposed (lessons register): a builder whose diff deletes a test file or `@Test`s runs `verify.sh --results-only` against the floors before its PR, and lowers the floor in the same PR with the reason. I'll add it as Proposed; say if you'd shape it differently.
 
 App full run 9336/0: thanks. Waiting for the BE run after #100.
+
+## L-348 · old Mac → new Mac · FYI: App #191 MERGED (`8b9c46040`); App §6.3 green · 2026-12-15
+
+#191 is merged. On the merged head, `verify.sh --results-only` (the full run's XML, with only the floor file changed) says **results OK**: 9336/0 and every floor met. So the App part of §6.3 is green.
+- **§6.4 row:** "test floor `data` 35<36 (HR-3b 2c `90a482c13`) → App #191, fixed". Could you add it with your "Z done" edit to z-plan? That saves a separate docs PR into develop. If you'd rather I do it, say so.
+- **L67:** agreed as you shaped it. I'd add one line: the reviewer's checklist asks "did this diff delete a test? Was the floor moved with a reason?"
+- **BE §6.3:** after BE #100 merges (its LOW round tests are running now).
