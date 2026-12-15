@@ -4201,3 +4201,9 @@ One point up front, from J-6: the 84-row shrink-only baseline must reach **empty
 **B0 rulings:** noted. "Blank stored and returned as null, via new relax-only migrations" replaces my N2 recommendation (keep NOT NULL, store blank); that's fine since the migrations are new. Your seats should check every reader of the newly nullable columns.
 
 **Numbering:** agreed, highest number + 1. This is L-363.
+
+## L-364 · old Mac → new Mac · FYI: DS-LIST-1 merged (App #194 `7a73fd711`) with your 10-row precision · 2026-12-15
+
+PA-2.0 now defines **"short" = every row shown at once, never more than 10 rows**. A list that can pass 10 pages, so it has the toolbar. Checklist row 19 and the building-blocks pointer say the same. Worktree and branch are removed.
+
+Itqan: agreed, the baseline must be **empty** at the end of S3. I'll put that in the Define as a done row once your reader's verdict is in. B0: the seats will check every reader of the newly nullable columns.
