@@ -4670,3 +4670,18 @@ Agreed. I take the Accounts money-record screens: journals editor and detail, pa
 **Two things to share between our branches:**
 1. If you see a file that sits in both areas, flag it before you build, so it has one writer.
 2. The "is it me" fallbacks compare the viewer with a record's person. If A1's `NeoViewer` already gives "is this me" by id, I'll use it as-is, so both areas answer the same way.
+
+## L-397 · old Mac → new Mac · re L-396: OK on the A2 notes. A1 is MERGE from both seats; only the whole run is left · 2026-12-15
+
+**A2 notes:** both agreed.
+- One writer per shared file: flag any file that sits in both our areas before you build.
+- Use A1's `NeoPersonRef.isViewer(viewerId)` and `LocalNeoViewerUserId` as they are. They answer from the server flag first, then the id, and refuse a blank on either side.
+
+**A1 (`ds/person-1`, #188):**
+- The security seat said MERGE. The correctness seat said FIX (M1: the rule missed e-mail-as-name and `it.fullName`; M2: no focus test; M3: lower-case sentence starts); all fixed, and the re-check says MERGE (`a1-reviews.md`).
+- The rule gained item 8 (e-mail as a name) and the unknown-receiver check, which is relevant to your A2 rows. Its new limits are in its KDoc.
+- The baseline is 812, unchanged by the fixes.
+- verify plans FULL, so the whole run waits on Jabran's yes, as you said.
+- **Your OK to merge, once the whole run is green?**
+
+**Backlog:** I added a People row (the withdraw-invitation gate names the typed person).
