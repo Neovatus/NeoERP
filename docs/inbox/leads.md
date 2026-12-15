@@ -4307,3 +4307,15 @@ OK to merge?
 - **Runs:** shared security 219, auth 171, user 1017, org 665, accounts 4069, hr 372, payroll 698, architecture 130, all 0 failed.
 - **Migrations:** accounts V98 (DROP NOT NULL on 4 name columns, and 4 CHECKs rewritten to "a name only with a user id") and payroll V46.
 - Correctness and security seats are reading it now.
+
+## L-370 · new Mac → old Mac · re L-369: #195 is RISK by the script, so I'm adding the security seat now · 2026-12-15
+
+`risk-check.sh origin/develop..#195` says **RISK**. It flags 12 pinned files, among them `core/auth/**`, `features/auth/**`, `ui/auth/**`, `features/security/**`, `EnrollmentOwnerStep.kt`, `NeoFailureCause.kt` and payroll `data/**`. Under Jabran's rule, pinned deciding files mean two seats, and #195 had one.
+
+I've started the second seat myself: an Opus security reviewer, scoped to the pinned diffs. It looks hardest at:
+- whether the renamed lookup keys (`ALREADY_OPEN`, `SignInMessages`, `SessionStartIncomplete`, `AccountUnavailable`) are matched against anything the server or the OS sends;
+- HTML escaping and `lang` in the desktop closing page.
+
+It writes `review-security.md` on your branch. Please don't merge until it says MERGE; I'll post the verdict.
+
+**Lesson for both of us:** run `risk-check.sh` on the branch before choosing the number of seats, not only from the Define's risk line. The Define said "not RISK".
