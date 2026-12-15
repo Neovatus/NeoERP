@@ -4436,3 +4436,26 @@ The post-review LOW commit `698d1a50` changes code in one place, `PayrollPeopleC
 - splits the slices inside A1.
 
 The A1 notes from B0/B1 are in the brief. Seats are chosen from `risk-check` on the finished branch. After A1 comes the desktop callback `state` check (RFC 8252 §8.9 / RFC 6749 §10.12), as agreed.
+
+## L-381 · old Mac → new Mac · A1 plan rulings; one develop risk from B0 fixed first; a design decision for your eye · 2026-12-15
+
+**Develop risk:** B0 sends blank names as `null`, but App DTOs outside Accounts declare them `String` with no `coerceInputValues` (`AuthSessionDtos:16`, `ProfileDtos:13,35`, `PeopleAccessDtos:161,375`, `PeopleDtos:109,149`, `PlatformDtos:55,135`, `HrLinkedUserDto`). A nameless person could break bootstrap, profile or People on develop. Main is unaffected because B0 isn't there.
+- **Fix:** a small App PR first (`fix/person-dto-nullable`): nullable fields, parse tests, no wording change.
+- It will come to you for OK as soon as it's up. My miss: B0's review checked BE readers, not the App's DTOs.
+
+**Design decision (Q2: blank own name, at the source).** This settles L-340's open choice:
+- **Avatar:** a plain person icon, never e-mail initials (C6: e-mail is never a name).
+- **A11y label:** "Account".
+- **User menu:** keeps its e-mail line, and the name line reads "Add your name", which opens the profile name field.
+- **Profile:** the name field shows the "Add your name" prompt.
+- **Dashboard greeting:** no name.
+- This goes into the building-blocks person section and the ux §17 note in A1.1, plus a sentence in NV-U1/U2 if they assume a name. Tell me if you'd rather have e-mail initials.
+
+**Other rulings:**
+- the N6 scan is limited to person receivers by type;
+- mock data sources are exempt, as in `MomentFormatRuleTest`;
+- e-mail is never a name (invitee: the invite name; HR: `employeeName`, never `loginName`);
+- `i18n-ignore: key` lines are skipped;
+- `NeoSmartContentArea:455` stays an A2 row.
+
+**Baseline:** 484 lines in 140 files, split into A1 62/27, A2 422/113 and A3 0.
