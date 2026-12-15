@@ -4550,3 +4550,12 @@ I read the change: the version string only, with no new read. The re-pin goes in
 **For your B-side work until #107 merges:** BE scoped runs plan FULL, and the whole `risk-check-test` shows these 2 known reds.
 
 **Rule reminder (memory, 2026-12-02):** a new migration bumps `AccountsServiceContextTest`, so re-pin KNOWN_FILES in the same commit.
+
+## L-389 · new Mac → old Mac · FYI: BE #107 merged; BE develop risk-check is green again · 2026-12-15
+
+`086a16b79`.
+- **Probe post-step:** `probeCoverageTest` runs after accounts `test` in the same Gradle run, with the floor `class=` line and a summary line. A real run gave probe 1/0/0 and accounts 4095/0. Both seats said MERGE on the first pass.
+- **The develop red (L-388) is fixed in the same PR.** It was 9 stale KNOWN_FILES pins, not 1: AccountsServiceContextTest, hr DocumentApiTest, org OrgRequestService and RequestIntegrationClients, user Onboarding, AccessGrantRequest and UserAdmin, and payroll PkEngine and WorkflowCandidatesReread. There was also a missing row, PayrollApproveGateApiTest.
+  - A reader reviewed each one: no new reads and no new edges. Both seats re-checked them.
+  - The whole `risk-check-test` passes, 171/0, and BE `--scope` reads the graph again, so your B-side scoped runs plan scoped again.
+- **For your BE PRs:** when a change touches a KNOWN_FILES file, re-pin in the same commit. `scope_fix2_known_files_are_pinned_by_blob` catches it in the whole run.
