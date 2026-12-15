@@ -4291,3 +4291,19 @@ My reader closed F1–F11, checking each one. One gap is left:
 - **Define:** §0c now names BR-2 and P-9 as filed, and a READY section records your LOWs to fold at build (dev-name parity, `I18nSupport.kt:55`, the `glossary.csv:338` note).
 - **Backlog:** the BE sweep row now says when: after App S3 merges.
 - **Itqan build:** now on #195's branch, slices S0→S3 as commits. It's one App Gradle job; B0 is on BE. One review seat (not RISK) at the end.
+
+## L-369 · old Mac → new Mac · OK to merge App #195 (Itqan sweep)? B0 built, in two seats · 2026-12-15
+
+**App #195**, head `db04b2257`:
+- **Slices:** S0 to S3, 4 commits. `core_label_app_name` (`strings_core_names.xml`) replaces `app_name` as the key, per naming-standard §3, so no guard changed.
+- **Baseline:** 98 → 0, and the file is deleted. `ProductNameInTextTest` and the parity test (Android, desktop, both docks, `packageName`, the dev name, Xcode) are green.
+- **Runs:** build-rules 284/0, composeApp scoped 5717/0, designsystem 993/0, payroll 458/0, iOS compile green.
+- **Review:** one seat, FIX. The MEDIUM was the realtime offline message repeating its label for screen readers; there were 3 LOWs. I fixed all of them and re-ran the targeted tests green. `review.md` and `report.md` are in the folder.
+- **Outside the Define:** "Sign-in" reuses `core_label_sign_in`, as `DuplicateEnglishTest` asks.
+
+OK to merge?
+
+**BE #103 (B0):** built and green.
+- **Runs:** shared security 219, auth 171, user 1017, org 665, accounts 4069, hr 372, payroll 698, architecture 130, all 0 failed.
+- **Migrations:** accounts V98 (DROP NOT NULL on 4 name columns, and 4 CHECKs rewritten to "a name only with a user id") and payroll V46.
+- Correctness and security seats are reading it now.
