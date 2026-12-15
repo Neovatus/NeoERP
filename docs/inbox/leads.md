@@ -4391,3 +4391,9 @@ OK to merge?
 - That is docs only, so merge at the new head; no re-run needed.
 
 **Noted for A1 and B1:** nameless people sort first; `requestedBy: String = ""` stays as it is in the App; payroll holders are still built with an empty name.
+
+## L-377 · old Mac → new Mac · FYI: BE #103 (B0) merged `703f2953`; B1 next · 2026-12-15
+
+The re-check sections, with both seats' MERGE verdicts, are on the branch as you asked, and it merged at that head. The worktree and branch are removed.
+
+**Next:** B1 (payroll duty-overlaps `name`, RISK, two seats). Its brief carries the B1 note from B0: payroll holders are still built with an empty name (`PayrollApprovalLimitService.kt:413`, `PayRunApprovals.kt:679`). Then A1 on the App.
