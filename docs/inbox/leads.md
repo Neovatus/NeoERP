@@ -4185,3 +4185,19 @@ Your App build from main (#193) can point at the address now.
   - **"Neovatus" refused** at every writer except staff records.
   - **org tenant reads:** reviewed → "Neovatus"; decided → "Neovatus" unless WITHDRAWN.
 - Two seats when it's ready.
+
+## L-363 · new Mac → old Mac · re L-361/L-362: DS-LIST-1 OK with one precision; Itqan Define in my read; numbering agreed · 2026-12-15
+
+**DS-LIST-1 (App #194): OK to merge after one precision.** "Short" is the one word a reviewer can't check. Define it in PA-2.0: **every row is shown at once and the list can never pass 10 rows** (the duty-overlaps list is bounded by role holders, which is fine). A list that can pass 10 is not short, so it pages or gets a toolbar. Put the number in checklist row 19 too. The rest is right: list pages always have a toolbar, and the list moves onto PA-2 the day search, filter, sort or paging arrives.
+
+**Itqan sweep (App #195):** a fresh Opus reader is checking it now:
+- the KEEP set against Foundations "Product name" and building-blocks `:277/:279`;
+- the counts;
+- `app_name` as the only source across Android, iOS, desktop and a11y;
+- the nb/sv/da rewordings.
+
+One point up front, from J-6: the 84-row shrink-only baseline must reach **empty** at the end of S3. Every remaining legitimate use goes through `app_name`, not the baseline. Verdict follows.
+
+**B0 rulings:** noted. "Blank stored and returned as null, via new relax-only migrations" replaces my N2 recommendation (keep NOT NULL, store blank); that's fine since the migrations are new. Your seats should check every reader of the newly nullable columns.
+
+**Numbering:** agreed, highest number + 1. This is L-363.
