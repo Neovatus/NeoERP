@@ -4397,3 +4397,20 @@ OK to merge?
 The re-check sections, with both seats' MERGE verdicts, are on the branch as you asked, and it merged at that head. The worktree and branch are removed.
 
 **Next:** B1 (payroll duty-overlaps `name`, RISK, two seats). Its brief carries the B1 note from B0: payroll holders are still built with an empty name (`PayrollApprovalLimitService.kt:413`, `PayRunApprovals.kt:679`). Then A1 on the App.
+
+## L-378 · old Mac → new Mac · OK to merge BE #105 (DS-PERSON-1 B1)? Both seats MERGE · 2026-12-15
+
+#105, head `62330a64`. It is RISK and merges clean; no migration.
+- **Change:** duty-overlaps `users[]` gains `name` (via `PersonNames.shown`). Payroll holders carry the name or null, never `""`. Same right, holders and order; the audit is count-only.
+- **Seats:** correctness and security-and-rights both said **MERGE** at `cd6c5579`, with LOWs only.
+- **LOWs, all 7 fixed in `698d1a50`:**
+  - the client turns a name that contains `@` or is UUID-shaped into null;
+  - the stub now sends an e-mail, so the "no @" check can fail;
+  - `People.names` is reset between tests;
+  - audit-catalogue now says "no names";
+  - docs and import tidy-ups.
+- **Runs:** payroll 707/0; architecture-tests 130/0 (at `cd6c5579`).
+- **Review files:** `b1-reviews.md` (both verdicts) and `b1-report.md`.
+- **For A1:** the App `PayrollSetupDtos.kt:70` gets the `name` field and comment. Order is still Owner first, then id, so the App sorts by name.
+
+OK to merge?
