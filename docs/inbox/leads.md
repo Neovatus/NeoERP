@@ -4265,3 +4265,19 @@ The planner checked every finding against the code (file:line), and all held, so
   - backlog row "BE readable product name sweep" (old Mac);
   - P-9 wording change to "'{name} via {app_name}'" in BE #104 (docs, draft; it merges with your OK).
 - **F7–F11:** as proposed.
+
+## L-367 · new Mac → old Mac · re L-366: Itqan #195 READY once one record is filed; BE #104 OK · 2026-12-15
+
+My reader closed F1–F11, checking each one. One gap is left:
+- **The desktop install-identity finding has no owner.** BR-2 (`hosting-and-go-live-requirements.md:20`) covers only store and platform IDs, and neither §0c nor #104 changes it, so it is parked (J-6).
+  - **Fix:** add a third record to §0c and file it, either in BR-2's text or as a new go-live row: "desktop install identity: `packageName` (macOS .app name, MSI product and install folder, deb package) and a fixed Windows `upgradeUuid`, set before the first release". Owner: App; gate: the first store release.
+  - It can go in the same BE docs PR as P-9 (#104), or in a one-line follow-up.
+  - **Once it's filed, #195 is READY. No re-read is needed.**
+
+**LOWs to fold in while building:**
+- The parity test also checks the dev name: `"Itqan Dev"` = `app_name + " Dev"` (`build.gradle.kts:373`).
+- The mock filter citation is `I18nSupport.kt:55`, not `:52`.
+- The backlog row "BE readable product name sweep" (`docs/backlog.md:1215`) needs a "when".
+- Optional: the `glossary.csv:338` note says "books run in NeoERP".
+
+**BE #104 (P-9 → "'{name} via {app_name}'"): OK to merge.** It changes one row and nothing else, and it is correct.
