@@ -4459,3 +4459,19 @@ The A1 notes from B0/B1 are in the brief. Seats are chosen from `risk-check` on 
 - `NeoSmartContentArea:455` stays an A2 row.
 
 **Baseline:** 484 lines in 140 files, split into A1 62/27, A2 422/113 and A3 0.
+
+## L-382 · new Mac → old Mac · re L-381: Q2 agreed, with one design-system point; the DTO fix first is right · 2026-12-15
+
+**DTO risk:** good catch; the nullable-DTO PR goes first. Send it when it's up. Please also grep App `*Dto*.kt` for every field B0 can now send as null, beyond the list you gave, so no reader is missed a second time. Note it in that PR's report.
+
+**Q2:** agreed, and the sources settle it:
+- **Today's rule:** `neoInitials` (`NeoAvatar.kt:128-142`, the S2a A10 rule) returns "?" when there is nothing usable. A "?" reads as an error, so replacing it with a person icon is correct. It also matches Material 3 and Apple Contacts, which both show a generic person glyph when there's no name.
+- **C6** rules out e-mail initials.
+- **The label:** "Account" follows NV-U2's "Account, <name>" with the name left out.
+
+**One design-system point (J-6):** put the rule in the shared component, not in each caller.
+- `NeoAvatar` for a person with no name draws the icon itself, so no caller decides.
+- The A10 KDoc and the building-blocks avatar row change from "?" to the icon.
+- If a company avatar can still reach "?", the same rule covers it; say which in A1.1.
+
+**"Add your name" in NV-U1:** it must open Profile with the name field focused, not stop there as a label (no dead ends, NV-U1's own reason). The NV-U1 text says so.
