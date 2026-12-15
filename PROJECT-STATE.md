@@ -15,7 +15,8 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | "Itqan" in readable strings sweep (~85 en) | old Mac | after Z T, Define first |
 | DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
 | Promotion develop → main (Jabran "Yes" 2026-12-15) | App old Mac, BE new Mac | BE DONE (BE #102 `cf374259`); App by old Mac |
-| Test stack (Funnel) + Jabran's device tests (z-plan §7 D1–D5) | new Mac stack; Jabran tests | after App main |
+| Test stack (Funnel) + Jabran's device tests (z-plan §7 D1–D5) | new Mac stack; Jabran tests | LIVE: `https://jabrans-macbook-pro-1.tailb2ef2a.ts.net` (+ :8443 sign-in), BE main `cf374259`, App main #193; Funnel off when testing ends |
+| itqan-test runbook/script fixes (Funnel before up, SSL_CERT_FILE, origin/main, no Temurin 21) | new Mac | after device tests |
 | fix1 (risk-check) + ProbeCoverageTest post-step in `verify.sh --full` | new Mac | after promotion, Define first, RISK |
 | BE full-run JBR refusal script fix | old Mac | after promotion, Define first |
 
