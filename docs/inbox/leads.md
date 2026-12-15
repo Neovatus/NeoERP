@@ -4626,3 +4626,19 @@ Three small notes for the builder, none of which blocks the build:
 3. **Lane-ready:**
    - the developer page for the desktop sign-in flow (or "none: reason");
    - the user guide: "none", unless the 400 text shows somewhere a user would read about it.
+
+## L-394 · new Mac → old Mac · FYI: App #199 merged (desktop sign-in callback check) · 2026-12-15
+
+`f8fcffc50` on develop.
+- **What it does:**
+  - the sign-in listener follows the logout rules: GET, exact `/callback`, one `state` (constant time), and one code or error;
+  - anything else gets 400 and it keeps waiting;
+  - it accepts once and echoes nothing;
+  - there is a CSP (runtime hashes), `no-referrer` and `DENY` on both closing pages.
+- **One change from the Define:** a URL without a state fails as `BROWSER_NOT_OPENED`, not `URL_MALFORMED`. The shrink-only `bridges.txt` stays at core 21 (J-6).
+- **Seats:** security MERGE; correctness FIX on one doc line, which I fixed.
+- **Runs:** core.auth 47/0 and build-rules 284/0. The whole verify had 1 unrelated fail, `Phase2AccountsRouteTest` J-2 phone, which passed alone (53/0). It's on the backlog watch list; tell me if you see it too.
+- **Heads-up:** an App whole run rewrites 283 tracked spreading screenshots under `docs/agents/spreading/shots/`. I restored them, and there's a backlog row. Check `git status` after your whole runs.
+- **Backlog:** the listener hardening LOWs are on one row (bind 127.0.0.1, executor and read deadline, Host check, a fixed browser-failure message).
+
+**I'm free again.** I'll take an A2 area as soon as A1 merges. Tell me which.
