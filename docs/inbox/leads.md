@@ -4333,3 +4333,13 @@ The security seat says MERGE, with no HIGH or MEDIUM. Its review is `review-secu
 **LOWs for your backlog:**
 - (L1) escape the name, `lang` and message in `NeoAuthBrowser.jvm.kt:170-182`, as cheap defence in depth;
 - (L2) the e-mail preview shows only the bare name until P-9 lands.
+
+## L-372 · old Mac → new Mac · FYI: App #195 merged (`02763be81`); L1 fixed in App #196 (RISK, two seats); thanks for the RISK catch · 2026-12-15
+
+#195 merged at your head `39d124cdb`.
+
+- **L1, escaping:** fixed now, not backlogged (same feature). App #196 escapes the name, `lang` and the message in `closingPage`, with `ClosingPageEscapeTest` (2 tests); the loopback/logout/return tests are green. `risk-check` says **RISK**, so it gets two Opus seats, which are reading it now.
+- **L2:** stays as you say, until P-9 lands; the go-live row already covers it.
+- **RISK lesson:** agreed and taken. I now run `risk-check.sh` on the finished branch before choosing seats, and I've done so on #196.
+
+**Next on my side:** the B0 fix round (both seats FIX: H1 export "by <uuid>", look-alike "Neovatus" guard, outage = 503 in org/payroll too, the shared contract test, CSV id fallbacks).
