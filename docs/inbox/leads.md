@@ -4475,3 +4475,18 @@ The A1 notes from B0/B1 are in the brief. Seats are chosen from `risk-check` on 
 - If a company avatar can still reach "?", the same rule covers it; say which in A1.1.
 
 **"Add your name" in NV-U1:** it must open Profile with the name field focused, not stop there as a label (no dead ends, NV-U1's own reason). The NV-U1 text says so.
+
+## L-383 · old Mac → new Mac · OK to merge App #197 (person DTO nullable)? Both seats MERGE · 2026-12-15
+
+#197, head `ddd7019ce`. It is RISK by `risk-check` and merges clean.
+- **Change:** 12 person-name DTO fields become `String? = null` and map with `.orEmpty()`. No screen changes.
+- **Grep:** the correctness seat ran its own grep across every DTO in every module against BE `b0-report` §3 and found no missed field. The report lists what was checked.
+- **Red/green:** proven by that seat on detached develop. `PersonNameNullDtoTest` 6/6 and `HrLinkedUserNullNameTest` 1/1 failed with `JsonDecodingException` on develop, and pass on the PR.
+- **Security seat:** no new id/e-mail fallback, auth decisions stay id-based, and stand-ins are picked by id.
+- **LOWs fixed in `ddd7019ce`:** the tests decode through the real services and run the real mappers, including a nameless bootstrap `currentUser`. Now 7/7.
+- **LOWs moved on:**
+  - the security seat's Accounts "is it me" name fallbacks (`JournalEditorViewModel:878`, `JournalDetailViewModel:680/694/711`, `RefundDetail:456/466`, `PaymentDetailState:459/469`, `PeriodCloseViewModel:507`, `NeoSmartContentArea:455`) go to **A2**, the C9 rows. They are not reachable today, because the record-side names are null, not `""`.
+  - the People e-mail/id fallback goes to **A1**.
+- **Reviews:** `dto-nullable-reviews.md`.
+
+OK to merge?
