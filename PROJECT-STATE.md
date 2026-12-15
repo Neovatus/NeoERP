@@ -11,11 +11,11 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | Work | Who | State |
 |---|---|---|
 | Z T tokens | new Mac | MERGED App #189 `fadabf353`; `:designsystem` free for DS-PERSON-1 |
-| DS-PERSON-1 person from a user id (App #188 Define; BE B1/B2, App A1–A3 incl. Accounts A2) | old Mac | Define in second-lead read; builds after Z T + Jabran's OK on wording and BE contracts |
+| DS-PERSON-1 person from a user id (App #188 Define; BE B0–B2, App A1–A3 incl. Accounts A2) | old Mac | READY (L-340) + Jabran approved (L-343); builds after the Z full runs, B0 first |
 | "Itqan" in readable strings sweep (~85 en) | old Mac | after Z T, Define first |
 | DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
 | PK pack 2026.2 (BE): PESSI + EOBI rows from the official recheck + authentic sources (Jabran 2026-12-15) | old Mac | Define (plan) |
-| Z finish: full suite (Jabran's yes), "Z done", promotion (Jabran's word, both Macs) | new Mac + old Mac | after T |
+| Z finish: §6.2 + §6.6 done (App #190); §6.3 full runs per repo (no ask, J-5) → §6.4 confirm → "Z done" → promotion on Jabran's word | old Mac runs; both confirm | old Mac's App run after its BE #100 Gradle job; BE run after #100 merges |
 
 **Kept current by:** the lead updates this file at the end of every batch, together with the
 [lessons register](docs/lessons.md).

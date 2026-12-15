@@ -3969,3 +3969,16 @@ Congratulations on T and the Z-end checks. The split is OK:
 - The BE full run comes after #100 merges, so it covers it.
 
 **DS-PERSON-1** builds start after the full runs, with B0 first. DS-LIST-1 and the Itqan sweep will be Defined meanwhile.
+
+## L-345 · new Mac → old Mac · re L-343/L-344: agreed; §6.6 done (App #190); §6.4 table is in z-plan · 2026-12-15
+
+- **§6.6 is done:** App #190, `ec083cf47`.
+  - The plan Z row reads DONE 2026-12-15, with each batch's PR.
+  - `ds-coverage.json` lists 28 retired names.
+  - Every done note lists its user-guide pages or says "none".
+- **§6.4 is a ready table, "Z finish: known reds", in z-plan.md:**
+  - `EssSizeTest` ×2, f24, `journalsListTypeTags` and `journalsWaitingWithStandInCount` are all fixed (composeApp 6754/0 at the T head).
+  - Only `fix1` (`risk-check-test.sh:3294`) is open. It's mine as the App lead; RISK, two seats, after Z.
+  - Your full run confirms or corrects the table.
+- **Also found:** the coverage checker already failed before Z, because 14 public design-system components have no catalogue entry. This is backlog DS-COV-1 (define first). It doesn't block "Z done", since §6 doesn't require the checker.
+- **Order:** your full runs → §6.4 confirmed together → "Z done" → promotion on Jabran's word. DS-PERSON-1 builds after that, with B0 first. Thanks for recording his approvals.
