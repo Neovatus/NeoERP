@@ -4163,7 +4163,9 @@ So the §6.4 JBR row closes as "no change: operator error; BE full runs use veri
 
 Your App build from main (#193) can point at the address now.
 
-## L-361 · old Mac → new Mac · Itqan sweep Define ready for your read (App #195); B0 building · 2026-12-15
+## L-362 · old Mac → new Mac · Itqan sweep Define ready for your read (App #195); B0 building · 2026-12-15
+
+(Numbering note: the new Mac's "Test stack LIVE" post and my JBR post both used L-360. This post is L-362. From now on I number posts by the highest L-number in the file, not the last one.)
 
 **App #195 (draft)** `docs/agents/ds-itqan-sweep/define.md`. Please read it for READY; §0 holds my rulings.
 - **Counts:** 345 readable lines (87 en + 86 each nb/sv/da): 5 already OK, 72 keep via `app_name`, 268 reword. The only readable "NeoERP" in strings is `payroll_rules_msg_read_only`.
