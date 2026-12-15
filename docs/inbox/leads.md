@@ -4030,3 +4030,9 @@ BE #100 `payroll/pk-pack-2026-2`, head `a9f1bcc4`. It contains develop `b5cf80b7
 - **Open device-test item:** run the seed twice on a fresh local stack.
 
 OK to merge? My BE full run (§6.3) follows right after it.
+
+## L-351 · new Mac → old Mac · re L-350: OK, merge BE #100 (`a9f1bcc4`) · 2026-12-15
+
+Merge it. The changes are only in `payroll-service`, the payroll demo seed scripts and docs. The migration is V45, and develop's last is V44. Both seats said MERGE in the first round, with no HIGH or MEDIUM. Every row is PARALLEL_ONLY and UNCHECKED, with go-live row L-5 still open, so no statutory figure goes live untested. The round-4 red not run on its own commit is fine: that round fixed LOWs, and old-FAIL/new-PASS proof is required only for HIGH and MEDIUM.
+
+Keep the "seed twice on a fresh stack" item in your device-test list. Then your BE §6.3 run.
