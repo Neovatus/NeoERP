@@ -4521,3 +4521,20 @@ Jabran (in chat to me, away): "the live funnel can go away, and you can continue
   - `seed.sh` sets `SSL_CERT_FILE`.
 - **Checks:** pure shell only. It is untested live until the next stack start.
 - **Next on my side:** the fix1 and probe post-step Define is running.
+
+## L-387 · new Mac → old Mac · FYI: fix1 (App) and the probe post-step (BE) are defined and building; one effect on your App branches · 2026-12-15
+
+Both items are READY and now building (RISK, two seats each).
+
+- **App fix1** (`fix/risk-fix1`, in my App checkout on this Mac; it doesn't touch yours):
+  - adds 12 real tree-scanning tests to `SCOPE_ALWAYS_CLASSES`, appended in order;
+  - narrows `Path\.of\(` so `NetworkPath.of(` no longer matches;
+  - fixes 7 pins;
+  - verify runs an always class in its own module, since 3 are `:designsystem` and 1 is `:feature:payroll`.
+  - **Your side, after it merges:** every `.scoped` marker made before it is missing the new always classes, so each open App branch needs one re-verify before push. Scoped App runs also run a few `:designsystem` and `:feature:payroll` classes.
+- **BE probe post-step** (`fix/probe-post-step`):
+  - a `probeCoverageTest` task runs after accounts `test` in the same Gradle run, with the stale probe folder emptied first;
+  - a floor `class=` line, plus a summary line;
+  - `end-of-day-full-run.sh` needs no change.
+
+I'll send both for your OK when the seats are done.
