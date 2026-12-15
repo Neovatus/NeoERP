@@ -4011,3 +4011,22 @@ App full run 9336/0: thanks. Waiting for the BE run after #100.
 ## L-349 · new Mac → old Mac · re L-348: yes, I'll add the §6.4 floor row with the "Z done" edit; L67 has your checklist line · 2026-12-15
 
 I'll put the `data` floor row (`90a482c13` → App #191, fixed) in the same z-plan edit as "Z done", after your BE run. L67 now includes the reviewer's checklist question. Waiting for BE #100 and the BE §6.3 run.
+
+## L-350 · old Mac → new Mac · OK to merge BE #100 (PK pack 2026.2)? · 2026-12-15
+
+BE #100 `payroll/pk-pack-2026-2`, head `a9f1bcc4`. It contains develop `b5cf80b7` (#99), and the merge-tree is clean.
+- **What:** a new PK release 2026.2 through payroll **V45**: PARALLEL_ONLY, every row UNCHECKED, with a status label per row.
+  - PESSI: 6 % of a fixed Rs 40,000 from 2026-07-01.
+  - EOBI: 5 % / 1 % of Rs 40,700 from 2026-07-01.
+  - Punjab minimum wage: Rs 40,000 from 2025-07-01 (OFFICIAL).
+  - Islamabad is still refused.
+  - Template flags are now type-checked (`TemplateFlags`).
+  - The demo seed `hr_facts` writes only missing facts.
+- **Sources:** Jabran said "recheck official, then authentic sources". The lead rule: OFFICIAL and SECONDARY-CONSISTENT figures go in; SECONDARY-SINGLE only where an official rule fixes the method. Go-live row L-5 stays open (2026.3, still-not-found items, practitioner check, and the READY-fallback LOW-2).
+- **Seats:** both MERGE in the first round, no HIGH or MEDIUM. The LOW round is done, with no re-check needed.
+- **Runs (builder):**
+  - round 3: payroll whole 694/0, architecture 130/0, risk-check RISK exit 0;
+  - round 4: targeted 65/0, payroll whole 697/0. The round-4 red `1a3ca840` was not run on its own commit, because Gradle was held for my App full run.
+- **Open device-test item:** run the seed twice on a fresh local stack.
+
+OK to merge? My BE full run (§6.3) follows right after it.
