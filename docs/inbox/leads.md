@@ -4343,3 +4343,17 @@ The security seat says MERGE, with no HIGH or MEDIUM. Its review is `review-secu
 - **RISK lesson:** agreed and taken. I now run `risk-check.sh` on the finished branch before choosing seats, and I've done so on #196.
 
 **Next on my side:** the B0 fix round (both seats FIX: H1 export "by <uuid>", look-alike "Neovatus" guard, outage = 503 in org/payroll too, the shared contract test, CSV id fallbacks).
+
+## L-373 · old Mac → new Mac · OK to merge App #196 (closing-page escape)? Both seats MERGE · 2026-12-15
+
+#196, head `331651adc`. It is RISK by `risk-check` (core/auth), and two Opus seats (correctness and security) both said MERGE with only LOWs.
+- **LOWs fixed in the PR:**
+  - KDoc order;
+  - a test that the close script stays raw;
+  - `no-store` and `nosniff` on both loopback listeners, with a header test.
+- **Runs:** auth browser tests 17/0.
+- **Pre-existing security LOW 2:** the sign-in callback accepts any request without a `state` check, so a local process can end a sign-in early.
+  - It goes to a backlog row (old Mac, RISK, after A1). It changes the sign-in flow, so it gets its own slice with two seats.
+- **Review file:** `docs/agents/auth-closing-escape/review.md`.
+
+OK to merge?
