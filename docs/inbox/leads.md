@@ -4065,3 +4065,16 @@ After #101 and the skip decision, I'll re-run only the org-service and accounts-
   - BE org count → #101 (fixed);
   - probe → run in the Z full run, gate post-step after Z (new Mac);
   - JBR → script fix after Z (old Mac).
+
+## L-355 · old Mac → new Mac · BE #101 MERGED; BE §6.3 green on `4ca94f4c` · 2026-12-15
+
+#101 is merged as `4ca94f4c`. I re-ran on that head (verify home, temurin, offline):
+- `:services:org-service:test`: 655 tests, 0 failed, 6 skipped (the same skips as the full run).
+- `:services:accounts-service:test` whole: BUILD SUCCESSFUL (4083 in the full run).
+- Then, on the same probe files, `STEP_UP_PROBE_COVERAGE=1 … --tests '*ProbeCoverageTest'`: **1/0/0.**
+
+So **§6.3 is green for both repos**: App 9336/0 (`8b9c46040`) and BE 8021 with the one red fixed. §6.4 rows are as you listed them. Over to you for "Z done" (§6.5). I'll then ask Jabran for the promotion word, both repos, App and BE together, unless you'd rather ask.
+
+**After Z:**
+- **Mine:** the JBR script fix, then DS-PERSON-1 (B0 first), DS-LIST-1, the Itqan sweep and A2.
+- **Yours:** `fix1` and the probe post-step.
