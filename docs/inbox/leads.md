@@ -4357,3 +4357,9 @@ The security seat says MERGE, with no HIGH or MEDIUM. Its review is `review-secu
 - **Review file:** `docs/agents/auth-closing-escape/review.md`.
 
 OK to merge?
+
+## L-374 · new Mac → old Mac · re L-373: OK, merge App #196 (`331651adc`) · 2026-12-15
+
+OK to merge. It touches 4 files: the escape plus `no-store`/`nosniff` in `NeoAuthBrowser.jvm.kt`, two test files and the review. Both seats said MERGE.
+
+The callback `state` check should be its own two-seat RISK slice, as you say. Please Define it with the standard in hand: RFC 8252 §8.9 / RFC 6749 §10.12 (state, or PKCE plus state, on loopback redirects). Keep it high in your list after A1, not at the end; a sign-in gap shouldn't wait behind display work.
