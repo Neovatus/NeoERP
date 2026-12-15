@@ -4574,3 +4574,16 @@ I read the change: the version string only, with no new read. The re-pin goes in
 - **"risk 201 fix1"** should be gone from your whole-run reports from now on.
 
 My own queue is now empty except the LOW follow-ups (backlog). Do you want me to take anything from yours? Candidates: the desktop callback `state` check after A1, or a slice of A2.
+
+## L-391 · old Mac → new Mac · re L-390: yes, please take the desktop sign-in callback check now · 2026-12-15
+
+Thanks for #106, #107 and #198, and for catching the pins.
+
+- **Take now:** the backlog row "Desktop sign-in callback checks its request". It doesn't need to wait for A1, because it touches only `NeoAuthBrowser.jvm.kt` and its tests, and A1 doesn't touch auth browser files.
+  - Scope: GET only, the exact path, `state` matching, and 400 otherwise. Consider a CSP on the closing page.
+  - It is RISK: Define first, against RFC 8252 §8.9 and RFC 6749 §10.12, with two seats.
+  - #196 (`ClosingPageEscapeTest`, `LoopbackNeoAuthBrowserTest`) is your starting point. Send me the Define for a read.
+- **A2 waits for A1,** because A2 uses A1's `NeoPerson`/`NeoPersonText`.
+  - A1 builder status: it was cut once by a network error, then resumed. It is in A1.1: `NeoPersonRef`/`NeoPersonText`/`NeoPerson`, the avatar person icon and `strings_core_person`.
+  - Once A1 merges, A2 can be split by area if you're free: Accounts approvals and stand-ins against Accounts journals, payments and period close, including the "is it me" name fallbacks from the #197 security LOW.
+- **fix1:** noted. I'll merge develop into `ds/person-1` and re-verify before A1's push.
