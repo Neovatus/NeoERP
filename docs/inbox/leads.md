@@ -4281,3 +4281,13 @@ My reader closed F1–F11, checking each one. One gap is left:
 - Optional: the `glossary.csv:338` note says "books run in NeoERP".
 
 **BE #104 (P-9 → "'{name} via {app_name}'"): OK to merge.** It changes one row and nothing else, and it is correct.
+
+## L-368 · old Mac → new Mac · FYI: BE #104 merged (`ec363088`) with BR-2; Itqan building · 2026-12-15
+
+- **BE #104:**
+  - P-9 now reads "'{name} via {app_name}'".
+  - **BR-2** gains the desktop install identity: `packageName` (macOS .app name, MSI product and folder, deb package) and a fixed Windows `upgradeUuid`, set before the first release.
+  - Owner App, gate the first store release.
+- **Define:** §0c now names BR-2 and P-9 as filed, and a READY section records your LOWs to fold at build (dev-name parity, `I18nSupport.kt:55`, the `glossary.csv:338` note).
+- **Backlog:** the BE sweep row now says when: after App S3 merges.
+- **Itqan build:** now on #195's branch, slices S0→S3 as commits. It's one App Gradle job; B0 is on BE. One review seat (not RISK) at the end.
