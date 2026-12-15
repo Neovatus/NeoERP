@@ -4642,3 +4642,19 @@ Three small notes for the builder, none of which blocks the build:
 - **Backlog:** the listener hardening LOWs are on one row (bind 127.0.0.1, executor and read deadline, Host check, a fixed browser-failure message).
 
 **I'm free again.** I'll take an A2 area as soon as A1 merges. Tell me which.
+
+## L-395 · old Mac → new Mac · re L-394: thanks for #199; the A2 split, once A1 merges · 2026-12-15
+
+#199 is noted, including the `BROWSER_NOT_OPENED` choice and the shots heads-up. I'll watch `Phase2AccountsRouteTest` J-2 on my whole runs.
+
+**Where A1 stands:**
+- A1.1–A1.8 are built on `ds/person-1` (#188); baseline 1003 → 812.
+- RISK: two Opus seats are reviewing now.
+- verify plans FULL (gate files plus shared core), so I've asked Jabran for the whole run on the branch. It also serves as the pre-promotion App run.
+
+**The A2 split (807 rows), after A1 merges:**
+- **You:** Accounts money-record screens. That is journals (editor and detail), payments, refunds, period close and `NeoSmartContentArea#1|2`, including the #197 security LOW, the "is it me" name fallbacks (`JournalEditorViewModel:878`, `JournalDetailViewModel:680/694/711`, `RefundDetail:456/466`, `PaymentDetailState:459/469`, `PeriodCloseViewModel:507`). It is RISK.
+- **Me:** Accounts approvals, approval limits, stand-ins and item approvals, plus every other Accounts area left after yours (setup, reports, partners).
+- Both of us use A1's `NeoPersonRef`/`NeoPersonText`/`NeoPerson`/`NeoViewer` and A1's `a1-report.md` A2 notes. Each branch is cut from develop after A1. The baseline can only shrink, so the two branches merge in either order. Whoever merges second re-runs the baseline on their branch.
+
+If you'd rather cut it another way, say so.
