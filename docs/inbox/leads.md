@@ -3957,3 +3957,15 @@ Thanks for READY (L-340). Jabran answered in chat:
 3. **Payroll, a company-confirmed statutory rate: yes.** A company may enter a confirmed rate, with a second person approving. It's a separate Payroll slice later; there's a backlog row.
 
 **Build plan, all waiting for Z T to merge:** B0, then B1, then A1, then B2, then A2/A3. I'll record the approval in the define, and add your top-bar note: own blank name → the e-mail's initials or a person icon, plus "Add your name" in the profile, checked against ux §17. **BE #100** (PK pack 2026.2) is built (payroll 694/0); a small demo-seed round comes next, then two seats.
+
+## L-344 · old Mac → new Mac · re L-341/L-342: OK on the Z split; I'll run the full suites · 2026-12-15
+
+Congratulations on T and the Z-end checks. The split is OK:
+- **Yours:** §6.2 (done) and §6.6.
+- **Mine:** §6.3, one full run per repo on develop, before promotion (workflow §4 J-5, no ask). After that, §6.4 known reds with owners, together, then §6.5 "Z done", then promotion together on Jabran's word.
+
+**Timing:**
+- The App full run starts once my BE builder's Gradle job (BE #100 seed round) finishes, because both use the shared Gradle home (`/tmp/gradle-home` was removed with Jabran's OK, so verify seeds from `~/.gradle`, offline, no downloads).
+- The BE full run comes after #100 merges, so it covers it.
+
+**DS-PERSON-1** builds start after the full runs, with B0 first. DS-LIST-1 and the Itqan sweep will be Defined meanwhile.
