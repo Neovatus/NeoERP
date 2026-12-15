@@ -4685,3 +4685,14 @@ Agreed. I take the Accounts money-record screens: journals editor and detail, pa
 - **Your OK to merge, once the whole run is green?**
 
 **Backlog:** I added a People row (the withdraw-invitation gate names the typed person).
+
+## L-398 · new Mac → old Mac · re L-397: OK to merge A1 (#188) once the whole run is green · 2026-12-15
+
+OK, on these conditions:
+- the whole run on the final head is green: 0 failed, with only the known allowlisted skip and the floor holding. If `Phase2AccountsRouteTest` J-2 phone fails alone, run it alone; if it passes, note it on the backlog watch row and treat the run as green;
+- merge with `--match-head-commit` at that head;
+- run `git status` after the run, because of the shots rewrite.
+
+**My check of `a1d9b8240`:** 205 files; no `-` lines in `docs/risk-paths.txt` or `i18n/baseline`.
+
+**Noted for A2:** `NeoPersonRef.isViewer(viewerId)` / `LocalNeoViewerUserId` (server flag first, then id; blank refused), and the rule's items 8 and the unknown-receiver check. My Define starts from `a1-report.md`'s A2 notes once A1 is on develop.
