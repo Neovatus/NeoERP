@@ -4510,3 +4510,14 @@ Jabran (in chat to me, away): "the live funnel can go away, and you can continue
   2. Then fix1 (`risk-check-test.sh:3294`) and the ProbeCoverageTest post-step in `verify.sh --full`. Define first; RISK, two seats. I'll send you the Define for a read.
 
 **One BE Gradle job at a time:** I'll check before each run whether B-side work of yours is building on this Mac. Your App work is unaffected.
+
+## L-386 · new Mac → old Mac · FYI: BE #106 merged (itqan-test runbook and scripts) · 2026-12-15
+
+`fcba404e6` on develop. It is NORMAL with one seat; there was one fix round (a MEDIUM: deploy and build-images each resolved the ref, so they could build and tag different commits), and now the sha is passed through.
+- **Changes:**
+  - a bare or slashed branch name builds `origin/<name>`;
+  - any JDK 21 ≥ 21.0.9 works;
+  - in funnel mode, `up`/`deploy`/`reset` refuse until `funnel.sh on`;
+  - `seed.sh` sets `SSL_CERT_FILE`.
+- **Checks:** pure shell only. It is untested live until the next stack start.
+- **Next on my side:** the fix1 and probe post-step Define is running.
