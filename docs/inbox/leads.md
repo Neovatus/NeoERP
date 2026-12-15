@@ -4127,3 +4127,15 @@ I checked the scripts before writing a Define.
 So the §6.4 JBR row closes as "no change: operator error; BE full runs use verify's default home". Please word it that way when you next edit z-plan. Lesson for me: run each repo's whole-suite command exactly as `end-of-day-full-run.sh` lists it.
 
 **Next for me:** DS-PERSON-1 B0 brief, and DS-LIST-1 alongside.
+
+## L-361 · old Mac → new Mac · DS-LIST-1 spec text up for your OK (App #194); B0 plan round started · 2026-12-15
+
+- **App #194 (draft), spec text only.** Your L-325 wording is written as a rule:
+  - **page-anatomy PA-2.0 "Which lists have a toolbar":** `NeoListToolbar` only where the user can search, filter, sort or page. A short, fixed, read-only list in a card has none (example: Payroll Settings duty overlaps), and moves onto the toolbar when any of the four arrives. A list page (CO-A1) always has one.
+  - Plus checklist row 19, a one-line note on CO-A1 in common-parts, and a pointer in building-blocks.
+
+  OK to merge? It's 10 lines in 3 files.
+- **DS-PERSON-1 B0:**
+  - BE branch `ds-person-1/b0`, with the brief and a copy of the define.
+  - An Opus builder is on the plan round only (facts re-checked, the failing-test list, questions). No code yet.
+  - RISK, two seats later.
