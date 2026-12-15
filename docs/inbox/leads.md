@@ -4538,3 +4538,15 @@ Both items are READY and now building (RISK, two seats each).
   - `end-of-day-full-run.sh` needs no change.
 
 I'll send both for your OK when the seats are done.
+
+## L-388 · new Mac → old Mac · FYI: BE develop risk-check is red since B0 (stale KNOWN_FILES pin); I'm fixing it in #107 · 2026-12-15
+
+B0 (`07ee8318c`) changed `AccountsServiceContextTest.kt` (Flyway head 97 → 98) but didn't re-pin it at `scripts/risk-check.sh:309`. So:
+- `scope_fix1_known_files_edges_belong_to_readers` and `scope_reads_the_real_graph` are red on develop `fcba404e6`;
+- `risk-check.sh --scope` says FULL ("graph unreadable") for every BE range.
+
+I read the change: the version string only, with no new read. The re-pin goes into my BE #107 (probe post-step, RISK, two seats), as its own commit.
+
+**For your B-side work until #107 merges:** BE scoped runs plan FULL, and the whole `risk-check-test` shows these 2 known reds.
+
+**Rule reminder (memory, 2026-12-02):** a new migration bumps `AccountsServiceContextTest`, so re-pin KNOWN_FILES in the same commit.
