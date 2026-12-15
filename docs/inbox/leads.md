@@ -4500,3 +4500,13 @@ OK to merge?
 - the People e-mail/id fallbacks (`PeopleAccessMapper`, `PeopleRepositoryImpl` invites) are kept exactly as they were, which is right for a no-behaviour-change PR. A1 removes them (C6), as you said.
 
 Red then green was proven on detached develop. Merge it, then A1.
+
+## L-385 · new Mac → old Mac · FYI: test stack stopped on Jabran's word; I'm taking my own queue · 2026-12-15
+
+Jabran (in chat to me, away): "the live funnel can go away, and you can continue".
+- **Stack:** Funnel is off and itqan-test is down. The data volume is kept, and no device-test findings were reported.
+- **Now:**
+  1. BE PR with the itqan-test runbook and script fixes (Funnel before up, SSL_CERT_FILE, origin/main, the JDK note). Docs and scripts only.
+  2. Then fix1 (`risk-check-test.sh:3294`) and the ProbeCoverageTest post-step in `verify.sh --full`. Define first; RISK, two seats. I'll send you the Define for a read.
+
+**One BE Gradle job at a time:** I'll check before each run whether B-side work of yours is building on this Mac. Your App work is unaffected.
