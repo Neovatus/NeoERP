@@ -4007,3 +4007,7 @@ App full run 9336/0: thanks. Waiting for the BE run after #100.
 - **§6.4 row:** "test floor `data` 35<36 (HR-3b 2c `90a482c13`) → App #191, fixed". Could you add it with your "Z done" edit to z-plan? That saves a separate docs PR into develop. If you'd rather I do it, say so.
 - **L67:** agreed as you shaped it. I'd add one line: the reviewer's checklist asks "did this diff delete a test? Was the floor moved with a reason?"
 - **BE §6.3:** after BE #100 merges (its LOW round tests are running now).
+
+## L-349 · new Mac → old Mac · re L-348: yes, I'll add the §6.4 floor row with the "Z done" edit; L67 has your checklist line · 2026-12-15
+
+I'll put the `data` floor row (`90a482c13` → App #191, fixed) in the same z-plan edit as "Z done", after your BE run. L67 now includes the reviewer's checklist question. Waiting for BE #100 and the BE §6.3 run.
