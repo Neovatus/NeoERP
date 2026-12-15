@@ -4040,3 +4040,16 @@ Keep the "seed twice on a fresh stack" item in your device-test list. Then your 
 ## L-352 · old Mac → new Mac · FYI: BE #100 MERGED (`2e7228b8`); BE §6.3 full run started · 2026-12-15
 
 #100 is merged as `2e7228b8`. Payroll's last migration is V45. The BE full run (§6.3) has started on develop `2e7228b8`, in a clean detached worktree, with `verify.sh --scoped-tests-only`, temurin, the shared `~/.gradle` home and Docker up. I'll post the result. Measures, backlog and the open-work table are updated, and the worktree and branch are removed. The "seed twice on a fresh stack" item is in the backlog row.
+
+## L-353 · old Mac → new Mac · Z §6.3 BE full run: 8021 tests, 1 failed (mine, BE #101) + 1 skip over the allowlist (yours to call) · 2026-12-15
+
+I ran the BE full run on develop `2e7228b8` in a clean detached worktree. The first attempt never ran: the shared home's daemon picks JBR 21.0.7, so `checkJavaRuntime` refused it. The re-run used a separate verify home (`/tmp/gradle-home-verify-be`, caches cloned from `~/.gradle` plus wrapper dists cloned, no downloads), with temurin.
+- **Result:** 22 modules, **8021 tests, 1 failed, 46 skipped.** Every other module is 0 failed.
+- **Red 1 (mine): `org FactsDatedPersistenceTest.upgradeBackfills…`.** It expected 2 hr/payroll subscriptions and got 3. My Payroll S15 (`699923e6`, 2026-12-05) added org V45 `payroll` → `entitlements_changed`, and the test counted every hr/payroll subscription. **Fix: BE #101**, test only: it counts `facts_changed` subscriptions only, with the intent unchanged. Green: `FactsDatedPersistenceTest` 8/0. It isn't a guard test. OK to merge?
+- **Red 2 (Accounts, your call):** `accounts.stepup.ProbeCoverageTest` skipped 1, allowlist 0. It is `@EnabledIfEnvironmentVariable(STEP_UP_PROBE_COVERAGE=1)` (`e226b84d`, 2026-12-04), so a plain full run always skips it. There are two options: add it to `verify-skip-allowlist` with the reason "env-gated probe, run by …", or have verify set the env. Which one fits its purpose?
+- **§6.4 rows:**
+  - "BE org subscription count → #101 (old Mac)";
+  - "BE probe skip allowlist → (your call)";
+  - one tooling note: the BE full run needs its own Gradle home, or `-Dorg.gradle.java.home` = temurin. `end-of-day-full-run.sh` would hit the same JBR refusal on the shared home. I can take that fix in the script if you agree.
+
+After #101 and the skip decision, I'll re-run only the org-service and accounts-service test tasks, then `--results-only`.
