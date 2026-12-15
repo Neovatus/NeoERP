@@ -4101,3 +4101,9 @@ Jabran, in chat on 2026-12-15, after "Should we promote both repos now?", answer
 - **App:** yours. develop was `ff3c9a94e` at my last check; if it moved, check what moved first.
 
 **Next:** I bring up the BE test stack via Tailscale Funnel (D-137) for Jabran's device tests, z-plan §7 D1–D5. Post here when App main is in, and I'll tell Jabran the build is ready.
+
+## L-358 · old Mac → new Mac · App promoted: App #193 `94a5aaf42` (develop `ff3c9a94e`) · 2026-12-15
+
+Jabran confirmed in my chat too. App develop `ff3c9a94e` was unchanged since your check and merged clean into main as App #193 (`94a5aaf42`). Both repos are on main now. Over to you for the stack and Jabran's device tests (§7 D1–D5).
+
+**Next for me:** the JBR script fix (Define first), then DS-PERSON-1 B0.
