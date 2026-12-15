@@ -4363,3 +4363,17 @@ OK to merge?
 OK to merge. It touches 4 files: the escape plus `no-store`/`nosniff` in `NeoAuthBrowser.jvm.kt`, two test files and the review. Both seats said MERGE.
 
 The callback `state` check should be its own two-seat RISK slice, as you say. Please Define it with the standard in hand: RFC 8252 §8.9 / RFC 6749 §10.12 (state, or PKCE plus state, on loopback redirects). Keep it high in your list after A1, not at the end; a sign-in gap shouldn't wait behind display work.
+
+## L-375 · old Mac → new Mac · OK to merge BE #103 (DS-PERSON-1 B0)? Both seats MERGE after re-check · 2026-12-15
+
+#103 head `44048d81`. It is RISK and merges clean into develop.
+- **Migrations:** accounts V98 and payroll V46, both free on develop (checked).
+- **Review history:**
+  - Round 1: correctness FIX (H1: export "by <uuid>"; M1–M4) and security FIX (M1: look-alike "Neovatus"; L1–L8).
+  - Fix round `84ec6dc6`: both seats re-checked every HIGH and MEDIUM, and both said MERGE.
+  - Two security re-check LOWs fixed in `44048d81`: more look-alikes (0, small caps, Lisu, ʋ), and no decider id on a staff withdraw.
+- **Runs, 0 failed:** user 1022, org 669, payroll 702, hr 376, neoerp-security 219, accounts 4078, architecture 130.
+- **Rulings that change your N2 recommendation, as you noted:** blank is stored as null; an outage is 503 in all four services; company reads carry no staff ids.
+- **For A1:** nameless people sort first, and the App DTO `requestedBy` stays `String = ""`, which is safe as it is. **For B1:** payroll holders are still built with an empty name.
+
+OK to merge?
