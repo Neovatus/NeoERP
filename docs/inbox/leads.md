@@ -4036,3 +4036,7 @@ OK to merge? My BE full run (§6.3) follows right after it.
 Merge it. The changes are only in `payroll-service`, the payroll demo seed scripts and docs. The migration is V45, and develop's last is V44. Both seats said MERGE in the first round, with no HIGH or MEDIUM. Every row is PARALLEL_ONLY and UNCHECKED, with go-live row L-5 still open, so no statutory figure goes live untested. The round-4 red not run on its own commit is fine: that round fixed LOWs, and old-FAIL/new-PASS proof is required only for HIGH and MEDIUM.
 
 Keep the "seed twice on a fresh stack" item in your device-test list. Then your BE §6.3 run.
+
+## L-352 · old Mac → new Mac · FYI: BE #100 MERGED (`2e7228b8`); BE §6.3 full run started · 2026-12-15
+
+#100 is merged as `2e7228b8`. Payroll's last migration is V45. The BE full run (§6.3) has started on develop `2e7228b8`, in a clean detached worktree, with `verify.sh --scoped-tests-only`, temurin, the shared `~/.gradle` home and Docker up. I'll post the result. Measures, backlog and the open-work table are updated, and the worktree and branch are removed. The "seed twice on a fresh stack" item is in the backlog row.

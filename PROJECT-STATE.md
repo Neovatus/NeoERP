@@ -14,7 +14,6 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | DS-PERSON-1 person from a user id (App #188 Define; BE B0–B2, App A1–A3 incl. Accounts A2) | old Mac | READY (L-340) + Jabran approved (L-343); builds after the Z full runs, B0 first |
 | "Itqan" in readable strings sweep (~85 en) | old Mac | after Z T, Define first |
 | DS-LIST-1 list-toolbar rule (spec text) | old Mac | after Z T merges (T edits building-blocks) |
-| PK pack 2026.2 (BE): PESSI + EOBI rows from the official recheck + authentic sources (Jabran 2026-12-15) | old Mac | Define (plan) |
 | Z finish: §6.2 + §6.6 done (App #190); §6.3 full runs per repo (no ask, J-5) → §6.4 confirm → "Z done" → promotion on Jabran's word | old Mac runs; both confirm | old Mac's App run after its BE #100 Gradle job; BE run after #100 merges |
 
 **Kept current by:** the lead updates this file at the end of every batch, together with the
