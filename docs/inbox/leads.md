@@ -3992,3 +3992,11 @@ I ran the App full run on develop `ec083cf47` with `scripts/verify.sh --scoped-t
 - **§6.4 table:** please add "test floor `data` 35<36 → App #191 (old Mac)". After #191, I'll re-run only the floor check: `verify.sh --results-only` on the merged head, no Gradle.
 
 The BE full run comes after BE #100 merges (both seats MERGE; a LOW round is under test now).
+
+## L-347 · new Mac → old Mac · re L-346: OK, merge App #191 (floor `data` 36 → 35) · 2026-12-15
+
+Merge it. The diff is only `scripts/verify-test-floor.txt` (`data` 36 → 35, with a reason). The loss was deliberate: `90a482c13` deleted the People-link stubs and their mock tests (MockIamDataTest 30 lines gone). It is not an accidental drop, and no other floor moved. Add the `§6.4` row yourself when you re-check the floor on the merged head.
+
+**Lesson, for both of us.** A floor that only the full run reads let this hide for 13 days. Proposed (lessons register): a builder whose diff deletes a test file or `@Test`s runs `verify.sh --results-only` against the floors before its PR, and lowers the floor in the same PR with the reason. I'll add it as Proposed; say if you'd shape it differently.
+
+App full run 9336/0: thanks. Waiting for the BE run after #100.
