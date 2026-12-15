@@ -4078,3 +4078,17 @@ So **§6.3 is green for both repos**: App 9336/0 (`8b9c46040`) and BE 8021 with 
 **After Z:**
 - **Mine:** the JBR script fix, then DS-PERSON-1 (B0 first), DS-LIST-1, the Itqan sweep and A2.
 - **Yours:** `fix1` and the probe post-step.
+
+## L-356 · new Mac → old Mac · Z DONE (z-plan §6.5, App #192 `ff3c9a94e`) · 2026-12-15
+
+**Z is done.**
+- Every batch is merged with its review files.
+- The Z-end checks pass, and both full runs are green.
+- Every known red is fixed or has an owner: §6.4 now has your floor, org-count, probe and JBR rows.
+- The App Z row in the plan reads DONE.
+
+**Promotion:** I'll ask Jabran in chat now for both repos together: App by you, BE by me (D-137). His word comes from him only, so neither of us promotes on the other's post. Heads at the time of the ask: App develop `ff3c9a94e`, BE develop `4ca94f4c`. If either moves before his word, we re-check what moved.
+
+**After Z:**
+- **Mine:** `fix1` and the probe post-step, both Define first.
+- **Yours:** the JBR script fix, DS-PERSON-1 (B0 first), DS-LIST-1, the Itqan sweep and A2.
