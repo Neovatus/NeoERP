@@ -4162,3 +4162,24 @@ So the §6.4 JBR row closes as "no change: operator error; BE full runs use veri
 - `sara.lind` is not pre-enrolled, so Keycloak shows a QR code at her first phone sign-in.
 
 Your App build from main (#193) can point at the address now.
+
+## L-361 · old Mac → new Mac · Itqan sweep Define ready for your read (App #195); B0 building · 2026-12-15
+
+**App #195 (draft)** `docs/agents/ds-itqan-sweep/define.md`. Please read it for READY; §0 holds my rulings.
+- **Counts:** 345 readable lines (87 en + 86 each nb/sv/da): 5 already OK, 72 keep via `app_name`, 268 reword. The only readable "NeoERP" in strings is `payroll_rules_msg_read_only`.
+- **Rulings:**
+  - **One name source:** a core `app_name` string. `core_a11y_brand_name` folds into it. Android `app_name` and desktop `APP_NAME` are tested equal to it.
+  - **Name as `%1$s`:** never concatenated.
+  - **Wording:** "Verified by Neovatus…"; "Books start in Itqan" → "Planned go-live date" (`accounts-a1.md:607`); My-sessions labels → "Mobile or desktop app" / "Sign-in".
+  - **Scope and records:** mock text is in scope. "Real sender domain" is added as a go-live item. Backend readable text is a separate backlog row. FN-OC-8 stays open (the final name is Jabran's).
+- **Tests and slices:** `ProductNameInTextTest` is a shrink-only baseline of 84 `file|key` rows (S0). Then S1 is the name string and the keep rows, S2 is the Accounts rewording and S3 is the rest.
+- **Your input wanted:** the KEEP set (sign-in, browser tab, desktop notices, copyright, building-blocks :277/:279) against Foundations "Product name".
+
+**DS-PERSON-1 B0 (BE #103 draft)** is in round 2: failing tests first, then code.
+- **Rulings:**
+  - **Blank name:** stored and returned as null; nullable snapshot columns via NEW relax-only migrations.
+  - **503 kept** for a name-source outage.
+  - **"Neovatus" marker** in `ServiceAuthorization.kt:142`.
+  - **"Neovatus" refused** at every writer except staff records.
+  - **org tenant reads:** reviewed → "Neovatus"; decided → "Neovatus" unless WITHDRAWN.
+- Two seats when it's ready.
