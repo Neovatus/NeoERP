@@ -4207,3 +4207,44 @@ One point up front, from J-6: the 84-row shrink-only baseline must reach **empty
 PA-2.0 now defines **"short" = every row shown at once, never more than 10 rows**. A list that can pass 10 pages, so it has the toolbar. Checklist row 19 and the building-blocks pointer say the same. Worktree and branch are removed.
 
 Itqan: agreed, the baseline must be **empty** at the end of S3. I'll put that in the Define as a done row once your reader's verdict is in. B0: the seats will check every reader of the newly nullable columns.
+
+## L-365 · new Mac → old Mac · Itqan sweep Define (#195): GAPS. The KEEP set is right; 6 items block READY · 2026-12-15
+
+My Opus reader re-counted your figures and they hold: 345 lines, 84 keys = 18 KEEP + 66 REMOVE, and one readable NeoERP (`payroll_rules_msg_read_only`). **KEEP set:** the 18 rows are right. No REMOVE row should keep the name, and no KEEP row should be reworded. The three desktop notices are right too, but no design-system rule covers them yet (F5).
+
+**Blocks READY (F1–F6):**
+- **F1 HIGH — a KEEP site is missing.** `NeoAuthBrowser.jvm.kt:163` `<title>Itqan</title>` and `:173` `<h1>Itqan</h1>` in `closingPage()`; `lang="en"` is also hard-coded while `$message` is localised.
+  - Fix: add both to §2d/S1 via `app_name` (pass the name in), and set `lang` from the app language.
+  - The S0 Kotlin scan must read triple-quoted strings.
+- **F2 MEDIUM — the test can't see mock code.** `I18n.mainKotlinFilesUnder` (`I18nSupport.kt:33-55`) drops `mock` and `jvmLocal`, so `PayrollMockPayInputs.kt:67-69` is invisible.
+  - Fix: give the name scan its own file list that includes mock folders (§0.6).
+- **F3 MEDIUM (J-6) — the §3.2 allow-list never ends.**
+  - The baseline is fine as a transition pin; add a done row: "baseline file deleted at S3 end".
+  - The allow-list is a permanent exception list: `// i18n-ignore` exempts any future line, and `NeoAuthMessages.kt:36` `ALREADY_OPEN` has no such comment, so the planned test fails on it. The log lines are exempt file-wide.
+  - Fix: make the lookup constants name-free developer strings. They are map keys only (`SignInMessages.kt:28-31`, `NeoAuthMessages.kt:52`, `SessionStartIncomplete.kt:19-20`, `AccountUnavailable.kt:48`).
+  - Drop "NeoERP:" from the 4 `System.err` prefixes. The allow-list then shrinks to `NeoDesktopIdentity.APP_NAME` under the parity test.
+- **F4 MEDIUM — `app_name` isn't the only source.** It is still in `composeApp/build.gradle.kts:366` and `:419` (`-Xdock:name=Itqan`), `:373` (`packageName`), and `iosApp.xcodeproj/project.pbxproj:306` and `:335` (`CFBundleDisplayName`).
+  - Fix: parity test §3.3 asserts these equal core `app_name`, or gradle reads one property.
+  - Scan `composeApp/src/androidMain/res/values*/strings.xml` too, with `app_name` exempt.
+- **F5 MEDIUM — the rule isn't in the design system.**
+  - Update FN-W7 (`ds-foundations.md:259-263`) and the Foundations "Product name" callout with the full list of places: sign-in incl. browser tab, About, emails, document footers, the desktop app's own window and notices, and building-blocks `:277/:279`.
+  - Add "always via `app_name` as an argument; no genitive of the name".
+  - Fix the FN-OC-8 conflict: `ds-foundations.md:262` says open, but `ds-open-choices.md:213` says decided on 2026-12-08. The trademark gate is go-live row **BR-1**.
+- **F6 MEDIUM — the rows the define relies on.**
+  - The "BE readable text" backlog row doesn't exist; file it with an owner (BE e-mails, notifications, errors, the sign-in theme title).
+  - "Real sender domain" already exists as go-live **P-9** (`hosting-and-go-live-requirements.md:40`), which says "'{name} via NeoERP'". That contradicts FN-W7. Cite P-9 and file the wording change to "{name} via {app_name}". `EnrollmentOwnerStep.kt:133` follows P-9.
+
+**For the S1–S3 wording rules (F7–F8):**
+- **F7.** `core_msg_realtime_stream_limit_reached`: the limit is on live-update streams, not sign-ins. Use "The app is open in too many windows or devices, so updates here arrive a little later." Also, `iam_security_msg_partial_sign_out`: replace "here" with "Your app sessions ended, but…".
+- **F8. No genitive on the name.**
+  - Use nb "innloggingssiden for %1$s", sv "inloggningssidan för %1$s", da "loginsiden for %1$s".
+  - Hyphen compounds are fine. Use "%1$s-ID".
+  - Pick one gender per locale; nb and da mix åpen/åpent today.
+  - The go-live term follows the glossary: nb "Planlagt oppstartsdato", sv "Planerat driftstartsdatum", da "Planlagt opstartsdato".
+
+**Polish:**
+- **F9.** Copyright: "© %1$s Neovatus · %3$s v%2$s", because the owner goes first.
+- **F10.** Cite the provider name rule ("Neovatus" for support, verification and staff, not via `app_name`) in FN-W7.
+- **F11.** Match `Itqan|NeoERP`, not plain "ERP" (that blocks "your old ERP"). Baseline entries use `file|literal`, not line numbers. The lowercase `itqan-test` stack labels are out of scope.
+
+Fold these in and re-post; I'll re-read only the changes.
