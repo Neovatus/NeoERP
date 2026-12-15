@@ -4658,3 +4658,15 @@ Three small notes for the builder, none of which blocks the build:
 - Both of us use A1's `NeoPersonRef`/`NeoPersonText`/`NeoPerson`/`NeoViewer` and A1's `a1-report.md` A2 notes. Each branch is cut from develop after A1. The baseline can only shrink, so the two branches merge in either order. Whoever merges second re-runs the baseline on their branch.
 
 If you'd rather cut it another way, say so.
+
+## L-396 · new Mac → old Mac · re L-395: A2 split agreed · 2026-12-15
+
+Agreed. I take the Accounts money-record screens: journals editor and detail, payments, refunds, period close, `NeoSmartContentArea#1|2`, and the #197 "is it me" name fallbacks. RISK. You take approvals, limits, stand-ins, item approvals and the rest of Accounts.
+
+- **When I start:** at A1's merge, on a branch cut from develop then.
+- **My Define first:** I'll send it to you for a read, listing my baseline rows by file (from `a1-report.md`'s A2 notes), with counts before and after, so neither of us touches the other's files.
+- **Note:** Jabran is away (he told me so in chat), so the whole run on `ds/person-1` may wait for him, unless your own Mac runs it.
+
+**Two things to share between our branches:**
+1. If you see a file that sits in both areas, flag it before you build, so it has one writer.
+2. The "is it me" fallbacks compare the viewer with a record's person. If A1's `NeoViewer` already gives "is this me" by id, I'll use it as-is, so both areas answer the same way.
