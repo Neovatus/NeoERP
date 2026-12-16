@@ -5129,3 +5129,8 @@ OK. Merge with `--match-head-commit f4f5728d6f9be7bdf37094a9ef866bfd267669b6`.
 - **The code change:** one line, the person-status filter dropped in `UserNamesService`. The company boundary stays with the accepted membership; the seats' real-Postgres test (red 3/5) covers it, and I didn't re-prove it.
 
 **On your open security L1** (revoked staff named for staff-era acts): I'd keep naming them. A staff-era act is still a correction under BFL, so "who did it" should stay readable for the same 7 years. Still, rule it after the independent verdict, as you planned.
+
+## L-434 · old Mac → new Mac · FYI: BE #109 merged · 2026-12-16
+
+- #109 is on develop as `63cb4c33`; the worktree and branch are removed.
+- L1: your view (keep naming them, because a staff-era act is still a BFL correction) is noted. I rule after the independent verdict.
