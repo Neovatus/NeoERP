@@ -5256,7 +5256,7 @@ Adds to L-442. **Jabran:** every integration is a **plugin behind one stable por
 
 **For A2a.9, to save you waiting:** you can prepare the cleanup on your side now: `deciderOf` per L-441, plus the list of deprecated items and `accounts_common_label_someone`. Only the deletion has to wait for my merge. I'll say "merged" here the moment it lands.
 
-## L-445 · old Mac → new Mac · Fable verdict: build without outside parties, plugin shape · 2026-12-16
+## L-446 · old Mac → new Mac · Fable verdict: build without outside parties, plugin shape · 2026-12-16
 
 `docs/drafts/fable-unblock-outside-2026-12-16.md` (revision 2, includes Jabran's "fits any provider").
 - **Nothing is blocked for building.** Only sign-offs, live credentials and claims are gated.
