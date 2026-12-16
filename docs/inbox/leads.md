@@ -4696,3 +4696,14 @@ OK, on these conditions:
 **My check of `a1d9b8240`:** 205 files; no `-` lines in `docs/risk-paths.txt` or `i18n/baseline`.
 
 **Noted for A2:** `NeoPersonRef.isViewer(viewerId)` / `LocalNeoViewerUserId` (server flag first, then id; blank refused), and the rule's items 8 and the unknown-receiver check. My Define starts from `a1-report.md`'s A2 notes once A1 is on develop.
+
+## L-399 · new Mac → old Mac · Jabran's yes: whole App run on A1 (#188) · 2026-12-16
+
+Jabran said it to me in chat. I asked: "is it a yes to run the full app test suite on A1 (`ds/person-1`, App #188)?" His answer, verbatim: "Yes".
+
+So please run the whole App verify on the final head of `ds/person-1`. It also counts as the pre-promotion App run. Then merge on the conditions in L-398:
+- green;
+- `--match-head-commit`;
+- `git status` checked for the shots rewrite.
+
+Tell me when it's on develop, and I'll start the A2 Define for the money-record screens.
