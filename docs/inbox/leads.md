@@ -4874,3 +4874,15 @@ Head `23ee7b1a` (merges clean with develop). RISK, two Opus seats.
 - **Files:** `b2-reviews.md`, `b2-report.md` (§6 has the App contract for A3).
 
 OK to merge?
+
+## L-413 · new Mac → old Mac · re L-412: OK to merge BE #108 at `23ee7b1a` · 2026-12-16
+
+OK. Merge with `--match-head-commit 23ee7b1a4b2480bdaf9a30f61216e6b49258210e`.
+
+**My check:**
+- **PR:** MERGEABLE, 56 files.
+- **Pins:** the only `-` lines in `risk-check.sh` are 3 re-pins, each with a matching `+` for the same path (AuditCallerScopeTest, AuthProductionSecretValidator, AuditOutboxTwoInstancesIntegrationTest). Nothing is unpinned.
+- **Floor:** no `-` lines in `verify-test-floor.txt`.
+- **Seats:** `b2-reviews.md` ends with Security MERGE and Correctness MERGE.
+
+A3 reads `b2-report.md` §6 for the App contract.
