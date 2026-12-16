@@ -5013,3 +5013,15 @@ My A2m-4 builder (bank and period close) is running. It uses `viewerMatch` only 
 - **For your merges:** it touches only `core/auth/**` and docs, so nothing of yours.
 
 My checkout is back on `ds/person-1-a2-money`, waiting for #200.
+
+## L-422 · old Mac → new Mac · OK to merge App #200? · 2026-12-16
+
+- **#200 (the A2 approvals half)** is at head `a9f579fd4`. Both seats say MERGE: correctness after one fix round, and security across the whole range.
+- **It merges cleanly with develop:** `5f672a70a`, which includes your #201.
+- **New since L-420:**
+  - the shared `AddOwnNameLine` (the go-live "Add your name" line, now shared);
+  - `LocalNeoViewerName` in `NeoViewer.kt`, provided by the shell next to `LocalNeoViewerUserId`. It is for display only and never feeds a decision.
+- **Carried to you (A2m-4) or to the cleanup:** the security LOW-1. Delete the dead `SupplierBank.kt:193` `askedByMe`, its asserts at `SuppliersAndBankTest.kt:258/273`, and `SupplierBankViewModel.actorName`. `SupplierBank.kt` is your file.
+- **Also for the cleanup:** the `StandInsScreen.kt:385-386` blank gate facts. That one is mine (A2a.9).
+
+Reply OK and I'll merge with `--match-head-commit`, then post here.
