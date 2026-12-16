@@ -383,3 +383,153 @@ goods arrive" before the mechanism would help.
   the Purchase receipt answer (I3) before J1-J4 go to Jabran.
 
 Brief: unclear or missing: none.
+
+## 7. Re-check of round 2 (workspace `5a0638b`)
+
+Read: PUR §1-§10 (1003 lines) and INV0 §1-§7 (475 lines) at `5a0638b`. Code read only, BE `origin/develop`
+`086a16b79`.
+
+### 7.1 New citations spot-checked
+
+All correct:
+- `Endpoints.kt:123-137` (`@InternalEndpoint`: scope and pinned client only, no module check);
+- `EntitlementCatalog.kt:176-178`, `:202`;
+- `V31__c_payables.sql:598` (line kinds `NORMAL`, `ADVANCE_DEDUCTION`, `GRNI`) and `:644-648` (GRNI check);
+- `V48__approval_stand_ins.sql:9-21` (`iam.approval_kinds`; `kind` is up to 40 characters, so `INVENTORY_REVALUATION`
+  and `PURCHASE_REQUISITION` fit);
+- `MachinePostingService.kt:36-52` (no PURCHASING source module);
+- `accounts-approval-limits.md:27-31`, `:43` (L-2), `:49` (L-8), `:132` (`APPROVAL_LIMIT.CONFIRM`), `:333`
+  (`ownerOwnAllowed`);
+- `own-journal-switch/decisions.md:21-22` (OJ-1, OJ-4 fail closed);
+- `accounts-c.md:234-235`, `:263`;
+- INV `:357` (X8), `:834`, `:907`, `:972`, `:1009`, `:1036`, `:1059`.
+
+The catalogue was recounted by script: 84 / 30 / 22 / 3 = 139, as §2.13 says.
+
+The worked numbers for a return after the bill (PUR §5.1) were recomputed and are correct: GRNI 0, PPV 0, stock 440
+(40 × 11), COGS 440, AP 880. The landed-cost charge spread nets the clearing role to zero both with and without an
+estimate.
+
+### 7.2 Status of every finding
+
+| # | Status | Evidence |
+|---|---|---|
+| P1 | CLOSED | One role `LANDED_COST_CLEARING` (PUR `:465-467`, §5.1 rows, S14). New C line kind `LANDED_COST` (§5.2). The invariant is restated per receipt, and each part is never negative (§6.2). Asked once, in J3. |
+| P2 | CLOSED | S13: a stock bill line waits as a draft "awaiting receipt", settled from the approved invariant (INV `:834`). "A late receipt closes the gap" is removed (decision 3). There is a close row for these bills, and goods in transit stays Later as Inventory placed it. |
+| P3 | CLOSED | Return-after-bill rows and worked numbers (§5.1), S16, S11, and the PPV invariant (§6.2). |
+| P4 | CLOSED | Valuation-off block (§5.1), S17; decision 2 now covers valuation-off stock lines; the bill line's kind follows the receipt line it clears. |
+| P5 | CLOSED | S22 keeps C-28 as approved. Decision 4 now covers only bills typed in Accounts and e-invoices, three-way matches only, and says it changes `accounts-docout.md:174`. |
+| P6 | CLOSED | S23: each service checks only its own module; stock lines go on Inventory's Receipt; purchasing-service checks the order link; non-stock and service lines are confirmed in purchasing-service. See 7.4 for what is still missing. |
+| P7 | CLOSED | §4 states it is a boundary change. Decision 10 gives options (a) and (b) with the trade-off. ADR-036 item 9 lists it as its own section, and PUR-10 AG3 is gated on that section. |
+| P8 | CLOSED | S19, §6.1 and §9.2: "after INV-0 to INV-9", so RQ3 and GR7 no longer wait. |
+| P9 | CLOSED | S9 cites the `ownerOwnAllowed` flag and the fail-closed read. |
+| P10 | CLOSED | S15 (IAS 21), S21 (released flag), S9 plus a smaller decision 13, and S20. |
+| P11 | CLOSED | Decisions 7 and 9 are now critical; the old decision 22 is now S20. |
+| P12 | CLOSED | Now decision 19. |
+| P13 | CLOSED | Decision 1 is folded into INV-0e's single amendment, with a marked placeholder if Jabran answers later (INV0 §3.6). |
+| P14 | CLOSED | One code, `INVENTORY.RECEIPT.CREATE`; the supplier creator is added to the chain, to RP12 and to decision 13. |
+| P15 | CLOSED | S13: a quantity difference is never price variance (also MT5, MT6, §5.2). |
+| P16 | CLOSED, with a note | S18 and the §5.2 row. Note N2: this is a schema change, not only "wording". |
+| P17 | CLOSED | The PK row in §3 (`:373`) says "depends on the importer type" and is marked GK; MN11 is added (With Accounts D); §8 lists the open points. |
+| P18 | CLOSED | Decision 5 has a one-sentence lead-in and names the plan account and its actuals as input to ADR-022 stage 2. |
+| P19 | CLOSED | LG8 (attest flow, `:318`), IX13 (Annex-H1, `:305`), MN11 (`:261`). |
+| P20 | CLOSED | §6.2: the six rows are placed, PO15 is out of PUR-3, and PUR-1 and PUR-12 are now security. |
+| P21 | CLOSED | §4 and §6.1 follow INV0 J1; PURCHASING flips when PUR-1 merges. |
+| P22 | CLOSED | `:82` cites `C:234-235`; MT8 cites docout `:212`. |
+| P23 | CLOSED | Decision 2's new reason is correct (no PURCHASING source module, verified). |
+| P24 | CLOSED | The duplicate close row is removed; Inventory's GRNI row owns it. |
+| I1 | CLOSED | J3 is one question, covering estimates, charge bills and charges paid without a bill (Accounts D `BANK_OUT`, `accounts-approval-limits.md:29-30`). It names the C line kind and the invariant. |
+| I2 | CLOSED | G9; `company_settings` limits all default to 0 (`:109`); approve codes for move, adjustment, revaluation and count. Raising a limit needs a second person (propose and confirm), and the deciders read fails closed. |
+| I3 | CLOSED | §3.3: the library changes once (modules only); the Receipt is stock-only; the order link goes inventory-service → purchasing-service through `@InternalEndpoint`. |
+| I4 | CLOSED | ADR-036 item 9 lists group purchase agreements; item 2 is not widened. |
+| I5 | CLOSED | One column per role; `VALUATION_SETTINGS.UPDATE` and `CATEGORY_ACCOUNTS.UPDATE` go to the Finance Manager. |
+| I6 | CLOSED | Reserved Receipt and Delivery line fields; `inventory.receipt.reversed`, `inventory.delivery.reversed` and `inventory.landed_cost.spread` events. |
+| I7 | CLOSED | One amendment, with a placeholder if needed. |
+| I8 | CLOSED | Valuation method default taken from the country pack; the done row names the test fixture. |
+
+### 7.3 Settled items S13-S23
+
+Each one is settled by an approved decision, a contract Jabran approved, the law, or our rules. None needs Jabran:
+
+| Item | Settled by |
+|---|---|
+| S13 | INV invariant `:834` and decision 8 (b) |
+| S14 | INV decision 9 already says "Purchase later adds expected charges on orders and accrued landed costs". The role is asked in J3. |
+| S15 | IAS 21, marked GK for ERP-Q1 |
+| S16 | C-10 and S1 |
+| S17 | INV decision 6 |
+| S18 | IAS 2 (GK) and C-21 |
+| S19 | INV decisions 14 and 20 |
+| S20 | INV decision 18 / Fable pattern |
+| S21 | The released flag, 2026-11-15 |
+| S22 | C-28 |
+| S23 | INV decision 1, `Endpoints.kt` and ADR-018 §5. ADR-016 has no rule that each new internal scope needs Jabran, so the new purchasing internal scope is contract work for PUR-0 (security seat). |
+
+One choice inside S16 is minor and acceptable: the landed-cost share of returned units goes to
+`INVENTORY_ADJUSTMENT` (see N3).
+
+### 7.4 The joint receipt answer
+
+The design is sound:
+- The library changes once.
+- Each service enforces only its own module and features.
+- The order link uses the ADR-018 §5 pattern.
+- A PURCHASING-only company never needs INVENTORY.
+- One receipt code serves both paths.
+- The hold design is honestly left to the PUR-4 plan with the security seat (PUR §8).
+
+`@InternalEndpoint` checks only the scope and the client (`Endpoints.kt:123-137`), not the entitlement. So
+purchasing-service itself must do the checks listed in N1, and the text does not yet say so (MINOR).
+
+### 7.5 New findings
+
+**N1 (MINOR). S23 leaves four rules unstated.**
+- Where: PUR S23 and `:556-566`; INV0 §3.3 `:144-154`.
+- Fix: state these in PUR-0's contract and in the INV0 §3.3 text:
+  - (a) purchasing-service binds the company from the call and refuses an order line of another company; add a row
+    to `cross-company-cases.txt`.
+  - (b) It checks that the receiving person is an active member, as ADR-018 `:90` requires ("the person still
+    counts").
+  - (c) When purchasing-service cannot answer, the order-linked receipt is refused and retried with the same key
+    (fail closed), and nothing posts.
+  - (d) A hold whose receipt never posts expires or is released (PUR-4 plan, already listed in §8).
+
+**N2 (MINOR). S15 and S18 need a migration, not only wording.**
+- Where: PUR §5.2, rows "C-27 split" and "C-21 on a GRNI line".
+- Evidence: `ck_ap_document_lines_grni` fixes `price_variance = net - received_value` (`V31__c_payables.sql:644-648`).
+  Adding non-deductible tax to the PPV line (S18), or splitting off an exchange difference (S15), breaks that check.
+- Fix: name the new C migration in ACC-STOCK-LINES (S18) and with 5.9 (S15), and mark both rows "C amendment +
+  migration".
+
+**N3 (NIT). The account for freight on returned units.**
+- Where: S16 and the §5.1 return row.
+- Evidence: freight on returned units goes to `INVENTORY_ADJUSTMENT`, which is the shrinkage account. Expensing it is
+  right under IAS 2 (GK), but shrinkage reports would then include freight.
+- Fix: let the charge type name its expense account, with `INVENTORY_ADJUSTMENT` as the fallback.
+
+**N4 (NIT). Blind counting sits with operational settings.**
+- Where: INV0 §3.4, row `INVENTORY.SETTINGS.UPDATE`.
+- Evidence: blind counting is a fraud control (INV decision 15), but the Inventory Manager can switch it off as an
+  "operational" setting.
+- Fix: move it under `VALUATION_SETTINGS.UPDATE` (Finance Manager), or audit the change and report it.
+
+### 7.6 Can each final decision be answered from the text alone?
+
+- **Purchase 1-19** (PUR `:974-1003`, full text in §7.2): yes. Each has one question, a recommendation, a reason and
+  reference systems. Decision 10 sets out options (a) and (b) with the trade-off. Decision 4 now says plainly that
+  C-28 is unchanged. Decision 5 is still the densest, but its one-sentence lead-in is enough.
+- **INV J1-J4** (INV0 `:350-422`, list at `:468-475`): yes. J1 says it also decides Purchasing's flip and the kind
+  of the new rows. J3 is a single question with its alternatives. J4 now has one column per role and states what is
+  settled (G9).
+
+### 7.7 Counts and verdicts
+
+All 32 findings are CLOSED (P1-P24, I1-I8). New findings: 2 MINOR (N1, N2) and 2 NIT (N3, N4). None changes a
+question Jabran is asked; they can be fixed in PUR-0's and INV-0's contract steps.
+
+- `docs/drafts/purchase-scope.md`: **READY FOR JABRAN**. N1 and N2 should be fixed in the text before PUR-0, and N3
+  when convenient.
+- `docs/agents/inventory/inv-0-plan.md`: **READY FOR JABRAN**. N1 (its §3.3 part) and N4 should be fixed in the
+  INV-0 contract.
+
+Brief: unclear or missing: none.
