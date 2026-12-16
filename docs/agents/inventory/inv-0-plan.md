@@ -472,4 +472,12 @@ New facts in this round, all on BE `origin/develop` `086a16b79`: `Endpoints.kt:4
 2. J2: Build the posting core 5.13a as its own Accounts flow after INV-1 and before INV-2? Recommend yes.
 3. J3: One landed-cost role `LANDED_COST_CLEARING` for estimates, charge bills and charges paid without a bill?
    Recommend yes.
-4. J4: Approve the corrected Inventory permission table and default roles? Recommend yes.
+4. J4: Approve the corrected Inventory permission table and default roles, with two changes from the independent
+   check (Fable, 2026-12-16): `INVENTORY.ADJUSTMENT.APPROVE` and `INVENTORY.COUNT.APPROVE` default to the Finance
+   Manager and Owner, not the Inventory Manager (custody and write-off approval in one role is the classic gap; a
+   company may grant them back), and blind counting moves to the Finance Manager's settings (a fraud control,
+   review N4)? Recommend yes, with both changes.
+   Also from that check: J1 gets a go-live gate (no real agreement may include a module whose base features are not
+   released; included versus add-on stays a pricing call, free until the first sale); J2's Define writes the posting
+   contract against both first users (Inventory and Payroll A5); J3 takes review N3 (freight on returned units goes to
+   its own expense account, not shrinkage).

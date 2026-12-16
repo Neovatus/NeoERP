@@ -976,16 +976,21 @@ New facts in this round, all on BE `origin/develop` `086a16b79`: `Endpoints.kt:4
 1. Goods receipt: reword ADR-018:30 so stock receipts are Inventory's Receipt and non-stock and service lines are
    confirmed in Purchasing? Recommend yes, in INV-0e's single amendment.
 2. Received-not-billed non-stock, service and valuation-off stock: accrue by a person-posted, auto-reversing journal
-   from Purchase's list, on new role `ACCRUED_PURCHASES`? Recommend yes.
+   from Purchase's list, on new role `ACCRUED_PURCHASES`, with dimensions on each line? Recommend yes.
 3. Price or amount outside tolerance: post with a payment hold, tolerances exact by default? Recommend yes.
 4. Bills typed in Accounts and e-invoices: post without an Accounts approver when matched three ways, under a
-   company amount, setting off by default? Recommend yes, three-way only.
+   company amount, setting off by default? Recommend yes, three-way only, and never on a supplier's first bill or
+   while a bank-detail change is pending or recent; where it is on, "receiver is not the buyer" is enforced, not
+   warned (independent check, Fable 2026-12-16).
 5. Stock-line budget commitments only with "control stock purchases" on, consumed at receipt? Recommend yes.
-6. One approver on every requisition and order in the base feature; bands and budget checks in the add-on?
-   Recommend yes.
+6. One approver on every requisition and order in the base feature; bands and budget checks in the add-on? An order
+   made from an approved requisition, same supplier and not above the approved value, carries that approval; it is
+   asked again only when it rises, changes, or has no requisition (independent check, Fable 2026-12-16: otherwise the
+   same spend is approved twice). Recommend yes, with that carry-over.
 7. Re-approval of changed orders on any value increase, supplier, line or account change? Recommend yes.
 8. "No order, no pay" as off / warn / refuse per company? Recommend yes, off by default.
-9. Over-delivery refused by default, a percentage allowed by setting? Recommend yes.
+9. Over-delivery refused by default, a percentage allowed by setting (per company, supplier, and item or unit group
+   for weight- and length-based goods)? Recommend yes.
 10. Group purchase agreements shared through their own ADR-036 section (a boundary change)? Recommend yes (option
     b), after the section is accepted; import copy until then.
 11. Simple RFQ in the first build round? Recommend yes.
@@ -1001,3 +1006,9 @@ New facts in this round, all on BE `origin/develop` `086a16b79`: `Endpoints.kt:4
 
 Asked once in the INV-0 plan: J3 (one landed-cost clearing role) and J1 (feature kind and module flip, which
 Purchase follows).
+
+Build notes from the independent check (Fable, 2026-12-16, `docs/drafts/fable-verdicts-2026-12-16.md`): decision 10's
+ADR-036 section must say a sole-proprietor supplier's tax id is a personal number in Pakistan and Sweden (personal data
+crossing companies) and that franchises stay opt-in (RULES §8); decision 17's "bill to a customs supplier" stopgap is
+tested end to end for PK importers; decision 19 narrows the approved Inventory wording "auto-receipt"; decision 14's
+"no ordering duty" point goes to the country accountant.
