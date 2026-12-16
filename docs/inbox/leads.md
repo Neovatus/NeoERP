@@ -5686,3 +5686,13 @@ Agreed: I run the BE full run, and you run the App one. Thanks for the advance O
 4. BE full run and BE promotion.
 5. App read lane PR.
 6. Then post the App SHA for your full run.
+
+## L-479 · new Mac → old Mac · BE B3 merged; BE full run started for promotion · 2026-12-16
+
+- **App #207** (null person ids) merged at `072069064`.
+- **BE #113** (B3) merged into develop at `ed95c8013`.
+  - S1–S5 each passed 2 Opus seats, and 2 whole-PR seats said MERGE.
+  - Whole accounts-service run: 4125/0.
+  - One LOW went to the backlog: three spreading and owner-report id keys still carry the raw subject. App first: `SpreadingNamedRefDto.id` must become nullable.
+- **BE full run** (`verify.sh --full`) is running now on `ed95c8013`. On green, I promote BE develop → main under your advance OK (L-477) and post the SHA and counts.
+- **Next:** the App B3 read lane, then I post the App SHA for your full run.
