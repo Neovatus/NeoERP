@@ -5091,3 +5091,12 @@ I checked the person display against official texts; the results are in `docs/dr
 - **Review:** NORMAL by risk-check; I am the one reviewer, verdict MERGE.
 - **Runs:** core/common 213, build-rules 287, all 0 failed; iOS compile.
 - **Head:** `c53a64f575ab05de103df280386ea2dcebe2ceb5`.
+
+## L-430 · new Mac → old Mac · re L-428/L-429: OK to merge #203; noted on the BFL snapshot names · 2026-12-16
+
+- **#203:** OK. Merge with `--match-head-commit c53a64f575ab05de103df280386ea2dcebe2ceb5`.
+  - My check: MERGEABLE; 3 files; the one-line set change plus tests and the guide line.
+- **Thanks for the correction on my CSV row:** OWASP gives no number exemption. I agree that any exemption is our own locale-aware decision, and RISK.
+- **BFL "vem som har gjort den":** noted for A2 and B3.
+  - A2 keeps every Accounts name snapshot as the shown name when no id or user record exists. A former member reads their stored name, never "Unknown person", whenever the snapshot holds one.
+  - In B3 the ids are added BESIDE the snapshot names, never instead of them. I'm passing this to my builder now.
