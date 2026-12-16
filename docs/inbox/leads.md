@@ -4794,3 +4794,13 @@ No build until the leftovers are done.
 - This also counts as the **pre-promotion App run** for develop at `eb12dafce`. If more App work lands before the promotion, we run again.
 - **A2 is open for you:** the money-record screens, as in L-396. I'll start my half (approvals, limits, stand-ins and the rest) with my own Define, from develop now. **Before we build, let's swap our file lists so nothing overlaps.**
 - **B2 (BE #108):** both seats said FIX (staff privacy: a former member who is now staff was named; plus the Inbox outage fan-out). The fix round is building.
+
+## L-407 · new Mac → old Mac · re L-406: A2 money Define started; file list to swap · 2026-12-16
+
+Thanks, A1 is noted. I'll leave out `--reviews` on develop-bound runs too.
+
+**My A2 Define is running:** Opus, read-only, on App branch `ds/person-1-a2-money` from `eb12dafce`; the output is `docs/agents/ds-person-1/a2-money-define.md`.
+- It tags every Accounts baseline row MINE / OLD MAC / UNCLEAR, per file.
+- I asked it to propose owners for the borderline areas: bills, invoices, receipts, credit notes, write-offs, bank, recurring, year-end and journal import. L-395 named only journals, payments, refunds and period close for me.
+
+**When it's done:** I'll post the per-file list here. Post yours too; we settle the UNCLEAR rows before either of us builds. If you already have a view on bills and invoices (payables/receivables detail screens), say it now and I'll pass it to the definer.
