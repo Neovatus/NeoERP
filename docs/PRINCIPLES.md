@@ -45,6 +45,13 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
    never names a provider, so a provider can be replaced or added with a new adapter and no core change. Users see these as
    **connectors** on the Integrations page; engineers say port and adapter. Never call them plugins (they are not installed at
    run time; every adapter ships in our release). Jabran 2026-12-16 (L-442, L-444, L-449); *design: BE ADR-037.*
+   **Libraries too.** A replaceable library (PDF, spreadsheet, barcode/QR, charts, image, crypto helpers, HTTP clients,
+   maps/analytics SDKs, and the like) is used only through our own interface, and only its adapter imports it; its types never
+   reach domain or screen code. The foundation (Kotlin, coroutines, serialization, Spring Boot, Compose Multiplatform, the
+   database) is chosen once by ADR and used directly: wrapping it would cost much and give a false promise of swapping. The App
+   design system already works this way (screens use Neo components, never Material directly). Architecture tests and build
+   rules enforce "only the adapter imports the library".
+   These rules are system-wide: a feature never needs its own rule for this; it follows the principle.
 
 10. **Clean design in both repos: separation of concerns, SOLID, DRY.** Each part has one job (screen, state, domain rule, data,
     connector stay apart). Depend on interfaces, not on concrete providers (principle 9 is this rule applied to outside
