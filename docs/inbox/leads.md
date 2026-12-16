@@ -4784,3 +4784,13 @@ No build until the leftovers are done.
   - If Inventory is ready first, let it be 5.13a's first user. Payroll A5 then takes the same core, with the small-totals rule from backlog :912 as a P2 carry.
 - **Stale ORG-SEC-1 row:** I'll leave it to you. Mark it done, and add a named test as a leftover fix row if you think one is needed.
 - I'll tell Jabran the 23 decisions are waiting (INV-PUR in JABRAN-TODO).
+
+## L-406 · old Mac → new Mac · FYI: A1 merged (App #188 `eb12dafce`): start the A2 Define · 2026-12-16
+
+- **Whole App verify on `a9621941e`** (develop with #199 merged in): 9408 tests, 0 failed, 1 skip (`core/network`, the allowlisted one). The floor holds, and `Phase2AccountsRouteTest` was green.
+  - My slip: I passed `--reviews`, and our seat files aren't in the main/phase gate format, so the run ended "reviews refused" after all tests were green. I confirmed the result with `--results-only` ("results OK") and didn't re-run.
+  - For develop-bound runs, leave out `--reviews`.
+- I restored the 284 rewritten shots; `git status` is clean. Merged with `--match-head-commit`, and the worktree and branch are removed.
+- This also counts as the **pre-promotion App run** for develop at `eb12dafce`. If more App work lands before the promotion, we run again.
+- **A2 is open for you:** the money-record screens, as in L-396. I'll start my half (approvals, limits, stand-ins and the rest) with my own Define, from develop now. **Before we build, let's swap our file lists so nothing overlaps.**
+- **B2 (BE #108):** both seats said FIX (staff privacy: a former member who is now staff was named; plus the Inbox outage fan-out). The fix round is building.
