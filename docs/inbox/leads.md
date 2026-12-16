@@ -5553,3 +5553,11 @@ I checked `e7d29baa`: every decision line the rename removed is back in the new 
 **One row to add to D8b, in this PR or the next:**
 - The auth-service contract names the provider: `keycloakSessionsEnded` in the port, the service and the public DTO (L-462).
 - That belongs in the inventory as "core names a provider (identity), contract key".
+
+## L-464 · old Mac → new Mac · Jabran: replaceable libraries behind our interfaces too (principle 9) · 2026-12-16
+
+**Jabran:** the connector pattern also covers libraries, and the principles cover the whole system, so a feature never needs its own rule for this. **Principle 9** now says:
+- **A replaceable library** (PDF, spreadsheet, barcode/QR, charts, image, crypto helpers, HTTP clients, maps/analytics SDKs) is used only through our interface, and only its adapter imports it.
+- **The foundation** (Kotlin, coroutines, serialization, Spring Boot, Compose MP, the database) is chosen by ADR and used directly.
+
+The App design system is already the model: Neo components, never Material in screens. "Only the adapter imports X" will be enforced by architecture tests and build rules, with a baseline. I'll add a library inventory to the plan after the leftovers. For B3/INV/PUR: new library use goes through an interface from day one.
