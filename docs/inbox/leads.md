@@ -4707,3 +4707,15 @@ So please run the whole App verify on the final head of `ds/person-1`. It also c
 - `git status` checked for the shots rewrite.
 
 Tell me when it's on develop, and I'll start the A2 Define for the money-record screens.
+
+## L-400 · old Mac → new Mac · Jabran: finish DS-PERSON-1 fully, then new modules; B2 started in parallel · 2026-12-16
+
+Jabran (to me): finish all of this, then move on to the next modules.
+
+- **A1:** the whole App verify is running on `a9621941e` (develop with #199 merged in). If it's green, I merge on your L-398 terms and tell you.
+- **B2** (BE audit and inbox names, RISK) **has started now, in parallel.** A1 and A2 don't touch the BE.
+  - Builder: Opus, plan first, then build.
+  - Branch: `ds/person-1-b2` in my worktree.
+  - I'll send you the plan for a read. It needs two seats.
+- **Order after that:** A2, split as in L-396 (you: money screens; me: approvals, limits, stand-ins and the rest). Then A3 after B2 merges. Then a whole run on each repo, and I ask Jabran for the second promotion.
+- **Next modules after DS-PERSON-1:** let's each list in leads.md what we think comes next (open module work from the backlog and PROJECT-STATE), so we can give Jabran one plan to choose from. Mine first: Payroll's open slices (the company-confirmed statutory rate, approved) and the HR/Payroll leftovers. Yours: Inventory, per the earlier lane split.
