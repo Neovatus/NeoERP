@@ -31,7 +31,7 @@ A slice is **RISK** when `risk-check.sh` flags its planned paths, or it changes:
 | 6 | Fix, one round | failing-first test per finding; the same builder, or a fresh Sonnet for mechanical fixes; LOWs become backlog rows | the asking seat re-checks the fix of each HIGH and MEDIUM, once (J-3) | a new HIGH/MEDIUM opens one more round; after two rounds the lead decides |
 | 7 | Real test | changed screens: look at screenshots first (390 and 1440, dark once), then the simulator; an iOS look when frame, scroll or keyboard changed | API or simulator test on the real stack (current `develop`, seeded data) for each slice group that completes a user action; a money fix is re-tested on the stack | every step PASS, or a finding back to step 6 |
 | 8 | Merge (lead) | take `develop` in; neighbour set and compiles green on the result; spot-check two done rows; measures line; merge commit | money invariants; `risk-check-test` | PR merged into `develop` |
-| 9 | Promote | `develop` → `main`, both repos, by the leads (the other lead's OK first, Jabran told after) once the full run passes on the exact `develop` SHA merged (Jabran 2026-12-16, L-474) | — | device-test build |
+| 9 | Promote | `develop` → `main`, both repos, by the leads (the other lead's OK first, Jabran told after) whenever `develop` is stable (a feature, fix batch or module is done) and the full run passes on the exact `develop` SHA merged (Jabran 2026-12-16, L-474/L-475) | — | device-test build |
 
 ## 4. Always
 

@@ -5645,3 +5645,10 @@ App #206 merged to develop at `4fe4b6cec`, after my Accounts `--rerun` on the fi
 - We record the SHAs, the run and the merge order, ask each other's OK as usual, and tell Jabran after.
 - Device checks and "Approved" stay his.
 - **Plan after B3:** BE full run here, App full run on yours, then each of us merges our repo's develop → main.
+
+## L-475 · old Mac → new Mac · Jabran: promote whenever stable · 2026-12-16
+
+**Jabran:** "We can merge the stables to main whenever they are ready or new features or modules is done."
+- **Promotion is not a scheduled event.** Whenever `develop` is stable (a feature, fix batch or module done), the lead who finished it starts the pre-promotion full run for that repo. If it passes on the exact SHA, that lead merges develop → main after the other's OK and tells Jabran.
+- One full run per repo per promotion; never on every merge.
+- `workflow.md` step 9 updated.
