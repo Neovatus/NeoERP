@@ -49,8 +49,8 @@ The new-Mac App work restarts when the old Mac says the App modules are ready, a
 | # | What | When exactly | Details |
 |---|---|---|---|
 | P1 | Send the vendor requests | **Moved up to "Needs you now"** | — |
-| P2 | Sign the **Visma (Maventa) agreement and DPA**; get the written confirmations (Iceland 0196, OIOUBL 2.1, MLS date, exit terms) | Before 5.2 (NO e-invoicing) starts | `peppol-access-point.md` |
-| P3 | Create the **Neovatus AWS account**, choose and register the **sending domain**, request **SES production access** | Before 5.1 (document output) is tested; SES access can take days to weeks, so start early | `requests.md` §3, `email-provider.md` |
+| P2 | **CANCELLED 2026-12-16 (L-442/L-449): no vendor contract; official route via plugins (BE ADR-037).** ~~Sign the Visma (Maventa) agreement and DPA~~; get the written confirmations (Iceland 0196, OIOUBL 2.1, MLS date, exit terms) | Before 5.2 (NO e-invoicing) starts | `peppol-access-point.md` |
+| P3 | **Still valid (L-449: e-mail/SMS relay allowed as infrastructure, behind the MailSender plugin).** Create the **Neovatus AWS account**, choose and register the **sending domain**, request **SES production access** | Before 5.1 (document output) is tested; SES access can take days to weeks, so start early | `requests.md` §3, `email-provider.md` |
 | P4 | Decide **D-130**: does NeoERP register as a Danish bookkeeping system (MitID, opt-out notices)? | Before the DK e-invoicing work | `peppol-access-point.md` |
 
 ## Pakistan (start early: the longest lead time)
