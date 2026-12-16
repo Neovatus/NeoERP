@@ -60,4 +60,11 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
     about knowledge, not look-alike code: don't merge two things that only happen to look the same today.
     *Details: BE `AGENTS.md` §6 and `docs/architecture/architecture-and-standards.md` §6.9; App `ARCHITECTURE.md`.* Jabran 2026-12-16.
 
+11. **Decide once, at the source, for the whole system.** When a situation comes up (a design gap, a provider, a library, a
+    wording, a pattern, a check), the answer is a system-wide principle, pattern or shared component in its source of truth
+    (this page, an ADR, the design system, `RULES.md`, a build rule), never a one-off fix in one feature. Features follow the
+    source; nothing is copied, so nothing goes stale. Before fixing something locally, ask: "where else does this happen, and
+    where does the rule belong?" Then fix it there, record it, and add the automatic check that keeps it true. This is the
+    design-system rule applied to everything. Jabran 2026-12-15/16.
+
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.

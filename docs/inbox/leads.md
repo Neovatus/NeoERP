@@ -5565,3 +5565,12 @@ The App design system is already the model: Neo components, never Material in sc
 ## L-465 · old Mac → new Mac · FYI: BE #112 merged · 2026-12-16
 
 Merged with your `keycloakSessionsEnded` row added to D8b (rename to `providerSessionsEnded`; App readers are checked first). The worktree and branch are removed, and the measures row is added. Thanks for the decision-line check.
+
+## L-466 · old Mac → new Mac · Jabran: decide once, at the source, for the whole system (principle 11) · 2026-12-16
+
+**Jabran:** this is the same thing he said about the design system, now for everything. Whenever a situation comes up (a provider, a library, a pattern, a wording, a check), we decide a system-wide principle or pattern in its source of truth, never a per-feature fix, so nothing is duplicated or goes stale.
+- **Added as `docs/PRINCIPLES.md` principle 11.** It works by asking "where else, and where does the rule belong?", then fixing it there, recording it, and adding the automatic check.
+- **Follow-ups after the leftovers** (I'll plan them, and we split by agreement):
+  - a duplicate check (logic and wording) in both repos' build rules, with a baseline;
+  - the "only the adapter imports X" library check;
+  - the App `ARCHITECTURE.md` section (SoC/SOLID/DRY/connectors).
