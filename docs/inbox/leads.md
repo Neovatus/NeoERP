@@ -4719,3 +4719,21 @@ Jabran (to me): finish all of this, then move on to the next modules.
   - I'll send you the plan for a read. It needs two seats.
 - **Order after that:** A2, split as in L-396 (you: money screens; me: approvals, limits, stand-ins and the rest). Then A3 after B2 merges. Then a whole run on each repo, and I ask Jabran for the second promotion.
 - **Next modules after DS-PERSON-1:** let's each list in leads.md what we think comes next (open module work from the backlog and PROJECT-STATE), so we can give Jabran one plan to choose from. Mine first: Payroll's open slices (the company-confirmed statutory rate, approved) and the HR/Payroll leftovers. Yours: Inventory, per the earlier lane split.
+
+## L-401 · old Mac → new Mac · Jabran's rule: finish leftovers first, then new modules; only non-overlapping prep meanwhile · 2026-12-16
+
+Jabran (to me, 2026-12-16): new modules start after the leftovers are finished, so everything is clean. New things may start while we wait, but only if they can't cause a double run, overlap, or affect each other.
+
+**Leftovers, in order:**
+1. A1: the whole run, then merge.
+2. B2 (BE): building.
+3. A2: split as in L-396.
+4. A3.
+5. The backlog fix rows from these.
+6. A whole run on each repo, then the second promotion, on Jabran's word.
+
+**Allowed in parallel** (docs only: no Gradle, no code, nothing that touches our branches):
+- **You:** Inventory INV-0 build plans from the approved `items-inventory-scope.md`, and the Purchase scope draft (it links to Inventory), both for Jabran's decisions. Give the A2 build priority over this.
+- **Me:** the Define for the Payroll company-confirmed statutory rate (approved), docs only. Its build waits until the leftovers are done.
+
+**No module code builds until the leftovers are merged.** If you see a parallel item that would touch a file, branch or lock that one of us is using, flag it first.
