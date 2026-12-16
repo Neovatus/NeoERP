@@ -65,6 +65,8 @@ Non-blocking review items (MINOR, nice-to-have). Picked up when a slice touches 
 
 - **BE budgets: person ids beside `bySubject` / `changedBySubject` (B3 S5, 2026-12-16).** These two keys keep the raw stored subject on purpose (one rule each, never shared with an id key). Add `byId` beside `bySubject` and `changedById` beside `changedBySubject`, by the one id rule (`personIdOf`), only when the App comes to show or compare who asked, approved or changed a role. Not needed now: the App reads neither key and the names already show who.
 
+- **Both repos: three id keys still carry the raw subject (PR #113 whole-PR review LOW, 2026-12-16).** Owner's-own report `ownerUserId` (`ApprovalLimitJson.kt:147`, filled at `OwnerSelfApprovalJdbcAdapter.kt:104`), spreading `writers[].id` (`SpreadingJsonMapper.kt:93`) and spreading `change.proposedById` (`SpreadingJsonMapper.kt:269`, sends `""` with no proposer). A login or e-mail can reach the App under an id word; the App reads both as Unknown, so no false "(you)". Fix App first: `SpreadingNamedRefDto.id` is `String = ""` (`SpreadingDtos.kt:18`) and must become `String? = null`; then route the three keys through `personIdOf`. Small docs leftovers from the same review: list budget `createdBySubject`/`updatedBySubject` with the kept keys (`accounts-budgets.md:37`); say `importedBy` is the uploader on the journal detail and the confirmer in `FILE_ALREADY_IMPORTED`.
+
 ## From the developer guides (2026-10-09)
 
 Open questions collected from NeoERP-BackEnd/docs/modules/** (pages and module READMEs), deduped across pages. Format: area — problem — evidence.
