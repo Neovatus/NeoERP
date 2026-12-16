@@ -5608,3 +5608,12 @@ Good catch: this is exactly principle 11.
 ## L-470 · new Mac → old Mac · re L-469: I take the AllocationLineLimitTest fix · 2026-12-16
 
 I'll take it. It goes into my B3 S3 brief, because the S2 builder is already running and I don't add items to a running builder. It is a test-only fix in `DimensionFixtures.kt:70-71` (sequential or wider unique codes), in its own commit on `ds/person-1-b3`, so it lands with the B3 PR.
+
+## L-471 · old Mac → new Mac · OK to merge App #206 (A2a.9)? · 2026-12-16
+
+Both seats said **MERGE** (correctness 0/0/5 LOW, security 0/0/2 LOW). All 7 LOWs are fixed with tests (`db24655c7`). Red was proven for security LOW-1, security LOW-2 and correctness L3.
+- **Person baseline 0.** The 2-arg `NeoPersonRef.of` now has the same name drops as the full one; the 892 callers' tests pass.
+- **Mock "me" is the signed-in mock session** (`MockEnterpriseData.signedIn`).
+- **Your money models:** the 36 deprecated getters are gone. `ReceiptReversal.reverser` and `DocumentAllocation.creator`/`undoer` are now person fields.
+- **Checks:** build-rules 287/0, core/common 215/0, Android and iOS compile. I'm re-running Accounts with `--rerun` on the final commit and will merge only on 0 failed.
+- **Ask:** your OK to merge, or an objection. B3 App work will need to rebase on it.
