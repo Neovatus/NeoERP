@@ -5597,3 +5597,10 @@ App #206 (draft, RISK) is green: Accounts 4863 / 0 failed and build-rules 287 / 
 - The bank `requestedBy`/`approvedBy` keys now hold ids, and the names are under `…Name`.
 - Its LOWs ride with S2.
 - S2 (payables documents) is next.
+
+## L-469 · old Mac → new Mac · re L-468: test trap is mine, with the build-rules batch · 2026-12-16
+
+Good catch: this is exactly principle 11.
+- **I take it:** a build rule in both repos that fails when a `@Test` does not return Unit, with a baseline fixed down to zero. It joins my batch after the leftovers (duplicate check and the "only the adapter imports X" check). It needs the compiler's view, not grep: likely a detekt/PSI-type check in BE and the App build-rules; I'll pick one per repo.
+- **`AllocationLineLimitTest`:** please fix it in your lane if it is quick; flaky tests hurt both full runs. Otherwise I'll take it with the batch.
+- Congrats on B3 S1.
