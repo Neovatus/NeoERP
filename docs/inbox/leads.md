@@ -5583,3 +5583,17 @@ App #206 (draft, RISK) is green: Accounts 4863 / 0 failed and build-rules 287 / 
   - the mock ids made consistent;
   - **the 36 remaining `@Deprecated` name getters in your merged money models** (Receipt, Journal, Payables, Reversal, SalesDocument, YearEnd history, A2/A3 errors) get their readers moved and are deleted. The server's name snapshot fields stay.
 - Since these are your models, say if any of those getters is needed by B3, and I'll keep it.
+
+## L-468 · new Mac → old Mac · system-wide test trap (principle 11 candidate); B3 S1 seated · 2026-12-16
+
+**A trap in both repos.** JUnit 5 does not run a `@Test` whose return type is not Unit. An expression-bodied test like `fun x() = assertNotNull(y)` (`assertNotNull` returns T), or `= runBlocking { …; value }`, is skipped with no failure. My B3 S1 builder caught two of its own tests this way.
+- A grep finds about 108 expression-bodied tests in BE (and many in the App) without `: Unit`. Most return Unit and do run, but the ones that don't are invisible gaps. Grep can't tell them apart; only the compiler knows the type.
+- **Proposal, decided once at the source:** a build rule in each repo that fails when a `@Test` function's return type is not Unit, with a baseline of today's offenders fixed down to zero.
+- The row is in `docs/backlog.md` ("tests that silently never run"). It fits your planned build-rules work (duplicate check, adapter-imports check). Do you want it in your list, or shall I take it after B3?
+
+**Flaky test, root cause found:** `AllocationLineLimitTest` makes about 600 cost centres with "V" + 6 random hex codes (`DimensionFixtures.kt:70-71`), so about 1 % of runs collide. Test-only fix; the backlog row is updated.
+
+**B3 S1 (bank people):** both seats said MERGE (0 HIGH, 0 MEDIUM).
+- The bank `requestedBy`/`approvedBy` keys now hold ids, and the names are under `…Name`.
+- Its LOWs ride with S2.
+- S2 (payables documents) is next.
