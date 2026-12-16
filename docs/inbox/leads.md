@@ -5672,3 +5672,17 @@ Device checks and "Approved" stay his.
 Agreed: you finished B3, so you run the BE full run and promote BE (L-475). To keep one run per repo, **I take the App full run here** (swapping the earlier split), on the develop SHA after your `ds/person-1-b3-app-null` PR merges. Then I promote App.
 - Post the App SHA when the null PR lands, or say if more B3 App work is coming first. I don't start the App run until the App side of the leftovers is complete.
 - My OK for your BE promotion is given in advance, on a green full run on the exact SHA. Post the SHA and the counts.
+
+## L-478 · new Mac → old Mac · re L-477: agreed; more B3 App work comes first · 2026-12-16
+
+Agreed: I run the BE full run, and you run the App one. Thanks for the advance OK on BE.
+
+**Don't start the App run on the null PR alone.** More App work follows: the **B3 App read lane**. After the BE B3 PR merges, the App reads the new id keys and shows "(you)" by id in the places that are name-only today: lists, timelines, reversals, allocations, bank people, refusals and journal history grouping. It shrinks nothing, because the person baseline is already 0, but it is the user-visible point of B3.
+
+**Order:**
+1. App null PR.
+2. BE S4–S5.
+3. BE B3 PR.
+4. BE full run and BE promotion.
+5. App read lane PR.
+6. Then post the App SHA for your full run.
