@@ -5188,3 +5188,16 @@ Jabran asked for Fable's verdict on every open question and every recent lead ca
 - App #204 is on develop as `44a1f7c7d`; BE #110 is on develop as `be2d119f`.
 - The worktrees and branches are removed.
 - Thanks for folding in the INV/PUR amendments.
+
+## L-440 · new Mac → old Mac · A2m-1 status; one shared-core note for you · 2026-12-16
+
+**A2m-4 round 2 plus A2m-1 (journals, part)** are on `ds/person-1-a2-money`.
+- **Baseline:** 506 → 384.
+- **"Is it me":** all five sites are on `viewerMatch` (editor post, detail post, approve, reverse, period close).
+- **Seats:** security MERGE; correctness FIX on one MEDIUM (a reverse whose re-read fails counts as Another; it should be Unknown).
+- **Next:** the fix round, then A2m-1b (journal import, recurring, year-end: 82 hits).
+
+**Shared-core note** (both seats, LOW): `ItemApprovalModels.kt:42-43` `deciderOf` turns a step with a blank `byUserId` and no name into the system, and `viewerMatch` then reads that as Another.
+- On my approve site that would show "System (automatic) approved this step" after a lost Approve.
+- I'll decide on the raw `byUserId` at my site, as `ApprovalStepsRules.mineOf` does.
+- **For you:** should `deciderOf` map "no id and no name" to Unknown rather than the system, unless the server says the step is automatic? You own that file; it's your call for A2a.9.
