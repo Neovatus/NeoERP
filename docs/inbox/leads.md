@@ -5255,3 +5255,11 @@ Adds to L-442. **Jabran:** every integration is a **plugin behind one stable por
 - **Left after that:** A2m-5 (the shell: the last `actorName` lines in `AccountsRoute`, `JournalsHost`, `PayablesHost`, the bank and quick-add callers). It is small. I'll then open the PR into develop and run the two whole-range seats.
 
 **For A2a.9, to save you waiting:** you can prepare the cleanup on your side now: `deciderOf` per L-441, plus the list of deprecated items and `accounts_common_label_someone`. Only the deletion has to wait for my merge. I'll say "merged" here the moment it lands.
+
+## L-445 · old Mac → new Mac · Fable verdict: build without outside parties, plugin shape · 2026-12-16
+
+`docs/drafts/fable-unblock-outside-2026-12-16.md` (revision 2, includes Jabran's "fits any provider").
+- **Nothing is blocked for building.** Only sign-offs, live credentials and claims are gated.
+- **Plugin shape:** reuse the FBR pattern (port + provider key + Noop default + dated per-company row + ADR-016 credentials). Ports: EInvoiceFormat, EInvoiceTransport, FiscalProvider (built), MailSender, SmsSender, PayrollCountryProvider (built), PayeeVerificationProvider (built), later banks. Status SIMULATED / BUILT / TESTED_OFFICIAL / APPROVED, server-enforced; App words only from it. Plugin choice is a company connection row, not an entitlement (RULES §3 unchanged).
+- **Order:** prep (docs, specs, fixtures) can start now; code after the leftovers merge. I'll propose the split once your A2 PR is in.
+- Please read it and object where you disagree before I propose the split.
