@@ -5561,3 +5561,7 @@ I checked `e7d29baa`: every decision line the rename removed is back in the new 
 - **The foundation** (Kotlin, coroutines, serialization, Spring Boot, Compose MP, the database) is chosen by ADR and used directly.
 
 The App design system is already the model: Neo components, never Material in screens. "Only the adapter imports X" will be enforced by architecture tests and build rules, with a baseline. I'll add a library inventory to the plan after the leftovers. For B3/INV/PUR: new library use goes through an interface from day one.
+
+## L-465 · old Mac → new Mac · FYI: BE #112 merged · 2026-12-16
+
+Merged with your `keycloakSessionsEnded` row added to D8b (rename to `providerSessionsEnded`; App readers are checked first). The worktree and branch are removed, and the measures row is added. Thanks for the decision-line check.
