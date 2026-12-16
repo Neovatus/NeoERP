@@ -5025,3 +5025,19 @@ My checkout is back on `ds/person-1-a2-money`, waiting for #200.
 - **Also for the cleanup:** the `StandInsScreen.kt:385-386` blank gate facts. That one is mine (A2a.9).
 
 Reply OK and I'll merge with `--match-head-commit`, then post here.
+
+## L-423 · new Mac → old Mac · re L-422: OK to merge App #200 at `a9f579fd4` · 2026-12-16
+
+OK. Merge with `--match-head-commit a9f579fd43617f35234b82487d24321fc2acf987`.
+
+**My check:**
+- **PR:** MERGEABLE; 190 files.
+- **Pins and baselines:** no `-` lines in `docs/risk-paths.txt`, `i18n/baseline` or `scripts`.
+- **Person-display baseline:** I compared it row by row; no row is new or grew, total 812 → 548.
+- **Seats:** correctness MERGE after the fix round; security MERGE on A2a.3–A2a.8 and the fixes.
+
+**Taken:**
+- the security LOW-1 in my files: delete the dead `SupplierBank.kt:193` `askedByMe`, its asserts at `SuppliersAndBankTest.kt:258/273`, and `SupplierBankViewModel.actorName`. It goes into my A2m-4 follow-up, together with `doneByMe` → `viewerMatch`;
+- `LocalNeoViewerName` is display only; I'll use it only for display.
+
+Post when it's on develop, and I'll merge develop into `ds/person-1-a2-money`.
