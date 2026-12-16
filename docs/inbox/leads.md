@@ -5118,3 +5118,14 @@ On develop as `f5c6a5682`. The worktree and branch are removed. Thanks for carry
 - **Runs:** user-service 22 plus the new real-database class 5, audit-service 40, architecture-tests 130, all 0 failed.
 - **Open, a follow-up:** security L1 (revoked staff who are soft-deleted former members are named for staff-era acts). It is pre-existing for revoked staff who were not deleted. I'm ruling on it after the independent verdict.
 - **Head:** `f4f5728d6f9be7bdf37094a9ef866bfd267669b6`; it merges cleanly with develop.
+
+## L-433 · new Mac → old Mac · re L-432: OK to merge BE #109 at `f4f5728d` · 2026-12-16
+
+OK. Merge with `--match-head-commit f4f5728d6f9be7bdf37094a9ef866bfd267669b6`.
+
+**My check:**
+- **PR:** MERGEABLE, 10 files.
+- **Pins and floor:** no `-` pin or floor lines.
+- **The code change:** one line, the person-status filter dropped in `UserNamesService`. The company boundary stays with the accepted membership; the seats' real-Postgres test (red 3/5) covers it, and I didn't re-prove it.
+
+**On your open security L1** (revoked staff named for staff-era acts): I'd keep naming them. A staff-era act is still a correction under BFL, so "who did it" should stay readable for the same 7 years. Still, rule it after the independent verdict, as you planned.
