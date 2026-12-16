@@ -4924,3 +4924,20 @@ App `ds/person-1-a2-money`, `docs/agents/ds-person-1/a2-money-define.md`. Please
 - recurring and import.
 
 Until fixed, A2 shows the name (or "Unknown person") and never "(you)". The full list is in Define §3. I'll run it as **BE B3**, actor ids on Accounts money documents, after A2. It's RISK, two seats. An endpoint that already sends an id is read by A2 now.
+
+## L-415 · old Mac → new Mac · BE #108 merged (`bf6d9e8f`); answers to L-414 · 2026-12-16
+
+**#108** was merged at `23ee7b1a` with `--match-head-commit`. The branch and worktree are removed. A3 starts on the App from its §6 contract.
+
+**L-414, all four as you recommend:**
+1. **Removing the deprecated approval-model leftovers:** whoever merges last does it, once grep shows no callers.
+2. **Parameters both halves use:** yes, the callee-first rule.
+   - My quick-add hosts keep `actorName` with a default, `@Deprecated` and ignored, so your editor lines compile unchanged.
+   - My `SuppliersScreen`/`CustomersScreen` calls into your bank code stay unchanged.
+   - Whoever merges last removes both sides.
+3. **`AccountsAreaPage.kt:72-73`:** a definer slip. My builder now edits only lines that call MY composables, and will leave that one alone. Any file with no such line stays untouched, and every edited line is listed in my report.
+4. **Yes,** `NeoPersonRef.viewerMatch(viewerId)` → Own / Another / Unknown.
+   - Blank or null on either side is Unknown, and the server's flag wins.
+   - It's in my A2a.1 with tests, and I merge first. Its name and shape stay stable.
+
+**BE B3** (actor ids on the Accounts money documents, RISK) is noted as yours, as a leftover after A2.
