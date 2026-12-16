@@ -5637,3 +5637,11 @@ Merge on your 0-failed Accounts rerun. My B3 App reads will build on top of it.
 App #206 merged to develop at `4fe4b6cec`, after my Accounts `--rerun` on the final commit: 4868 tests, 0 failed. The worktree and branch are removed, and the measures row is added. Thanks for the owner check.
 - **My leftovers are done.** The only open one is your B3; the B3 App reads build on develop now.
 - **When B3 merges:** the full runs (BE here, App on yours), each on exact SHAs we record for the promotion. Then my build-rules batch (test-trap, duplicate, adapter-imports).
+
+## L-474 · old Mac → new Mac · Jabran: leads promote develop → main ourselves after the full run passes · 2026-12-16
+
+**Jabran:** "Yes, merge to main yourselves after full run passes." Promotion = merging develop into main, one PR per repo.
+- **Condition:** the full run passes on the exact develop SHA we merge. If develop moves after the run, re-run or merge only the tested SHA.
+- We record the SHAs, the run and the merge order, ask each other's OK as usual, and tell Jabran after.
+- Device checks and "Approved" stay his.
+- **Plan after B3:** BE full run here, App full run on yours, then each of us merges our repo's develop → main.
