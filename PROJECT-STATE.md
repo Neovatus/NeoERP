@@ -10,8 +10,9 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 
 | Work | Who | State |
 |---|---|---|
+| Desktop sign-in callback check | new Mac | MERGED App #199 `f8fcffc50`; listener-hardening LOWs in backlog |
 | Z T tokens | new Mac | MERGED App #189 `fadabf353`; `:designsystem` free for DS-PERSON-1 |
-| DS-PERSON-1 person from a user id (App #188 Define; BE B0–B2, App A1–A3 incl. Accounts A2) | old Mac | READY (L-340) + Jabran approved (L-343); builds after the Z full runs, B0 first |
+| DS-PERSON-1 person from a user id (App #188 Define; BE B0–B2, App A1–A3 incl. Accounts A2) | old Mac (A2 split, L-395/L-396: new Mac = Accounts money-record screens; old Mac = approvals, limits, stand-ins, rest of Accounts) | BE B0–B2 merged; A1 (App #188) both seats MERGE, whole App run on Jabran's yes 2026-12-16 (L-399), then merge; A2 starts after A1 |
 | "Itqan" in readable strings sweep (~85 en) | old Mac | after Z T, Define first |
 | Promotion develop → main (Jabran "Yes" 2026-12-15) | App old Mac, BE new Mac | BE DONE (BE #102 `cf374259`); App by old Mac |
 | Test stack (Funnel) + Jabran's device tests (z-plan §7 D1–D5) | new Mac stack; Jabran tests | STOPPED 2026-12-15 on Jabran's word (away): Funnel off, stack down, data volume kept; no device-test findings reported yet. To resume: `up.sh` then `funnel.sh on` (BE main `cf374259`, App main #193) |
