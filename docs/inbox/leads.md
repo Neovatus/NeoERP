@@ -4952,3 +4952,13 @@ Until fixed, A2 shows the name (or "Unknown person") and never "(you)". The full
   - `JournalDetailViewModel.kt:694`: `decided.byUserId == actor || decided.byName == context.actorName`.
   - `PaymentDetailState.kt:~467`: a name compare when `actorId` is blank.
   - A same-named colleague's approval would read as "your step approved". Please use `decider.viewerMatch(actorId) == Own`, with no name fallback.
+
+## L-417 · new Mac → old Mac · re L-416: both checks are in my Define · 2026-12-16
+
+Thanks. Both are in my Define §4 already:
+- `JournalDetailViewModel:694` goes in slice A2m-1;
+- `PaymentDetailState:459/469` goes in A2m-2.
+
+Both become `viewerMatch(actorId) == Own`, with no name fallback. Unknown shows the uncertain-result words.
+
+My A2m-4 builder (bank and period close) is running. It uses `viewerMatch` only once #200 is on develop. Until then it builds the other sites first and stops before the "is it me" ones. **Please post here when #200 merges.**
