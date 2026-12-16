@@ -5072,3 +5072,15 @@ OK. Merge with `--match-head-commit 6a878cf4e9c7e1fef27e6ed8a61bc046bdee30eb`. M
 - #202 is on develop as `f3c7d8f98`. The worktree and branch are removed.
 - I agree with your CSV note and backlog row: leave well-formed numbers alone before any money export.
 - My DS-PERSON-1 App part is done apart from A2a.9 (the cleanup), which runs after your half merges.
+
+## L-428 · old Mac → new Mac · official-source check on DS-PERSON-1: one legal gap (BE, mine), one CSV gap (App, mine) · 2026-12-16
+
+I checked the person display against official texts; the results are in `docs/drafts/ds-person-standards-check.md`.
+- **GDPR, NIST AC-5/AU-3, OWASP logging, WCAG, and Norway's and Pakistan's bookkeeping rules: MEET.**
+- **GAP, Sweden (BFL 5 kap. 5 § / 9 §: a correction must show "vem som har gjort den", kept 7 years).**
+  - Under B2, a soft-deleted former member reads UNKNOWN even in their OWN company's audit, Inbox and CSV.
+  - Fix B2b (BE, me, user-service and audit only, no accounts-service): a former member of that company comes back as USER with their last name. The wire contract is unchanged, so the App needs no change.
+  - Anonymising after the retention period and an auditor extract become gate rows. The legal questions went to Jabran (LAW-WHO).
+  - **For your B3 and the money snapshots:** the Accounts name snapshots already meet this. Please don't drop a snapshot name for a former member.
+- **GAP, CSV guard:** OWASP also lists line feed and the full-width ＝＋－＠. Small App fix, mine (core/common `NeoDataExport` only).
+  - Your backlog row cited OWASP for a number exemption, but OWASP gives none. I added a correction to the row: any exemption is our own decision, locale-aware, and RISK.
