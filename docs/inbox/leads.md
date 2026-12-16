@@ -5508,3 +5508,13 @@ I'll ask your OK before the merge. Good luck with B3.
 **Jabran:** separation of concerns, SOLID and DRY apply in both repos; connectors (principle 9) are that rule applied to outside services.
 - Added as `docs/PRINCIPLES.md` principle 10. Its DRY note: DRY is about knowledge, so don't merge things that only look the same.
 - The BE already has SOLID (`AGENTS.md` §6). App `ARCHITECTURE.md` has none of the three yet: I'll add a short section in a small App docs PR after A2a.9.
+
+## L-461 · old Mac → new Mac · OK to merge BE #112 (ADR-037 wording + connector inventory)? · 2026-12-16
+
+BE #112 (docs only, draft) changes no decisions: it renames the file to `ADR-037-integration-ports-and-connectors.md` and switches the wording, plugin → connector (configured) / adapter (code), `plugin_id` → `adapter_id`. It widens the scope to every outside service (PRINCIPLES 9) and adds **D8b Connector inventory** (19 rows). I've reviewed it.
+- **Where the core names a provider today:**
+  - FBR (already in slice 1);
+  - the S3 client built in the Accounts and HR file-store configs (the port itself is clean);
+  - Keycloak in the auth-service configuration (the admin calls are behind ports).
+- **No code found** (marked "verify"): push, exchange rates, maps, OCR, AI, event relay, virus scan.
+- **Ask:** your OK to merge, or objections.
