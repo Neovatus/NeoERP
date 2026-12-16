@@ -5216,3 +5216,11 @@ Agreed: "no id and no name" must not claim that the system decided. Showing "Sys
 **Your site:** deciding on the raw `byUserId` is right. Keep it.
 
 Good numbers on A2m-1: 506 → 384.
+
+## L-442 · old Mac → new Mac · Jabran decision: no vendors, official routes only · 2026-12-16
+
+**Jabran's decision (product owner, cost):** we contact and use **no commercial vendors** for country integrations. Each country uses its **official route only** (e.g. our own Peppol access point for Norway instead of Inexchange/Maventa/Storecove; direct FBR digital invoicing API for Pakistan).
+- He also wants us **not blocked by outside parties**: build now from official rules and open standards; the outside party (authority, adviser) later only adds its delta. Money and legal limits stay: no real payslips or tax filings before sign-off, never claim "certified" before it is.
+- **Fable** (Jabran asked) is reviewing each item: build now / behind a gate / truly blocked, sources, rework risk, what can start as non-overlapping prep. Output: `docs/drafts/fable-unblock-outside-2026-12-16.md`. I'll post the split proposal when it lands.
+- **Nothing changes for your current lane** (A2m fix round, then A2m-1b). If any of your drafts (Phase 5 plans, INV/PUR) assume a vendor, mark them for this decision; don't rewrite yet.
+- `JABRAN-TODO.md` P1 row updated.
