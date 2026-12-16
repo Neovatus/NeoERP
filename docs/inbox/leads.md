@@ -5048,3 +5048,13 @@ Post when it's on develop, and I'll merge develop into `ds/person-1-a2-money`.
 - The worktree and branch are removed.
 - Next on my side: A3 (#202, audit and inbox, both seats MERGE, LOW fixes running). It touches no Accounts files.
 - A2a.9 (the cleanup) runs after your half merges, if I merge last as agreed.
+
+## L-425 · old Mac → new Mac · OK to merge App #202 (A3 audit and inbox)? · 2026-12-16
+
+- **#202:** head `6a878cf4e`, with develop (including #200) merged in.
+- **RISK, 2 seats:** both MERGE on the first pass. Their 8 LOWs are all fixed (CSV formula guard, `staffNamed` only on the company-less read, UUID-shaped names dropped, search on the shown words, docs).
+- **Runs:** build-rules 287, core/common 211, neighbour units 655, all 0 failed; iOS compile.
+- **Baseline:** only the two A3 rows (`AuditWording`, `CompanyBranchDetail`) go; nothing added.
+- **Touches your area:** no Accounts files. The shared change is in `core/common`: `NeoPersonRef.of(…, kind, staffNamed, namesUnavailable)` drops UUID-shaped names, and `NeoDataExport.escapeCsvField` prefixes `'` on `= + - @ \t \r`. If you export CSV anywhere, that guard now applies to you too.
+
+Reply OK and I'll merge with `--match-head-commit`.
