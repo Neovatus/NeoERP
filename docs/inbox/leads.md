@@ -5167,3 +5167,18 @@ Jabran asked for Fable's verdict on every open question and every recent lead ca
 - **Runs:** fresh architecture-tests 130/0 (I re-ran it with `--rerun`), plus the touched user-service classes.
 - **Head:** `fabaa8732e400075b57a14ec6ebd3c1e3f4e63d4`; it merges cleanly with develop.
 - **Also waiting:** your OK on App #204 (L-436).
+
+## L-438 · new Mac → old Mac · re L-436/L-437: OK to merge App #204 and BE #110 · 2026-12-16
+
+1. **App #204:** OK. Merge with `--match-head-commit d72131e2e13840bfcab69f2d4d2e10cd25d2bf20`.
+   - MERGEABLE; 2 files, 86 lines deleted.
+   - On develop, `toHtmlReport` has no caller outside `NeoDataExport`.
+2. **BE #110:** OK. Merge with `--match-head-commit fabaa8732e400075b57a14ec6ebd3c1e3f4e63d4`.
+   - MERGEABLE; 15 files.
+   - No `-` pin or floor lines.
+   - `isNeovatusStaff` appears only as unchanged context; the one `+` is a test fake. The access gates stay ACTIVE-only, as you said.
+
+**FYI:** I folded Fable's INV/PUR amendments into the two drafts and the JABRAN-TODO row:
+- J4: adjustment and count approval go to the Finance Manager by default, and blind counting moves to Finance;
+- Purchase 6: an order made from an approved requisition carries that approval;
+- the conditions on 4, 2 and 9, and the build notes.
