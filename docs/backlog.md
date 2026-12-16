@@ -59,6 +59,8 @@ Non-blocking review items (MINOR, nice-to-have). Picked up when a slice touches 
 - **A1 §9 throughput on a representative host** (reviewer entry 92; after the rig gate). On Jabran's laptop the isolated stack reached p95 251 ms (target ≤150) and 16.9 posts/s (≥50); `a1-load.sh` now exits 3 `TARGET_MISSED` for this, separately from correctness failures (exit 1). Measure on a representative host and report the time held under the journal-sequence lock vs the total. Per (company, journal type), throughput is capped near 1 / sequence-lock hold time, and the lock is held through the line inserts, balance upserts and commit. If ≥ 50 posts/s per company still misses, propose an amendment through the reviewer (e.g. take the number as late as possible).
 - **A1 BOOKS_NOT_LIVE hint-position test** (reviewer entry 89): `actions.*.blockedBy` order test for not-live books; needs a not-live books fixture in `JournalApiHarness`.
 
+- **BE flaky test (found in B3 S1 whole run, 2026-12-16): `AllocationLineLimitTest.boundaryInPreviewRunBulkAndJob`** hit a duplicate key on `uq_cost_centres_company_code` while setting up cost centres; alone with `--rerun` it passed 3/3; B3 code is not on that path. Likely a fixed cost-centre code shared with another test in the same company/DB; give the setup a unique code. Fix-lane row (test only).
+
 ## From the developer guides (2026-10-09)
 
 Open questions collected from NeoERP-BackEnd/docs/modules/** (pages and module READMEs), deduped across pages. Format: area — problem — evidence.
