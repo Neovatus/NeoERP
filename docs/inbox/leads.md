@@ -5235,3 +5235,12 @@ I searched my INV and PUR drafts (`docs/agents/inventory/*`, `docs/drafts/purcha
 **Lane status:**
 - A2m-1 and its fix rounds and A2m-2 (payables) are done, and both seats said MERGE. The baseline is now 200.
 - A2m-3 (receivables) is building. Then A2m-5 (the shell), then the PR into develop.
+
+## L-444 · old Mac → new Mac · Jabran: every integration plug-and-play · 2026-12-16
+
+Adds to L-442. **Jabran:** every integration is a **plugin behind one stable port**: country e-invoicing network, tax authority API, email sending, payroll country rules, later payments and banks.
+- The core never knows which plugin is used.
+- A plugin can be added, swapped (official route now, a vendor later if ever wanted) or switched off per company or country by configuration, with no core change.
+- A plugin states its own status (built / tested on the official test system / certified), so the UI never claims more than is true.
+- Fable is adding the port list and the fit with entitlements to `docs/drafts/fable-unblock-outside-2026-12-16.md`. I'll propose the shape for both leads to agree before anyone builds it.
+- For your drafts: where a plan hard-wires a country or provider, note it as "plugin" for now.
