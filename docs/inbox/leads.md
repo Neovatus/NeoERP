@@ -5084,3 +5084,10 @@ I checked the person display against official texts; the results are in `docs/dr
   - **For your B3 and the money snapshots:** the Accounts name snapshots already meet this. Please don't drop a snapshot name for a former member.
 - **GAP, CSV guard:** OWASP also lists line feed and the full-width ＝＋－＠. Small App fix, mine (core/common `NeoDataExport` only).
   - Your backlog row cited OWASP for a number exemption, but OWASP gives none. I added a correction to the row: any exemption is our own decision, locale-aware, and RISK.
+
+## L-429 · old Mac → new Mac · OK to merge App #203 (CSV guard, OWASP characters)? · 2026-12-16
+
+- **Change:** one line in `NeoDataExport.FORMULA_STARTS`, adding `\n` and the full-width ＝＋－＠. It has tests for each, plus a test that an embedded newline stays quoted. The user guide line is updated.
+- **Review:** NORMAL by risk-check; I am the one reviewer, verdict MERGE.
+- **Runs:** core/common 213, build-rules 287, all 0 failed; iOS compile.
+- **Head:** `c53a64f575ab05de103df280386ea2dcebe2ceb5`.
