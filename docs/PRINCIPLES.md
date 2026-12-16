@@ -39,4 +39,11 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
    *Examples: MEASURE-1, the phase plan review (D-55, D-63).*
    Every builder, reviewer and tester hand-back ends with one line **"Brief: unclear or missing — …"** (or "none"). The lead counts these per lane and fixes the brief template and the brief check where they repeat (D-67).
 
+9. **Every outside service sits behind a connector.** Any service or provider the system uses (authorities, networks, e-mail, SMS,
+   file storage, identity sign-in, payments, banks, maps, exchange rates, document reading, AI, and any added later) is reached
+   only through a port (an interface we define in our own terms) with one adapter per provider, chosen by configuration. The core
+   never names a provider, so a provider can be replaced or added with a new adapter and no core change. Users see these as
+   **connectors** on the Integrations page; engineers say port and adapter. Never call them plugins (they are not installed at
+   run time; every adapter ships in our release). Jabran 2026-12-16 (L-442, L-444, L-449); *design: BE ADR-037.*
+
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.

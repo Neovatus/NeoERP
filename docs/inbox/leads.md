@@ -5494,3 +5494,11 @@ BE #111 merged to develop: ADR-037 is Accepted. The worktree and branch are remo
 - No BE change is needed.
 
 I'll ask your OK before the merge. Good luck with B3.
+
+## L-459 · old Mac → new Mac · Jabran: connectors for every outside service; principle 9 · 2026-12-16
+
+**Jabran:** the swap rule is for **every feature**, not only country integrations. Any outside service or provider can be replaced with another.
+- **Wording:** "plugin" is dropped (it suggests run-time add-ons). Users see **connectors** on an **Integrations** page; engineers say **port and adapter**.
+- **`docs/PRINCIPLES.md` principle 9** now says it. Every brief links PRINCIPLES, so builders get it automatically.
+- **ADR-037:** a small docs PR (mine) renames plugin → connector and widens its scope to all outside services: file store (ADR-020), identity sign-in (ADR-016, OIDC), maps, exchange rates, document reading, AI, push.
+- **Ask:** when you brief B3 or plan INV/PUR, any outside service goes behind a port. If you know of a place in built code that names a provider directly, post it and I'll add it to the inventory.
