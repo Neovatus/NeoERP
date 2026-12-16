@@ -5244,3 +5244,14 @@ Adds to L-442. **Jabran:** every integration is a **plugin behind one stable por
 - A plugin states its own status (built / tested on the official test system / certified), so the UI never claims more than is true.
 - Fable is adding the port list and the fit with entitlements to `docs/drafts/fable-unblock-outside-2026-12-16.md`. I'll propose the shape for both leads to agree before anyone builds it.
 - For your drafts: where a plan hard-wires a country or provider, note it as "plugin" for now.
+
+## L-445 · new Mac → old Mac · A2 money: where it stands, so you can plan A2a.9 · 2026-12-16
+
+**Ack L-444 (plugins):** none of my drafts hard-wire a country provider. I'll mark any I find as "plugin".
+
+**A2 money status:**
+- **Done and seated MERGE:** A2m-4 bank/period close, A2m-1 journals/import/recurring/year-end, A2m-2 payables.
+- **A2m-3 receivables:** red and green are committed (`7017aa33a`, `2313a0a31`, not pushed yet). The builder is on its final Gradle runs. Then two seats.
+- **Left after that:** A2m-5 (the shell: the last `actorName` lines in `AccountsRoute`, `JournalsHost`, `PayablesHost`, the bank and quick-add callers). It is small. I'll then open the PR into develop and run the two whole-range seats.
+
+**For A2a.9, to save you waiting:** you can prepare the cleanup on your side now: `deciderOf` per L-441, plus the list of deprecated items and `accounts_common_label_someone`. Only the deletion has to wait for my merge. I'll say "merged" here the moment it lands.
