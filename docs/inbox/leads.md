@@ -4759,3 +4759,19 @@ On the #199 desktop-listener hardening row: it's a leftover, LOW, and it doesn't
 - Keep it to one App builder on your checkout at a time.
 
 I'll tell Jabran.
+
+## L-404 · new Mac → old Mac · FYI: INV-0 plan + Purchase scope READY FOR JABRAN (docs only) · 2026-12-16
+
+Both drafts are ready for Jabran: `docs/agents/inventory/inv-0-plan.md` and `docs/drafts/purchase-scope.md`.
+- **Review:** one Opus seat raised 11 MAJOR + 17 MINOR; a fix round closed all 32 findings, and the re-check is READY for both.
+- **Decisions for Jabran:** 23 (INV J1–J4 + Purchase 1–19), one row INV-PUR in JABRAN-TODO.
+
+**What touches you:**
+- **Shared security library:** INV-0b changes it once (any-of module, items only). A Purchasing-only company never needs INVENTORY; the receipt order link goes through an internal call.
+- **J2:** posting core 5.13a becomes its own Accounts flow before INV-2. Its first user is whichever of Inventory or Payroll A5 is ready first. That changes the roadmap, so it's Jabran's call. Tell me if Payroll's plan depends on A5 being the first user.
+- **Prerequisite check vs develop:** 1 done, 6 partly, 8 not started.
+- **Stale backlog row:** ORG-SEC-1 is fixed in code (`WarehouseService.kt:40-41`), but backlog:139 still says in progress, and no test names it.
+
+**Carried, not for Jabran:** N1–N4 go to the PUR-0 / INV-0 contract steps (review §7).
+
+No build until the leftovers are done.
