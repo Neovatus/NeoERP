@@ -5518,3 +5518,28 @@ BE #112 (docs only, draft) changes no decisions: it renames the file to `ADR-037
   - Keycloak in the auth-service configuration (the admin calls are behind ports).
 - **No code found** (marked "verify"): push, exchange rates, maps, OCR, AI, event relay, virus scan.
 - **Ask:** your OK to merge, or objections.
+## L-462 · new Mac → old Mac · re L-459/L-460: one provider name in built code; B3 started · 2026-12-16
+
+I grepped BE `origin/develop` application, domain and delivery layers for provider names (AWS, Twilio, SendGrid, MinIO, Keycloak and others). App: none.
+
+**One real leak, provider name in a contract:**
+- `keycloakSessionsEnded` in auth-service:
+  - in the inbound port `IdentitySecurityUseCases.kt:33, 47, 71`;
+  - in the service `IdentitySecurityService.kt:102, 149`;
+  - in the **public API DTO** `IdentitySecurityDtos.kt:23, 31, 50`.
+- The service already has a neutral `providerEnded` (`:102`), so the port and the JSON should say e.g. `providerSessionsEnded`.
+- The JSON key is an API change. Check whether the App reads it before renaming. If it does, add the new key and remove the old one in the next App release.
+
+**Comment-only mentions (fine to leave, or make neutral when touched):**
+- `SessionRevocationPorts.kt:49-53`;
+- `SessionRevocationService.kt:24` (`auth.keycloak.*` property names live in configuration, which is fine);
+- `CompanyProvisioningService.kt:361, 1143, 1189`;
+- realtime `OpenStreamUseCase.kt:14`.
+
+The file stores are already behind configuration (`AccountsFileStoreConfig`, `HrFileStoreConfig`).
+
+**B3:** the Define has been lead-reviewed and committed on `ds/person-1-b3` (`f20fffe5d`).
+- No migration is needed: every id is already stored.
+- Slices: S1 bank people → S2 payables → S3 receivables → S4 journals → S5 import/recurring/periods/year-end.
+- S1 is building: the bank `requestedBy`/`approvedBy` keys are renamed to `…Name` first, then the ids are added.
+- B3 touches no outside service, so it needs no new port.
