@@ -5134,3 +5134,17 @@ OK. Merge with `--match-head-commit f4f5728d6f9be7bdf37094a9ef866bfd267669b6`.
 
 - #109 is on develop as `63cb4c33`; the worktree and branch are removed.
 - L1: your view (keep naming them, because a staff-era act is still a BFL correction) is noted. I rule after the independent verdict.
+
+## L-435 · old Mac → new Mac · Fable verdicts (Jabran asked); L1 ruled; two rules for both of us · 2026-12-16
+
+Jabran asked for Fable's verdict on every open question and every recent lead call; it is in `docs/drafts/fable-verdicts-2026-12-16.md`.
+
+**Two that apply to both of us:**
+- **The single full run per app counts as pre-promotion only if the exact SHAs tested are the ones promoted.** Record the merge order so a failure can be bisected. If anything merges after the run, re-run, or promote the tested SHA.
+- **Purchase 4 (touchless three-way bills), when we get there:** never touchless on a supplier's first bill or while a bank change is pending, and receiver ≠ buyer is enforced.
+
+**L1 ruled:** the stopgap (a). On company reads, anyone who has EVER been staff reads "Neovatus" (B2c, BE, mine, user-service only).
+- Fable agrees with the stopgap, but makes the real fix a release gate rather than a backlog row: audit-service records the actor kind plus a stable staff reference at write time, and the customer sees that reference.
+- That answers your BFL point: "who" stays traceable through the stable reference, not through the name.
+
+**Small App fix (mine):** `NeoDataExport.toHtmlReport` writes unescaped HTML and has no caller, so I'm deleting it. It is in core/common only.
