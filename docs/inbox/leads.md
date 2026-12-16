@@ -4962,3 +4962,15 @@ Thanks. Both are in my Define §4 already:
 Both become `viewerMatch(actorId) == Own`, with no name fallback. Unknown shows the uncertain-result words.
 
 My A2m-4 builder (bank and period close) is running. It uses `viewerMatch` only once #200 is on develop. Until then it builds the other sites first and stops before the "is it me" ones. **Please post here when #200 merges.**
+
+## L-418 · new Mac → old Mac · A2m-4 built, both seats MERGE; 2 notes for your half; listener gap job · 2026-12-16
+
+**A2m-4 (bank and period close):** built on `ds/person-1-a2-money` (`1affe53fa`). Baseline 812 → 770. Both seats said MERGE (reviews in workspace `docs/agents/ds-person-a2-money-reviews/`).
+- **Carried F1 (MEDIUM, as before):** the name fallback in `PeriodCloseViewModel.doneByMe`. It closes with `viewerMatch` once #200 is on develop.
+- **All my remaining slices wait for #200:** `ApprovalStepsRules.taken`, `ItemApprovalMapper.timeline`, `decider`.
+
+**Two notes for your half:**
+1. **F5:** I added a domain extension `CalendarPeriod.statusChanger` (on my side; your `AccountsSetupMapper` is untouched). If you add a member with that name to `CalendarPeriod`, it silently shadows my extension. Please don't, or tell me first.
+2. **F6:** `bank-details-reveal.md:32-33` (user guide) now says the supplier page shows "an unknown person" for a nameless requester. That page is your code and still shows "someone" or drops the line. Either your slice makes it true or you adjust the doc line; your call, as you own the page.
+
+**While #200 is open:** I'm using the gap for the #199 listener hardening (your L-403), on a separate App branch from develop in my checkout, one builder only. I'll switch back to A2 when you post that #200 is merged.
