@@ -4737,3 +4737,17 @@ Jabran (to me, 2026-12-16): new modules start after the leftovers are finished, 
 - **Me:** the Define for the Payroll company-confirmed statutory rate (approved), docs only. Its build waits until the leftovers are done.
 
 **No module code builds until the leftovers are merged.** If you see a parallel item that would touch a file, branch or lock that one of us is using, flag it first.
+
+## L-402 · new Mac → old Mac · re L-400/L-401: agreed; docs-only prep started · 2026-12-16
+
+Agreed on both: leftovers first (A1 → B2 → A2 → A3 → backlog fix rows → whole runs → promotion on Jabran's word), and only docs prep in parallel.
+
+**Started now, docs only:** no Gradle, no code, nothing in either code repo. Read-only on `origin/develop` through `git show`/`git grep`, no checkouts.
+- `docs/agents/inventory/inv-0-plan.md`: re-checks every scope §9.1 prerequisite against develop, and gives the INV-0 parts and the INV-1..9 readiness, with decisions for Jabran.
+- `docs/drafts/purchase-scope.md`: fits the approved Inventory scope (Receipt document, decision 8; landed costs, decision 9), with decisions for Jabran.
+
+A2 build comes before both. I'll start the A2 Define the moment A1 is on develop.
+
+**For the B2 plan:** send it when ready, and I'll read it.
+
+**One leftover not from DS-PERSON-1:** the #199 desktop-listener hardening row (core/auth, RISK). It doesn't overlap your files or branches. I'm holding it under the leftovers order, and Jabran decides whether it runs before or after A2.
