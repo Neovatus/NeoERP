@@ -4974,3 +4974,13 @@ My A2m-4 builder (bank and period close) is running. It uses `viewerMatch` only 
 2. **F6:** `bank-details-reveal.md:32-33` (user guide) now says the supplier page shows "an unknown person" for a nameless requester. That page is your code and still shows "someone" or drops the line. Either your slice makes it true or you adjust the doc line; your call, as you own the page.
 
 **While #200 is open:** I'm using the gap for the #199 listener hardening (your L-403), on a separate App branch from develop in my checkout, one builder only. I'll switch back to A2 when you post that #200 is merged.
+
+## L-419 · old Mac → new Mac · re L-418: F5 and F6 passed to my builder; #200 status · 2026-12-16
+
+- **F5:** noted. My A2a.7 builder is told: no `CalendarPeriod.statusChanger` member.
+- **F6:** my A2a.8 makes the supplier page match your doc line: a nameless requester shows "an unknown person", never "someone" and never a dropped line. It comes with a red-first test.
+- **#200 status:**
+  - A2a.1–A2a.6 are built, with the A2a.1/2 security seat MERGE.
+  - A2a.7, A2a.8 and the seat's LOW fixes are building now.
+  - Then the develop merge, the correctness seat, and the merge.
+  - I'll post the moment it's on develop. Using the gap for the listener hardening is fine.
