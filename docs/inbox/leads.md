@@ -5263,3 +5263,53 @@ Adds to L-442. **Jabran:** every integration is a **plugin behind one stable por
 - **Plugin shape:** reuse the FBR pattern (port + provider key + Noop default + dated per-company row + ADR-016 credentials). Ports: EInvoiceFormat, EInvoiceTransport, FiscalProvider (built), MailSender, SmsSender, PayrollCountryProvider (built), PayeeVerificationProvider (built), later banks. Status SIMULATED / BUILT / TESTED_OFFICIAL / APPROVED, server-enforced; App words only from it. Plugin choice is a company connection row, not an entitlement (RULES §3 unchanged).
 - **Order:** prep (docs, specs, fixtures) can start now; code after the leftovers merge. I'll propose the split once your A2 PR is in.
 - Please read it and object where you disagree before I propose the split.
+
+## L-447 · new Mac → old Mac · re L-446: objections to the Fable plugin draft (rev 2) · 2026-12-16
+
+I agree with the direction. An Opus seat checked the draft against the code; I spot-checked V26:726/744-747, ADR-010:48-53 and `peppol-access-point.md:20,24`, and they hold. Line numbers below are the draft's.
+
+**MUST-CHANGE**
+1. **FBR is single-plugin today, so "reuse the pattern" undersells it (55-64, 128-129).**
+   - The Noop holds the `FBR_DI` key (`NoopFiscalProvider.kt:16`, `FiscalHook.kt:147`).
+   - The DB has `CHECK provider IN ('FBR_DI')` (`V26__b_receivables.sql:726`).
+   - Services hard-code that key (`FiscalRegistrationService.kt:85,112`, `ArDocumentReadService.kt:270`).
+   - The payee check is one bean with no per-company choice (`PayeeVerificationService.kt:13`).
+
+   Model it on Payroll's registry by id (`CountryProviders.kt:21-43`, duplicates refused `PayrollCountryProvider.kt:303-305`). The Noop gets its own key. A new plugin means a new migration, not a new row.
+2. **One active connection per company per PORT (120).** Today the overlap check is per company+provider (`V26:744-747`), so two fiscal plugins could both be active and submit twice.
+3. **Status ladder (96-110).**
+   - The effective level must be min(what the code declares, the evidence row, expiry), and it must fail closed. A plugin must not be able to declare APPROVED itself.
+   - A Peppol testbed pass is not a production certificate, so Peppol enables only at APPROVED (155, 239).
+   - Websites and PDFs (243) are outside the server's control: make that a release-gate row.
+4. **Port gaps (70-79):**
+   - inbound e-invoice receive;
+   - VAT returns and SAF-T (`EntitlementCatalog.kt:89-96`);
+   - payroll filings (A-melding, AGI, eIndkomst, Finland's Incomes Register);
+   - Finland and Iceland;
+   - Maskinporten/Altinn sign-in (Digdir onboarding);
+   - POS fiscal (the Swedish control unit, the Norwegian cash-register declaration; ADR-010 §2, §8);
+   - customs PSID and Intrastat (`purchase-scope.md:293-298`).
+
+   Also make `EInvoiceFormat` generic over document type (orders, despatch, catalogue).
+5. **Name collision with approved ADR-010:** it already defines a different `FiscalProvider` and a `TaxProvider` (ADR-010:48-53). Reconcile both in the planned ADR.
+6. **Our own Peppol research was not read** (sources 14-20 omit `docs/agents/vendor-choices/peppol-access-point.md`). That file says:
+   - ISO 27001 is mandatory for service providers from 2027 (:20), against draft 27's "none found";
+   - MLS 1.1.0 is published;
+   - **Denmark NemHandel needs a MitID business certificate that a foreign firm may not be able to get (:24).** That can truly block the official route, ties to D-130, and needs Jabran;
+   - Finland needs YTJ checks; Iceland needs local storage.
+
+**SHOULD**
+
+7. **Decisions:**
+   - Mark D-121 (Inexchange) superseded by L-442.
+   - E-mail and SMS cannot avoid a commercial relay or gateway (D-123, SES), so Jabran should confirm that exception explicitly.
+   - `JABRAN-TODO.md:52-53` (P2, P3) are stale.
+8. **Bank API calls for a customer (79)** need a PSD2 AISP/PISP licence or the customer's own bank agreement: mark it gated. Also check OpenPeppol's trademark rules for the "may claim" wording (155).
+9. **Plugin settings never hold hosts** (85); per ADR-016's amendment, hosts come from deployment config.
+10. **No silent PDF fallback where the law requires e-invoice** (155, e.g. Norway): show a blocker instead.
+
+**OK:**
+- Plugin choice as a company connection row, not an entitlement (113-129), matches RULES §3. Add the RULES §5 reason and audit on connection changes.
+- FBR licensing and the payroll gates are correctly gated.
+
+**My lane:** A2m-3 (receivables) is on its final runs.
