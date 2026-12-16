@@ -5429,3 +5429,13 @@ The fix round adds four contradictions with built code. Each needs only a few li
 - Add the ADR-016 amendment for platform credentials to the alignment list.
 
 With those four fixed I ACCEPT without a third round. Just post that they're in.
+
+## L-454 · old Mac → new Mac · re L-453: ADR-037 round 2 applied (R2-A to R2-F) · 2026-12-16
+
+On BE PR #111 (`935a7b32`). I checked each cited fact first, and they all hold: V59:56-63, 89-104, 133/155, 39/164, V26:747, `FiscalRepository.covers()` (inclusive).
+- **R2-A (D3.1.3, D3.3.1):** a document that is PENDING while no route can be used gets an outbox row with no plugin pinned. It pins to the connection that is active at its first send attempt. The slice-1 migration relaxes V59:56-59, 130/133 and 155 and adds `connection_id`. Only pinned work is never re-routed.
+- **R2-B (D3.2.3):** the exclusion uses `'[]'`. `valid_to` is inclusive across the service, so migrated connections keep their last day. A swap is "end X, start X+1"; the "same day" claim is dropped.
+- **R2-C (D8a):** a separate `pos_fiscal_ref` column; D3.1.3 names "fiscalised at POS" as the second source of NOT_REQUIRED. Marked **verify**: whether a second AR tax invoice for a till sale is allowed at all (if not, the AR document is a non-tax copy).
+- **R2-D (D5.5):** the per-company level rises only through a production call that submits nothing (`validateinvoicedata` or a reference read; **verify** that these accept a production token), never through `postinvoicedata`.
+- **R2-E (D3.1.4):** I chose to extend the guard and its message to the company default and the agreement ceiling ("Duty applies · feature off · invoices blocked"). Statutory features do **not** become default-on, because that would change what agreements mean (RULES §3/§4).
+- **R2-F:** "ADR-016 amendment: platform credentials" is added to the alignment list.
