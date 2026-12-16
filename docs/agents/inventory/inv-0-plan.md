@@ -7,6 +7,9 @@ Progress notes:
 - 2026-12-16 06:00: facts gathered against BE `origin/develop` `086a16b79` and App `origin/develop` `f8fcffc50`
   (read with `git show` / `git grep`, no checkout). Writing.
 - 2026-12-16 06:40: plan written; §6 lists what was not checked.
+- 2026-12-16 (round 2): fixes for review 1 (`docs/agents/purchase-scope/review-1-opus.md`, I1-I8, with the joint
+  points P1, P6, P7, P8, P13 of the Purchase scope). New facts read on BE `origin/develop` `086a16b79` only with
+  `git show` / `git grep`. §7 lists every finding and where it changed; §5 is the final decision list.
 
 Sources: approved scope `docs/drafts/items-inventory-scope.md` (§10, decisions 1-25), Fable settlement
 `docs/agents/inv-scope/fable-settlement.md`, `docs/PRINCIPLES.md`, `docs/process/workflow.md` (step 1 Define, J-6).
@@ -49,14 +52,14 @@ Risk words: **money**, **security**, **statutory**, **none**, as the workflow ri
 | P3 | ADR-026 row-level security decided | **Done** | Accepted (WS `docs/drafts/ADR-026-row-level-security.md:4`); built for hr and payroll (P1 evidence in §1). Accounts R2/R3 are not needed by a new service. | — (INV-0a copies the payroll pattern) | — | — |
 | P4 | Cross-company scope ADR (written in INV-0) | **Not started** | No file. ADR-018 still lists group-level shared masters as out of scope (`BE/docs/adr/ADR-018-parties-and-ledger-documents.md:96`). Next free number: **ADR-036** (029-034 are reserved by WS `docs/agents/arch1/gap-map.md`; 035 is time and attendance). | INV-0e writes the draft (outline in §3.6); Jabran accepts before INV-1c. | WS | security |
 | P5 | Org fixes: Returns type, ORG-SEC-1, inactive-branch create | **Partly** | ORG-SEC-1 done in code (§1); no test that names the cross-company case was found by grep (§6). Returns still refused: `CreateWarehouseRequest.kt:16` and `UpdateWarehouseRequest.kt:10` accept only `WAREHOUSE|STORE`, while `WarehouseType.kt:3` has `RETURNS`. Inactive branch: `WarehouseService.create` (`:36-50`) never checks branch or company status (backlog:142 true). Decision 25 (Org asks Inventory before deactivating a location) not built: `deactivate` checks only the default location (`:94-111`). | **ORG-INV**: Returns type accepted (BE + App stock-locations form), create refused under an inactive branch or non-active company, a named cross-company test; decision 25's hook with INV-2 (it needs Inventory's on-hand read). | BE, App | security |
-| P6 | Account rules 4.14 and a pack edition (item tag on COGS-type accounts, write-down role) | **Partly** | 4.14 done (`V80__dimension_rules.sql`). Pack edition not done: the latest edition is 2026.5 (`packs/2026.5/MANIFEST.txt`); no account allows `item` (for example `packs/2026.2/se-bas.csv:29` 1460 = `branch|stock_location`, `:158` 4010 = `branch|cost_centre|project`); roles exist for `COGS`, `GRNI`, `INVENTORY`, `INVENTORY_ADJUSTMENT` (`packs/2026.2/account-roles.csv:14`, `:29`, `:39`, `:40`) but none for the write-down provision; provision accounts exist only as subtype `INVENTORY_PROVISION` (1490; NO 1498: `packs/2026.2/base-ifrs.csv:41`, `no-ns4102.csv:36`), none in SE. | **PACK-INV** (next edition 2026.6, Accounts lead): item allowed on COGS, INVENTORY_ADJUSTMENT and purchase price variance accounts; a write-down provision role in every chart and an SE account; the tax classes of P9; the landed-cost clearing role if J3 is accepted. Before INV-1 (tax class) and INV-2 (item tag). | BE | statutory, money |
+| P6 | Account rules 4.14 and a pack edition (item tag on COGS-type accounts, write-down role) | **Partly** | 4.14 done (`V80__dimension_rules.sql`). Pack edition not done: the latest edition is 2026.5 (`packs/2026.5/MANIFEST.txt`); no account allows `item` (for example `packs/2026.2/se-bas.csv:29` 1460 = `branch|stock_location`, `:158` 4010 = `branch|cost_centre|project`); roles exist for `COGS`, `GRNI`, `INVENTORY`, `INVENTORY_ADJUSTMENT` (`packs/2026.2/account-roles.csv:14`, `:29`, `:39`, `:40`) but none for the write-down provision; provision accounts exist only as subtype `INVENTORY_PROVISION` (1490; NO 1498: `packs/2026.2/base-ifrs.csv:41`, `no-ns4102.csv:36`), none in SE. | **PACK-INV** (next edition 2026.6, Accounts lead): item allowed on COGS, INVENTORY_ADJUSTMENT and purchase price variance accounts; a write-down provision role in every chart and an SE account; the tax classes of P9; the one landed-cost clearing role of J3 (`LANDED_COST_CLEARING`, shared with Purchase). Before INV-1 (tax class) and INV-2 (item tag). | BE | statutory, money |
 | P7 | Multi-currency (5.9) | **Not started** | Bills and invoices refuse any currency but the base: `.../payables/bill/ApDocumentWrites.kt:118`, `.../receivables/document/ArDocumentDraftService.kt:655` (`CURRENCY_NOT_ALLOWED`). | 5.9 as planned (roadmap:147). It blocks only foreign-currency receipts into stock, not any INV slice, because bills are base-currency only until then. | BE | money |
 | P8 | Year-end item buckets | **Not started** | `YearEnd.kt:51` calls `requireNoItem`; `:62-67` stops the year end on a bucket with an item, `TODO(Inventory)` at `:64`; `BE/docs/api/accounts-a3.md:1236`. | **ACC-YE-ITEM**: closing lines carry the item; the `check()` becomes a blocking check with a code. Before INV-2 posts item on P&L lines. | BE | money |
 | P9 | Tax class mapping per country in the packs (decision 23) | **Not started** | No `tax_class`, `taxClass` or `TAX_CLASS` anywhere in BE (grep, all paths). | In PACK-INV: class list per country, class → sales and purchase tax code, company picks only. Before INV-1. | BE | statutory |
 | P10 | Hide `BATCH_SERIAL` until INV-9 | **Partly** | Mechanism built (§1). The row itself is still released: `EntitlementCatalog.kt:183` `inv("BATCH_SERIAL", ..., true)` and the `inv()` helper (`:179-180`) does not pass `released`. | INV-0d (§3.5). | BE | none |
 | P11 | Org catalog flips `INVENTORY` to implemented | **Not started** | `EntitlementCatalog.kt:30` `implemented = false`. | Timing is decision J1; the flip itself is one word plus tests. | BE | none |
 | P12 | ADR-018 change (INVENTORY beside PURCHASING as a source) and decision 1's wording in RULES §3 and ADR-018 | **Not started** | ADR-018 unchanged since 2026-10-09 (`ADR-018:5`); table rows `:31-33` and rules `:40-41` name only Purchasing for GRNI. RULES §3 (WS `docs/domain/RULES.md:56-75`) has no Items rule. The library cannot express the rule yet: `@ServiceEndpoint` checks the service's single `module-code` and refuses another module's feature codes at start-up (`BE/shared/neoerp-security/.../web/authz/Endpoints.kt:47-54`). | INV-0e (texts) and INV-0b (library). Jabran's explicit yes for the ADR-018 change is already given (scope decision 8); he sees the exact text at the INV-0 Define approval. | BE, WS | security |
-| P13 | B/C contract change (`itemId`, `stockLocationId`, `sourceLineId` links, INVENTORY-sourced client, item cache) | **Partly** | Columns exist: AR lines `item_id` (`V26__b_receivables.sql:423`), AP lines `item_id` (`V31__c_payables.sql:616`), C's GRNI line kind with `received_value` and `source_line_id` (`V31:620-655`); B accepts `itemId` on the line's own column (`BE/docs/api/accounts-b.md:99`, `:124`). Missing: the item id is not checked against anything; C-27's GRNI clearing is pinned to source module PURCHASING (`accounts-c.md:291`); the internal service APIs C-27 and B C-47 are not built (the only internal controllers are books state, cost centres, events and postings); no Delivery link on invoice lines. Decision 8 (b) needs **no** C-6 exception: a stock bill line is C's existing GRNI line kind, which never touches an INVENTORY account. | **ACC-STOCK-LINES** with INV-3: GRNI line from an Inventory Receipt line (INVENTORY allowed beside PURCHASING), invoice line → Delivery line, item and location checked against the display cache. Item cache and picker with INV-1. | BE, App | money |
+| P13 | B/C contract change (`itemId`, `stockLocationId`, `sourceLineId` links, INVENTORY-sourced client, item cache) | **Partly** | Columns exist: AR lines `item_id` (`V26__b_receivables.sql:423`), AP lines `item_id` (`V31__c_payables.sql:616`), C's GRNI line kind with `received_value` and `source_line_id` (`V31:620-655`); B accepts `itemId` on the line's own column (`BE/docs/api/accounts-b.md:99`, `:124`). Missing: the item id is not checked against anything; C-27's GRNI clearing is pinned to source module PURCHASING (`accounts-c.md:291`); the internal service APIs C-27 and B C-47 are not built (the only internal controllers are books state, cost centres, events and postings); no Delivery link on invoice lines. Decision 8 (b) needs **no** C-6 exception: a stock bill line is C's existing GRNI line kind, which never touches an INVENTORY account. | **ACC-STOCK-LINES** with INV-3: GRNI line from an Inventory Receipt line (INVENTORY allowed beside PURCHASING), invoice line → Delivery line, item and location checked against the display cache; a new C line kind `LANDED_COST` beside `NORMAL`, `ADVANCE_DEDUCTION`, `GRNI` (`V31__c_payables.sql:598`) that posts to the J3 role by role, never picked by a person (as the GRNI check, `V31:644-648`), so INV-3's charge bill never needs a C-6 exception for INVENTORY (J3). Item cache and picker with INV-1. | BE, App | money |
 | P14 | `linkedCompanyId` on customers and suppliers (Accounts F PR-9) and a dated VAT-group fact per company pair | **Not started** | No `linked_company_id` in any service (grep); `BE/docs/api/accounts-f-design.md:47` "Not in B/C drafts yet". VAT-group fact: not found (§6). | PR-9 as an Accounts F slice; only INV-4b needs it. | BE, App | money, statutory |
 | P15 | Invariant checks (GRNI only against a posted receipt; one posted delivery per stock invoice line; stock value = GL) | **Not started** | `BE/scripts/money-invariants.sql:1-30` covers the accounts database only; no stock or GRNI check. | Inventory invariants SQL over the inventory database with INV-2 (stock ledger internal ties) and INV-3 (receipt and delivery links); the stock = GL tie-out is a daily job comparing two services (no cross-database SQL), wired into `money-invariants.sh`. | BE | money |
 
@@ -66,14 +69,15 @@ Risk words: **money**, **security**, **statutory**, **none**, as the workflow ri
 
 | # | Gap | Evidence | Smallest slice | Repo | Risk | Needed by |
 |---|---|---|---|---|---|---|
-| G1 | "Any of FINANCE, INVENTORY, SALES, PURCHASING" module check (decision 1) | One `module-code` per service; another module's feature codes fail start-up (`Endpoints.kt:47-54`) | INV-0b: an `anyModule` (or `modules`) element on `@ServiceEndpoint`, resolved with the same fresh entitlement read | BE shared | security | INV-1 |
+| G1 | "Any of FINANCE, INVENTORY, SALES, PURCHASING" module check (decision 1) | One `module-code` per service; another module's feature codes fail start-up (`Endpoints.kt:47-54`) | INV-0b: an `anyModule` (or `modules`) element on `@ServiceEndpoint`, resolved with the same fresh entitlement read; **modules only, never another module's features**. Purchase's receipt needs are met without a further library change (§3.3, I3) | BE shared | security | INV-1 |
 | G2 | Stock-location scope for Stock Clerk and Location Manager | Memberships store a location (`user-service/.../scope/UserOwnerLookupJdbcAdapter.kt:30`; Location Manager is assignable at a stock location, `BE/docs/security/standard-roles.md:370-375`), but the shared tenant library has no location notion (grep `warehouse`, `stockLocation`, `locationId` in `shared/tenant-security` and `shared/neoerp-security`: none). Org solves it locally (`OrgScopeResolver.kt:53`, `OrgTarget.Warehouse`). | Location target in the shared library, or Inventory's own resolver copied from Org; the INV-0 contract names which (lead, with the security seat) | BE shared | security | INV-2 |
 | G3 | Decision 22: manual journals on INVENTORY-role accounts refused after the first Inventory move | Today a protected control line needs `JOURNAL.POST_CONTROL` and a reason, it is not refused (`.../journal/JournalPolicy.kt:37`, `JournalModels.kt:192`) | **ACC-STOCK-LOCK** with the two named exceptions; extend the `CONTROL_POSTED_OUTSIDE` invariant (`money-invariants.sql:26-30`) to INVENTORY | BE | money | INV-2 |
 | G4 | Screens designed before the contract of a screen slice | Module loop step 2 (`App/docs/module-sequence.md:32-34`); no Inventory screen in `App/docs/design/screen-rig/` and no Inventory spec in `App/docs/design/specs/` (only `stock-locations.md`) | Design flow per screen slice, starting with INV-1 | App | none | INV-1 |
 | G5 | Notification service (low-stock alerts) | realtime-service has only stream tables (`V1__realtime_stream.sql`, `V2__company_wide_and_session_rows.sql`); no notification store | ADR-025 `core/notifications` | BE, App | security | INV-7 |
 | G6 | Camera barcode decoder | No camera or barcode library in App (grep `camera`, `barcode`, `zxing`, `mlkit`: none) | INV-6 design step names it (decision 21) | App | none | INV-6 |
 | G7 | ADR-023 (reporting layer) still Proposed | `BE/docs/adr/ADR-023-reporting-layer.md:5`; decided at the start of Phase 5b (WS `accounts-roadmap.md:21-23`) | INV-0 writes its reporting contract as a draft that binds when ADR-023 is accepted | BE | none | INV-8 levels 2-4 |
-| G8 | Owner may approve its own records (standard-roles rule 7) vs decision 15 (counter never approves own variances) | `standard-roles.md` rule 7; Accounts solved the same clash with the own-journal switch 4.11 (WS `PROJECT-STATE.md`, "Own-journal switch (4.11) merged 2026-11-28": Owner may not decide own items while another approver exists) | Apply 4.11 to counts and adjustments; no new decision | BE | money | INV-5, INV-6 |
+| G8 | Owner may approve its own records (standard-roles rule 7) vs decision 15 (counter never approves own variances) | `standard-roles.md:49-53` (rule 7: Owner is the exception, audited), `:368` (D-R8). Accounts solved the same clash with the own-journal switch 4.11 (merged 2026-11-28, WS `PROJECT-STATE.md:35`): a per-kind flag `ownerOwnAllowed` on the approval limits, true under Standard; false = "The Owner may not approve their own items" of that kind (`BE/docs/api/accounts-approval-limits.md:333`); kinds outside Accounts' three follow the JOURNAL flag, and "another approver" is read at company scope and fails closed if it can't be read (`BE/docs/agents/own-journal-switch/decisions.md:21-22`, OJ-1, OJ-4) | Inventory registers its approval kinds (G9) with the same flag and rules; the counter is never the approver of their own count, whatever the flag (decision 15); no new decision | BE | money | INV-5, INV-6 |
+| G9 | Two-person control on every stock-value change (review I2). Decision 22 refuses manual journals on stock accounts and routes every correction through Inventory documents, while manual journals need two people (D-R8, `standard-roles.md:368`); without approvals on those documents, stock would be the one place one person moves value | Machine postings are approved in their own module (`BE/docs/api/accounts-approval-limits.md:27-28`: "their own module approves"); the shared approval model and its kinds registry exist: `shared/approval-model`, `iam.approval_kinds (kind, module, decide_code, feature_code, …)` (`BE/services/user-service/src/main/resources/db/migration/V48__approval_stand_ins.sql:9-21`); Standard = one band, one decide step, i.e. today's two-person rule (`accounts-approval-limits.md:43`, L-2); deciders read fails closed, 503 `AUTHZ_UNAVAILABLE` (`:49`, L-8) | INV-0c registers kinds `INVENTORY_ADJUSTMENT`, `INVENTORY_REVALUATION`, `INVENTORY_MOVE`, `INVENTORY_COUNT` with their decide codes (§3.4); auto-post limits in `company_settings`, each **0** by default (§3.2); raising a limit needs a second person (propose → confirm, as approval-limit changes, `accounts-approval-limits.md:132`, AL-D11). Settled by D-R8, rule 7, decision 15 and the Fable count reasoning; no new decision | BE | money | INV-3, INV-5, INV-6 |
 
 ## 3. The INV-0 plan
 
@@ -106,11 +110,11 @@ library (ADR-016 D4: "Accounts' current implementation ... is the reference").
 
 Files to create (BE):
 - `services/inventory-service/build.gradle.kts`, `settings.gradle.kts` (only `rootProject.name`), `src/main/kotlin/com/neovatus/inventory/InventoryServiceApplication.kt`, `configuration/security/*` (module code `INVENTORY`, internal scopes), `src/main/resources/application.properties`.
-- `db/migration/V1__inventory_foundation.sql`: role guard and owner-only check as `V7__payrollv2_foundation.sql:8-20`; setting functions as `:37-76`; tables `inventory.audit_outbox`, `inventory.domain_event_outbox` and `domain_event_deliveries` (ADR-019 producer), `inventory.event_inbox` (consumer), `inventory.idempotency_keys`, `inventory.company_settings` (defaults only: valuation on, method FIFO, negative stock off, posting detail per document, count auto-post limit 0, decisions 5, 6, 11, 12, 15). Every table starts with `company_id`, ENABLE + FORCE ROW LEVEL SECURITY and its policies in the same migration.
+- `db/migration/V1__inventory_foundation.sql`: role guard and owner-only check as `V7__payrollv2_foundation.sql:8-20`; setting functions as `:37-76`; tables `inventory.audit_outbox`, `inventory.domain_event_outbox` and `domain_event_deliveries` (ADR-019 producer), `inventory.event_inbox` (consumer), `inventory.idempotency_keys`, `inventory.company_settings` (defaults only: valuation on; method from the country pack, FIFO in NO, SE, DK, FI and IS, the company's choice in PK under IAS 2, decision 5; negative stock off; posting detail per document; auto-post limits **0** for counts, adjustments, write-downs and revaluations, and manual goods out and internal use, so every stock-value change needs a second person until the company raises a limit (G9); decisions 5, 6, 11, 12, 15). Every table starts with `company_id`, ENABLE + FORCE ROW LEVEL SECURITY and its policies in the same migration.
 - `db/migration/beforeMigrate__inventory_migration_flag.sql` and `afterMigrate__inventory_outbox_grants.sql` (payroll pattern).
 - `infra/postgres/initdb/inventory-db-roles.psql`; lines in `01-create-dbs.sh` and `02-service-db-roles.sh`; `scripts/inventory-db-roles.sh` (as `scripts/hr-payroll-db-roles.sh`); service in `infra/compose.yml` and `infra/itqan-test/compose.yml`.
 - `infrastructure/persistence/InventoryRlsPolicies.kt` and `InventoryRuntimeRoleCheck.kt` (as `PayrollRlsPolicies.kt`, `PayrollRuntimeRoleCheck.kt`).
-- One human endpoint: `GET /api/inventory/settings?companyId=` (read-only, `INVENTORY.SETTINGS.READ`, `features = ["*MODULE"]`), so the gateway, module check, permission check, binder and RLS are proven end to end. Writes come with the slice that uses them.
+- One human endpoint: `GET /api/inventory/settings?companyId=` (read-only, `INVENTORY.SETTINGS.READ`, `features = ["*MODULE"]`), so the gateway, module check, permission check, binder and RLS are proven end to end. Writes come with the slice that uses them. Done row: until J1 flips INVENTORY to implemented, "module on" can only be proven with a test fixture that turns the module on for the test company (an agreement may not include an unimplemented module, `EntitlementCatalog.kt:176-178`); the row says so, and the real-stack check follows the flip.
 - Internal feed: `GET /api/internal/inventory/events` and `/ack`, scope `inventory.events.read`, no consumer pinned yet (Accounts joins in INV-1).
 - Org reads: the existing `org.facts.read` machine read for locations and branches; consumes `org.company.facts_changed` and `org.company.entitlements_changed` (event types from `org-service/.../V30__domain_event_outbox.sql`; a new consumer is subscribed in an org migration,
   as payroll's `V45__payroll_entitlements_subscription.sql`, so INV-0a also takes the next org number).
@@ -132,6 +136,24 @@ Docs: `BE/docs/modules/inventory/README.md` (developer page: service, database, 
   own module. Item endpoints in INV-1 then declare `anyModule = ["FINANCE", "INVENTORY", "SALES", "PURCHASING"]`, and
   stock endpoints keep `INVENTORY` alone. Red-first: a tests-only commit with an endpoint on FINANCE only (passes) and
   on none of the four (refused), failing on today's code.
+- **Purchase's receipt and Purchasing-only companies (I3; the same answer as the Purchase scope S23).** The library
+  keeps "features of the service's own module" (`Endpoints.kt:48-54`), so inventory-service never checks a PURCHASING
+  feature, and INV-0b changes the shared library once, for the any-of module check above. The rest is met by service
+  boundaries, not by the library:
+  - Inventory's Receipt holds **stock lines only** and needs INVENTORY, as approved (decision 1, "stock items and
+    every stock feature need INVENTORY"). Receive endpoints check `INVENTORY` and `INVENTORY.RECEIPT.CREATE`.
+  - When a Receipt line names a purchase-order line (from Purchase v1), inventory-service calls purchasing-service's
+    internal API (`@InternalEndpoint`, machine token, pinned client, `Endpoints.kt:123-137`) with company, branch,
+    order lines, quantities and the receiving person. purchasing-service checks, fresh, PURCHASING and its own
+    BRANCH feature `GOODS_RECEIPT` (`EntitlementCatalog.kt:202`) at the receipt's branch, that the order is approved
+    and open, and the receipt tolerance, and holds the quantity under the receipt line's key. This is the ADR-018 §5
+    pattern for documents made by another module (`ADR-018:65-67`, fresh checks `:89-90`).
+  - Non-stock and service lines are confirmed in purchasing-service, so a PURCHASING-only company never reaches
+    Inventory's Receipt.
+  - Before Purchase exists, a Receipt has no order link and makes no call; the INV-0 contract reserves the fields
+    (§3.6). Sales' Delivery later follows the same shape.
+  Settled from decision 1, `Endpoints.kt` and ADR-018 §5; told to the Purchase drafter (Purchase scope S23); not a
+  Jabran question.
 - **Location scope (G2).** INV-0 records the choice; the build is with INV-2. The lead's leaning: a location target in
   the shared library modelled on `OrgTarget.Warehouse`, so Org and Inventory share one rule. Decided by the lead with
   the security seat, from ADR-012 and standard-roles; not a Jabran question.
@@ -150,26 +172,47 @@ the same migration; roles ship with their module but are seeded with the first s
 with the 4.11 Owner rule (G8); values hidden by the backend for people without the value code (decision 18, Fable).
 
 Proposed code list for the first round (the INV-0 contract lists all; each migration seeds only the codes its slice's
-endpoints check):
+endpoints check). One column per role: standard-roles keeps the Accountant (drafts) and the Finance Manager (approves
+and posts) apart (`BE/docs/security/standard-roles.md:300`). Each cell is for one code.
 
-| Code | Slice | Owner | Inventory Manager (company) | Stock Clerk (location) | Location Manager (location) | Finance Manager / Accountant |
-|---|---|---|---|---|---|---|
-| `INVENTORY.SETTINGS.READ` / `.UPDATE` | 0 / 2 | ✓ / ✓ | ✓ / ✓ | — | — | ✓ / — |
-| `INVENTORY.ITEM.READ` | 1 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `INVENTORY.ITEM.CREATE` / `.UPDATE` / `.DEACTIVATE` / `.IMPORT` | 1 | ✓ | ✓ | — | — | ✓ (non-stock items, decision 1) |
-| `INVENTORY.CATEGORY.CREATE` / `.UPDATE` / `.DEACTIVATE` | 1 | ✓ | ✓ | — | — | — |
-| `INVENTORY.CATALOGUE.SHARE` (group catalogue) | 1c | ✓ | — | — | — | — |
-| `INVENTORY.STOCK.READ` (quantities) | 2 | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `INVENTORY.VALUE.READ` (values, decision 18) | 2 | ✓ | ✓ | — | — | ✓ |
-| `INVENTORY.RECEIPT.CREATE` / `INVENTORY.DELIVERY.CREATE` | 3 | ✓ | ✓ | ✓ | ✓ | ✓ (Receive and bill, decision 8) |
-| `INVENTORY.MOVE.CREATE` (manual goods in and out, internal use) | 3 | ✓ | ✓ | ✓ | ✓ | — |
-| `INVENTORY.TRANSFER.CREATE` / `.RECEIVE` | 4 | ✓ | ✓ | ✓ | ✓ | — |
-| `INVENTORY.ADJUSTMENT.CREATE` / `.APPROVE` | 5 | ✓ / ✓ | ✓ / ✓ | ✓ / — | ✓ / — | — / ✓ |
-| `INVENTORY.REVALUATION.CREATE` (write-down, revaluation) | 5 | ✓ | ✓ | — | — | ✓ |
-| `INVENTORY.COUNT.CREATE` / `.ENTER` / `.APPROVE` | 6 | ✓ / ✓ / ✓ | ✓ / ✓ / ✓ | — / ✓ / — | ✓ / ✓ / — | — / — / ✓ |
-| `INVENTORY.REPORT.EXPORT` | 8 | ✓ | ✓ | — | ✓ | ✓ |
+| Code | What it allows | Slice | Owner | Inventory Manager (company) | Stock Clerk (location) | Location Manager (location) | Finance Manager | Accountant |
+|---|---|---|---|---|---|---|---|---|
+| `INVENTORY.SETTINGS.READ` | See the settings | 0 | ✓ | ✓ | — | — | ✓ | ✓ |
+| `INVENTORY.SETTINGS.UPDATE` | Operational settings: numbering, units, default locations, blind counting | 2 | ✓ | ✓ | — | — | — | — |
+| `INVENTORY.VALUATION_SETTINGS.UPDATE` | Money settings: valuation method, valuation switch (decision 6), negative stock (decision 11), posting detail (decision 12), auto-post limits (G9) | 2 | ✓ | — | — | — | ✓ | — |
+| `INVENTORY.ITEM.READ` | See items | 1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `INVENTORY.ITEM.CREATE`, `.UPDATE`, `.DEACTIVATE`, `.IMPORT` | Keep items | 1 | ✓ | ✓ | — | — | ✓ (non-stock and service items, decision 1) | ✓ (same) |
+| `INVENTORY.CATEGORY.CREATE`, `.UPDATE`, `.DEACTIVATE` | The category tree and its operational defaults | 1 | ✓ | ✓ | — | — | — | — |
+| `INVENTORY.CATEGORY_ACCOUNTS.UPDATE` | A category's default posting accounts and roles (decision 2) | 1 | ✓ | — | — | — | ✓ | — |
+| `INVENTORY.CATALOGUE.SHARE` | Share the group catalogue | 1c | ✓ | — | — | — | — | — |
+| `INVENTORY.STOCK.READ` | Quantities | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `INVENTORY.VALUE.READ` | Values (decision 18) | 2 | ✓ | ✓ | — | — | ✓ | ✓ |
+| `INVENTORY.RECEIPT.CREATE`, `INVENTORY.DELIVERY.CREATE` | Receive and deliver on Inventory's documents; also the one code for a receipt against a purchase order (Purchase S23) | 3 | ✓ | ✓ | ✓ | ✓ | ✓ (Receive and bill, decision 8) | ✓ (same) |
+| `INVENTORY.MOVE.CREATE` | Manual goods in and out, internal use, project issue | 3 | ✓ | ✓ | ✓ | ✓ | — | — |
+| `INVENTORY.MOVE.APPROVE` | Approve a manual move above its auto-post limit | 3 | ✓ | ✓ | — | ✓ (own location) | ✓ | — |
+| `INVENTORY.TRANSFER.CREATE`, `.RECEIVE` | Transfers inside the company | 4 | ✓ | ✓ | ✓ | ✓ | — | — |
+| `INVENTORY.ADJUSTMENT.CREATE` | Adjustments with a reason | 5 | ✓ | ✓ | ✓ | ✓ | — | ✓ |
+| `INVENTORY.ADJUSTMENT.APPROVE` | Approve an adjustment | 5 | ✓ | ✓ | — | — | ✓ | — |
+| `INVENTORY.REVALUATION.CREATE` | Write-down, write-down release, revaluation | 5 | ✓ | ✓ | — | — | ✓ | ✓ |
+| `INVENTORY.REVALUATION.APPROVE` | Approve one of those | 5 | ✓ | — | — | — | ✓ | — |
+| `INVENTORY.COUNT.CREATE` | Start a count | 6 | ✓ | ✓ | — | ✓ | — | — |
+| `INVENTORY.COUNT.ENTER` | Enter counted quantities | 6 | ✓ | ✓ | ✓ | ✓ | — | — |
+| `INVENTORY.COUNT.APPROVE` | Approve count variances | 6 | ✓ | ✓ | — | — | ✓ | — |
+| `INVENTORY.REPORT.EXPORT` | Export reports | 8 | ✓ | ✓ | — | ✓ | ✓ | ✓ |
 
-Names follow `permission-actions.md` words; Jabran approves the table (decision J4). Files: `BE/services/user-service/src/main/resources/db/migration/V67__inventory_codes.sql` (V64 pattern: catalogue rows with record and action labels, defaults, role versions); `BE/docs/security/standard-roles.md` §5 row moves to an Inventory table; `BE/docs/security/audit-catalogue.md` and `critical-actions.md` rows when the slice that writes them lands (none in INV-0 apart from settings read). Step-up: none in INV-0; later money actions (approve adjustment, revalue, approve count) are listed for `shared/step-up/.../CriticalActionInventory.kt` in their slices. Tests: manifest coverage, defaults present for every code, role-version rows (as `OrgFactsPermissionsMigrationTest`). Neighbour: `DatabaseGuardCatalogueTest`, migration-head, the tests that read the step-up and critical-action lists (`verify.md:30`).
+**Two-person control on every stock-value change (G9; settled, not a decision).** Every document that changes stock
+value without an approved source document has an approve code and an approval kind in the shared model:
+adjustments, write-downs and revaluations, manual goods out and internal use (and manual goods in), and counts. The
+creator never approves their own document, and the counter never approves their own count (rule 7, decision 15).
+Defaults fail closed: each auto-post limit is **0**, so every such change needs a second person until the company
+raises a limit; raising one is proposed by one person and confirmed by another (as approval-limit changes, `ACCOUNTS.APPROVAL_LIMIT.CONFIRM`, `accounts-approval-limits.md:132`); the
+deciders read fails closed (503); the Owner follows the 4.11 flag of the kind (G8). Receipts and deliveries are
+covered by their source: the bill or invoice approval (two people, `accounts-approval-limits.md:30-31`) or the approved
+purchase order; a receipt with no bill shows in GRNI ageing (R11) and the close row, and a reversed receipt makes the
+supplier's bill wait as "awaiting receipt" (Purchase S13). Transfers inside a company move no value. Step-up for the
+approve codes is listed with their slices (below).
+
+Names follow `permission-actions.md` words; Jabran approves the table (decision J4). Files: `BE/services/user-service/src/main/resources/db/migration/V67__inventory_codes.sql` (V64 pattern: catalogue rows with record and action labels, defaults, role versions; the four approval kinds of G9 in `iam.approval_kinds`, as `V48__approval_stand_ins.sql:21`); `BE/docs/security/standard-roles.md` §5 row moves to an Inventory table; `BE/docs/security/audit-catalogue.md` and `critical-actions.md` rows when the slice that writes them lands (none in INV-0 apart from settings read). Step-up: none in INV-0; later money actions (approve adjustment, approve revaluation, approve move, approve count, valuation settings) are listed for `shared/step-up/.../CriticalActionInventory.kt` in their slices. Tests: manifest coverage, defaults present for every code, role-version rows (as `OrgFactsPermissionsMigrationTest`). Neighbour: `DatabaseGuardCatalogueTest`, migration-head, the tests that read the step-up and critical-action lists (`verify.md:30`).
 
 ### 3.5 INV-0d: entitlement mapping
 
@@ -203,15 +246,23 @@ Contract examples live in BE (ADR-027 Q6).
 | `inventory.item.changed` (created, updated, deactivated; version) | 1 | accounts (display cache for B and C lines, decision 1), later sales, purchasing, reporting |
 | `inventory.category.changed` | 1 | reporting |
 | `inventory.receipt.posted`, `inventory.delivery.posted` (with line ids and values) | 3 | accounts (B and C line links), later purchasing, sales |
+| `inventory.receipt.reversed`, `inventory.delivery.reversed` (with line ids, quantities and values; decision 8 reversal rule) | 3 | accounts (C refuses a bill line on a reversed receipt line, B an invoice line on a reversed delivery line), later purchasing (receipt correction GR6, releases the order quantity), sales |
+| `inventory.landed_cost.spread` (charge line, receipts, on-hand and sold shares) | 3 | accounts close checklist (charges not spread), later purchasing (landed cost per receipt) |
 | `inventory.move.posted` (summary per document) | 2 | reporting |
 | `inventory.count.approved`, `inventory.valuation.changed` | 5, 6 | reporting, accounts close checklist |
 
 | Consumed | Slice | Why |
 |---|---|---|
 | `org.company.facts_changed`, `org.company.entitlements_changed` | 0 | location and branch cache, module state |
-| `accounts.purchase_bill.posted`, `accounts.debit_note.posted` | 3 | close the receipt line, valuation (`ADR-018:78`) |
+| `accounts.purchase_bill.posted`, `accounts.debit_note.posted` | 3 | close the receipt line, valuation (`ADR-018:78`); spread its `LANDED_COST` lines (J3) |
+| Accounts D bank-out lines of kind `LANDED_COST` (charges paid without a supplier bill) | with Accounts D | spread them like charge bill lines (J3) |
 | `accounts.sales_invoice.posted`, `accounts.credit_note.posted` | 3 | reconcile delivery and return lines (`ADR-018:76`) |
 | `accounts.period.closed`, `accounts.period.reopened` | 2 | refuse moves in closed periods (scope §8.7) |
+
+**Fields reserved on the Receipt line now** (nullable, so INV-3 is not reworked when Purchase lands; Purchase scope
+§5.5): purchase-order line id, expected unit cost, expected charges per charge type, delivery note number, carrier,
+vehicle, gate pass number, receiving person. Delivery lines reserve sales-order line id the same way. Calls out, from
+Purchase v1 only: purchasing-service's internal order-link check (§3.3).
 
 **Reporting contract** (ADR-023 D2, `ADR-023:44`; draft until ADR-023 is accepted, G7): facts at source-line grain
 (move line, valuation layer change, count line); measures quantity, value in company currency; visibility classes
@@ -221,7 +272,8 @@ Contract examples live in BE (ADR-027 Q6).
 **ADR-036 cross-company scope (draft outline)**, written in WS `docs/drafts/` (system ADRs stay in the workspace):
 1. Context: one item id across a group (decision 3); linked transfers (decision 13); ADR-018 §2 "a link, not a share"
    (`ADR-018:49`) and `:96`; RULES §7 (books belong to companies) and §8 (franchise).
-2. What may cross: item master data and category tree only; never stock, cost, values, journals or parties.
+2. What may cross: item master data and category tree only; never stock, cost, values, journals or parties. The
+   item-catalogue part is accepted on its own; nothing in it is widened for other modules.
 3. Who owns the shared rows: the parent company; member companies hold per-company settings rows (accounts, prices,
    country fields per country, decision 3 change); a franchise only by its own opt-in (RULES §8).
 4. Switch: the parent's `GROUP_CATALOGUE`; a member follows; both companies' `INTERCOMPANY_TRANSFERS` for a transfer.
@@ -230,13 +282,22 @@ Contract examples live in BE (ADR-027 Q6).
 6. Audit: every cross-company read capability is audited (ADR-013 rule quoted at `ADR-018:96`).
 7. Leaving a group and franchise exit: copies made, links cut, history kept.
 8. Linked transfers: one transfer id, each company posts its own documents; same-country pairs only (S3c-1x later).
-9. Open questions with recommendations for Jabran (the ADR brings its own list).
+9. Open questions with recommendations for Jabran (the ADR brings its own list). Listed now: **group purchase
+   agreements** (Purchase scope decision 10). They would carry a supplier's normalised tax id and prices, which item
+   2 excludes and `ADR-018:48` ("No sharing of parties across companies in v1") forbids, so they are not fitted in
+   silently: if Jabran chooses option (b) there, ADR-036 gets a separate section (what crosses, how each member
+   resolves its own supplier by normalised tax id, `ADR-018:47`, who sees prices, audit, `ADR-018:96`), accepted
+   apart from the item catalogue and gating Purchase's PUR-10 AG3 only.
 
 **ADR-018 amendment** (BE `docs/adr/ADR-018-parties-and-ledger-documents.md`, a dated amendment section, Jabran's yes
 from scope decision 8): INVENTORY beside PURCHASING as a source module for Inventory's own Receipt and Delivery
 documents; GRNI cleared by `receivedValue` against a posted receipt line from either source; COGS still from
 Inventory's own delivery and return events (`:40`); the invoice event only reconciles (`:76`); Items readable by
-Accounts B and C from a display cache without the INVENTORY module (decision 1).
+Accounts B and C from a display cache without the INVENTORY module (decision 1). **One amendment, not two:** if
+Jabran answers Purchase scope decision 1 before INV-0e is written, the same amendment rewords the table row
+`ADR-018:30` (the goods receipt of stock lines is Inventory's Receipt with order links; Purchasing confirms non-stock
+and service lines and owns the order and the match). If not, INV-0e leaves a marked placeholder in the amendment for
+that row, so the later answer edits this one amendment.
 
 **RULES §3 wording** (WS `docs/domain/RULES.md`, after the four levels): "An area can be shared by modules. The Items
 area is on when any of Finance, Inventory, Sales or Purchasing is on. With Finance alone, a company keeps non-stock
@@ -245,7 +306,7 @@ line never depends on Inventory being reachable." Shown to Jabran with the INV-0
 
 **§10 decisions applied in INV-0** (recorded in the contract, nothing reopened): 1 (any-of rule, display cache),
 3 (ADR-036, per-country fields), 5 (method column on the item, company default), 6 (valuation switch in settings,
-period-start change only), 7 (pool key that can hold a location), 8 (option b; no C-6 exception, P13), 11 (company
+period-start change only), 7 (pool key that can hold a location), 8 (option b; no C-6 exception for INVENTORY, P13; the charge bill uses C's `LANDED_COST` line kind, J3), 11 (company
 switch, per Store location), 12 (posting detail setting per source), 14 (`BATCH_SERIAL` hidden; lot-capable balances
 in INV-2), 15 (auto-post limit 0), 18 (value code, backend hides), 22 (G3), 23 (tax class in packs, P9), 24
 (back-dated re-costing, INV-2), 25 (Org asks Inventory, P5).
@@ -260,7 +321,11 @@ Risk pins for INV-0e: none in code; the ADR and RULES change are reviewed by one
   will use the existing `NeoSearchSelect` and `NeoQuickAdd` (`App/designsystem/.../components/`) for the item picker
   and quick add; its Define checks them then.
 - **Conflicts resolved here:** G8 (Owner self-approval) by the 4.11 precedent; decision 8 (b) and C-6 by C's GRNI line
-  kind (P13); decision 14's catalogue problem by the released flag (P10).
+  kind (P13) and, for charge bills, C's `LANDED_COST` line kind (J3); decision 14's catalogue problem by the released
+  flag (P10); one person moving stock value alone (I2) by G9's approval kinds and zero default limits; Purchase's
+  receipt checks versus the one-module library (I3) by service boundaries (§3.3), so the library changes once; group
+  purchase agreements versus ADR-036 item 2 (I4) by a separate section that Jabran decides (Purchase decision 10),
+  not by widening the item outline.
 
 ## 4. Readiness of INV-1 to INV-9
 
@@ -270,9 +335,9 @@ Risk pins for INV-0e: none in code; the ADR and RULES change are reviewed by one
 | INV-1b Variants | none | INV-1; grid screen in the rig |
 | INV-1c Group catalogue | security | ADR-036 accepted by Jabran; RLS share policy built; `GROUP_CATALOGUE` released |
 | INV-2 Stock ledger | **money** | P1 (ACC-PIN and 5.13a core, J2); P6 item tag; P8 year-end item buckets; G2 location scope; G3 manual-journal lock; P5 ORG-INV and decision 25 hook; P15 inventory invariants; opening stock against the OB import (decision 10) |
-| INV-3 Receipts and issues | **money** | P13 ACC-STOCK-LINES; Inventory pinned on the accounts feed (P2); J3 landed-cost role in PACK-INV; P15 receipt and delivery invariants. Foreign-currency receipts wait for P7 |
-| INV-5 Adjustments, write-downs | **money** | P6 write-down role and SE provision account; G8; the NO books-versus-tax report (decision 16); K3 question to the accountant (ERP-Q1) |
-| INV-6 Counts | **money**, statutory | A2 close checklist rows in Accounts (scope §8.7); G6 decoder choice; year-end count warning |
+| INV-3 Receipts and issues | **money** | P13 ACC-STOCK-LINES incl. C's `LANDED_COST` line kind; Inventory pinned on the accounts feed (P2); J3 landed-cost role in PACK-INV; G9 `INVENTORY_MOVE` approval kind; P15 receipt and delivery invariants, plus the clearing invariant of J3. Foreign-currency receipts wait for P7 |
+| INV-5 Adjustments, write-downs | **money** | P6 write-down role and SE provision account; G8; G9 approval kinds `INVENTORY_ADJUSTMENT`, `INVENTORY_REVALUATION`; the NO books-versus-tax report (decision 16); K3 question to the accountant (ERP-Q1) |
+| INV-6 Counts | **money**, statutory | A2 close checklist rows in Accounts (scope §8.7); G6 decoder choice; G9 kind `INVENTORY_COUNT`; year-end count warning |
 | INV-4 Transfers | money | INV-2; in-transit location design |
 | INV-4b Linked inter-company | **money**, statutory | P14 PR-9 and the VAT-group fact; ADR-036; INV-4 |
 | INV-8 Reports | none | INV-2 to INV-6; level 2-4 reports wait for ADR-023 (G7) |
@@ -284,39 +349,77 @@ ACC-STOCK-LINES with INV-3. Org: ORG-INV before INV-2.
 
 ## 5. Decisions for Jabran
 
-Checked first: scope §10 (decisions 1-25) and the Fable settlement. None of these reopens an approved decision.
+Checked first: scope §10 (decisions 1-25), the Fable settlement and the approved Accounts decisions (C-6, C-27, C-28,
+D-R8, 4.11). None of these reopens an approved decision. Settled here without a question (sources in the rows):
+G8 and G9 (two-person control and the Owner rule on every stock-value change), §3.3 (Purchase's receipt and the
+library change once), the ADR-036 placement of group purchase agreements (asked in the Purchase scope, decision 10),
+and the method default by country (decision 5). Reference systems are general knowledge (GK), structure only.
 
-1. **J1. When INVENTORY becomes something an agreement can include, and the kind of the two new rows.**
-   Recommend: flip `implemented = true` when INV-1 merges (the first function), with every Inventory feature
-   `released = false` until its slice ships (§3.5), and add `GROUP_CATALOGUE` and `INTERCOMPANY_TRANSFERS` as
-   **included, off by default**, not add-ons. Why: the released flag you approved (2026-11-15) already shows "Coming
-   later" in the App, so nothing unbuilt is offered; demo companies and tests need the module from INV-1; release
-   contents stay with ROADMAP-P. The scope says both rows "belong to the INVENTORY module" and are off by default
-   (§7); making them add-ons would be a pricing call, which is yours. Reference: Dynamics 365 Finance licence
-   configuration keys and Business Central's module features switched on per company; SAP activates functions per
-   company code once licensed.
-2. **J2. When the posting core (5.13a) is built and who is its first user.** The approved roadmap builds it early in
-   Phase 5 "with A5 as first user", timed by Payroll P2 (WS `accounts-roadmap.md:151`, decision 6 there). Inventory's
-   INV-2 cannot post without it. Recommend: build 5.13a as its own Accounts flow right after INV-1 and before INV-2,
-   with whichever of Inventory or A5 is ready first as first user. Why: the core is source-neutral by design (outbox,
-   one key per source line, status, tie-out per source), and "all bases from the start" (your 2026-11-21 principle).
-   Reference: SAP's single accounting interface for MM and SD postings; Dynamics 365 Finance's subledger journal
-   transfer used by every source.
-3. **J3. Credit side of a landed-cost charge (decision 9; decision 20's note says the INV-0 contract settles it).**
-   Recommend: a new clearing role `LANDED_COST_CLEARING` in PACK-INV. The freight or customs bill line (C) debits it as
-   a charge line linked to receipts, like the GRNI line kind; Inventory credits it and debits INVENTORY for the on-hand
-   share and COGS for the sold share. Why: the bill never touches a stock account (C-6 kept), the clearing balance
-   shows charges not yet spread, and GRNI keeps its single meaning (the invariant "GRNI cleared only against a posted
-   receipt" stays exact). Alternative: reuse GRNI, which mixes charges into GRNI ageing. Reference: SAP freight
-   clearing account for delivery costs; Business Central item charges assigned to receipts; Dynamics 365 Finance
-   charges and landed cost.
-4. **J4. The Inventory permission table and default roles (§3.4).** Module loop step 3 makes the contract's codes and
-   defaults yours to approve. Recommend the table as written: Inventory Manager company-wide; Stock Clerk and Location
-   Manager per location, quantities only; Finance Manager and Accountant see values, approve adjustments and counts,
-   and may keep non-stock items; Owner everything, with the 4.11 rule for its own counts and adjustments. Why:
-   standard-roles §5 reserves these roles; decision 18 hides values from shop floors; decision 15 keeps counters from
-   approving their own variances. Reference: SAP authorisation per plant and movement type; Dynamics 365 warehouse
-   worker vs inventory manager duties; Business Central permission sets per location.
+1. **J1. When Inventory can be sold, and the kind of the two new rows.**
+   *Question:* Should INVENTORY become a module an agreement can include when INV-1 merges, with every Inventory
+   feature shown as "Coming later" until its slice ships, and should the new rows `GROUP_CATALOGUE` and
+   `INTERCOMPANY_TRANSFERS` be **included** features, off by default, rather than paid add-ons?
+   *Recommend:* yes to both. The same answer is applied to Purchasing: PURCHASING flips when PUR-1 merges and its new
+   rows `GROUP_PURCHASE_AGREEMENTS` and `IMPORT_SHIPMENTS` take the same kind (Purchase scope §4), so you answer
+   once.
+   *Why:* the released flag you approved (2026-11-15) already shows "Coming later", so nothing unbuilt is offered;
+   demo companies and tests need the module from INV-1; release contents stay with ROADMAP-P. Making the rows add-ons
+   is a pricing call, which is yours.
+   *Reference systems:* Dynamics 365 Finance licence configuration keys; Business Central features switched on per
+   company; SAP activates functions per company code once licensed.
+
+2. **J2. When the posting core (5.13a) is built.**
+   *Question:* Should the source-neutral posting core (5.13a) be built as its own Accounts flow right after INV-1 and
+   before INV-2, with whichever of Inventory or A5 is ready first as its first user?
+   *Recommend:* yes. The approved roadmap builds it early in Phase 5 "with A5 as first user", timed by Payroll P2
+   (WS `accounts-roadmap.md:151`); Inventory's INV-2 cannot post without it.
+   *Why:* the core is source-neutral by design (outbox, one key per source line, status, tie-out per source), and
+   "all bases from the start" (your 2026-11-21 principle).
+   *Reference systems:* SAP's single accounting interface for MM and SD postings; Dynamics 365 Finance's subledger
+   journal transfer used by every source.
+
+3. **J3. One landed-cost account role for Inventory and Purchase (asked once; the Purchase scope refers here).**
+   *Question:* Should one new pack role, `LANDED_COST_CLEARING`, hold every freight, duty, insurance and handling
+   charge until Inventory spreads it into stock and COGS: credited by Purchase's estimate at goods receipt, and debited
+   by a charge bill line and by a charge paid without a supplier bill (for example Pakistani duty paid on the goods
+   declaration, or duty paid straight to a customs authority where no forwarder bills it)?
+   *Recommend:* yes.
+   - A protected control kind like GRNI: only C's bill lines, Accounts D's bank-out lines and Inventory's machine
+     client post to it; manual journals refused once used (C-27's GRNI rule, `accounts-c.md:291`).
+   - C gets a bill-line kind `LANDED_COST` beside `NORMAL`, `ADVANCE_DEDUCTION`, `GRNI` (`V31__c_payables.sql:598`):
+     linked to receipt lines or a shipment, posted to the role, never an account a person picks. So the charge bill
+     never debits INVENTORY and C-6 (`accounts-c.md:264`) keeps its rule; the new kind is a C-6 exception of the same
+     shape as GRNI's.
+   - INV-3 (no Purchase yet): the charge bill debits the role; Inventory spreads it (DR INVENTORY on hand, DR COGS
+     sold / CR the role) as INV decision 9 approved. Purchase v1 adds the estimate at receipt (DR INVENTORY / CR the
+     role) and spreads only the difference.
+   - Charges paid without a supplier bill: a named later step with Accounts D (bank-out kind `BANK_OUT`,
+     `accounts-approval-limits.md:29-30`), using the same line kind; the role's description covers it from the start.
+     Until then such a charge is entered as a bill to a customs supplier record (GK practice; ERP-Q1 checks the
+     Pakistani import-tax evidence).
+   - Invariant: per receipt or shipment, the balance equals estimates not yet billed minus charges billed or paid not
+     yet spread, each part never negative; close rows "estimates not billed for more than N days" and "charges not
+     spread".
+   *Why:* one balance and one ageing for one forwarder invoice (two roles would mean two accounts, two close rows and
+   two ageing reports); GRNI keeps its single meaning, so the approved invariant "GRNI cleared only against a posted
+   receipt" stays exact.
+   *Alternatives:* reuse GRNI (mixes charges into GRNI ageing); a separate accrual role for estimates (two balances
+   for one charge, review P1).
+   *Reference systems:* SAP planned delivery costs and the freight invoice on one freight clearing account; Business
+   Central item charges assigned to receipts; Dynamics 365 estimated charges and landed cost.
+
+4. **J4. The Inventory permission table and default roles (§3.4).**
+   *Question:* Do you approve the code table in §3.4 and its defaults per role?
+   *Recommend:* yes, as corrected in round 2. Inventory Manager company-wide, without money settings, category
+   accounts or revaluation approval; Stock Clerk and Location Manager per location, quantities only; the Accountant
+   drafts adjustments and revaluations, the Finance Manager approves them and holds the money settings and category
+   accounts; the Owner everything, under the 4.11 flag. Every stock-value change has an approve code (G9), which is
+   settled, not asked.
+   *Why:* standard-roles §5 reserves these roles and keeps the Accountant and Finance Manager apart
+   (`standard-roles.md:300`); decision 18 hides values from shop floors; decision 15 keeps counters from approving
+   their own variances; D-R8 puts two people on every value change.
+   *Reference systems:* SAP authorisations per plant and movement type; Dynamics 365 warehouse worker versus
+   inventory manager duties; Business Central permission sets per location.
 
 ## 6. Not verified
 
@@ -333,5 +436,40 @@ Checked first: scope §10 (decisions 1-25) and the Fable settlement. None of the
 - How user-service resolves location-level memberships for a service other than Org (G2) was not traced past the JDBC
   adapter.
 - Scope GK lines and the accountant items in scope §11 remain unchecked; nothing here changes them.
+- Round 2: whether the shared approval model can express "post below a company amount without a step"; G9 keeps the
+  auto-post limits in `company_settings` and uses the model's Standard step above them, so it does not depend on it.
+- Round 2: GK lines added in J3 (PK duty and taxes paid by PSID, duty paid straight to customs, entering a customs
+  charge as a bill to a customs supplier) go to ERP-Q1.
+- Round 2: the internal order-link call (§3.3) is designed in Purchase's PUR-0 and PUR-4; this plan only reserves the
+  Receipt fields and names the call.
 - Line numbers in WS docs (`PROJECT-STATE.md`, backlog) can move with other leads' commits; BE and App citations are
   fixed to the develop heads named at the top.
+
+## 7. Round 2 (review 1, `docs/agents/purchase-scope/review-1-opus.md`)
+
+| Finding | What changed | Where |
+|---|---|---|
+| I1 MAJOR landed-cost role | One role `LANDED_COST_CLEARING` for Inventory and Purchase, asked once (Purchase's `LANDED_COST_ACCRUAL` dropped and its decision 5 settled as S14); C's `LANDED_COST` line kind so the charge bill never needs a C-6 exception for INVENTORY; charges paid without a supplier bill named as a later step with Accounts D, covered by the role's description; clearing invariant and close rows | J3, P6 and P13 rows, §3.6 events and §10 list, §3.7, §4 INV-3 |
+| I2 MAJOR one person changes stock value | G9: approve codes and approval kinds for adjustments, write-downs and revaluations, manual moves and counts; auto-post limits 0 by default; raising a limit needs a second person; deciders read fails closed; Owner under the 4.11 flag. Settled by D-R8, rule 7, decision 15 and the Fable count reasoning; J4 shows the corrected table | §2.2 G9, §3.2 settings, §3.4 table and note, §4 INV-3/5/6, J4 |
+| I3 MAJOR INV-0b and Purchase's receipt | One answer shared with the Purchase scope (S23): the library changes once (modules only); Inventory's Receipt is stock-only and checks only INVENTORY; the order link is checked by purchasing-service's internal API; Purchasing-only companies confirm non-stock and service lines in purchasing-service | §3.3, G1, §3.6, §3.7 |
+| I4 MINOR ADR-036 excludes Purchase's need | Item 9 lists group purchase agreements as a separate section decided by Purchase decision 10; item 2 is not widened | §3.6 ADR-036 outline |
+| I5 MINOR J4 table | One column per role (Accountant and Finance Manager apart); money settings split into `INVENTORY.VALUATION_SETTINGS.UPDATE` and category accounts into `INVENTORY.CATEGORY_ACCOUNTS.UPDATE`, both Finance Manager by default; one code per row | §3.4, J4 |
+| I6 MINOR Purchase's receipt fields and reversal events | Receipt and Delivery line fields reserved (nullable); `inventory.receipt.reversed`, `inventory.delivery.reversed` and `inventory.landed_cost.spread` added; D's landed-cost lines consumed | §3.6 |
+| I7 MINOR one ADR-018 amendment | The amendment carries Purchase decision 1 if answered before INV-0e, else a marked placeholder in the same amendment | §3.6 ADR-018 amendment |
+| I8 NIT defaults and one test | Method default from the country pack (FIFO in the Nordics, choice in PK, decision 5); the settings-read done row says "module on" is proven by a fixture until J1's flip | §3.2 |
+| P6 / P13 / P7 / P8 (joint) | The Purchase scope now uses the same receipt answer, the same single amendment and the separate ADR-036 section, and starts after INV-0 to INV-9 (INV decisions 14, 20) | Purchase scope §10 |
+| G8 precision | The 4.11 rule is stated as the per-kind `ownerOwnAllowed` flag with its fail-closed read, not as a blanket rule | §2.2 G8 |
+
+New facts in this round, all on BE `origin/develop` `086a16b79`: `Endpoints.kt:48-54`, `:123-137`;
+`EntitlementCatalog.kt:176-178`, `:202`; `V31__c_payables.sql:598`, `:644-648`; `V48__approval_stand_ins.sql:9-21`;
+`accounts-approval-limits.md:27-31`, `:43`, `:49`, `:333`; `docs/agents/own-journal-switch/decisions.md:21-22`;
+`standard-roles.md:49-53`, `:300`, `:368`; `accounts-c.md:264`, `:291`; `ADR-018:47-48`, `:65-67`, `:89-90`, `:96`.
+
+### Final list of decisions for Jabran (INV-0)
+
+1. J1: Inventory sellable when INV-1 merges, unbuilt features "Coming later", the two new rows included and off by
+   default (the same rule for Purchasing)? Recommend yes.
+2. J2: Build the posting core 5.13a as its own Accounts flow after INV-1 and before INV-2? Recommend yes.
+3. J3: One landed-cost role `LANDED_COST_CLEARING` for estimates, charge bills and charges paid without a bill?
+   Recommend yes.
+4. J4: Approve the corrected Inventory permission table and default roles? Recommend yes.
