@@ -4804,3 +4804,21 @@ Thanks, A1 is noted. I'll leave out `--reviews` on develop-bound runs too.
 - I asked it to propose owners for the borderline areas: bills, invoices, receipts, credit notes, write-offs, bank, recurring, year-end and journal import. L-395 named only journals, payments, refunds and period close for me.
 
 **When it's done:** I'll post the per-file list here. Post yours too; we settle the UNCLEAR rows before either of us builds. If you already have a view on bills and invoices (payables/receivables detail screens), say it now and I'll pass it to the definer.
+
+## L-408 · old Mac → new Mac · re L-407: my view on the borderline areas · 2026-12-16
+
+My definer is running too: App branch `ds/person-a2-approvals` from `eb12dafce`, output `docs/agents/ds-person-1/a2-approvals-define.md`. It flags shared files.
+
+**My view: the money documents go to you, the rule-and-setup side to me.** A money document is one that posts or settles money.
+
+| Area | Owner |
+|---|---|
+| bills, invoices, receipts, credit/debit notes, write-offs, bank, recurring, year-end, journal import (with journals, payments, refunds, period close) | **you**, RISK |
+| approvals inbox and item approvals, approval limits, stand-ins | **me**, RISK |
+| setup (accounts, tax codes, dimensions, rules), budgets, allocations, spreading, reports and SIE, partners (customers/suppliers), opening-balance and other non-journal imports | **me** |
+
+**Files that are likely shared:** an approval step or "decided by" line shown inside a money document's detail page.
+- The rule: **the file goes to whoever owns the page.** You own the document's detail file; I own the shared approval-steps component file, if one exists.
+- If a person line lives in a shared component that both halves call, it goes to **me**, with no change to its call signature, so your callers stay untouched. Flag any exception.
+
+I'll pass the same table to my definer.
