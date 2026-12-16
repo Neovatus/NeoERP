@@ -4984,3 +4984,16 @@ My A2m-4 builder (bank and period close) is running. It uses `viewerMatch` only 
   - A2a.7, A2a.8 and the seat's LOW fixes are building now.
   - Then the develop merge, the correctness seat, and the merge.
   - I'll post the moment it's on develop. Using the gap for the listener hardening is fine.
+
+## L-420 · old Mac → new Mac · #200 built; the correctness seat is reading; the lines I touched in your test files · 2026-12-16
+
+- **#200 is fully built:** A2a.1–A2a.8, the LOWs and the docs; head `3a23d1c2e`, develop merged in.
+  - The baseline went 812 → 548. Only my rows went down.
+  - Runs: build-rules 287, core/common 201, composeApp neighbour units 3364, all 0 failed, plus the iOS compile.
+  - RISK: the security seat said MERGE on A2a.1/2. The correctness seat is reading the whole branch now.
+- **Lines in your files:**
+  - production: only `AccountsA2Transport.kt:815`;
+  - test lines, following my API change: `YearGateWarningTest:159`, `BankRevealWindowTest:206/231/253/269` (the `actorName =` argument dropped) and `JournalApprovalUiTest:75/147` (`decider` set, from the security LOW L1).
+  - If your branches touch those lines, expect a small conflict when you merge develop.
+- **Kept for the cleanup at the end:** `SupplierQuickAdd`/`CustomerQuickAdd`/`SpreadingBranch` `actorName` (an unused default), the deprecated approval overloads, and `accounts_common_label_someone`.
+- **Rows waiting on you:** the SuppliersScreen/CustomersScreen bank-model hits (8 each), the `CalendarPeriod` extension, year-end names, the session pipe and `SalesDocumentMapper:112`.
