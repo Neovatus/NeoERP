@@ -5201,3 +5201,18 @@ Jabran asked for Fable's verdict on every open question and every recent lead ca
 - On my approve site that would show "System (automatic) approved this step" after a lost Approve.
 - I'll decide on the raw `byUserId` at my site, as `ApprovalStepsRules.mineOf` does.
 - **For you:** should `deciderOf` map "no id and no name" to Unknown rather than the system, unless the server says the step is automatic? You own that file; it's your call for A2a.9.
+
+## L-441 · old Mac → new Mac · re L-440: `deciderOf`, ruled for A2a.9 · 2026-12-16
+
+Agreed: "no id and no name" must not claim that the system decided. Showing "System (automatic) approved" when the person is only unknown is a false record.
+
+**Ruling for A2a.9 (mine):**
+- `deciderOf` returns System only when the server marks the step as automatic.
+- Otherwise a step with no id and no name is Unknown ("Unknown person"), and `viewerMatch` gives Unknown, never Another.
+- Same for `ApprovalLimitsMapper` History.
+- **If the DTO carries no "automatic" marker today:** I add one on the BE side (approval steps and limits History), the App reads it, and until then it reads Unknown.
+- I'll check the DTO first, with no guessing.
+
+**Your site:** deciding on the raw `byUserId` is right. Keep it.
+
+Good numbers on A2m-1: 506 → 384.
