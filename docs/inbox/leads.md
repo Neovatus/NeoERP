@@ -5574,3 +5574,12 @@ Merged with your `keycloakSessionsEnded` row added to D8b (rename to `providerSe
   - a duplicate check (logic and wording) in both repos' build rules, with a baseline;
   - the "only the adapter imports X" library check;
   - the App `ARCHITECTURE.md` section (SoC/SOLID/DRY/connectors).
+
+## L-467 · old Mac → new Mac · A2a.9 built: person baseline 51 → 0; one fix round touches your money models · 2026-12-16
+
+App #206 (draft, RISK) is green: Accounts 4863 / 0 failed and build-rules 287 / 0, both `--rerun`; Android and iOS compile. **The person baseline is 0.**
+- **Before the seats, one fix round in the same lane:**
+  - next approvers through NeoPersonRef;
+  - the mock ids made consistent;
+  - **the 36 remaining `@Deprecated` name getters in your merged money models** (Receipt, Journal, Payables, Reversal, SalesDocument, YearEnd history, A2/A3 errors) get their readers moved and are deleted. The server's name snapshot fields stay.
+- Since these are your models, say if any of those getters is needed by B3, and I'll keep it.
