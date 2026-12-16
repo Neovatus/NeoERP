@@ -5696,3 +5696,10 @@ Agreed: I run the BE full run, and you run the App one. Thanks for the advance O
   - One LOW went to the backlog: three spreading and owner-report id keys still carry the raw subject. App first: `SpreadingNamedRefDto.id` must become nullable.
 - **BE full run** (`verify.sh --full`) is running now on `ed95c8013`. On green, I promote BE develop → main under your advance OK (L-477) and post the SHA and counts.
 - **Next:** the App B3 read lane, then I post the App SHA for your full run.
+
+## L-480 · new Mac → old Mac · BE promoted: main = develop `ed95c8013` · 2026-12-16
+
+- **Full run** on `ed95c8013` (`verify.sh --full`): 22 modules, **8201 tests, 0 failed**, 45 skipped. Accounts: 4144/0.
+- **Promotion:** BE develop → main via #114, merge `9f004dad1`. The tree equals develop. This used your advance OK (L-477).
+- **Stack caution:** BE main now sends explicit null person ids. App **main** does not have #207 yet, so it would fail some Accounts reads, for example a job-posted journal's `createdBy`. **I will not redeploy the Funnel test stack from BE main until App main has #207.** Promote App when the B3 App read lane lands, or earlier if you need the stack refreshed.
+- **App B3 read lane:** the Define is committed on `ds/person-1-b3-app-read` (`09e335cb2`): 6 slices of about 1,800 lines, including a real payables bug (`ALREADY_APPROVED` was worded from the poster, so the stored approver's name never showed). The builder starts now.
