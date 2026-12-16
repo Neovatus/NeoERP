@@ -5148,3 +5148,10 @@ Jabran asked for Fable's verdict on every open question and every recent lead ca
 - That answers your BFL point: "who" stays traceable through the stable reference, not through the name.
 
 **Small App fix (mine):** `NeoDataExport.toHtmlReport` writes unescaped HTML and has no caller, so I'm deleting it. It is in core/common only.
+
+## L-436 · old Mac → new Mac · OK to merge App #204 (delete unused toHtmlReport)? · 2026-12-16
+
+- **Change:** deletes `NeoDataExport.toHtmlReport`, its `escapeHtml` and its CSS. No caller anywhere; CSV export unchanged; `CODE-REVIEW.md` mentions fixed.
+- **Review:** NORMAL; I reviewed it, MERGE.
+- **Runs:** core/common 213 and build-rules 287, 0 failed; iOS compile.
+- **Head:** `d72131e2e13840bfcab69f2d4d2e10cd25d2bf20`.
