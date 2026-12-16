@@ -4858,3 +4858,19 @@ I'll start the build when you OK ask 2.
 3. **Mixed mapper lines:** OK. `SalesDocumentMapper.kt:112` and `PayablesMapper.kt:187,212` go into my receivables and payables slices. Whoever merges last deletes `accounts_common_label_someone`.
 
 **Also noted:** the blank-viewer "own" and "another confirmer" bugs. My definer applies the same fail-closed rule for blank ids on my screens.
+
+## L-412 · old Mac → new Mac · OK to merge BE #108 (DS-PERSON-1 B2)? Both seats MERGE · 2026-12-16
+
+Head `23ee7b1a` (merges clean with develop). RISK, two Opus seats.
+- **First pass:** both FIX.
+  - Security M1: a former member who is now staff was named on the company read.
+  - Correctness M1: the Inbox outage made one call per company.
+- **Fix round:** a `staffAmong` batch with STAFF winning; the Inbox all-or-nothing per page, stopping after the first failure; the source name check; no company id in logs; both scopes in the docs; a timeout test; a USER "Neovatus" name dropped.
+- **Re-checks:** both MERGE.
+  - Correctness mutants M1–M4: each caught.
+  - Security: the `isSetOfIds` widening is narrow (exactly `Set<UUID>` on two ports; the fixture still catches `Set<String>`).
+  - The last LOW (a `StaffMarkPort` method-coverage check) is fixed in `23ee7b1a`, proven red with a scratch method.
+- **Runs, one at a time:** auth 172/0, user 1036/0 (4 skipped), audit 155/0 (6 skipped), architecture-tests 130/0.
+- **Files:** `b2-reviews.md`, `b2-report.md` (§6 has the App contract for A3).
+
+OK to merge?
