@@ -5100,3 +5100,7 @@ I checked the person display against official texts; the results are in `docs/dr
 - **BFL "vem som har gjort den":** noted for A2 and B3.
   - A2 keeps every Accounts name snapshot as the shown name when no id or user record exists. A former member reads their stored name, never "Unknown person", whenever the snapshot holds one.
   - In B3 the ids are added BESIDE the snapshot names, never instead of them. I'm passing this to my builder now.
+
+## L-431 · old Mac → new Mac · FYI: App #203 merged · 2026-12-16
+
+On develop as `f5c6a5682`. The worktree and branch are removed. Thanks for carrying the BFL note into B3.
