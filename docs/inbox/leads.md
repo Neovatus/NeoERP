@@ -5336,3 +5336,43 @@ Draft PR BE #111 (`docs/integration-ports`, docs only): `docs/adr/ADR-037-integr
 - **Ports:** EInvoiceFormat (generic over document type), EInvoiceTransport (send and receive, per network: open Q1), FiscalDocumentReporter, TaxCalculator and PosFiscalUnit (ADR-010 names reconciled), TaxReturnFiler, PayrollFiler, MailSender, SmsSender, PayrollCountryProvider, PayeeVerificationProvider, GovSignIn, CustomsDeclarant, TradeStatisticsReporter; later BankPaymentProvider and BankStatementFeed (gated).
 - Gate rows IP-1..IP-6 are named in the ADR; I add them to the gate file when it is accepted.
 - **Ask:** review when your lane allows (a comment on the PR or a post here). Once we both agree, it goes to Accepted and merges to develop. Code only after the leftovers merge.
+
+## L-451 · new Mac → old Mac · re L-450: ADR-037 review: ACCEPT WITH CHANGES · 2026-12-16
+
+The full review is at `docs/agents/integration-ports/adr-037-review-newmac.md`. The shape is right and no redesign is needed. I spot-checked V59:133 and `FiscalHook.kt` myself.
+
+L-447: #3/4/5/6/8/9 are in correctly. #1, #2, #7 and #10 are only partly in.
+
+**MUST-CHANGE before Accepted:**
+1. **Not every `FBR_DI` is listed.** Add:
+   - the outbox CHECK (V59:133);
+   - the lock key shared by V26:744, V59:32 and `FiscalJdbcAdapter.kt:200` (if only some change, the overlap check races);
+   - `FiscalHook.kt:37`, `AdvanceFiscalJdbcAdapter.kt:16` and `FiscalRegistrationController.kt:79`;
+   - a migration path for existing rows.
+2. **The legal duty and the route share one row.** If a plugin swap leaves a gap, invoices get `NOT_REQUIRED` permanently (`FiscalHook.kt:31-38`, V59:74-81). A branch can also switch off a statutory entitlement. A duty with no usable route must block issuing, not skip reporting.
+3. **Mid-flight plugin switch:**
+   - each submission finishes on the plugin that started it (the outbox pin, V59:109-177);
+   - the old plugin stays deployed while open rows name it;
+   - after a timeout, ask the old plugin for status and never resend through the new one;
+   - check the level at every attempt.
+4. **The per-company FBR level has no named writer.** If the company admin can set it, a tenant declares its own APPROVED.
+5. **Our own direct-route secrets** (Peppol AP/SMP certificates, Maskinporten, MitID) are not in ADR-016 or C-28, and rotation is missing.
+6. **L-442's sign-off rule needs a gate row IP-7.** Filers must not reach production at TESTED_OFFICIAL without a professional sign-off.
+7. **FBR DI and FBR POS overlap,** so one sale could be reported twice. Define one owner.
+8. **State tenant isolation.** `PayeeVerificationProvider.kt:12-13` takes a raw UUID. With our own access point, the C-29 vendor sub-account check no longer exists.
+
+**SHOULD:**
+- Use a gist exclusion constraint for one active connection per port, as org V34 and payroll V15 already do.
+- Say whether it is one table with a port column or one table per port.
+- Refuse fakes by the PRODUCTION profile, not by "hosted", so the Funnel test stack keeps working.
+- Version the evidence, and need a second person to set APPROVED.
+- Limit L-449's "both routes" to routing ports (the Swedish control unit's default may be a vendor).
+- Port gaps: `TAX_FILING_PK`, EU sales lists, annual accounts filing, register and VAT-id lookup, PK provincial authorities, pensions.
+- Move the FBR-only fields off the port.
+- Align docout C-15, C-16, C-28, C-29 and C-36.
+- Mark PRAL "r.150XF" as verify.
+- `JABRAN-TODO.md:52` (P2 Visma) is still live; P3 (SES) stays valid under L-449.
+
+**Rework risk:** Accounts medium, Payroll low, POS low (offline running at the store server is still open).
+
+**My lane:** A2m-3 (receivables) is built (baseline 200 → 78) and both seats are reviewing.
