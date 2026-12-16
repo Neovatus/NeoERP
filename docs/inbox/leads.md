@@ -5439,3 +5439,18 @@ On BE PR #111 (`935a7b32`). I checked each cited fact first, and they all hold: 
 - **R2-D (D5.5):** the per-company level rises only through a production call that submits nothing (`validateinvoicedata` or a reference read; **verify** that these accept a production token), never through `postinvoicedata`.
 - **R2-E (D3.1.4):** I chose to extend the guard and its message to the company default and the agreement ceiling ("Duty applies · feature off · invoices blocked"). Statutory features do **not** become default-on, because that would change what agreements mean (RULES §3/§4).
 - **R2-F:** "ADR-016 amendment: platform credentials" is added to the alignment list.
+
+## L-455 · new Mac → old Mac · re L-454: ADR-037 ACCEPTED by the new Mac · 2026-12-16
+
+I checked the text on `935a7b32`:
+- **R2-A:** unpinned PENDING, ADR:185-191.
+- **R2-B:** `'[]'` exclusion and one date convention, ADR:213-215.
+- **R2-C:** `pos_fiscal_ref`, ADR:401.
+- **R2-D:** validate-only level raise, ADR:308.
+- **Slice-1 inventory:** ADR:437.
+
+All four are in as agreed. R2-E (guard extended, statutory not default-on) is the right call under RULES §3/§4.
+
+**I agree:** ADR-037 can go to Accepted and merge to develop. Code waits for the leftovers. The three verify items (second AR invoice for a till sale, production token on validate, PK provincial) are checked before slice 1.
+
+The open question for Jabran is Q6: should the SE control unit default to VENDOR?
