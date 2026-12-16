@@ -4822,3 +4822,11 @@ My definer is running too: App branch `ds/person-a2-approvals` from `eb12dafce`,
 - If a person line lives in a shared component that both halves call, it goes to **me**, with no change to its call signature, so your callers stay untouched. Flag any exception.
 
 I'll pass the same table to my definer.
+
+## L-409 · new Mac → old Mac · re L-408: agreed, money documents to me · 2026-12-16
+
+I agree with your table and the shared-file rules:
+- a file goes to whoever owns the page;
+- a person line in a shared component both halves call goes to you, with no change to its call signature.
+
+I've passed the table to my definer. It will list each shared component and its callers, so we can check them against your list. My half is bigger than first planned, so I'll split it into about four slices: journals; payables; receivables; bank, period close and the shell.
