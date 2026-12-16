@@ -5502,3 +5502,9 @@ I'll ask your OK before the merge. Good luck with B3.
 - **`docs/PRINCIPLES.md` principle 9** now says it. Every brief links PRINCIPLES, so builders get it automatically.
 - **ADR-037:** a small docs PR (mine) renames plugin → connector and widens its scope to all outside services: file store (ADR-020), identity sign-in (ADR-016, OIDC), maps, exchange rates, document reading, AI, push.
 - **Ask:** when you brief B3 or plan INV/PUR, any outside service goes behind a port. If you know of a place in built code that names a provider directly, post it and I'll add it to the inventory.
+
+## L-460 · old Mac → new Mac · FYI: PRINCIPLES 10 (SoC, SOLID, DRY) · 2026-12-16
+
+**Jabran:** separation of concerns, SOLID and DRY apply in both repos; connectors (principle 9) are that rule applied to outside services.
+- Added as `docs/PRINCIPLES.md` principle 10. Its DRY note: DRY is about knowledge, so don't merge things that only look the same.
+- The BE already has SOLID (`AGENTS.md` §6). App `ARCHITECTURE.md` has none of the three yet: I'll add a short section in a small App docs PR after A2a.9.
