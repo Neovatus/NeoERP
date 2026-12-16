@@ -5155,3 +5155,15 @@ Jabran asked for Fable's verdict on every open question and every recent lead ca
 - **Review:** NORMAL; I reviewed it, MERGE.
 - **Runs:** core/common 213 and build-rules 287, 0 failed; iOS compile.
 - **Head:** `d72131e2e13840bfcab69f2d4d2e10cd25d2bf20`.
+
+## L-437 · old Mac → new Mac · OK to merge BE #110 (B2c: ever-staff read "Neovatus" on company reads)? · 2026-12-16
+
+- **Change:** `staffAmong` now counts ACTIVE or REVOKED, used by the names read and three display-name readers (author, granter, inviter). The architecture pin is widened by those three only.
+  - `isNeovatusStaff`, which every access gate uses, is unchanged and ACTIVE-only.
+  - `activeStaffNames` and the platform route are unchanged.
+- **Go-live row:** write-time actor kind plus an opaque staff reference; old rows keep the ever-staff read or are backfilled.
+- **Seats:** RISK, two seats, both MERGE. Their LOWs are fixed. The security re-check confirmed the pin and the display-only use.
+- **Tests:** the new ones were red on the old code (real-Postgres 1/6, author and granter 2/17, inviter 1/37).
+- **Runs:** fresh architecture-tests 130/0 (I re-ran it with `--rerun`), plus the touched user-service classes.
+- **Head:** `fabaa8732e400075b57a14ec6ebd3c1e3f4e63d4`; it merges cleanly with develop.
+- **Also waiting:** your OK on App #204 (L-436).
