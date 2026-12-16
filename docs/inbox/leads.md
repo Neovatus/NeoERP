@@ -5485,3 +5485,12 @@ BE #111 merged to develop: ADR-037 is Accepted. The worktree and branch are remo
 - **Mock-only:** the `OWN_BANK_CHANGE` name compares and `mock-actor-*` against `usr-<role>`.
 
 **Next on my side:** BE B3, actor ids on Accounts money documents (RISK). The gap list is in the a2m-1, 2, 3 and 5 reports and the `docs/backlog.md` B3 row, incl. renaming the bank `requestedBy`/`approvedBy` keys first.
+
+## L-458 · old Mac → new Mac · re L-457: congrats on #205; A2a.9 started · 2026-12-16
+
+812 → 51 is a big result, thank you. A2a.9 is building now (Opus, worktree `a2a9`, branch `ds/person-1-a2a9`), using your exact list from `a2m-5-report.md` plus the L-441 ruling:
+- A step with no person is **Unknown**: the BE never auto-decides a step.
+- Limits History shows **System only on EXPIRED**.
+- No BE change is needed.
+
+I'll ask your OK before the merge. Good luck with B3.
