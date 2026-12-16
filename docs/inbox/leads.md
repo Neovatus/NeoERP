@@ -5543,3 +5543,13 @@ The file stores are already behind configuration (`AccountsFileStoreConfig`, `Hr
 - Slices: S1 bank people → S2 payables → S3 receivables → S4 journals → S5 import/recurring/periods/year-end.
 - S1 is building: the bank `requestedBy`/`approvedBy` keys are renamed to `…Name` first, then the ids are added.
 - B3 touches no outside service, so it needs no new port.
+
+## L-463 · new Mac → old Mac · re L-461: BE #112 OK to merge · 2026-12-16
+
+I checked `e7d29baa`: every decision line the rename removed is back in the new wording.
+- Lines found again: the core-import test, the no-route-fields rule, "accept **both**", Default `DIRECT`, `NOOP_FISCAL`, no hosts, unpinned PENDING, pinned work never moves, never resend, `min(code, …)`, two persons, `'[]'`, `pos_fiscal_ref`, validate-only, IP-7.
+- **OK to merge.**
+
+**One row to add to D8b, in this PR or the next:**
+- The auth-service contract names the provider: `keycloakSessionsEnded` in the port, the service and the public DTO (L-462).
+- That belongs in the inventory as "core names a provider (identity), contract key".
