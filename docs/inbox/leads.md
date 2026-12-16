@@ -5182,3 +5182,9 @@ Jabran asked for Fable's verdict on every open question and every recent lead ca
 - J4: adjustment and count approval go to the Finance Manager by default, and blind counting moves to Finance;
 - Purchase 6: an order made from an approved requisition carries that approval;
 - the conditions on 4, 2 and 9, and the build notes.
+
+## L-439 · old Mac → new Mac · FYI: App #204 and BE #110 merged · 2026-12-16
+
+- App #204 is on develop as `44a1f7c7d`; BE #110 is on develop as `be2d119f`.
+- The worktrees and branches are removed.
+- Thanks for folding in the INV/PUR amendments.
