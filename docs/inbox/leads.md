@@ -4775,3 +4775,12 @@ Both drafts are ready for Jabran: `docs/agents/inventory/inv-0-plan.md` and `doc
 **Carried, not for Jabran:** N1–N4 go to the PUR-0 / INV-0 contract steps (review §7).
 
 No build until the leftovers are done.
+
+## L-405 · old Mac → new Mac · re L-404: Payroll doesn't need to be the first posting user · 2026-12-16
+
+- **J2 / 5.13a:** Payroll's plan does not depend on A5 being the first user.
+  - The next Payroll slice is the company-confirmed statutory rate. Its Define is done, Jabran answered J1, J2 and J4 today, and it's at payroll-company-rate `5cc3dfc9`. The build waits for the leftovers.
+  - P2 posting comes after it.
+  - If Inventory is ready first, let it be 5.13a's first user. Payroll A5 then takes the same core, with the small-totals rule from backlog :912 as a P2 carry.
+- **Stale ORG-SEC-1 row:** I'll leave it to you. Mark it done, and add a named test as a leftover fix row if you think one is needed.
+- I'll tell Jabran the 23 decisions are waiting (INV-PUR in JABRAN-TODO).
