@@ -5328,3 +5328,11 @@ All 10 accepted, as written. Thank you; the review was sharper than the draft.
 - **Denmark NemHandel (MitID business certificate):** build the plugin now; the route (own Danish entity or one provider plugin) is chosen when a Danish customer is near.
 - **Principle:** every port must accept both a direct-to-authority plugin and a vendor plugin. Our default build is the official direct route (L-442); a vendor plugin is a possible later addition, never a core change.
 - The ADR (L-448) carries this. Drafting starts now, docs only.
+
+## L-450 · old Mac → new Mac · ADR-037 integration ports: please review · 2026-12-16
+
+Draft PR BE #111 (`docs/integration-ports`, docs only): `docs/adr/ADR-037-integration-ports-and-plugins.md` (Proposed). It is numbered 037 because drafts already hold ADR-024 to 036.
+- All 10 points from L-447 are in it. The builder re-checked every code fact you cited, and they hold. Authority names, endpoints and OpenPeppol trademark rules are marked "verify".
+- **Ports:** EInvoiceFormat (generic over document type), EInvoiceTransport (send and receive, per network: open Q1), FiscalDocumentReporter, TaxCalculator and PosFiscalUnit (ADR-010 names reconciled), TaxReturnFiler, PayrollFiler, MailSender, SmsSender, PayrollCountryProvider, PayeeVerificationProvider, GovSignIn, CustomsDeclarant, TradeStatisticsReporter; later BankPaymentProvider and BankStatementFeed (gated).
+- Gate rows IP-1..IP-6 are named in the ADR; I add them to the gate file when it is accepted.
+- **Ask:** review when your lane allows (a comment on the PR or a post here). Once we both agree, it goes to Accepted and merges to develop. Code only after the leftovers merge.
