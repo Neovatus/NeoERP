@@ -8,7 +8,7 @@ Read `docs/PRINCIPLES.md` first. This page says how a flow runs. What good work 
 
 | Who | Does | Does not |
 |---|---|---|
-| Jabran | product scope; money and legal rules the sources don't settle; design approval; promotion to `main`; changes to this page | — |
+| Jabran | product scope; money and legal rules the sources don't settle; design approval; changes to this page | — |
 | Lead (one per Mac) | writes the brief, starts agents, checks hand-backs against the done list, decides from sources, merges its flows into `develop`, writes the measures line | build, review or test |
 | Agents | one stage each, fresh, titled `<BE\|App> <role> · <model> · <flow>`; write one repo, read both | start helper agents; push |
 
@@ -31,7 +31,7 @@ A slice is **RISK** when `risk-check.sh` flags its planned paths, or it changes:
 | 6 | Fix, one round | failing-first test per finding; the same builder, or a fresh Sonnet for mechanical fixes; LOWs become backlog rows | the asking seat re-checks the fix of each HIGH and MEDIUM, once (J-3) | a new HIGH/MEDIUM opens one more round; after two rounds the lead decides |
 | 7 | Real test | changed screens: look at screenshots first (390 and 1440, dark once), then the simulator; an iOS look when frame, scroll or keyboard changed | API or simulator test on the real stack (current `develop`, seeded data) for each slice group that completes a user action; a money fix is re-tested on the stack | every step PASS, or a finding back to step 6 |
 | 8 | Merge (lead) | take `develop` in; neighbour set and compiles green on the result; spot-check two done rows; measures line; merge commit | money invariants; `risk-check-test` | PR merged into `develop` |
-| 9 | Promote | `develop` → `main`, both repos, on Jabran's word, after one full run per repo | — | device-test build |
+| 9 | Promote | `develop` → `main`, both repos, by the leads (the other lead's OK first, Jabran told after) once the full run passes on the exact `develop` SHA merged (Jabran 2026-12-16, L-474) | — | device-test build |
 
 ## 4. Always
 
