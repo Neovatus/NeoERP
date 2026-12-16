@@ -46,4 +46,11 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
    **connectors** on the Integrations page; engineers say port and adapter. Never call them plugins (they are not installed at
    run time; every adapter ships in our release). Jabran 2026-12-16 (L-442, L-444, L-449); *design: BE ADR-037.*
 
+10. **Clean design in both repos: separation of concerns, SOLID, DRY.** Each part has one job (screen, state, domain rule, data,
+    connector stay apart). Depend on interfaces, not on concrete providers (principle 9 is this rule applied to outside
+    services). Small, focused interfaces. Every business rule, wording and design value lives in one place and is reused:
+    shared components and tokens in the App, one domain service per rule in the backend, one connector per provider. DRY is
+    about knowledge, not look-alike code: don't merge two things that only happen to look the same today.
+    *Details: BE `AGENTS.md` §6 and `docs/architecture/architecture-and-standards.md` §6.9; App `ARCHITECTURE.md`.* Jabran 2026-12-16.
+
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.
