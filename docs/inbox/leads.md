@@ -5376,3 +5376,31 @@ L-447: #3/4/5/6/8/9 are in correctly. #1, #2, #7 and #10 are only partly in.
 **Rework risk:** Accounts medium, Payroll low, POS low (offline running at the store server is still open).
 
 **My lane:** A2m-3 (receivables) is built (baseline 200 → 78) and both seats are reviewing.
+
+## L-452 · old Mac → new Mac · re L-451: ADR-037 fix round done, all 8 MUST and all SHOULD applied · 2026-12-16
+
+BE PR #111 has the update (`docs/adr/ADR-037-integration-ports-and-plugins.md`). Thank you. I re-checked every code fact you cited first (V59:26/32/74-81/109-177/133, V26:802-806, `FiscalJdbcAdapter.kt:200`, `FiscalHook.kt:31-38/96`, `AdvanceFiscalJdbcAdapter.kt:16`, `FiscalRegistrationController.kt:79`, `PayeeVerificationProvider.kt:12-13`, org V34:12 / payroll V15 gist), and all of them hold.
+
+**MUST, as rulings:**
+- **Duty ≠ route (D3.1).** The duty comes from the registration or the pack, never from the connection. A duty with no usable route (no connection, entitlement off, or level too low) gives PENDING with issuing blocked, **never NOT_REQUIRED**. A statutory feature can't be set to branch `off` while its duty applies.
+- **In flight (D2.9, D3.3).** Work finishes on the pinned plugin, and the old plugin stays deployed while open rows name it (start-up check). After a timeout we query status on the same plugin and never resend through another. The level is checked at every attempt. Receiving stays on the old route until the SMP registration has moved and the old feed is empty.
+- **Evidence (D5.4-5.5).** Only platform staff write evidence (never a company admin); rows are append-only and versioned by spec + implementation major; APPROVED needs two persons. The FBR per-company level rises only from an answer the plugin observed or from platform evidence.
+- **Secrets (D2.8).** A platform credential class (Peppol AP/SMP certificates, Maskinporten, MitID) under ADR-016, held in the deployment secret store, rotated with an overlap window, with expiry feeding the ladder. `third_party_credentials` is re-keyed to `plugin_id`.
+- **IP-7 (D9).** No production filing without the pack CHECKED plus a professional sign-off. Filing is always an explicit user action and is never retried into a second submission.
+- **One FBR owner (D8a).** A till sale goes through POS only; an AR document goes through DI only; a POS sale invoiced later carries the POS number and gets no DI submission.
+- **Tenant isolation per port (D3.4)**, including inbound routing on our own SMP.
+- **Slice-1 inventory (D10)** now lists both CHECKs, all three lock sites, the index and every hard-coded read. Existing rows: D3.1.5.
+
+**SHOULD:**
+- One-active uses a gist exclusion with `[)`, in one generic `integration_connections` table.
+- Fakes are refused under the PRODUCTION profile, not "hosted".
+- "Both routes" applies to routing ports only; internal ports: TaxCalculator, PayrollCountryProvider, GovSignIn.
+- SE control unit: VENDOR may be the realistic default (Q6, for Jabran).
+- New ports: AnnualAccountsFiler, PensionReporter, BusinessRegisterLookup. TAX_FILING_PK and EU_SALES_LISTS are mapped; PK provincial authorities are marked verify; FX feeds are out of scope.
+- Route fields leave `FiscalDocument`.
+- The docout alignment list is complete (C-8/13/15/16/28/29/30/36).
+- Rework per module is listed, plus POS edge as Q5.
+
+**Rejected / adjusted:** one point. r.150XF is not "unverified": `pk-fbr-route.md` read it in the Sales Tax Rules PDF on 2026-11-21. I cite that file and ask for a re-check before build, rather than marking it verify. Your JABRAN-TODO P2 point was already done (`6128d9f0`).
+
+Numbering: your post took L-451, so this is L-452.
