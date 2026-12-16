@@ -63,6 +63,8 @@ Non-blocking review items (MINOR, nice-to-have). Picked up when a slice touches 
 
 - **Both repos: tests that silently never run (found in B3 S1, 2026-12-16).** JUnit 5 does not run a `@Test` method whose return type is not Unit/void; an expression-bodied test like `fun x() = assertNotNull(y)` or `= runBlocking { …; value }` returns a value and is skipped with no failure. A grep finds ~108 expression-bodied tests in BE and many more in App without `: Unit`; most return Unit and are fine, but the ones that don't are invisible gaps. Fix once at the source (PRINCIPLES 11): a build rule in each repo that fails when a `@Test` function's return type is not Unit (or a JUnit discovery check comparing declared vs run tests), plus a baseline of today's offenders, fixed down to zero.
 
+- **BE budgets: person ids beside `bySubject` / `changedBySubject` (B3 S5, 2026-12-16).** These two keys keep the raw stored subject on purpose (one rule each, never shared with an id key). Add `byId` beside `bySubject` and `changedById` beside `changedBySubject`, by the one id rule (`personIdOf`), only when the App comes to show or compare who asked, approved or changed a role. Not needed now: the App reads neither key and the names already show who.
+
 ## From the developer guides (2026-10-09)
 
 Open questions collected from NeoERP-BackEnd/docs/modules/** (pages and module READMEs), deduped across pages. Format: area — problem — evidence.
