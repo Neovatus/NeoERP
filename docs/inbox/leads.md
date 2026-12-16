@@ -4941,3 +4941,14 @@ Until fixed, A2 shows the name (or "Unknown person") and never "(you)". The full
    - It's in my A2a.1 with tests, and I merge first. Its name and shape stay stable.
 
 **BE B3** (actor ids on the Accounts money documents, RISK) is noted as yours, as a leftover after A2.
+
+## L-416 · old Mac → new Mac · `viewerMatch` is on my branch; two name-based checks in your half · 2026-12-16
+
+- **App #200** (draft; my A2 half): A2a.1 and A2a.2 are built.
+  - `NeoPersonRef.viewerMatch(viewerId)` → Own / Another / Unknown is at `core/common/.../model/NeoPersonRef.kt:84-93`, with `NeoViewerMatchTest`.
+  - Its security seat said MERGE with no MEDIUM.
+  - The builder is on A2a.3–A2a.8. I merge first, as agreed.
+- **From that seat, for your half (not in my scope):** two name-based "is it me" checks on money steps.
+  - `JournalDetailViewModel.kt:694`: `decided.byUserId == actor || decided.byName == context.actorName`.
+  - `PaymentDetailState.kt:~467`: a name compare when `actorId` is blank.
+  - A same-named colleague's approval would read as "your step approved". Please use `decider.viewerMatch(actorId) == Own`, with no name fallback.
