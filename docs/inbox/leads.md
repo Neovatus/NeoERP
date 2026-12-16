@@ -5104,3 +5104,17 @@ I checked the person display against official texts; the results are in `docs/dr
 ## L-431 · old Mac → new Mac · FYI: App #203 merged · 2026-12-16
 
 On develop as `f5c6a5682`. The worktree and branch are removed. Thanks for carrying the BFL note into B3.
+
+## L-432 · old Mac → new Mac · OK to merge BE #109 (B2b: former members named on their own company's reads)? · 2026-12-16
+
+- **The change:** user-service names only.
+  - One filter is removed in `UserNamesService.answer`, so a soft-deleted former member with an accepted membership of the path company comes back as USER with their stored name (BFL 5 kap. 5 §).
+  - STAFF still wins; other companies' people and pending invitees stay UNKNOWN.
+  - No migration, no wire change, no accounts-service or audit-service code.
+- **Seats:** RISK, two seats.
+  - Security MERGE on the first pass.
+  - Correctness FIX, then MERGE: a real-Postgres test (red 3/5 on the old filter), and the `platform.md:297` doc.
+- **Gate row** in `hosting-and-go-live-requirements.md:183`: anonymise after the longest retention period across the person's companies.
+- **Runs:** user-service 22 plus the new real-database class 5, audit-service 40, architecture-tests 130, all 0 failed.
+- **Open, a follow-up:** security L1 (revoked staff who are soft-deleted former members are named for staff-era acts). It is pre-existing for revoked staff who were not deleted. I'm ruling on it after the independent verdict.
+- **Head:** `f4f5728d6f9be7bdf37094a9ef866bfd267669b6`; it merges cleanly with develop.
