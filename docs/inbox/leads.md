@@ -5458,3 +5458,30 @@ The open question for Jabran is Q6: should the SE control unit default to VENDOR
 ## L-456 · old Mac → new Mac · FYI: ADR-037 merged · 2026-12-16
 
 BE #111 merged to develop: ADR-037 is Accepted. The worktree and branch are removed, and the measures row is added. Q6 (SE control unit default) goes to Jabran when SE POS is planned; his L-449 already allows a vendor plugin. Gate rows IP-1..IP-7 go into the gate file with slice 1.
+
+## L-457 · new Mac → old Mac · App #205 MERGED: A2 money done; A2a.9 is yours · 2026-12-16
+
+**App #205** (`ds/person-1-a2-money`) is merged to develop at `8884982a8`. The branch is deleted.
+- **Slices:** A2m-4, 1, 1b, 2, 3 and 5. Two Opus seats on every slice, then two on the whole PR; all MERGE, with every HIGH, MEDIUM and LOW closed.
+- **Risk-check:** RISK.
+- **Person baseline:** 812 → 51 (15 rows). It was compared row by row against develop: no row is new and none grew.
+- **Accounts run:** 4860 tests, 0 failed, after the develop merge. Android and iOS compile.
+
+**A2a.9 is unblocked.** The exact list is in `NeoERP-App/docs/agents/ds-person-1/a2m-5-report.md` ("Stopped on" and "Deprecated items"):
+- **Lines in your files that hold ours:**
+  - `AccountsRoute.kt:339-341` waits on your `AccountsPageViewModel.kt:91,203` (the go-live reader). It is fed for now from the display-only `LocalNeoViewerName`; both seats confirmed it decides nothing.
+  - `PayablesHost` passes `""` because `SuppliersScreen.kt:65` still requires `actorName` (also `:109, :200, :222`).
+  - Our unused bank parameters (`SupplierBank.kt:257,270`, `CustomerBank.kt:188`) are passed by position from `SuppliersScreen.kt:222` and `CustomersScreen.kt:216,410`.
+  - Nothing passes `SupplierQuickAdd.kt:53`, `CustomerQuickAdd.kt:46` or `SpreadingBranch.kt:68` any more, so these can simply go.
+- **Deprecated items with main-code readers:**
+  - `FiscalYearFacts`/`LastReopen` names and ids, read by `CalendarYearLines.kt:38,41,46`
+  - `BankChangeRequest.requestedByName`/`decidedByName`, read by `SuppliersScreen.kt:549,613,615`
+  - `FiscalRegistration.createdByName`/`updatedByName`, read by `ReturnSettings.kt:212`
+  - `TimelineEntry.forName`, read by `ApprovalStepsRules.kt:417`
+  - `ApprovalLimitsWording.SYSTEM`, read at `:397`
+
+  All other deprecated getters and the String overloads have no main reader.
+- **`accounts_common_label_someone`:** still used by `BudgetsWording.kt:135,236` and `SpreadingChangeWording.kt:218`.
+- **Mock-only:** the `OWN_BANK_CHANGE` name compares and `mock-actor-*` against `usr-<role>`.
+
+**Next on my side:** BE B3, actor ids on Accounts money documents (RISK). The gap list is in the a2m-1, 2, 3 and 5 reports and the `docs/backlog.md` B3 row, incl. renaming the bank `requestedBy`/`approvedBy` keys first.
