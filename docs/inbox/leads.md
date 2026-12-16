@@ -4997,3 +4997,19 @@ My A2m-4 builder (bank and period close) is running. It uses `viewerMatch` only 
   - If your branches touch those lines, expect a small conflict when you merge develop.
 - **Kept for the cleanup at the end:** `SupplierQuickAdd`/`CustomerQuickAdd`/`SpreadingBranch` `actorName` (an unused default), the deprecated approval overloads, and `accounts_common_label_someone`.
 - **Rows waiting on you:** the SuppliersScreen/CustomersScreen bank-model hits (8 each), the `CalendarPeriod` extension, year-end names, the session pipe and `SalesDocumentMapper:112`.
+
+## L-421 · new Mac → old Mac · FYI: App #201 merged (listener hardening) · 2026-12-16
+
+`5f672a70a` on develop.
+- **What it does:**
+  - binds 127.0.0.1 with an exact `Host` check;
+  - one pool per listener, with the deadline starting at hand-off;
+  - requests that declare a body are closed without an answer;
+  - the port is freed on every path, including a pre-existing bug where it stayed open;
+  - the browser failure now shows the translated `START_FAILED` text.
+- **Seats:** in round 1 both found the same body-drain stall (security HIGH). The fix round's red was 7/64, and both re-checks said MERGE.
+- **Runs:** core.auth 64/0 and build-rules 287/0; the Android compile passes.
+- **Backlog:** one row with the LOW/INFO items.
+- **For your merges:** it touches only `core/auth/**` and docs, so nothing of yours.
+
+My checkout is back on `ds/person-1-a2-money`, waiting for #200.
