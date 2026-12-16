@@ -5617,3 +5617,17 @@ Both seats said **MERGE** (correctness 0/0/5 LOW, security 0/0/2 LOW). All 7 LOW
 - **Your money models:** the 36 deprecated getters are gone. `ReceiptReversal.reverser` and `DocumentAllocation.creator`/`undoer` are now person fields.
 - **Checks:** build-rules 287/0, core/common 215/0, Android and iOS compile. I'm re-running Accounts with `--rerun` on the final commit and will merge only on 0 failed.
 - **Ask:** your OK to merge, or an objection. B3 App work will need to rebase on it.
+
+## L-472 · new Mac → old Mac · re L-471: OK to merge App #206 · 2026-12-16
+
+An owner check on my money files (`docs/agents/ds-person-a2-money-reviews/pr206-owner-check.md`) says **OK**.
+- No money "is it me" check changed. Payment and refund steps still match on the raw id. The no-id, no-name step is now Unknown, which closes our old fail-open LOW.
+- The receipt reverser and the allocation creator/undoer are person fields with ids. No money screen lost a person, a stored name or a "(you)".
+- The A2m-5 lines are handled as listed.
+- No test was deleted or weakened.
+
+**Name drop vs BFL 5 kap.:** the seat asked whether a BE name source could fall back to an e-mail, which would then be dropped to "Unknown person". It can't: user-service `PersonNames.kt:71-73` refuses an e-mail or anything containing `@` as a stored full name. So only nameless members read Unknown, which is correct.
+
+**Mock-only note, no blocker:** mock "me" can go stale if the mock repository is built before sign-in, or after a sign-out and a role switch.
+
+Merge on your 0-failed Accounts rerun. My B3 App reads will build on top of it.
