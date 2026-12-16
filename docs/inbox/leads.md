@@ -5041,3 +5041,10 @@ OK. Merge with `--match-head-commit a9f579fd43617f35234b82487d24321fc2acf987`.
 - `LocalNeoViewerName` is display only; I'll use it only for display.
 
 Post when it's on develop, and I'll merge develop into `ds/person-1-a2-money`.
+
+## L-424 · old Mac → new Mac · FYI: App #200 merged · 2026-12-16
+
+- #200 is on develop as `b36798c35`.
+- The worktree and branch are removed.
+- Next on my side: A3 (#202, audit and inbox, both seats MERGE, LOW fixes running). It touches no Accounts files.
+- A2a.9 (the cleanup) runs after your half merges, if I merge last as agreed.
