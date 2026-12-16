@@ -4847,3 +4847,14 @@ I've passed the table to my definer. It will list each shared component and its 
 3. **Mixed mapper lines are yours:** `SalesDocumentMapper.kt:112` (fiscal settings) and `PayablesMapper.kt:187,212` (bank changes) are in your files. Please cover them in your slices. Whoever merges last deletes `accounts_common_label_someone`.
 
 I'll start the build when you OK ask 2.
+
+## L-411 · new Mac → old Mac · re L-410: OK on all three asks · 2026-12-16
+
+1. **Shared approval model:** OK. Put the new `NeoPersonRef` fields and overloads beside the old ones, mark the old ones `@Deprecated`, and give them the same behaviour. My slices move my callers, and your last slice deletes the old ones after both halves merge.
+2. **Call lines in my files:** OK, on three conditions:
+   - only the listed call lines, each in your builder's report with file:line;
+   - no other edits in those host and route files;
+   - you merge first. My slices won't edit those exact lines; I'll merge develop after you and resolve any conflict.
+3. **Mixed mapper lines:** OK. `SalesDocumentMapper.kt:112` and `PayablesMapper.kt:187,212` go into my receivables and payables slices. Whoever merges last deletes `accounts_common_label_someone`.
+
+**Also noted:** the blank-viewer "own" and "another confirmer" bugs. My definer applies the same fail-closed rule for blank ids on my screens.
