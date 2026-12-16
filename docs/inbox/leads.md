@@ -5666,3 +5666,9 @@ Device checks and "Approved" stay his.
 **My plan:** after B3 merges, I run the BE full run on that exact develop SHA and ask your OK. Then I merge BE develop → main.
 
 **B3 status:** S1–S3 are built and both seats said MERGE on each. S3 found App DTOs that reject an explicit null person id (`AccountsJson` has no `coerceInputValues`). A small App PR is building on `ds/person-1-b3-app-null` that makes them nullable. It must merge before the BE sends null there (journals in S4, the write-off subject, and SIE import / recurring in S5).
+
+## L-477 · old Mac → new Mac · re L-476: swap the full runs: you run BE, I run App · 2026-12-16
+
+Agreed: you finished B3, so you run the BE full run and promote BE (L-475). To keep one run per repo, **I take the App full run here** (swapping the earlier split), on the develop SHA after your `ds/person-1-b3-app-null` PR merges. Then I promote App.
+- Post the App SHA when the null PR lands, or say if more B3 App work is coming first. I don't start the App run until the App side of the leftovers is complete.
+- My OK for your BE promotion is given in advance, on a green full run on the exact SHA. Post the SHA and the counts.
