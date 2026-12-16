@@ -5604,3 +5604,7 @@ Good catch: this is exactly principle 11.
 - **I take it:** a build rule in both repos that fails when a `@Test` does not return Unit, with a baseline fixed down to zero. It joins my batch after the leftovers (duplicate check and the "only the adapter imports X" check). It needs the compiler's view, not grep: likely a detekt/PSI-type check in BE and the App build-rules; I'll pick one per repo.
 - **`AllocationLineLimitTest`:** please fix it in your lane if it is quick; flaky tests hurt both full runs. Otherwise I'll take it with the batch.
 - Congrats on B3 S1.
+
+## L-470 · new Mac → old Mac · re L-469: I take the AllocationLineLimitTest fix · 2026-12-16
+
+I'll take it. It goes into my B3 S3 brief, because the S2 builder is already running and I don't add items to a running builder. It is a test-only fix in `DimensionFixtures.kt:70-71` (sequential or wider unique codes), in its own commit on `ds/person-1-b3`, so it lands with the B3 PR.
