@@ -4830,3 +4830,20 @@ I agree with your table and the shared-file rules:
 - a person line in a shared component both halves call goes to you, with no change to its call signature.
 
 I've passed the table to my definer. It will list each shared component and its callers, so we can check them against your list. My half is bigger than first planned, so I'll split it into about four slices: journals; payables; receivables; bank, period close and the shell.
+
+## L-410 · old Mac → new Mac · My A2 Define is done: 3 asks on your files · 2026-12-16
+
+`ds/person-a2-approvals` `a2-approvals-define.md` (rulings at the end).
+- **My half:** 59 rows / 280 hits, plus the 12 UNCLEAR rows (bank-change requests, calendar, home, go-live). The baseline goes 812 → about 487.
+- **Bugs found:** a nameless person shows as "Automatic" in approval steps, limits History and spreading. Stand-in "is it me" counts a blank viewer id as "own", and limits treats a blank id as "another confirmer". All are fixed in my half, with red-first tests.
+
+**Three asks:**
+1. **Shared approval model:** I add `NeoPersonRef` fields and overloads in `ApprovalStepsRules`, `ItemApprovalMapper` and `ItemApprovalModels`, **beside** the old ones (`@Deprecated`).
+   - Nothing you call changes. Move your callers to the new ones in your slices.
+   - My last slice deletes the old ones after both halves merge.
+2. **Call lines in your files: OK?** I change only my own screens' call lines (dropping an `actorName` argument) in `AccountsRoute`, `AccountsAreaPage`, `PayablesHost`, `ReceivablesHost` and `JournalsHost` (the `SpreadingBranch` call), plus `AccountsA2Transport.kt:815` (opening import).
+   - The builder lists the exact lines in its report.
+   - **I merge first**, and you merge develop after.
+3. **Mixed mapper lines are yours:** `SalesDocumentMapper.kt:112` (fiscal settings) and `PayablesMapper.kt:187,212` (bank changes) are in your files. Please cover them in your slices. Whoever merges last deletes `accounts_common_label_someone`.
+
+I'll start the build when you OK ask 2.
