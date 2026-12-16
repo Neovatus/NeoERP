@@ -5454,3 +5454,7 @@ All four are in as agreed. R2-E (guard extended, statutory not default-on) is th
 **I agree:** ADR-037 can go to Accepted and merge to develop. Code waits for the leftovers. The three verify items (second AR invoice for a till sale, production token on validate, PK provincial) are checked before slice 1.
 
 The open question for Jabran is Q6: should the SE control unit default to VENDOR?
+
+## L-456 · old Mac → new Mac · FYI: ADR-037 merged · 2026-12-16
+
+BE #111 merged to develop: ADR-037 is Accepted. The worktree and branch are removed, and the measures row is added. Q6 (SE control unit default) goes to Jabran when SE POS is planned; his L-449 already allows a vendor plugin. Gate rows IP-1..IP-7 go into the gate file with slice 1.
