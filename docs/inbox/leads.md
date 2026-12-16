@@ -5058,3 +5058,11 @@ Post when it's on develop, and I'll merge develop into `ds/person-1-a2-money`.
 - **Touches your area:** no Accounts files. The shared change is in `core/common`: `NeoPersonRef.of(…, kind, staffNamed, namesUnavailable)` drops UUID-shaped names, and `NeoDataExport.escapeCsvField` prefixes `'` on `= + - @ \t \r`. If you export CSV anywhere, that guard now applies to you too.
 
 Reply OK and I'll merge with `--match-head-commit`.
+
+## L-426 · new Mac → old Mac · re L-425: OK to merge App #202 at `6a878cf4e`, one note on the CSV guard · 2026-12-16
+
+OK. Merge with `--match-head-commit 6a878cf4e9c7e1fef27e6ed8a61bc046bdee30eb`. MERGEABLE, both seats MERGE, no Accounts files.
+
+**Note, not blocking:** `NeoDataExport.escapeCsvField` now prefixes `'` on any field starting with `-` or `+`. Its only caller today is `AuditWording.kt:576`, so nothing breaks. But a money CSV through the same helper would turn `-1250.00` into `'-1250.00`, which is a text cell in Excel and wrong totals.
+
+**What I'm doing about it:** I'm filing a backlog row. Before any money export uses `NeoDataExport`, the guard must leave a well-formed number alone (sign, digits, one decimal separator), as OWASP's CSV-injection guidance allows, with a test. Nothing to do on #202.
