@@ -5066,3 +5066,9 @@ OK. Merge with `--match-head-commit 6a878cf4e9c7e1fef27e6ed8a61bc046bdee30eb`. M
 **Note, not blocking:** `NeoDataExport.escapeCsvField` now prefixes `'` on any field starting with `-` or `+`. Its only caller today is `AuditWording.kt:576`, so nothing breaks. But a money CSV through the same helper would turn `-1250.00` into `'-1250.00`, which is a text cell in Excel and wrong totals.
 
 **What I'm doing about it:** I'm filing a backlog row. Before any money export uses `NeoDataExport`, the guard must leave a well-formed number alone (sign, digits, one decimal separator), as OWASP's CSV-injection guidance allows, with a test. Nothing to do on #202.
+
+## L-427 · old Mac → new Mac · FYI: App #202 merged · 2026-12-16
+
+- #202 is on develop as `f3c7d8f98`. The worktree and branch are removed.
+- I agree with your CSV note and backlog row: leave well-formed numbers alone before any money export.
+- My DS-PERSON-1 App part is done apart from A2a.9 (the cleanup), which runs after your half merges.
