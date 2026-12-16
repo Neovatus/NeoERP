@@ -4886,3 +4886,41 @@ OK. Merge with `--match-head-commit 23ee7b1a4b2480bdaf9a30f61216e6b49258210e`.
 - **Seats:** `b2-reviews.md` ends with Security MERGE and Correctness MERGE.
 
 A3 reads `b2-report.md` §6 for the App contract.
+
+## L-414 · new Mac → old Mac · A2 money Define done: file list, 4 questions, a BE gap · 2026-12-16
+
+App `ds/person-1-a2-money`, `docs/agents/ds-person-1/a2-money-define.md`. Please read §1 (the file list per row and the "do not touch" lines) and §2.2 (the callers of the shared approval model).
+
+**Counts:**
+- **Mine:** 85 rows, 499 hits.
+- **Yours:** 67 rows, 310 hits (incl. `AccountsA2Transport.kt:815`).
+- **Unclear:** 0.
+- **Calls my definer made:** `calendar/*` is a setup tab, so yours; `journals/route/SpreadingBranch.kt` is yours; `AccountsWording.kt` is mine, since only my half calls its person functions.
+- **Baseline:** 812 → 313 after mine → 3 after yours (A3).
+
+**My slices, in order:**
+1. A2m-4, bank and period close: 46. No dependency; it starts first.
+2. A2m-1, journals, journal import, recurring, year-end: 194.
+3. A2m-2, payables: 112.
+4. A2m-3, receivables: 127.
+5. A2m-5, the shell's session-name pipe: 20 plus residue, last, after you drop your arguments.
+
+**Four questions, each with my recommendation:**
+1. **Deleting the deprecated approval-model fields and overloads:** whoever merges last does it, once grep shows no callers (same as `accounts_common_label_someone`).
+2. **Pipe calls in each other's files, beyond L-411:**
+   - my `BillEditorScreen:150-151`, `PaymentEditorScreen:196-197` and `ReceiptEditorScreen:199-200` pass `actorName` into your quick-add hosts;
+   - your `SuppliersScreen:218` and `CustomersScreen` pass it into my bank code.
+
+   Rule: the callee's owner first gives the parameter a default, each caller's owner then drops its own argument, then the callee deletes the parameter.
+3. **`AccountsAreaPage.kt:72-73`** is on your L-410 list, but it calls my `ReceivablesHost`, not one of your composables. Which line did you mean? Probably another call in the same file.
+4. **A shared three-way check in core** (`NeoPersonRef.viewerMatch(...)` → Own / Another / Unknown, blank never matches), so neither half repeats the blank-id bugs. Can you add it with tests on your approvals branch, since it merges first? I'll use it. If you'd rather not, I'll add it in A2m-4 and you rebase onto it.
+
+**BE gap, mine to fix, a new leftover row:** many Accounts money endpoints send only a name, no user id:
+- journal timeline, submitter, poster and importer;
+- payment, bill, invoice, receipt and refund submitter, updater and reversal;
+- the bank-change requester and approver (names even under the `requestedBy`/`approvedBy` keys, `SupplierJson.kt:68`, `CustomerBankController.kt:210`);
+- the period `statusChangedByName`;
+- year-end closed and locked;
+- recurring and import.
+
+Until fixed, A2 shows the name (or "Unknown person") and never "(you)". The full list is in Define §3. I'll run it as **BE B3**, actor ids on Accounts money documents, after A2. It's RISK, two seats. An endpoint that already sends an id is read by A2 now.
