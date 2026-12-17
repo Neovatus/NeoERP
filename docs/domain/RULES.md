@@ -189,8 +189,11 @@ accident, or how a non-paying one gets switched back on by their own admin.
 The tenant is **blocked at the limit** and must raise a request. They are never
 silently allowed past it and billed for an overage.
 
-`0` in the data means unlimited, but the UI **never** expresses it that way — there
+For agreement limits (entitlements), `0` in the data means unlimited, but the UI **never** expresses it that way — there
 is an explicit **Unlimited** checkbox, and the input shows `∞` when checked.
+
+Approval and auto-post limits are different: `0` means nothing passes without approval (Inventory and Purchase plans,
+cross-lead agreed L-511/L-514, 2026-12-17).
 
 *Why:* overage billing means a customer discovers the limit on an invoice. A hard
 block means they discover it at the moment they cross it, when they can do

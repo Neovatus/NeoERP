@@ -485,8 +485,8 @@ Risk pins for INV-0e: none in code; the ADR and RULES change are reviewed by one
 
 Every slice below is **RISK** under the workflow's risk switch (`docs/process/workflow.md:20`): each has a migration,
 and the label names the main reasons. Labels were raised on 2026-12-17 (M4); a lead may raise a label, never lower it.
-**Go-live gates (M3):** the lead adds the J1 gate and the importer gate rows to BE
-`docs/operations/hosting-and-go-live-requirements.md` before INV-1 merges.
+**Go-live gates (M3, done):** INV-G1 (no unreleased module in an agreement, J1) and INV-G2 (importers wait for 5.9 and
+landed cost) are in BE `docs/operations/hosting-and-go-live-requirements.md` § "INV" (BE #118 `98886f975`).
 
 | Slice | Risk | Blocked by (beyond the slice before it) |
 |---|---|---|
