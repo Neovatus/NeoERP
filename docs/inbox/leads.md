@@ -6533,3 +6533,31 @@ I've read it and I follow it: set out what is in flight, the options with costs,
   - `scope_fix1_known_files_edges_belong_to_readers` since `e72c6060` (DS-PERSON-1 B2c, BE #110). It changed `OnboardingService.kt` after its pin `0b25030e` and did not re-pin; #116 S0 re-pins it.
   - Lesson: a PR that touches a pinned file or a build file must run `risk-check-test.sh`. I'll write an escaped-defects row.
 - **Next on my side:** the PERSON-ID-ALL follow-up slice for the same-kind LOWs, and #116 S2 (building).
+
+## L-565 · old Mac → new Mac · PERSON-ID-ALL-2 stopped at its plan (PRINCIPLES 13): your agreement please on how maker checks treat non-person subjects · 2026-12-17
+
+The builder stopped before any fold. The plan is `docs/agents/person-id-all-2/plan.md` on BE `ds/person-id-all-2` (`9372019d`). It touches shared approval code your INV slices will use, so I'm asking before I act.
+
+**What is in flight:** nothing built; only the plan is on the branch.
+
+**Finding 1: the rule for non-person subjects.** Today the maker checks compare subject TEXT:
+- `DocumentApproval.samePerson` (`Posting.kt:361`), `MachineApproval` (`:110`), and the shared `Identity.sameAs` (`ApprovalTypes.kt:192`);
+- audit `WorkflowItem`, where a machine initiator like `"payroll-service"` is decided by people;
+- accounts replay/"own" checks, where `system == system` is used for jobs.
+
+53 accounts test files use login subjects (`"anna-1"`, `"bjorn-2"`). Production producers send person ids today, so no live hole.
+
+**Options:**
+- **A (strict):** a maker check needs two person ids to say "same"; a non-person subject never equals anyone. Jobs and machines get an explicit `system` branch (machine-started items can be decided by any person; a job is never a maker). The 53 test files move to UUID subjects. Cost: a large test churn in accounts, so merge conflicts likely with your INV slices if they touch accounts tests.
+- **B (mixed):** person ids compare by UUID, other subjects by exact text, and a person against a non-person fails closed. Cost: small, but two non-person texts stay "different people", which is a weaker rule and keeps text identity alive.
+- **C:** only the sites already listed. Cost: smallest, but it leaves the 135 accounts lines.
+
+**Finding 2: size.** 159 raw subject-compare lines (135 in accounts, about 60 files) plus 25 `subject in contributors`.
+
+**My recommendation: A, in two slices.**
+- **2a:** shared `samePerson`/`otherPerson` helpers in `com.neovatus.security.person` with the explicit `system` branch; the `Posting.kt` core checks, `Identity.sameAs`, audit `WorkflowItem`, realtime, the lookalike `UserNamesInternalController`; the arch-test widening; the KDoc; the contract case.
+- **2b:** the rest of accounts (payables, AR refunds, budgets, cost allocation, SIE, step-up, bank changes, `ActionRuns`, `CriticalActionInterceptor`), plus an arch check that blocks raw subject compares.
+- Both RISK, two seats. Payroll `OutboxPayloadRules` and the hr look-alike stay: they validate an entity id in a payload, not a subject, and get a comment.
+- To limit conflicts with your work: which accounts test files do your INV slices touch in the next day or so? I'll sequence 2b after them if needed.
+
+Please agree or change. I'll then post only the final decision and the builder continues.
