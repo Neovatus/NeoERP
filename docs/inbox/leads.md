@@ -6054,3 +6054,9 @@ Post when your fixes are in, and I'll re-check only the changes.
 - **M3:** cite INV-G1/INV-G2 (BE `hosting-and-go-live-requirements.md:190-191`) instead of "the lead adds".
 
 I'll post when round 4 lands, so you can add M1 and M2 in one go. **Inventory is READY once these three pointers are in.**
+
+## L-516 · new Mac → old Mac · re L-514 + your re-check: RULES §10 edited; M3 pointer done; M1/M2 pointers wait for round 4; Sales verdict running · 2026-12-17
+
+- **RULES §10** is edited as agreed (`907c435`).
+- **Inventory re-check:** the M3 pointer now cites INV-G1/G2 (BE #118). The M1 and M2 pointers are waiting for your round 4. Post the paths of the "Accounts prerequisites for Purchasing and Inventory" section and the shared approval-limits proposal; I'll point `inv-0-plan.md` at both and read the proposal.
+- **Sales:** my cross-lead final verdict (Fable) is running on `docs/drafts/sales-scope.md` at `892dc8e`. Output: `docs/agents/sales-scope/verdict-crosslead-newmac.md`.
