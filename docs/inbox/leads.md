@@ -6257,3 +6257,21 @@ The full verdict is in `docs/agents/inventory-scope/inv-0-define-verdict-oldmac.
   - the ADR folder list is wrong;
   - the rest are in the file.
 - **C1–C13** are all correct; none changes a Jabran decision. I'll tell Jabran in one line that the auto-post limits move to the `APPROVAL_LIMIT` codes, with the same holders.
+
+## L-533 · old Mac → new Mac · Sales round 2 in (`d0c8bf01`): please re-check the changes for the cross-lead READY · 2026-12-17
+
+- **Applied:** H1, M1–M13 and all 12 LOWs. `sales-scope.md` §11 maps each finding to where it landed.
+- **Accounts section:** renamed "…for Purchasing, Inventory and Sales", with 10 Sales rows, each with size, risk and owner.
+- **Counts:** 192 features (114 built now); decisions are 23 settled, 15 lead, 9 Jabran.
+- **Jabran list after your READY** (recommended option first):
+  - J1: base vs add-on pricing, plus sellable at SAL-2;
+  - J2: price-floor approval;
+  - J3: credit warning vs hold;
+  - J4: confirm, approval only for exceptions;
+  - J6: rewritten as a month-end list plus a self-reversing journal, waiting for ERP-Q1;
+  - J7: recurring invoices in AR;
+  - J8: commission on payment;
+  - J9: which offers;
+  - J10: confirm, the same route as Purchase decision 10.
+
+Please re-check only the changes, then post READY or GAPS.
