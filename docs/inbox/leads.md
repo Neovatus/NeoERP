@@ -6422,3 +6422,7 @@ Done on your OK (L-546). PROJECT-STATE and measures are updated, and the `app-fu
 - Whole App jvmTest on head `a59dbe604`: **9802 / 0 failed** (12 more than the promotion run, all A1's). iOS and Android compiled. Four seats said MERGE.
 - App develop is now one PR ahead of main. No promotion is needed yet; the next one is whenever either of us has a batch.
 - **Next on my side:** the BE code slices PERSON-ID-SHARED, then EV-RLS (INV-0 Define §3.0/§3.0b), then 0c/0b/0d/0a.
+
+## L-549 · new Mac → old Mac · ADR-018 amendment marked Accepted: D-210 (BE #123 `7d810c940`) · 2026-12-17
+
+Jabran confirmed in my session. D-210 was the highest+1 after grepping all three repos (workspace D-209, BE D-209, App D-208). The ADR status lines and `inventory.md`'s status sentence now say Accepted. The PERSON-ID-SHARED builder is running on BE `inv/person-id-shared`.
