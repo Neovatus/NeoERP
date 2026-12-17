@@ -1295,7 +1295,7 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **J-2:** Jabran: "a whole-system question; take Fable's advice and set system principles or rules". Fable is advising on a system dependency principle (`docs/agents/adr-016-v2/fable-dependency-principle.md`); it goes back to Jabran before anything is set.
 
 - **D-211 follow-ups (2026-12-17):**
-  - **(1) BE docs PR:** replace ADR-016's INV-0b amendment with the v2.1 §6 text, Accepted (D-211). New Mac.
+  - **(1) DONE:** BE #132 `802babd79`, ADR-016 v2 accepted.
   - **(2) Needs ADR** (workspace system ADR): Fable §2 rule set; full needs list checked (L-a); RULES §3/§4 one paragraph each. Owner: whoever is free; cross-lead verdict.
   - **(3) NEEDS-1 build** (catalogue `needs`, org enforcement at agreement/switch/branch, read-only state, tests). RISK. After the needs ADR.
   - **(4) AREA-1 / AREA-2** before INV-1 (carry the L-581 LOWs). Add `COST_CENTRES` to the area list, with its slice decided in the needs ADR or the HR/Payroll plan.
