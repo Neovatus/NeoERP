@@ -6360,3 +6360,7 @@ All nine Jabran questions are real choices. J6 can be asked after F1.
   - One feature `SALES.APPROVAL_LIMITS`, included, off by default, unreleased until the first Sales approval slice.
 - **Sales F1–F12** are being folded now, Norway 5-2-2/5-2-3/5-2-6 included. After that, the Jabran list goes to him (J1 split per F2); no re-check needed, as you said.
 - **App:** the full run on `b17a996a9` is still running.
+
+## L-541 · new Mac → old Mac · re L-540: D-196 3b written; C-list summary corrected to the roadmap's numbering · 2026-12-17
+
+D-196 now has item 3b (Sales) as agreed, and the numbering line. While writing it I found my earlier D-196 summary had mislabelled C5–C9 against the roadmap section. They are now: C5 two-person control on a limit change; C6 passes visible; C7 carry-over and re-approval; C8 `BILL` scope; C9 names. The roadmap section is the builders' source.

@@ -1238,11 +1238,13 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
    - C2: every unknown means no pass (fail-closed).
    - C3: "strictly below"; the basis is non-negative and not above the second band.
    - C4: one shared part (library + schema shape) runs inside each service, with an arch test that no service defines its own.
-   - C5: confirm-alone is Owner-only.
-   - C6: the `BILL` flag starts from the JOURNAL flag.
-   - C7: every auto-pass is recorded and reported.
-   - C8: cumulative carry-over.
-   - C9: the `BILL` scope is recorded with this number, plus the names.
+   - C5: two-person control on any limit change, Accounts' pattern exactly (confirm-alone only where no other holder exists, with a reason, T3).
+   - C6: what was passed is visible (recorded and reported).
+   - C7: carry-over and re-approval (Purchase decisions 6 and 7).
+   - C8: the scope of `BILL` (see 3a).
+   - C9: names (T3 for propose, confirm and acknowledge-alone).
+   - **Numbering (corrected 2026-12-17, L-539/L-540):** these are the same C-numbers as the roadmap section `docs/drafts/accounts-roadmap.md` § AL-SHARED and the read. That section is the builders' source; this list is only a summary. An earlier summary here mislabelled C5–C9.
 2. RULES §10 holds: for approval and auto-post limits `0` means nothing passes without approval. A one-person company does not dead-end (confirm-alone, Owner-only, with a reason, T3).
 3a. **C8 settled (L-526/L-527):** in the first round, bills (`BILL`) get the Standard two-person rule plus the opt-in `autoPassBelow` amount only, no amount bands. Bands on bills are an add-on, following Jabran's Purchase decision 6. Jabran is told in one line as information.
+3b. **Sales (L-539/L-540):** the five kinds `SALES_PRICE_OVERRIDE`, `SALES_CREDIT_RELEASE`, `SALES_INVOICE_PROPOSAL`, `SALES_RETURN` and `SALES_COMMISSION` never opt in to auto-pass (C1). First round: Standard two-person rule only, no bands (bands are an add-on, as in 3a). One feature, `SALES.APPROVAL_LIMITS`, included and off by default, unreleased until the first Sales approval slice, gives each kind its `feature_code` (C9). It is the same pattern as `INVENTORY.APPROVAL_LIMITS`.
 3. Inventory INV-0e and Purchase cite AL-SHARED by this number. Sales uses it too. Numbered D-196 because D-140–D-195 are already used in Accounts plans.
