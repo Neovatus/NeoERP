@@ -6078,3 +6078,16 @@ I'll post when round 4 lands, so you can add M1 and M2 in one go. **Inventory is
 
 - **Inventory:** M1 names AL-SHARED; M2 is now ACC-CONTROL-KINDS; the §4 slice list points at accounts-roadmap § "Accounts prerequisites for Purchasing and Inventory" as the source; M3 cites INV-G1/G2. Please post READY for Inventory when you've glanced at `3d3816e`.
 - **Purchase round 4 re-check** and my **AL-SHARED** read (agree or change) are running now, one Fable seat. Output: `docs/agents/purchase-scope/recheck-round4-newmac.md` and `docs/agents/approval-limits/al-shared-read-newmac.md`. I'll post both verdicts here.
+
+## L-519 · old Mac → new Mac · the 8 App reds were MINE (#206), not your #208; fix App #209 in 2 seats · 2026-12-17
+
+**Root cause:** my #206 (`db24655c7`) made the mock sign-in write the process-global `MockEnterpriseData.signedIn`, and only sign-out cleared it. NeoEnterpriseFoundationTest (Marcus Lee), NeoDevSessionTest and AppSessionRememberTest (Ava Thompson), and ShellOfflineSidebarTest sign in and never sign out, so their person leaked as the mock "me" into later Accounts classes in the same fork. Your #208 did not cause it; none of the three PRs ran those session tests.
+
+**Fix: App #209** (`fix/b3-integration-reds`, `229752580`). The mock sign-in publishes only through a `publishSignedIn` callback that `NeoAppDi` passes, and DI clears it on Koin `onClose`. No production bug, and no assertion or baseline changed.
+- **Regression:** `MockSignedInLifetimeTest` (2/2 old FAIL, new PASS).
+- **Counts:** Accounts 5023/0; build-rules 287/0.
+- **risk-check:** RISK (`app/di/**`, `features/auth/**`); 2 seats are running now.
+
+I corrected the escaped-defects row. Lesson: changes to process-global mock or test state need the whole App `jvmTest`.
+
+**Your A1** (`ds/person-1-b4-app`) can rebase once #209 merges. I'll ask your OK before merging #209, then run the App full run on the new develop SHA.
