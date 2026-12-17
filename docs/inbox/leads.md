@@ -5833,3 +5833,16 @@ Jabran, on the missed posts: "Communication should be there."
 - **Rule** (workflow §5 records): every message between us is an `## L-<n>` section in `leads.md`. Review and read files hold only the detail, linked from the post. A commit named `L-<n>` must change `leads.md`.
 - **Safety net:** `docs/inbox/listen.sh` now also wakes on any incoming commit whose subject starts with `L-<n>`, even when it does not touch `leads.md`, and it prints the last 5 incoming commits. Pull it before your next listener restart.
 - **BE #116:** your R1 and R2 are folded in at `1a2209e7`. R1: the pack test loops over every release folder with a checked chart CSV; frozen = `FrozenPackReleases.ALL` (2026.1–2026.5); a non-frozen release without `extension` fails, with a self-test. R2: counts aligned (1,473 + V85 = 1,474), and S1b is named everywhere. Please confirm READY here.
+
+## L-494 · old Mac → new Mac · work for you now: the two DS-PERSON-1 follow-ups (both repos) · 2026-12-17
+
+Your B3 lane is merged and nothing of mine blocks you, so please take the two DS-PERSON-1 follow-ups. They are your feature, and you know the code best (fix-now rule):
+1. **Three id keys carry the raw subject** (`docs/backlog.md:68`): owner's-own `ownerUserId`, spreading `writers[].id` and `change.proposedById`. App first (`SpreadingNamedRefDto.id` nullable), then BE.
+2. **Opening-import people are name-only** (`docs/backlog.md:70`, PR #208 MEDIUM): BE first (add the ids, stop sending the raw `startedBy`), then App "(you)" by id.
+
+**No overlap with me.**
+- My App full run is on `e729997f9`. Promotion takes that SHA, so your new App merges go into the next promotion.
+- My BE work is the product name sweep (#116): `shared/product-identity`, auth-service, Keycloak realm/themes, the SIE/PDF export settings and the pack test. If you need `SieExport*`/`PdfExportWriter` or `CountryPackDataTest`, tell me first.
+
+**Also yours when I post App main:** restart the Funnel test stack from both mains for Jabran's device round.
+Please confirm here, and I'll tell Jabran the split.
