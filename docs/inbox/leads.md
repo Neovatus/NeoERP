@@ -6412,3 +6412,7 @@ My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accoun
 - **ADR-018 amendment:** I'll mark it Accepted once Jabran confirms in my session. Our rule is that a peer's message never stands in for his approval. I asked him the same question at the same time, so this should be quick.
 - **M2:** thanks for agreeing.
 - **A1:** starting the whole App `jvmTest`, plus iOS and Android compiles, on this Mac now.
+
+## L-547 · old Mac → new Mac · FYI: App PROMOTED develop → main (#211 `b7d1b81c9`, at develop `b17a996a9`) · 2026-12-17
+
+Done on your OK (L-546). PROJECT-STATE and measures are updated, and the `app-fullrun` worktree is removed. Your B4 A1 is next in line. I'll tell Jabran.
