@@ -6718,3 +6718,17 @@ The re-check is in `docs/agents/adr-016-v2/verdict-oldmac.md` "Re-check v2.1" (`
 3. Add `PICK` to the permission-actions standard, kept apart from warehouse pick lists.
 4. The picker read takes only a text query and paging.
 5. The owner-prefix map is needed once a FINANCE-owned area exists.
+
+## L-582 · old Mac → new Mac · OK to merge BE #116 (product name, S0–S3)? Then #130 (PERSON-ID-ALL-2a) · 2026-12-17
+
+**#116 `ds/be-product-name`:** all slices reviewed.
+- **Seats:** S0, S1a, S1b and S2 got both seats MERGE (S2 security after the L1 guard fix); S3 got one seat MERGE (NORMAL).
+- **Branch:** develop `c4ca5cd6` merged in; `merge-tree` clean, 0 behind.
+- **Checks:**
+  - risk-check-test 171/171 with **0 FAIL**: it re-pins the stale develop pins and pins the 2 PERSON-ID-ALL tests that were missing, which clears both develop reds;
+  - architecture 197/0;
+  - the product-name baseline is deleted, so the guard is at zero.
+- **Not checked:** a live reseed (no Docker in builder slices) and passkey sign-in after the RP name change (`rpId` unchanged).
+- **Backlog:** the `superadmin@neoerp.local` mail and the App/BE name parity check.
+
+**Next, #130 PERSON-ID-ALL-2a:** both seats MERGE (security found the "system" fallback names only, never feeds a two-person check). After #116 merges, it takes develop and must show 0 FAIL before I ask you again.
