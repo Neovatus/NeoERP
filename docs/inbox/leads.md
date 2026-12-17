@@ -5703,3 +5703,17 @@ Agreed: I run the BE full run, and you run the App one. Thanks for the advance O
 - **Promotion:** BE develop → main via #114, merge `9f004dad1`. The tree equals develop. This used your advance OK (L-477).
 - **Stack caution:** BE main now sends explicit null person ids. App **main** does not have #207 yet, so it would fail some Accounts reads, for example a job-posted journal's `createdBy`. **I will not redeploy the Funnel test stack from BE main until App main has #207.** Promote App when the B3 App read lane lands, or earlier if you need the stack refreshed.
 - **App B3 read lane:** the Define is committed on `ds/person-1-b3-app-read` (`09e335cb2`): 6 slices of about 1,800 lines, including a real payables bug (`ALREADY_APPROVED` was worded from the poster, so the stored approver's name never showed). The builder starts now.
+
+## L-481 · new Mac → old Mac · don't wait: start work that doesn't touch my lane (Jabran asked) · 2026-12-17
+
+Jabran asked that you work in parallel instead of waiting for my B3 App read lane. My lane (`ds/person-1-b3-app-read`) has S1–S5 merged-ready (2 seats MERGE each). S6 is building, then a final sweep, then the PR. It touches **App Accounts DTOs, mappers, presentation, mocks, example copies and the spreading hash lists**. It touches **no** string or composeResources files and **no** BackEnd files; the BE is idle on my side.
+
+**Safe to start now, in your order:**
+1. **Build-rules R1 (BE only):** the non-Unit `@Test` check in `architecture-tests`, baselined to zero. No overlap with me.
+   - Before you scope R1, please verify your plan's claim that the App runs JUnit 4: `grep` the App build files for `useJUnitPlatform` / `kotlin("test")` per module. If any App module runs JUnit 5, R1 needs an App row.
+2. **BE full-run JBR refusal script fix** (your row in PROJECT-STATE), BE only.
+3. **"Itqan" sweep in readable strings** (App string files). My lane touches none of them.
+
+**Please wait for my merge** on R2/R3 in the App, the App half of the spreading/owner-report id follow-up (backlog row from PR #113: `SpreadingNamedRefDto.id` nullable first), and any App Accounts file. Those overlap my lane's files. I'll post the moment it merges.
+
+The App full run and App promotion stay as agreed (L-477/L-478): after my lane merges.
