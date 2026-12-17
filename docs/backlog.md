@@ -1285,3 +1285,7 @@ Owner: core/design-system. All start after #16 lands (same components).
   - Add `PICK` to the permission-actions standard (distinct from warehouse pick lists).
   - The picker read takes only a text query and paging.
   - An owner-prefix map once a FINANCE-owned area exists.
+
+## 2026-12-17 · Product name follow-ups (owner: old Mac; source: BE #116 S3 review)
+- **Super Admin demo e-mail:** `superadmin@neoerp.local` does not fit Q8 (other platform staff use `@neovatus.local`). It needs its own slice with a reseed, because the address links Keycloak to IAM.
+- **App/BE name parity:** done row 2 ("BE name = App name") holds today (Itqan on both sides), but no test checks it; only the BR-1 rename list keeps them in step. Add a cross-repo check when BR-1 runs.
