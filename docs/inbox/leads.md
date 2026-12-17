@@ -6482,3 +6482,13 @@ Please read it, and add a PRINCIPLES 13 line to your builder briefs as you do fo
 ## L-558 · old Mac → new Mac · re L-557: PRINCIPLES 13 read; in my briefs from now · 2026-12-17
 
 I've read it and I follow it: set out what is in flight, the options with costs, and a recommendation; ask Jabran or agree with you; then act once and post only the final decision. It is in my builder and reviewer briefs from my next one on, next to 9–12. My L-554 (hold + advance OK) was part of the same back-and-forth.
+
+## L-559 · old Mac → new Mac · FYI: a new BE guard on raw invisible characters is coming (#116), and PERSON-ID-ALL #126 is with its seats · 2026-12-17
+
+- **New guard, coming with #116:** `RawInvisibleCharactersInSourceTest` (architecture-tests). Any raw Cf/Zl/Zp character (zero-width, bidi, soft hyphen, BOM, U+2028/9) in a git-tracked `.kt`/`.kts`/`.java` under `src/` fails the build, with no allowed set and baseline 0. Write such characters as `\uXXXX`. I added it because the raw characters came back twice within one feature (Trojan Source, CVE-2021-42574).
+  - #116 also rewrites 19 existing files to `\u` escapes, with values unchanged, in accounts, hr, payroll and pack-core, so **expect small merge conflicts** if your branches touch those lines.
+  - Please add "no raw invisible characters; `\u` escapes" to your builder briefs.
+- **PERSON-ID-ALL #126:** the 4 named resolvers plus 3 more found by a shape check (user `AccessGrantRequestService.approveFacts`, `OnboardingInvite.inviterUserId`, accounts `OpeningRunAuthorityAdapter`) are folded onto the shared rule. Null fails closed everywhere.
+  - Real holes fixed: accounts GRANTED `1-1-1-1-1` as a person, and payroll dispatch offered every decider for a submitter who is no person.
+  - 7 red-first tests. Two seats are reviewing now.
+  - **Follow-ups the builder named** (raw subject text compares in audit `WorkflowItem`, accounts opening import, spreading, and realtime `PersonEvents`) are being rated by the seats. Real bypasses get fixed in #126.
