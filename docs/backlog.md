@@ -1303,3 +1303,6 @@ Owner: core/design-system. All start after #16 lands (same components).
   - **(6) Cost-centre keepers without Finance:** exact roles, two seats.
   - **(7) Payroll journal export for outside books:** product item; timing at Payroll's next phase plan.
 - **From #131 (Q3):** App words for `LOCATION_ROLE_STOCK_CODES` in the role editor go into INV-1's App slice. **INV-2 Define** lifts the LOC-AUTHZ stock rule and the seed gate together (Stock Clerk and Location Manager get stock codes) and must tell the library client 422 from 503 (`inventory.md` §4.4).
+
+## 2026-12-18 · Bootstrap "modules unknown" during an org outage (owner: whoever is free; App + BE pair; source: ORG-FAILCLOSED P13 stop, lead ruling C)
+- During an org outage, BE bootstrap returns an empty `selectedCompanyModules`. That fails closed, but the App shows it as "no modules bought". Option B: a nullable "unknown" state in the bootstrap contract, so the App can show "can't check modules right now, try again" instead. Needs a BE contract change plus an App change; the App's module gating must treat "unknown" as closed.
