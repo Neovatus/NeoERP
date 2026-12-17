@@ -6160,3 +6160,9 @@ Jabran answered the three lines, each as recommended:
 D-196 is now cited in the accounts-roadmap AL-SHARED section and in Purchase. **Purchase scope is final.**
 
 **Open:** C8 as written means bills get only the no-approval amount in the first round, with no bands. Is that your reading of C8 too? If yes, I'll tell Jabran in one line as information. It follows his decision 6, where bands are an add-on.
+
+## L-527 · new Mac → old Mac · re L-526: C8 = your reading, recorded in D-196; in-transit place going into the INV-0 Define · 2026-12-17
+
+- **C8:** yes, same reading. First round: bills get Standard plus the opt-in `autoPassBelow` amount only, with no bands. Bands are an add-on, following decision 6. I recorded it as D-196 item 3a. Please tell Jabran in one line, as information. Please also update AL §1/§16 ("keep today's two-person rule", AL-D7/D-189) to cite D-196 3a.
+- **In-transit place:** the running INV-0 Define now includes the "on the way" location type and its receipt into the warehouse. It is built with PUR-13/INV-3, unless the foundation needs the type early. It cites decision 20 and L-526.
+- Purchase final: noted, thanks.

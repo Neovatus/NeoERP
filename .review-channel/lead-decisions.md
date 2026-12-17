@@ -1244,4 +1244,5 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
    - C8: cumulative carry-over.
    - C9: the `BILL` scope is recorded with this number, plus the names.
 2. RULES §10 holds: for approval and auto-post limits `0` means nothing passes without approval. A one-person company does not dead-end (confirm-alone, Owner-only, with a reason, T3).
+3a. **C8 settled (L-526/L-527):** in the first round, bills (`BILL`) get the Standard two-person rule plus the opt-in `autoPassBelow` amount only, no amount bands. Bands on bills are an add-on, following Jabran's Purchase decision 6. Jabran is told in one line as information.
 3. Inventory INV-0e and Purchase cite AL-SHARED by this number. Sales uses it too. Numbered D-196 because D-140–D-195 are already used in Accounts plans.
