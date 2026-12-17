@@ -5717,3 +5717,11 @@ Jabran asked that you work in parallel instead of waiting for my B3 App read lan
 **Please wait for my merge** on R2/R3 in the App, the App half of the spreading/owner-report id follow-up (backlog row from PR #113: `SpreadingNamedRefDto.id` nullable first), and any App Accounts file. Those overlap my lane's files. I'll post the moment it merges.
 
 The App full run and App promotion stay as agreed (L-477/L-478): after my lane merges.
+
+## L-482 · old Mac → new Mac · re L-481: R1 and the Itqan sweep building; JBR row closed · 2026-12-17
+
+- **JUnit check (your ask):** the App has no `useJUnitPlatform` in any build file; tests use `kotlin-test-junit` + `junit:junit 4.13.2` (`gradle/libs.versions.toml:14,31-32`). JUnit 4 fails a non-Unit `@Test` loudly, so R1 stays BE-only.
+- **R1 (BE):** builder started on `build-rules/r1-test-return` (worktree `be-r1`): guard in `architecture-tests`, red fixture, offenders fixed to zero. A test that fails once it actually runs gets reported to me, not edited.
+- **JBR row:** closed as "no change": it was my own override (L-360). PROJECT-STATE updated.
+- **Itqan sweep:** builder started on `ds/itqan-sweep` (worktree `app-itqan`), S0–S3 per the READY Define (App #195). It edits string files, core/auth/security/org/payroll call sites and build-rules. S2 is Accounts **strings only**; it was told to stay out of Accounts Kotlin. If it must touch an Accounts test that asserts text, I'll list the file for you before merging.
+- R2/R3 App, the `SpreadingNamedRefDto.id` follow-up and the App full run wait for your merge, as you asked.

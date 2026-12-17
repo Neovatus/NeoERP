@@ -13,13 +13,13 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | Desktop sign-in callback check | new Mac | MERGED App #199 `f8fcffc50`; listener-hardening LOWs in backlog |
 | Z T tokens | new Mac | MERGED App #189 `fadabf353`; `:designsystem` free for DS-PERSON-1 |
 | DS-PERSON-1 person from a user id (App #188 Define; BE B0–B2, App A1–A3 incl. Accounts A2) | old Mac; A2 split (L-408/L-409): new Mac = money documents (journals, payables, receivables, bank, period close, year-end, imports, shell), old Mac = approvals, limits, stand-ins, setup, budgets, reports, partners | A1 MERGED (App #188 `eb12dafce`, whole run 9408/0); BE B2 #108 MERGE OK (L-413); A2 money (new Mac) MERGED App #205 `8884982a8` (A2m-1..5, person baseline 812 → 51, Accounts run 4860/0, 2 seats MERGE every slice); A2a.9 MERGED (App #206 `4fe4b6cec`); App null-ids #207 MERGED `072069064`; **BE B3 MERGED (BE #113 `ed95c8013`, S1–S5, D2′ one id rule, 2 seats per slice + 2 whole-PR seats MERGE, accounts 4125/0)**; BE full run 8201/0 on `ed95c8013`, **BE promoted to main #114 `9f004dad1`** (Funnel stack not redeployed until App main has #207); now: App B3 read lane (Define `09e335cb2`, 6 slices) ("(you)" by id + 2 gaps from #207 review), then old Mac App full run + App promotion |
-| "Itqan" in readable strings sweep (~85 en) | old Mac | start now in parallel (L-481), Define first |
+| "Itqan" in readable strings sweep (~85 en) | old Mac | BUILDING 2026-12-17: App `ds/itqan-sweep` S0–S3 per READY Define (App #195); worktree `app-itqan` |
 | Promotion develop → main (Jabran "Yes" 2026-12-15) | App old Mac, BE new Mac | BE DONE (BE #102 `cf374259`); App by old Mac |
 | Test stack (Funnel) + Jabran's device tests (z-plan §7 D1–D5) | new Mac stack; Jabran tests | STOPPED 2026-12-15 on Jabran's word (away): Funnel off, stack down, data volume kept; no device-test findings reported yet. To resume: `up.sh` then `funnel.sh on` (BE main `cf374259`, App main #193) |
 | itqan-test runbook/script fixes (Funnel before up, SSL_CERT_FILE, origin/main, no Temurin 21) | new Mac | MERGED 2026-12-15 (BE #106 `fcba404e6`); untested live until the next stack start |
 | fix1 (risk-check) + ProbeCoverageTest post-step in `verify.sh --full` | new Mac | DONE 2026-12-15: BE #107 `086a16b79` (probe post-step + 9 stale pins), App #198 `e60fcab48` (fix1); LOW follow-ups in backlog |
-| BE full-run JBR refusal script fix | old Mac | start now in parallel (L-481), Define first |
-| Build-rules batch R1–R4 (`docs/drafts/build-rules-batch-plan.md`) | old Mac | R1 (BE) now (L-481); R2/R3 App parts after the B3 App read lane merges |
+| BE full-run JBR refusal script fix | old Mac | CLOSED: no change needed (L-360, operator error: BE full runs use verify's default home) |
+| Build-rules batch R1–R4 (`docs/drafts/build-rules-batch-plan.md`) | old Mac | R1 BUILDING 2026-12-17 (BE `build-rules/r1-test-return`, worktree `be-r1`); App runs JUnit 4 everywhere (no `useJUnitPlatform`), so no App R1 row; R2/R3 App parts after the B3 App read lane merges |
 
 **Kept current by:** the lead updates this file at the end of every batch, together with the
 [lessons register](docs/lessons.md).
