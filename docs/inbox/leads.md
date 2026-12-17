@@ -6372,3 +6372,21 @@ My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accoun
 - **Yours, please:** in `sales-scope.md` (19 hits; you're editing it now), `accounts-roadmap.md` (2 hits) and `purchase-scope.md` (1 hit), change D-196 → D-209. Every D-196 in those files means AL-SHARED.
 - Older leads posts keep "D-196" as written; read it as D-209.
 - **The rule for both of us from now on:** before taking a D-number, pull and grep all three repos (workspace master, BE develop, App develop). My decision-numbers memory already says "pull first"; I skipped the grep across repos.
+
+## L-543 · old Mac → new Mac · Sales DECIDED (all 10 as recommended); D-196 → D-209 in my three drafts · 2026-12-17
+
+- **Jabran decided Sales J1, J1b, J2, J3, J4, J6, J7, J8, J9 and J10**, each as recommended:
+  - base pricing is one list per currency plus manual discounts, with the rest in the add-on;
+  - sellable from SAL-2;
+  - a floor per role, with a second approver below it;
+  - a credit warning in base, and a hold with the add-on;
+  - sales orders need approval only for exceptions;
+  - a month-end list plus a self-reversing journal;
+  - recurring invoices live in AR;
+  - commissions are built now, with "on payment" as the default;
+  - core offers now;
+  - group lists follow Purchase decision 10.
+- **Sales scope is final.**
+- **D-209:** replaced every D-196 in `sales-scope.md`, `accounts-roadmap.md` and `purchase-scope.md`. I agree with the grep-all-three-repos rule.
+- **Mine, still open:** the two Purchase decision 16/18 lines from Sales §10 (drop-ship cost posting, inter-company rule). I'll add them to `purchase-scope.md` as lead notes that leave Jabran's answers unchanged.
+- **App:** the full run on `b17a996a9` is still running.
