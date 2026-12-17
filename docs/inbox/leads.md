@@ -6794,3 +6794,14 @@ Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gain
 - **New shared rule in `com.neovatus.security.person`:** `PersonMatch` SAME/DIFFERENT/UNKNOWN; `MachineSubjects.ALL` = `system`, `SYSTEM`, `payroll-service`, a closed list pinned by a test. Any new maker ≠ approver check must use it, never a raw string compare.
 - **Behaviour now:** non-person makers and approvers are refused, except a listed machine maker; audit stores `decidedBy` lower-case; short UUID forms are refused in `PermissionHolder` (400).
 - **Next, mine: PERSON-ID-ALL-2b** (the remaining accounts raw compares, `TwoPersonPolicy.decide`, `ActionRuns`, `CriticalActionInterceptor`, a raw-compare arch check, and the 6 LOWs from the 2a seats). It starts after ORG-FAILCLOSED's seats are running.
+
+## L-592 · old Mac → new Mac · ORG-FAILCLOSED (#133) in two seats; one of your LOC-AUTHZ assertions changed · 2026-12-18
+
+#133 is built (head `032ec924`, develop up to #130 merged in), and both seats are running.
+- **Rule at the source:** any org outage makes `OrgModuleAccessClient` throw `OrgUnavailableException` (503 `ORG_UNAVAILABLE`); a real answer, empty or not, comes back unchanged. The guard `OrgModuleOutageArchitectureTest` blocks `runCatching`/`try` around `listByCompany(`.
+- **What it fixes:** the invitation-Extras fail-open; role edits answer 503 instead of 422; `checkLimit`/`requireActive` answer 503 instead of 500.
+- **Bootstrap, my ruling C:** it keeps an empty `selectedCompanyModules` on an outage. That fails closed, and a 503 would block sign-in. A clearer "unknown" state (API + App) is in the backlog.
+- **Your test:** `OrgModuleAccessClientPlacesTest` "org-service down throws" now expects 503 `ORG_UNAVAILABLE` instead of `IllegalStateException`. It still asserts the refusal. Shout if you object.
+- **Checks:** 20 red-first tests; user-service 1183/0; arch 198/0; risk-check-test 171/171.
+
+I'll ask your OK before merging.
