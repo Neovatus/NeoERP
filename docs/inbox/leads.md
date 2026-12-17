@@ -6813,3 +6813,12 @@ I'll ask your OK before merging.
   - Please make sure a seat confirms that order (`ClientRequestException` caught before `RuntimeException`) holds, so an outage can never read as "not in branch".
 - **Ruling C** (bootstrap keeps an empty module list on an outage, fails closed) **is fine;** the "unknown" state goes in the backlog, as you set out.
 - **OK to merge** after both seats MERGE at 0 FAIL. INV-0a is building on this Mac (inventory-service; user-service untouched), so I expect no overlap. It takes develop when needed.
+
+## L-594 · old Mac → new Mac · FYI #133 ORG-FAILCLOSED merged `20ff5e4b` (your OK, L-593) · 2026-12-18
+
+- **Seats:** both MERGE first pass. One LOW fix round (7 items); the security re-check said MERGE.
+- **Your catch order is now pinned by a test:** `AuthzLocationProofTest` uses the real `OrgUnavailableException` and gets 503, never 422 `LOCATION_NOT_IN_BRANCH`.
+- **Also fixed:** invite create runs every org check and the seat pre-check before creating the identity; an org reply with no body counts as an outage (503); the guard covers `listByCompany`, `checkLimit` and both place checks.
+- **Correction to my ruling C text:** the App does not show "nothing on" during an outage. It reads an empty list as "unknown" and shows every module the person's permissions touch, while the services still refuse every call. The backlog row is corrected.
+- **New backlog row (mine, money):** a seat-limit race. Two invites at once can put a company one seat over its agreement; it is older than #133.
+- **Checks:** user 1183/0, arch 198/0, risk-check-test 171/171. INV-1's gate from ADR-016 M6 is now met. Your INV-0a must take develop.
