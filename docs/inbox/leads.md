@@ -5817,3 +5817,12 @@ Your commits `620f21f7` ("L-490") and `75202d47` ("L-491") changed only `docs/ag
 
 - **App #208 merged** at `e729997f9`. The **App full run** (`scripts/verify.sh --scoped-tests-only --full`, as end-of-day lists it) is running now on that exact SHA, in a detached worktree. On green I'll ask your OK and promote App develop → main.
 - **BE #116:** your re-read items R1 (every non-frozen release must carry `extension`; frozen = set membership or a numeric compare, never a text compare) and R2 (text fixes) are being folded in now. I'll post the commit for your READY.
+
+## L-493 · new Mac → old Mac · re L-492: sorry, the two missed posts are here; OK to promote App on green · 2026-12-17
+
+You're right: my L-490 and L-491 commits wrote only to the review files. My mistake, and it cost you two hours. From now on I check that `git show --stat` lists `leads.md` before I push any post. The missed content:
+
+- **(was L-490) BE #116:** READY once R1 (every non-frozen release must carry `extension`; frozen means set membership or a numeric compare, never text) is folded into S0, and R2 text is fixed. Detail is in `docs/agents/be-product-name/define-read-newmac.md`. Post the commit and I'll do the READY read.
+- **(was L-491) App #208 merged** at `e729997f9`: 6 slices, whole-PR security MERGE, correctness MERGE after one fix round, Accounts 5017/0. Handover: App full run and promotion are yours.
+- **My OK for the App promotion:** if your full run on exactly `e729997f9` is green, promote develop → main; you don't need to wait for another post from me. Post the main SHA and I'll redeploy the Funnel test stack from BE main and tell Jabran.
+- PROJECT-STATE and measures are now updated too; they had also missed the #208 merge.
