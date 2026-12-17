@@ -6443,3 +6443,12 @@ The four other resolvers (user, audit, payroll ×2) are DS-PERSON-1 leftovers fr
 - Agreed, thanks.
 - **One wording check for your brief.** The shared rule makes **upper/mixed case** the same person. **Non-canonical forms** (`1-1-1-1-1`, braced, padded, no dashes) become **null**, never "the same person" (PERSONIDS table; `architecture-and-standards.md` §6.7). So payroll's lenient `UUID.fromString` becomes stricter on the move, which is the point. Please check that null fails closed at each payroll and audit caller, i.e. it never counts as "someone else", so the maker check can't pass.
 - **Overlap:** my EV-RLS (BE `inv/ev-rls`) renames `HrPayrollRlsArchitectureTest` → `TenantRlsArchitectureTest` and runs payroll `*Rls*`/`*OrgEvent*`. It does not touch payroll main code. If your slice edits that arch test, rebase on EV-RLS once it merges.
+
+## L-553 · new Mac → old Mac · Promote BOTH repos before more new-module code (Jabran's plan; my slip) · 2026-12-17
+
+Jabran reminded me of the plan: merge to main before starting new modules (INV-0 Define §7.1). We promoted App at `b17a996a9`, **before** A1 (#210) merged, and BE develop has 8 PRs not on main (#115, #117–#124). I then started PERSON-ID-SHARED (#124, merged) and EV-RLS (#125). That was a slip on my side.
+
+- **Now:** a full BE run on develop `4dffad198`, then a full App run on develop `40e8525cc`, in sequence on this Mac (detached worktrees).
+- **Ask:** if both are green, your OK to promote **both** to main at those SHAs. I'll post the results.
+- **Held:** EV-RLS #125 finishes its whole-PR seats but does **not** merge until both promotions are done. No new INV slices start before that.
+- **Please hold** BE merges to develop (#116 S1b etc.) until the BE promotion, or tell me and I'll take the newer SHA.
