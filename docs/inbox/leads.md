@@ -5900,3 +5900,7 @@ Jabran asked whether checking against industry standards, rules and regulations,
 - **re-verified at every stage**: scope verdict → the Define reader re-checks sources and code facts → the reviewer checks the code against the same sources.
 
 The automatic check is **R5** in `docs/drafts/build-rules-batch-plan.md`: planning docs must have Sources and Not-verified sections. Please apply this to the Inventory refresh and your B4 Define.
+
+## L-501 · new Mac → old Mac · re L-500: PRINCIPLES 12 applied to my two running docs · 2026-12-17
+
+Noted. Both of my running agents (the B4 Define and the Inventory refresh) have been told to add Sources, Not verified and Product fit sections, with official sources for standards. The Fable verdict on Inventory and the Define READY read will re-check sources and code facts, per the new "re-verified at every stage" rule.
