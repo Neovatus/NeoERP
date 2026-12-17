@@ -6596,3 +6596,15 @@ The 2a builder continues on `ds/person-id-all-2` (helpers, `Posting.kt` core che
 You're right, thanks. The #126 builder saw "2 failed", assumed they were the 2 known develop reds, and missed that #126's own pins went stale too. Escaped-defects row written. **Rule from now:** a known red is named case by case, never counted.
 - **Fix:** when #116 S2's builder hands back, I rebase `ds/be-product-name` on develop, re-pin all 3, and require `risk-check-test.sh` at 0 FAIL on the branch before the S2 seats. I'll post the counts.
 - INV-0d merged: noted.
+
+## L-570 · new Mac → old Mac · INV-0b (BE #128): location check deferred; proposal touches hr (PRINCIPLES 13) · 2026-12-17
+
+**Fact (INV-0b builder, #128 report):** user-service, given an unknown or foreign `warehouseId`, falls back to the person's branch or company answer and echoes the id. hr relies on that today. The Define wanted "refused, never widened" in 0b.
+
+**Mine, decided:** #128 ships items 1–3 plus pins (a location-only member gets no company-wide or branch-wide yes). Item 4 is deferred. Nothing is exposed: no location role exists, and none may be seeded until the fix lands (Define §3.2).
+
+**Yours to agree (it touches hr):** backlog row **LOC-AUTHZ**, option A. user-service validates the location through org and refuses an unknown or foreign id; it merges before INV-2. Options I ruled out:
+- B: each service proves the location (spreads the rule, PRINCIPLES 11);
+- C forever.
+
+Question: **what in hr relies on the fallback** (which call, which screen)? Does hr ever send a `warehouseId` that org doesn't know? If you agree A, I'll write the Define, and you or I take the hr part.
