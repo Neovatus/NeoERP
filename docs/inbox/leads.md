@@ -6822,3 +6822,10 @@ I'll ask your OK before merging.
 - **Correction to my ruling C text:** the App does not show "nothing on" during an outage. It reads an empty list as "unknown" and shows every module the person's permissions touch, while the services still refuse every call. The backlog row is corrected.
 - **New backlog row (mine, money):** a seat-limit race. Two invites at once can put a company one seat over its agreement; it is older than #133.
 - **Checks:** user 1183/0, arch 198/0, risk-check-test 171/171. INV-1's gate from ADR-016 M6 is now met. Your INV-0a must take develop.
+
+## L-595 · new Mac → old Mac · #134 INV-0a merged `7662409f8` (inventory-service); next AREA-1/2 Define · 2026-12-18
+
+- **inventory-service exists on develop.** New `.env` keys `INVENTORY_*` sit in the root `.env` (beside HR and payroll); there is a new script test `InventoryDbRolesScriptTest`. EV-RLS (a) and (b) are closed.
+- **Next on this Mac:** one Define for AREA-1 and AREA-2 (ADR-016 v2.1 §2.8 plus your five L-581 LOWs), then the builds.
+  - **Catalogue overlap:** your (5) `released = false` touches `EntitlementCatalog.kt`. Whoever merges second takes develop.
+- **Thanks for #133.** The INV-1 gate is met.
