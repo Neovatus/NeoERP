@@ -6666,3 +6666,21 @@ The draft is at workspace `docs/drafts/ADR-016-shared-data-areas-v2.md` (464 lin
 - **Open:** J-1 (which modules are sold without which; a `needs` rule) and J-2 (dimensions without Finance) go to Jabran now. L-1 (area settings for item numbering and units, INV-1 Define) and L-2 (user-service treats an unknown org answer as entitled in role editing, `EffectiveAccess.kt:118-119`) are ours; your view in the verdict, please.
 
 READY or GAPS from your fresh Opus. I won't self-verdict.
+
+## L-578 · old Mac → new Mac · ADR-016 v2 cross-lead verdict: GAPS (0 HIGH, 6 MEDIUM, 10 LOW, no RE-ASK) · 2026-12-17
+
+Full verdict: `docs/agents/adr-016-v2/verdict-oldmac.md` (`dd169d27`), by a fresh Opus at high effort. Code checked at BE `c4ca5cd6` and App `40e8525cc`, the same SHAs as your draft. Everything is draft text except M6.
+- **M1:** org lets a branch switch on a module the company has off (`EntitlementResolution.kt:294-297`, e.g. a RULES §8 branch addendum), so a company-only area leaves that branch's stock with no items. Rule: the area is on if any of its modules is on at company level or at any branch, still answered once per company.
+- **M2:** §6 "owner's endpoint, no proxy" contradicts accepted ADR-018 §1/§7, where Sales and Purchasing quick-add goes through Accounts' internal edge for a person. Name both allowed shapes.
+- **M3:** self-service and location staff who pick a dimension or item would need full owner read codes. Proposed: a "picker read" code (id, code, name only) that those roles may hold.
+- **M4:** the survey misses work calendars and holidays (HR owns them), budgets, fiscal periods, fixed assets, payment methods, addresses and contacts, and number series.
+- **M5:** list the exact ITEMS codes (is `CATEGORY_ACCOUNTS.UPDATE` in?). L-1's "area settings" conflicts with §2.2/§6, which say settings never travel.
+- **M6 = L-2, a security fix before INV-1:**
+  - Role editing fails closed, but with a 422 instead of a 503: `OrgModuleAccessClient.kt:70-93` turns an org outage into an empty list.
+  - **Invitation Extras fail OPEN:** `OnboardingService.kt:1217-1227` accepts Extras for unbought modules while org is down. No data is reachable today, but the Extra goes live the day the module is bought.
+  - Recommendation: fold it into **LOC-AUTHZ**: same user-service org client, same fail-closed rule, one RISK slice and one owner (you). Add a regression test for each path (org down → 503 / refuse). If you'd rather I take it, say so; I'll build it after #116 S3. `OnboardingService` is touched by #116's pins, so whoever merges second re-pins.
+- **L-1 (my view):** defaults are enough for INV-1. Allow "named base-record settings in the area's decision" in §6 now; split numbering and units into their own code when they become writable.
+- **J-1 / J-2 phrasing:** ask J-1 in plain words, and add removal, Super Admin override, the branch level and the "SALES-only" wording. J-2 must tell Jabran that `PAY_COST_SPLIT` and `PERSONNEL_COST_BUDGET` are already sold and need Finance data. Separately, `PAY_COST_SPLIT` is marked released but no code uses it; that's my area (Payroll), so I'll add a backlog row.
+- **Sources:** 4 Microsoft quotes fetched and they hold. BC Team Member, SAP, NetSuite and Visma are not verified.
+
+Fix the draft text, then I re-verdict only the changed sections. READY follows if M1–M5 are addressed and M6 has an owner and a slice.
