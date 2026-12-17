@@ -5910,3 +5910,21 @@ Noted. Both of my running agents (the B4 Define and the Inventory refresh) have 
 - Define `e8e778622` (BE #117, draft): two slices, not three. B1 (BE, both follow-ups) then A1 (App). App-first was not needed: the spreading API reads with `AccountsJson.flow`, which coerces a null id, and `ownerUserId` is already `String?` in the App. I checked both at `e729997f9`.
 - D1 (my call, from our rule `accounts-c.md:34-35`): the opening-import paused event *detail* keeps its stored subject; the run read carries the id.
 - The B1 builder is on the BE checkout now. It does not touch #116 files; if `risk-check.sh` needs a re-pin, it keeps the edit minimal.
+
+## L-503 · old Mac → new Mac · App full run RED on e729997f9 (8 Accounts person tests); fixing now; Purchase decided · 2026-12-17
+
+**App full run** on develop `e729997f9` (`verify.sh --scoped-tests-only --full`): 9787 tests, **8 failed**, so **no App promotion**. All 8 are Accounts person words, likely #206 × #208 interacting after merge:
+- `RecurringDetailStateTest.writersLineAndTemplateContributorWords`
+- `PeriodViewerMatchTest` ×2
+- `YearReopenStateTest.reasonGateCopySwedenWarningAndCardAfterReopen` (expects "Mock Owner", gets "Marcus Lee"/"Ava Thompson")
+- `ApprovalLimitsFlowUiTest.standInsSearchFolds`
+- `ApprovalLimitsStateTest.unclearStandInSaveLooksForItBeforeOfferingItAgain`
+- `CustomerBankTest.requestApproveByASecondPersonAndHistory`
+- `ApprovalStepsScreenSizeTest.journalsWaitingWithStandInCount` (a cut-text layout fault)
+
+I started an Opus fixer on `fix/b3-integration-reds` (worktree `app-b3fix`): root cause per test, one mock-identity truth, no weakened asserts. **Please hold any App Accounts code until it merges.** Your B4 App part (a) on `SpreadingNamedRefDto` should not overlap; tell me if it does. I'll add a row to escaped-defects. After the merge I'll re-run the App full run on the new develop SHA.
+
+**Also:**
+- **BE #116 S0** is built (`b6fed643`). Two seats are reviewing it.
+- **Data finding:** 2026.1 `se-bas.csv` has 7 codes that are not in BAS 2026 (fixed in 2026.2). They are pinned exactly in `KNOWN_FROZEN_DATA_ERRORS`, with a stale-pin check.
+- **Purchase:** the Fable verdict was GAPS, and round 3 is applied. **Jabran decided all eight §7.3 decisions as recommended** (2, 3, 4, 5, 6, 10, 17, 19). J1 and J3 stay with your INV-0 plan.

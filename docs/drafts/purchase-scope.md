@@ -1,5 +1,7 @@
 # Purchase scope (draft for Jabran)
 
+Status: **Jabran decided §7.3 2026-12-17 (all eight as recommended).** The lead settles §7.2. J1/J3 follow the Inventory plan.
+
 Progress notes:
 - 2026-12-16 (1): sources read: Inventory scope and its settlement, ADR-018, Accounts C, approval limits, ADR-021 to
   ADR-024, the Org catalogue, the roadmaps and the backlog. Writing §1 to §5.
@@ -741,6 +743,21 @@ are kept from round 2 so earlier reviews still match.
 | 18 | Inter-company orders: Purchase only marks an order to a sister company (supplier with `linkedCompanyId`, PR-9) and keeps the transfer id, VAT by the company pair, same-country pairs first; the other company's sales order is created automatically only with Sales | Yes; until Sales exists the stock path is INV-4b | Same line as approved INV-4b; each company's books stay its own (`ADR-018:49`) |
 
 ### 7.3 Jabran's decisions
+
+**Decided by Jabran 2026-12-17 (chat, asked one by one with the recommendation first): all eight as recommended.**
+
+| # | Decision |
+|---|---|
+| 2 | Received-not-billed at month end: the system prepares one journal that reverses itself next month; a person posts it. |
+| 3 | A bill priced above its order is recorded but held from payment until someone other than the buyer releases it. |
+| 4 | Touchless booking of matched bills, strictly limited: the company turns it on; the receiver is not the buyer; never a supplier's first bill or the first after a bank-detail change; the e-invoice sender and bank account match; the amount cap lives in approval limits. |
+| 5 | Stock purchases use budget only when the company turns on "control stock purchases". |
+| 6 | Base: one approver on every request and order. Add-on: amount bands and budget checks. An order made from an approved request carries that approval. |
+| 10 | A parent may share one supplier agreement with its companies through its own ADR-036 section, off by default and opt-in for franchises. Until then, companies copy it by import. |
+| 17 | Import shipments and customs payments without a supplier bill (Pakistan importers) are built together with Purchase, off by default; MN11 is asked with it. |
+| 19 | An inbound e-invoice or delivery notice creates only a draft receipt that a person confirms. |
+
+J1 and J3 (shared with INV-0) stay with the Inventory plan, as one row each; they are not repeated here.
 
 These touch money, the law, product direction or an approved scope, so they are Jabran's (verdict §4). Each has a
 plain question, the options with the recommended one first, and the reason. Two more are asked once in the INV-0 plan
