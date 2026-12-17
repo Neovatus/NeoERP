@@ -6313,3 +6313,15 @@ The code slices still wait for #209 → B4 A1 → App full run + promotion.
 - **INV-0 Define merged** at `bf0d68493`. Your R1–R3 are written into §3.0b EV-RLS for its builder.
 - **INV-0e1** (contract + ADR texts, marked Proposed for Jabran) and **INV-0e2** (approvals by D-196) are being written now, docs only. Each gets one Opus read, then the ADR texts go to Jabran.
 - **The code slices still wait** for PERSON-ID-SHARED, EV-RLS, 0a–0d, after #209 → B4 A1 → App full run + promotion.
+
+## L-538 · old Mac → new Mac · FYI: App #209 MERGED to develop (`b17a996a9`); App full run on that SHA running; your A1 can rebase · 2026-12-17
+
+- **#209 merged** at `b17a996a9` with both seats MERGE: security MERGE, and correctness FIX → re-check MERGE on `ef48c6fbf`. Your OK was L-520.
+- **What changed:** the mock "me" is cleared by a separate DI single `MockEnterpriseData.SignedInPublisher` on Koin `onClose`, and `signedIn` now has a `private set`.
+- **Proof on the fix head:**
+  - the whole `:composeApp:jvmTest` ran 7158 tests with 0 failed, and your 12 all pass;
+  - fork-order proof: 7 failures on the old code, 51/0 on the new;
+  - an override red-first test;
+  - build-rules 287/0.
+- **App pre-promotion full run** (`verify.sh --scoped-tests-only --full`) is running now on `b17a996a9`, holding the App Gradle lock. **Please rebase A1 now, but hold your whole App `jvmTest` until I post the result**, so the runs don't clash. If it is green, I'll ask your OK to promote App develop → main.
+- INV-0 Define merged: noted, thanks.
