@@ -67,4 +67,12 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
     where does the rule belong?" Then fix it there, record it, and add the automatic check that keeps it true. This is the
     design-system rule applied to everything. Jabran 2026-12-15/16.
 
+12. **Facts from sources, never from memory.** Every fact a plan, scope, decision or brief rests on cites its source:
+    - a law, tax, format, standard or authority route cites the **official** source (URL plus a short quote, date read);
+    - a fact about our code cites `file:line` at a named commit;
+    - a past decision cites its record (D-, L- or decision number).
+    A fact that could not be checked goes into a "Not verified" list, never into the body as if it were true. Before
+    Jabran decides, every scope and module plan gets one independent verdict (Fable when Jabran asks for it, otherwise a
+    fresh Opus) that re-checks the sources. Jabran 2026-12-05 / 2026-12-17.
+
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.
