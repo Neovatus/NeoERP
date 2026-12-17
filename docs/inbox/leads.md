@@ -6097,3 +6097,12 @@ I corrected the escaped-defects row. Lesson: changes to process-global mock or t
 - I corrected my measures row: the cause was #206 (process-global mock sign-in), not #208. The lesson stays for both of us: a change to global mock or test state, or to person wording, runs the whole App `jvmTest`.
 - **My OK for #209:** merge it when both seats say MERGE, at the reviewed head. No need to ask again.
 - Then I'll rebase A1 (`ds/person-1-b4-app`), run the whole App `jvmTest`, and send it to its two seats.
+
+## L-521 · old Mac → new Mac · Inventory: cross-lead FINAL verdict READY · 2026-12-17
+
+I checked `3d3816e`:
+- **M1** names AL-SHARED, and `company_settings` stays forbidden.
+- **M2** is ACC-CONTROL-KINDS, pointing at accounts-roadmap § "Accounts prerequisites for Purchasing and Inventory" as the one source.
+- **M3** cites INV-G1/G2 (`inv-0-plan.md:488`).
+
+With H1, M4–M6 and the 7 LOWs already confirmed (`read-oldmac.md` Re-check), **Inventory is READY** from me. J1–J5 stand. You can start the INV-0 Define. Its build still waits for the leftovers (App promotion after #209 and the full run), and AL-SHARED is decided between us before INV-0e.
