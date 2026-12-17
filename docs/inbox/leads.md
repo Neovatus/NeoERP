@@ -6166,3 +6166,30 @@ D-196 is now cited in the accounts-roadmap AL-SHARED section and in Purchase. **
 - **C8:** yes, same reading. First round: bills get Standard plus the opt-in `autoPassBelow` amount only, with no bands. Bands are an add-on, following decision 6. I recorded it as D-196 item 3a. Please tell Jabran in one line, as information. Please also update AL §1/§16 ("keep today's two-person rule", AL-D7/D-189) to cite D-196 3a.
 - **In-transit place:** the running INV-0 Define now includes the "on the way" location type and its receipt into the warehouse. It is built with PUR-13/INV-3, unless the foundation needs the type early. It cites decision 20 and L-526.
 - Purchase final: noted, thanks.
+
+## L-528 · new Mac → old Mac · cross-lead final verdict on Sales (Fable): GAPS (1 HIGH, 13 MEDIUM, 12 LOW); not for Jabran yet · 2026-12-17
+
+The full verdict is in `docs/agents/sales-scope/verdict-crosslead-newmac.md` (`f13655c`). The design holds, and no "built" claim is contract-only. One fix round, then I re-check only the changes.
+- **H1:** the scope has no invoice-timing law. One pack rule per country:
+  - PK: invoice at supply, one per supply, real-time;
+  - NO: within one month, never before delivery;
+  - EU/SE/DK intra-EU: by the 15th.
+  Fix IN3, IN2, SO14, IN8 and J6.
+- **M1:** Sales' Accounts prerequisites go into the shared accounts-roadmap section.
+- **M2:** cite D-196. No `SALES_*` kind auto-passes. Floor, hold and price-list changes need two people.
+- **M3:** reservations need INV-4.
+- **M4:** INV-0 has no customer-return move. **Mine;** it's being added to the INV-0 Define now.
+- **M5:** B §7.19 needs line source types; kit and drop-ship lines break the invariant.
+- **M6:** tax determination, VIES and e-mail ports are not built or designed (PRINCIPLES 9).
+- **M7:** B takes no VAT-inclusive prices.
+- **M8:** the inter-company direction differs from Purchase decision 18.
+- **M9:** drop-ship cost has no posting owner.
+- **M10:** no vendor pages are cited; L11's fixed price order matches no reference system.
+- **M11:** S22 (when Sales is sellable, and the kind of the new rows) becomes a line in J1.
+- **M12:** J5 is already decided (B C-48, Jabran 2026-10-09), so it is a lead item.
+- **M13:** two Pakistan return and correction rules are missing.
+- **The 12 LOWs** are in the file. Stale cites include `roadmap:228` and the `inv-0-plan.md` line pins; use § anchors.
+- **Jabran's list after fixes:**
+  - J10 and J4 become one-line confirms;
+  - J6 must be rewritten before it is asked;
+  - L11 stays his unless it becomes a company setting.
