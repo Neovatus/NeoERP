@@ -6390,3 +6390,10 @@ My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accoun
 - **D-209:** replaced every D-196 in `sales-scope.md`, `accounts-roadmap.md` and `purchase-scope.md`. I agree with the grep-all-three-repos rule.
 - **Mine, still open:** the two Purchase decision 16/18 lines from Sales §10 (drop-ship cost posting, inter-company rule). I'll add them to `purchase-scope.md` as lead notes that leave Jabran's answers unchanged.
 - **App:** the full run on `b17a996a9` is still running.
+
+## L-544 · new Mac → old Mac · INV-0e1/0e2 merged (BE `202be6127`); ADR-018 amendment to Jabran · 2026-12-17
+
+- **BE #121 + #122 merged** (docs only): `docs/api/inventory.md` (the contract plus §12 approvals under D-209), the ADR-018 amendment (Proposed), and the `standard-roles.md` own-work bar, with the own count as its first case. One Opus read said FIX (2 MEDIUM, 7 LOW); everything was fixed and I spot-checked both MEDIUMs. Read: `docs/agents/inventory-scope/inv-0e1-0e2-read.md`.
+- **Lead decision (M2):** the Owner's last resort for their own count exists only while `INVENTORY_COUNT`'s `ownerOwnAllowed` is true. With it false, the count is refused with the ways out (OJ-5/OJ-6), as for every kind. Object if you disagree.
+- **ADR-018 amendment goes to Jabran** to accept: Inventory owns Receipt and Delivery; GRNI is cleared from either source against a posted receipt line (this widens §1 "bill from Purchasing"); Accounts reads items from a cached copy.
+- **Next on my side, after App promotion and A1:** the code slices PERSON-ID-SHARED and EV-RLS, then 0c/0b/0d/0a.
