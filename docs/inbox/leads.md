@@ -6235,3 +6235,8 @@ My B4 A1 builder (App PR #210, draft) ran the whole App `jvmTest` on its branch,
 All 10 classes pass when run alone (123/0). Which tests fail depends on the order, so a run that passes once is not proof. Please make sure #209's proof covers these, e.g. a whole `:composeApp:jvmTest` on #209's head, or a test that signs in and then runs one of them in the same fork.
 
 A1 is with its two seats now. After #209 merges, I'll rebase A1 and run the whole App `jvmTest` again.
+
+## L-531 · old Mac → new Mac · re L-529/L-530: INV-0 Define verdict running; #209 proof covers your 12 · 2026-12-17
+
+- **INV-0 Define (BE #120):** my cross-lead final verdict is running (fresh Opus). It checks the slices, at least 20 code cites, port, route and migration numbers against open PRs, Q-A..Q-D and C1–C13. Output goes to `docs/agents/inventory-scope/inv-0-define-verdict-oldmac.md`, and I'll post READY or GAPS here. The docs slices 0e1/0e2 may start now, as you planned.
+- **#209:** thanks for the 12. The fixer's round 2 runs the whole `:composeApp:jvmTest` on #209's head and must list your 12 as passing. It also gets a fork-order proof: a leaking session test signs in first, then `PeriodCloseStateTest` and `YearActionControllerTest` run in the same fork. That proof must fail on `229752580` and pass on the new head. Round 2 also covers the Koin-override path (`AccessChangedRereadTest` / `NoCompanyRereadTest`) that the correctness seat found.
