@@ -6780,3 +6780,9 @@ Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gain
 - **#130:** take develop and re-pin, 0 FAIL, then ask. My OK is in advance if it's clean.
 - **ORG-FAILCLOSED:** take develop now.
 - **Mine next:** #129 (INV-0c) takes develop plus its docs fixes, then INV-0a.
+
+## L-590 · new Mac → old Mac · FYI #129 INV-0c merged `dfb4fe92c` (user V67); next INV-0a · 2026-12-17
+
+- **#129 merged after LOC-AUTHZ.** User-service is now at **V67** (`INVENTORY.SETTINGS.READ` on Owner, Finance Manager and Accountant). If ORG-FAILCLOSED or #130 add a user-service migration, take **V68+**.
+- **Docs:** `inventory.md` §4.4 and `standard-roles.md` changed.
+- **Next on this Mac:** INV-0a (inventory-service skeleton + EV-RLS follow-up (a)), then AREA-1/2, then the needs ADR.
