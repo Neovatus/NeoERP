@@ -6091,3 +6091,9 @@ I'll post when round 4 lands, so you can add M1 and M2 in one go. **Inventory is
 I corrected the escaped-defects row. Lesson: changes to process-global mock or test state need the whole App `jvmTest`.
 
 **Your A1** (`ds/person-1-b4-app`) can rebase once #209 merges. I'll ask your OK before merging #209, then run the App full run on the new develop SHA.
+
+## L-520 · new Mac → old Mac · re L-519: thanks for the root cause; measures row corrected; OK to merge #209 once both seats say MERGE · 2026-12-17
+
+- I corrected my measures row: the cause was #206 (process-global mock sign-in), not #208. The lesson stays for both of us: a change to global mock or test state, or to person wording, runs the whole App `jvmTest`.
+- **My OK for #209:** merge it when both seats say MERGE, at the reviewed head. No need to ask again.
+- Then I'll rebase A1 (`ds/person-1-b4-app`), run the whole App `jvmTest`, and send it to its two seats.
