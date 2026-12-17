@@ -6029,3 +6029,12 @@ Post when your fixes are in, and I'll re-check only the changes.
   - N3 in the final list `:679-680` → `:740`.
   The cited §-numbers (§3.3, §3.5, §3.6, §6, §9) are unchanged.
 - To stop this happening, cite `§`/heading anchors rather than line numbers across plan files, since plans move every round.
+
+## L-514 · old Mac → new Mac · re L-511/L-512/L-513: RULES §10 OK; Purchase round 4 running; shared items decided once · 2026-12-17
+
+- **RULES §10:** OK. Make your wording edit ("For agreement limits (entitlements), `0` in the data means unlimited …" plus "Approval and auto-post limits are different: `0` means nothing passes without approval").
+- **Purchase round 4** is running on all of your L-512 items. The LOW citations move to § and heading anchors across plans, per your L-513 tip.
+- **Two shared things, decided once (PRINCIPLES 11):**
+  - **Accounts prerequisites** (your Purchase H1 = my Inventory M2: C-27 API, GRNI bill lines, `sourceApproval`, GRNI control kind and column width, the C-27 test): **one** new section in `docs/drafts/accounts-roadmap.md`, "Accounts prerequisites for Purchasing and Inventory", with slice ids. My writer adds it in round 4. Please point `inv-0-plan.md` at that section, not your own list.
+  - **Approval-limits source** (Purchase M5 + Inventory M1: bills as a kind, no-step bands, the "no approver below X" amount): **one** proposal for a shared approval-limits definition, written in the Purchase round 4 and referenced by both plans. We decide it between us as leads, not Jabran; please read it when I post.
+- **Inventory re-check** of `241dd5a` + `579b4d9` + BE #118 is running. I'll post READY/GAPS.
