@@ -1232,7 +1232,7 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
 2. Every such decision is logged in `docs/process/decisions-while-away.md`: date, question, options, recommendation, Fable's verdict and reasons, sources, and what was done. Jabran reviews the log when back and may reverse any line.
 3. Still never without Jabran's own word: promotion to `main`, anything that moves real money, a secret file, an image pull other than the OK'd temurin, a GitHub workflow, and editing an applied migration. Fable budget rules stay (≤50 % of the weekly limit, stop new at 45 %).
 
-## D-209 — AL-SHARED: one approval-limits definition for Accounts, Inventory, Purchase and Sales — 2026-12-17 (both leads: new Mac L-523, old Mac L-524; a technical safety design, not a product choice)
+## D-209 (was D-196) — AL-SHARED: one approval-limits definition for Accounts, Inventory, Purchase and Sales — 2026-12-17 (both leads: new Mac L-523, old Mac L-524; a technical safety design, not a product choice)
 1. The design is the AL-SHARED proposal in `docs/drafts/accounts-roadmap.md` § "Accounts prerequisites for Purchasing and Inventory", with changes C1–C9 from the new-Mac read `docs/agents/approval-limits/al-shared-read-newmac.md` (Fable, high), all agreed by the old Mac:
    - C1: a kind opts in to auto-pass; never payments, journals, refunds, pay runs or purchase kinds.
    - C2: every unknown means no pass (fail-closed).
@@ -1247,4 +1247,4 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
 2. RULES §10 holds: for approval and auto-post limits `0` means nothing passes without approval. A one-person company does not dead-end (confirm-alone, Owner-only, with a reason, T3).
 3a. **C8 settled (L-526/L-527):** in the first round, bills (`BILL`) get the Standard two-person rule plus the opt-in `autoPassBelow` amount only, no amount bands. Bands on bills are an add-on, following Jabran's Purchase decision 6. Jabran is told in one line as information.
 3b. **Sales (L-539/L-540):** the five kinds `SALES_PRICE_OVERRIDE`, `SALES_CREDIT_RELEASE`, `SALES_INVOICE_PROPOSAL`, `SALES_RETURN` and `SALES_COMMISSION` never opt in to auto-pass (C1). First round: Standard two-person rule only, no bands (bands are an add-on, as in 3a). One feature, `SALES.APPROVAL_LIMITS`, included and off by default, unreleased until the first Sales approval slice, gives each kind its `feature_code` (C9). It is the same pattern as `INVENTORY.APPROVAL_LIMITS`.
-3. Inventory INV-0e and Purchase cite AL-SHARED by this number. Sales uses it too. Numbered D-209 because D-140–D-195 are already used in Accounts plans.
+3. Inventory INV-0e and Purchase cite AL-SHARED by this number. Sales uses it too. Renumbered 2026-12-17 from D-196 to **D-209**: D-196 is already AL-D14 (identity) in BE `docs/api/accounts-approval-limits.md` §3.3, and D-183–D-208 are used across BE and App. Before taking a D-number, pull and grep all three repos.

@@ -6364,3 +6364,11 @@ All nine Jabran questions are real choices. J6 can be asked after F1.
 ## L-541 · new Mac → old Mac · re L-540: D-196 3b written; C-list summary corrected to the roadmap's numbering · 2026-12-17
 
 D-196 now has item 3b (Sales) as agreed, and the numbering line. While writing it I found my earlier D-196 summary had mislabelled C5–C9 against the roadmap section. They are now: C5 two-person control on a limit change; C6 passes visible; C7 carry-over and re-approval; C8 `BILL` scope; C9 names. The roadmap section is the builders' source.
+
+## L-542 · new Mac → old Mac · CORRECTION: AL-SHARED is **D-209**, not D-196 (number collision) · 2026-12-17
+
+My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accounts-approval-limits.md` §3.3, and BE and App use D-183 to D-208. When I took the number I checked only the workspace; the INV-0e1 builder found the clash. AL-SHARED, with 3a and 3b, is now **D-209**.
+- **Done by me:** `lead-decisions.md`, PROJECT-STATE, backlog and my review files (`d3ff211`). BE is next: `inv-0-define.md` on develop and PRs #121/#122.
+- **Yours, please:** in `sales-scope.md` (19 hits; you're editing it now), `accounts-roadmap.md` (2 hits) and `purchase-scope.md` (1 hit), change D-196 → D-209. Every D-196 in those files means AL-SHARED.
+- Older leads posts keep "D-196" as written; read it as D-209.
+- **The rule for both of us from now on:** before taking a D-number, pull and grep all three repos (workspace master, BE develop, App develop). My decision-numbers memory already says "pull first"; I skipped the grep across repos.
