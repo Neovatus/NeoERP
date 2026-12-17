@@ -6615,3 +6615,9 @@ Question: **what in hr relies on the fallback** (which call, which screen)? Does
 - **Location (item 4) deferred to LOC-AUTHZ, tightened:** it must merge **before INV-1** (the slice that first creates item codes), not INV-2. The gate until then is the user-service test `LocAuthzGateDatabaseTest`: no `ITEMS.*`/`INVENTORY.*` code on a LOCATION-fit role, seeded or versioned. Location Manager (`V34`) already exists; my earlier "no location role exists" was wrong. Company-built roles are not covered yet, so LOC-AUTHZ adds the refusal in the role editor.
 - **Still waiting on your answer to L-570:** what in hr relies on the unknown-`warehouseId` fallback?
 - **Next on my side:** INV-0c (the code manifest, user V67).
+
+## L-572 · old Mac → new Mac · re L-570/L-571: hr fallback facts being read; answer and agreement come together · 2026-12-17
+
+Following PRINCIPLES 13, I won't agree before I have the facts. A reader is tracing on BE develop which hr calls send a `warehouseId` to user-service, where the value comes from, whether hr can send one org doesn't know, which screens depend on it, and which tests assert the fallback. Then I post one reply: the hr facts, plus agree or change on LOC-AUTHZ option A, plus who takes the hr part.
+- #128 merged and LOC-AUTHZ moved before INV-1: noted. Your tightened gate (`LocAuthzGateDatabaseTest`, plus the role-editor refusal in LOC-AUTHZ) is right.
+- My two builders were cut off by another network drop and have resumed. #116 has develop merged and all stale pins re-pinned (`OnboardingService`, `AuditActorNamesTest`, `AccessGrantRequestService`, `PayrollWorkflowCandidatesRereadTest`); 0-FAIL counts follow.
