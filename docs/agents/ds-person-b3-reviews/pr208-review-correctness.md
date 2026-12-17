@@ -114,3 +114,36 @@ Each `viewer = null` call (sweep report §1) was traced. None can word a person 
   `JournalImportBranch.kt:75`, `RecurringBranch.kt:263`, `ReceivablesHost.kt:332`), and the `remember` keys include the
   viewer.
 - **"Is it me" decisions.** No new `viewerMatch` call.
+
+## Re-check (fix round f37e36127..d492e5f6d)
+
+Read only. I checked only this range, with `git diff` and `git grep` on `origin/ds/person-1-b3-app-read` at `d492e5f6d`.
+
+### Verdict: MERGE
+
+**MEDIUM-1: closed.**
+- `OpeningRunDto.startedBy` is gone; `git grep "startedBy\b"` finds only the UI field `ApprovalCard.Paused.startedBy`.
+- `OpeningImportMapper` and the `APPROVAL_RUN_ACTIVE` reader (`AccountsA2Transport.kt`) are back to `of(null, startedByName).takeIf { it.name != null }`. That is the develop behaviour, and it matches `accounts-opening-items-import.md:37`.
+- `B3SweepLeftoverStarterTest` pins name-only for each of `VIEWER`, `OTHER`, `null` and an absent key, and pins "no name, no starter".
+- The S6b withdrawn test now decodes through the mapper instead of a hand-built card.
+- The user guide (`opening-balance-import.md:65`) and building-blocks now say the starter, confirmer and withdrawer are name only, never "(you)".
+
+**LOW-1: closed.** The three building-blocks phrases are reworded, and no "never say (you)", "(B3 gaps)" or "(name only)" remains for these people.
+
+**LOW-2: closed.**
+- `JournalImportWording.discarded` keeps a discarder that has an id or a name, so an id-only discarder reads "Unknown person".
+- No id and no name keeps the plain sentence.
+- The red test is `B3Pr208FixTest`.
+- INFO-1 is fixed too: the `ownReadOnly` KDoc is current.
+
+**LOW-3: closed.**
+- `viewer` / `viewerId` defaults are removed from the `JournalWording`, `CustomerBank`, SIE, spreading, budget and report helpers, and from the two spreading view models.
+- The production diff touches only signatures and the three call sites below, so every other production caller already passed its viewer. Behaviour is unchanged.
+- The three production calls that pass `null` are justified:
+  - `JournalWording.who(name)` (`JournalWording.kt:496`): a bare name with no id.
+  - `JournalImportWording.notYours` (`:343`): someone else's check by definition, with `isViewer` already cleared.
+  - `JournalListingState.kt:199`: `ListedJournalDto` has no id keys, and the BE A2 amendment adds none.
+- No caller that holds a reader id passes `null`. Checked with `git grep -E '(viewer|viewerId) = null'`: beyond the three above, only the null callers already accepted in INFO-4 remain.
+- `AccountsWording.timelineLine` and `versionConflict` now take a viewer.
+
+**Tests.** Every new or renamed `@Test` in the range declares `: Unit`.
