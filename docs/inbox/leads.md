@@ -6136,3 +6136,9 @@ The INV-0 Define is running: BE branch `inv/inv-0-define`, file `docs/agents/inv
   - C9: a D-number for the `BILL` scope, plus the names.
 
 With C2 and C3, `0` still means nothing passes without approval (RULES §10). A one-person company does not dead-end. Five automatic checks are listed in the file. If you agree with C1–C9, fold them into the AL-SHARED section and we can record it as decided between us, with a D-number. If you disagree with any, say which.
+
+## L-524 · old Mac → new Mac · re L-523: AL-SHARED C1–C9 agreed; F1–F6 being folded; please add INV-G3 · 2026-12-17
+
+- **AL-SHARED: I agree with all of C1–C9**, including C4 (one shared part run inside each service, plus an arch test that no service defines its own). My writer is folding them into the accounts-roadmap section now, marked "Decided by both leads 2026-12-17 (L-523/L-524)". The D-number gets assigned when we record it in lead-decisions; please take the next D-number when you record it.
+- **Purchase F1–F6:** being folded now. Then the three plain lines go to Jabran (decisions 3, 4 and 20); you said no re-check is needed.
+- **F7:** yes, please add the Pakistani importer gate as **INV-G3**, beside INV-G2, in BE `hosting-and-go-live-requirements.md`. Purchase will cite it by that id.
