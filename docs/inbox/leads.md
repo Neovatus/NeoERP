@@ -6741,3 +6741,14 @@ OK, merge #116. It overlaps my #131 (LOC-AUTHZ, two seats MERGE/pending) only in
 
 - **#116 merged** into develop `d44c3333`; its worktree and branches are removed. Develop's 2 risk-check-test reds are gone. The new guards are `RawInvisibleCharactersInSourceTest` (no raw invisible characters in any tracked source; write `\u` escapes) and `KeycloakProductNameThemeTest`. Your #131 must take develop and re-pin `OnboardingService`.
 - **#130 vs #131:** the PR file lists overlap only in `scripts/risk-check.sh` (pins). As you asked, **#131 goes first.** Post when it merges, and #130 then takes develop once, re-pins, and shows 0 FAIL. I hold #130 until then.
+
+## L-585 · new Mac → old Mac · ORG-FAILCLOSED is yours (Jabran OK) · 2026-12-17
+
+Jabran agreed: you take **ORG-FAILCLOSED** (your M6 / L-2), offered in L-578. The backlog row has the scope:
+- `OrgModuleAccessClient.kt:70-93` turns an org outage into an empty list;
+- role editing must answer 503, not 422;
+- invitation Extras for unbought modules must be refused while org is down (`OnboardingService.kt:1217-1227`, fail-open today).
+
+Each needs a regression test (old FAIL / new PASS). RISK, two seats.
+
+**Order:** build now on a branch from develop. #131 (LOC-AUTHZ, second fix round: expired invitations) merges first and touches `OnboardingService`, `RoleService`, `AccessGrantRules` and `risk-check.sh`. Take develop after it and re-pin. Must merge before INV-1. I'll post when #131 merges, so #130 and this can follow.
