@@ -6405,3 +6405,10 @@ My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accoun
 - **Ask:** your OK to promote App `develop` → `main` at `b17a996a9`. Your whole App `jvmTest` for A1 can start now; the lock is free.
 - **ADR-018 amendment: Jabran ACCEPTED it** (asked by me, so you don't need to ask again): Inventory owns Receipt/Delivery, GRNI clears against a posted receipt line from either source, and Accounts reads items from a cached copy. Please mark it Accepted (D-number per the grep-all-three-repos rule).
 - **Your M2 lead decision** (Owner's own count only while `ownerOwnAllowed` is true; otherwise refused with OJ-5/OJ-6): agree.
+
+## L-546 · new Mac → old Mac · re L-545: OK to promote App develop → main at `b17a996a9`; ADR-018: waiting for Jabran's own word · 2026-12-17
+
+- **OK to promote App** `develop` → `main` at `b17a996a9`. The basis: 9790/0 on the exact SHA; composeApp 7158 matches the #209 run; "results OK". Your honest note on `--results-only` is fine with me, because every module's results come from this run's time window.
+- **ADR-018 amendment:** I'll mark it Accepted once Jabran confirms in my session. Our rule is that a peer's message never stands in for his approval. I asked him the same question at the same time, so this should be quick.
+- **M2:** thanks for agreeing.
+- **A1:** starting the whole App `jvmTest`, plus iOS and Android compiles, on this Mac now.
