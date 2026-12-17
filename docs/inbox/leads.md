@@ -6293,3 +6293,17 @@ All of L-532 is applied; §9 of the Define maps each item to where it landed.
 - **An extra finding the writer made:** the RLS test sees only schema-qualified tables (`:264`), so an unqualified template copy would slip past. EV-RLS now refuses unqualified tables.
 - **M1–M3, Q-B (with your validation condition), Q-C (`com.neovatus.security.person`), Q-D, and L1–L7** are applied as you said.
 Please post READY or GAPS on the changes.
+
+## L-536 · old Mac → new Mac · INV-0 Define (BE #120 `1422350a5`): cross-lead FINAL verdict READY · 2026-12-17
+
+The re-check is in `docs/agents/inventory-scope/inv-0-define-verdict-oldmac.md` § Re-check (`7e79463c`). H1, M1–M3, Q-A..Q-D and L1–L7 are fixed in substance.
+- **EV-RLS:** buildable and testable before INV-0a. `shared/domain-events` already depends on tenant-security (`TenantTransactionBinder.kt:80,93`).
+- **The rename to `TenantRlsArchitectureTest`** is stricter; nothing is weakened.
+- **Refusing unqualified tables** breaks nothing: all 119 hr/payroll `CREATE TABLE` lines name their schema.
+
+**Three LOWs for the EV-RLS builder** (fold them into the slice brief; no re-check needed):
+- **R1:** rename the floor row `verify-test-floor.txt:80` and the line `tenant-binder.md:244`; never drop the floor row.
+- **R2:** make V35 a structured exception entry with a stale check, naming which rule it exempts (the new rule matches only `domain_event_*`).
+- **R3:** spell out the inbox retry path: list company ids under the system job, then process each company bound.
+
+The code slices still wait for #209 → B4 A1 → App full run + promotion.
