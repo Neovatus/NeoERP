@@ -943,7 +943,7 @@ question (settled by D-209, S25).
   floor, hold, commission plan and active price list changes follow the propose/confirm pattern).
 - `purchase-scope.md` and `inv-0-plan.md` cite the ACC-PRE section by its old name "… for Purchasing and Inventory";
   the section was renamed "… for Purchasing, Inventory and Sales" and says so in its first lines.
-- `purchase-scope.md` (re-check F11, not edited by this draft): under decision 16 add "Cost of sales: the supplier
+- **Done 2026-12-17 (L-543):** lead notes added to `purchase-scope.md` §7.2 under decisions 16 and 18. Text (re-check F11): under decision 16 "Cost of sales: the supplier
   bill line posts to cost of sales with the sales order line's dimensions (ACC-DROPSHIP, `sales-scope.md` §7.2 L9);
   a drop-ship sale invoiced before the bill joins decision 2's month-end accrual, to cost of sales." Under decision
   18 add "Either side may start the pair; the one rule is `sales-scope.md` §7.2 L10." Neither changes an approved

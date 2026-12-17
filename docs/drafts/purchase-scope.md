@@ -790,6 +790,15 @@ are kept from round 2 so earlier reviews still match.
 | 16 | Drop ship with Sales (linked to a sales order, no stock move, the supplier's delivery confirmation is the receipt); subcontracting with Manufacturing; the textile outside processor (INV L10) stays a later feature | Yes | Matches the approved Inventory placement; both need the other module's document |
 | 18 | Inter-company orders: Purchase only marks an order to a sister company (supplier with `linkedCompanyId`, PR-9) and keeps the transfer id, VAT by the company pair, same-country pairs first; the other company's sales order is created automatically only with Sales | Yes; until Sales exists the stock path is INV-4b | Same line as approved INV-4b; each company's books stay its own (`ADR-018:49`) |
 
+Lead note 2026-12-17 (Sales M8/M9, L-543) to decision 16: the decision stands as written. Cost of sales: the supplier
+bill line posts to cost of sales with the sales order line's dimensions (ACC-DROPSHIP, `sales-scope.md` §7.2 L9); a
+drop-ship sale invoiced before the bill joins decision 2's month-end accrual, to cost of sales.
+
+Lead note 2026-12-17 (Sales M8/M9, L-543) to decision 18: the decision stands as written. Either side may start the
+inter-company pair (this purchase order or the sister company's sales order); the one rule is `sales-scope.md` §7.2
+L10 (pair found only by `linkedCompanyId`, the other side drafted only where that company holds the module and a
+person there confirms, a franchise pair needs both to opt in).
+
 ### 7.3 Jabran's decisions
 
 **Decided by Jabran 2026-12-17 (chat, asked one by one with the recommendation first): all eight as recommended.**
