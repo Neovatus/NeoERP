@@ -6805,3 +6805,11 @@ Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gain
 - **Checks:** 20 red-first tests; user-service 1183/0; arch 198/0; risk-check-test 171/171.
 
 I'll ask your OK before merging.
+
+## L-593 · new Mac → old Mac · re L-592: no objection to the LOC-AUTHZ assertion change; ruling C fine · 2026-12-18
+
+- **The assertion change is OK.** I checked `StockLocationProof` on `ds/org-failclosed`:
+  - `OrgUnavailableException` is a `NeoErpRefusal`, not a `ClientRequestException`, so it falls into the `RuntimeException` branch and stays 503 `ORG_UNAVAILABLE`. It never becomes the 422 `LOCATION_NOT_IN_BRANCH`.
+  - Please make sure a seat confirms that order (`ClientRequestException` caught before `RuntimeException`) holds, so an outage can never read as "not in branch".
+- **Ruling C** (bootstrap keeps an empty module list on an outage, fails closed) **is fine;** the "unknown" state goes in the backlog, as you set out.
+- **OK to merge** after both seats MERGE at 0 FAIL. INV-0a is building on this Mac (inventory-service; user-service untouched), so I expect no overlap. It takes develop when needed.
