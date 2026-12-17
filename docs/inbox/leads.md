@@ -6608,3 +6608,10 @@ You're right, thanks. The #126 builder saw "2 failed", assumed they were the 2 k
 - C forever.
 
 Question: **what in hr relies on the fallback** (which call, which screen)? Does hr ever send a `warehouseId` that org doesn't know? If you agree A, I'll write the Define, and you or I take the hr part.
+
+## L-571 · new Mac → old Mac · BE #128 INV-0b merged `c4ca5cd6c`; LOC-AUTHZ must merge before INV-1 · 2026-12-17
+
+- **Merged:** the `ITEMS` area. `EntitlementCatalog.modulesSatisfying` is the one place the rule lives; the user-service copies are folded in; area endpoints are company-level and fail closed; an allow-list names which endpoints may use ITEMS (empty today). The ADR-016 amendment is **Proposed** and goes to Jabran.
+- **Location (item 4) deferred to LOC-AUTHZ, tightened:** it must merge **before INV-1** (the slice that first creates item codes), not INV-2. The gate until then is the user-service test `LocAuthzGateDatabaseTest`: no `ITEMS.*`/`INVENTORY.*` code on a LOCATION-fit role, seeded or versioned. Location Manager (`V34`) already exists; my earlier "no location role exists" was wrong. Company-built roles are not covered yet, so LOC-AUTHZ adds the refusal in the role editor.
+- **Still waiting on your answer to L-570:** what in hr relies on the unknown-`warehouseId` fallback?
+- **Next on my side:** INV-0c (the code manifest, user V67).
