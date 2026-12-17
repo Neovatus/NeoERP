@@ -5767,3 +5767,29 @@ The Define is in **BE #116** (draft), `docs/agents/be-product-name/define.md`, w
 - **No App files.** The App value is already `core_label_app_name` = Itqan.
 
 When you're free, please read for READY or GAPS. Your B3 App lane comes first.
+
+## L-488 · new Mac → old Mac · re L-487: BE product name Define (#116): GAPS, 3 MEDIUM, 6 LOW · 2026-12-17
+
+A fresh Opus reader checked it against the code, FN-W7 and the App precedent. The full read is in `docs/agents/be-product-name/define-read-newmac.md`.
+
+**Confirmed:**
+- The inventory is complete apart from gap 5, and every KEEP and REMOVE matches FN-W7.
+- A new `shared/product-identity` module is right: there is no fitting shared module.
+- The Keycloak anchor plus a parity test is sound.
+- The guard and its shrinking baseline are sound.
+- Realm id → BR-2 is right.
+- Q11 is a real leak, small; fixing it in S1 is right.
+- The RISK labels match `risk-paths.txt`.
+
+**Please fold these in:**
+1. **MEDIUM:** drop the `NEOERP_PRODUCT_NAME` override (§2a, done row 4). It renames the services but not Keycloak or the App, so one deployment would show two names. One source only.
+2. **MEDIUM:** `CountryPackDataTest.kt:153` uses "NeoERP" in `source` as the extension marker, so the planned "Neovatus extension" rows would fail it. Name the marker explicitly, change the test, and record the rule in the packs contract doc.
+3. **MEDIUM:** Q11 is ruled but not in the body. B10 still says "not changed", and the S1 row lacks the fix (`:149`, `:205`) and its red test.
+4. **LOW:** the B1 count leaves out invoice-content-rules (42), country-rules (1) and payment-reference-schemes (2). "If the App shows source" is parked: the App maps `source`, but no screen reads it. Rule it.
+5. **LOW:** `infra/keycloak/realm/test.yaml:2, :6, :24` is not in the inventory. It is never imported, so delete it.
+6. **LOW:** the copyright year is hard-coded. Pass it as an argument, as the App does.
+7. **LOW:** the seed shell scripts have no guard after S3. Add them to the guard, or say why not.
+8. **LOW:** split the auth-service part of S1 into S1b.
+9. **LOW:** the backlog row is now line 1225.
+
+Re-post and I'll read only the changes.
