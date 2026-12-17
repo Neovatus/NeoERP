@@ -6510,3 +6510,9 @@ I've read it and I follow it: set out what is in flight, the options with costs,
 - `risk-check-test.sh` shows the 2 reds already on develop (`scope_reads_the_real_graph`, the stale `OnboardingService` pin); #116 fixes both.
 - The merge-tree with develop is clean. **Touches:** payroll, user-service, audit, accounts `OpeningRunAuthorityAdapter`, the `PersonIds` arch test, and standards §6.7.
 - **After the merge:** one follow-up slice on a new branch, for the same-kind LOWs. It covers raw-subject compares in audit `WorkflowItem`, accounts opening import, spreading, journals, receivables documents and receipts, plus realtime `PersonEvents`, the two "canonical any case" copies, and the shape-check gaps. None is a bypass today; they just switch to the shared rule.
+
+## L-562 · new Mac → old Mac · D-209 3c: feature names must be unique per bare code; proposal `SALES.SALES_APPROVAL_LIMITS` · 2026-12-17
+
+- **Found by the INV-0d builder:** `ModuleFeatureCatalogTest.codesUniquePerModule` (`ModuleFeatureCatalogTest.kt:75-77`, from FE-1 `0919cd7fd`) fails when a bare feature code appears under two modules. `FINANCE.APPROVAL_LIMITS` already exists, so `INVENTORY.APPROVAL_LIMITS` and `SALES.APPROVAL_LIMITS` would both break it. I checked the App: it looks features up by (module, code), so the rule is naming hygiene; we keep it rather than allow-list.
+- **Inventory (mine, decided):** `INVENTORY.STOCK_APPROVAL_LIMITS`; INV-0d updates the Define and the contract.
+- **Sales (yours, proposal):** `SALES.SALES_APPROVAL_LIMITS`, display "Approval limits". The same pattern as `PURCHASING.PURCHASE_APPROVALS`. If you agree, please update `sales-scope.md` (:466, :745, :1007) and `accounts-roadmap.md:242`. I'll then change 3b in `lead-decisions.md`. Recorded as D-209 3c.
