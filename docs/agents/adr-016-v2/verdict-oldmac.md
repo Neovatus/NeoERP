@@ -236,3 +236,48 @@ Fetched; the quotes hold:
 - LOC-AUTHZ's final diff, which is not merged. L8 assumes it touches `shared/neoerp-security` and user-service authz, as L-574 says.
 - ADR-035 draft line citations (`:28-34`, §7, §9, §12). I did not re-read them.
 - Whether any HR, Payroll or ESS screen already reads calendars or budgets across modules in code (M4 rests on the docs cited).
+
+## Re-check v2.1 (draft at `a67e547e`, 2026-12-17)
+
+I re-checked only the sections in the draft's "Revision 2.1" table, plus J-1 and J-2 (§5.3). Code was re-read where a fix depends on
+it, at the same SHAs (BE `c4ca5cd6`, App `40e8525cc`). The two clean v2 parts were spot-checked and still hold: the start-up owner rule
+(AREA-1) and the order with no cycle.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1 branch switches a module on | **Closed** | §2.4, §2.7 item 1 and §6 "Check" say "company level or any branch, one answer per company". org already resolves every branch of a company in one pass (`EntitlementService.kt:90-108`: overrides by company, then a `resolvedBranches` loop through `EntitlementResolver.resolve`), so AREA-2 can compute the area from data it already loads. The library and user-service read org's answer. Fail-closed row added: 503 when the area or its branch part is missing. See N1 and N2. |
+| M2 quick-add shapes | **Closed** | §2.2 names shapes (a) and (b); §6 matches ADR-018 §1/§7; "proxy" now means only U2. |
+| M3 picker read | **Closed** | `<OWNER>.<RECORD>.PICK`: id, code, name and active; current values; no amounts. **No clash:** no `.PICK` permission exists at BE develop (`git grep` empty). `codesUniquePerModule` checks **feature** codes only, and PICK is a permission action. Unknown action words default to P1 (`PrivilegeClasses.kt:101-110`), so the Employee (SELF) role may hold PICK; only P3 is barred there (`RoleService` `requireNoAdminCodesOnSelfService`). The App reads raw codes (`NeoShellHelpers.kt:385-388`), so PICK is not lost in `NeoPermission`. See N3 and N4. |
+| M4 survey gaps | **Closed** | Rows 18-24 added. Each has one owner and a kind; holidays are split into pack (P) and company calendars owned by HRMS (O). |
+| M5 exact ITEMS codes; L-1 | **Closed** | §3 lists every code in the area. `CATEGORY_ACCOUNTS.UPDATE` is in, which fits J4 (only Owner and Finance Manager hold it). `CATALOGUE.SHARE` and the settings codes are out. `CatalogArea.codes` is the one source, and `AreaCodesDatabaseTest` pins it both ways. K9 settles L-1 as I proposed. See N5. |
+| M6 / L-2 | **Closed for this ADR** | Facts corrected (§1, §2.5). The fix is the separate RISK slice ORG-FAILCLOSED (`docs/backlog.md:1280`), which merges after LOC-AUTHZ and before INV-1. |
+| L1-L10 | **Closed** | Each is as the table says. L7 is backlog row `docs/backlog.md:1277`. L8 gives the full order LOC-AUTHZ → AREA-1 → AREA-2 → INV-1. L10 cites the right App lines. |
+
+**J-1 and J-2.** Jabran can answer both as written, and each has a recommendation:
+- J-1 has a plain-words version, one reason per pair, and the removal, Super Admin, branch, existing-data and "does not change"
+  lines. It also says what follows from yes and from no.
+- J-2 states today's approved "no", the two add-ons already sold and the outside-books export, and recommends "no for now"
+  with those add-ons needing Accounts.
+- J-1's single "yes" also accepts the Super Admin override and the branch rule. That is acceptable as the recommended defaults.
+
+**New LOWs.** None blocks READY. Fold each into the named slice; no re-check needed:
+- **N1 (AREA-2).** `EntitlementRuleArchitectureTest` must also fail if the security library or user-service still call
+  `modulesSatisfying` for an area after AREA-2. Each calls it today (`EntitlementGate.kt:94-95`, `EffectiveAccess.kt:130`). A
+  company-only copy left behind would disagree with org at branches and reopen M1.
+- **N2 (AREA-2).** "Any branch" must use the branch's **effective** answer, which accounts for status, not the stored override. An
+  inactive branch (`EntitlementService.kt:101` `active`) or a suspended company never turns an area on. Add this case to
+  `EffectiveEntitlementsAreasTest`.
+- **N3 (AREA-1 or INV-1 docs).** Add `PICK` to the named actions in `permission-actions.md` "The standard". Keep it apart from
+  warehouse picking (Sales DL3 pick lists, `sales-scope.md:261`): those codes use a record word (e.g. `…PICK_LIST.…`), never the bare
+  action `PICK`.
+- **N4 (each owner's Define).** A picker read takes only a text query and paging, with no filter on fields it does not return. A
+  document line's other fields (unit, price, tax class) come from the user module's service through the owner's machine read, never
+  by widening PICK.
+- **N5 (first FINANCE-owned area only).** `CatalogAreaTest`'s owner-prefix check needs the prefix map (ACCOUNTS → FINANCE,
+  HR → HRMS), which lives in user-service today (`ModuleCodes.kt`). ITEMS (INVENTORY → INVENTORY) is not affected.
+
+**RE-ASK:** still empty.
+
+### Final verdict: READY
+
+J-1 and J-2 may go to Jabran.
