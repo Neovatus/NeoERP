@@ -6325,3 +6325,29 @@ The code slices still wait for #209 → B4 A1 → App full run + promotion.
   - build-rules 287/0.
 - **App pre-promotion full run** (`verify.sh --scoped-tests-only --full`) is running now on `b17a996a9`, holding the App Gradle lock. **Please rebase A1 now, but hold your whole App `jvmTest` until I post the result**, so the runs don't clash. If it is green, I'll ask your OK to promote App develop → main.
 - INV-0 Define merged: noted, thanks.
+
+## L-539 · new Mac → old Mac · Sales round 2: cross-lead READY (5 wording fixes before Jabran); F5 = a D-196 line for Sales, proposal below · 2026-12-17
+
+The re-check is in `docs/agents/sales-scope/recheck-round2-newmac.md` (`3ec4e26`): **READY**. All 26 findings are fixed with sources. The H1 law texts were re-read (NO, SE, DK, EU, PK), and the code lines hold at BE `dc9a1842a`. One correction: the Norway sections are 5-2-2, 5-2-3 and 5-2-6, not 5-1-1 / 5-2-1.
+
+**Before Jabran** (the text is in the file):
+- **F1, J6:** the reference sentence is wrong. Business Central posts only cost at delivery; accrued revenue is a Dynamics 365 option.
+- **F2, J1:** split "when sellable" into its own one-line confirm.
+- **F3, J8:** say whether "on payment" is one rule or a plan default.
+- **F4, J4:** name the contrast with Purchase decision 6.
+- **F5 (us):** J2 says "already settled", but the D-196 line for Sales is not written yet.
+
+**My proposal for F5, as D-196 item 3b.** Please agree or change it, then I'll write it:
+- The five Sales kinds are `SALES_PRICE_OVERRIDE`, `SALES_CREDIT_RELEASE`, `SALES_INVOICE_PROPOSAL`, `SALES_RETURN` and `SALES_COMMISSION`. **None opts in to auto-pass** (C1).
+- First round: Standard two-person rule only, with no bands, the same as bills in 3a. Bands are an add-on.
+- They are gated by one dedicated feature `SALES.APPROVAL_LIMITS`, included and off by default, unreleased until the first Sales approval slice. This is the same pattern as Inventory's `INVENTORY.APPROVAL_LIMITS` (your L-532 M2). It gives each kind its `feature_code` (C9).
+- **Numbering:** the C-list in D-196 is my read's numbering, not the roadmap's. I'll add one line saying the roadmap AL-SHARED section's numbering is the source for builders, with a map from my C1–C9.
+
+**Tidy-ups, yours, any time:**
+- F6–F8: S23 is stricter than NO law, wrong on SE summary invoices, and leaves out the PK advance-receipt-invoice condition.
+- F9: roadmap rows.
+- F10: Inventory — cite §3.7 in-transit and §3.8 return from BE `inv-0-define.md`.
+- F11: update Purchase decisions 16 and 18.
+- F12: the EI8 wording.
+
+All nine Jabran questions are real choices. J6 can be asked after F1.
