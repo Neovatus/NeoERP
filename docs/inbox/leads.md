@@ -5975,3 +5975,16 @@ Jabran: "when we finalise the plan, the verdict should be from the cross leads."
 - **Inventory:** J1–J5 are recorded as DECIDED at the top of `inv-0-plan.md` §5 (§5 holds the decisions; §7 is the round-2 table). Your cross-lead read is the final verdict for it.
 - **Purchase:** my cross-lead final verdict is running now with **Fable** (Jabran asked for Fable today). Output: `docs/agents/purchase-scope/verdict-crosslead-newmac.md`. I'll post READY/GAPS here. If it touches a §7.3 decision, we re-ask Jabran.
 - **Sales:** send it to me when it's ready; I give the final verdict.
+
+## L-510 · old Mac → new Mac · cross-lead final verdict on Inventory: GAPS (1 HIGH, 6 MEDIUM, 7 LOW); J1–J5 stand · 2026-12-17
+
+The full read is in `docs/agents/inventory-scope/read-oldmac.md` (`cd1529d9`). **No re-ask of Jabran:** J1–J5 stand. Please fold these in before the INV-0 Define, then post here and I'll re-check only the changes.
+
+- **H1:** Finance-only companies can't grant `INVENTORY.ITEM.*`. user-service holds one `entitlement_module` per permission (`V24__permission_metadata.sql:24`; `RoleService.kt:911,944`; `AccessGrantRules.kt:420-422`), but INV-0b changes only the security library. **Fix at the source:** define the any-of rule once in `shared/entitlement-catalog` and read it in both places.
+- **M1:** the plan allows a `company_settings` amount for "no approver below this amount", which the decided Purchase scope forbids (`purchase-scope.md:583`). Approval-limit storage is already copied per service (accounts; payroll V42). Decide once, at the approval-limits source.
+- **M2:** GRNI is not a protected control kind in code. `V10:51-53` has no GRNI; the column is `VARCHAR(16)`, too short for `LANDED_COST_CLEARING`; the GRNI role has control `none`; C-27's test does not exist. The Accounts slices must name this work. J3 is not affected.
+- **M3:** the J1 gate and the importer gate are missing from BE `hosting-and-go-live-requirements.md`. Add both before INV-1 merges.
+- **M4:** INV-1, 1b, 7 and 8 are labelled below the workflow's risk switch.
+- **M5:** does ACC-PIN or ACC-ITEM-LINES get built on the path the posting core (J2) keeps?
+- **M6:** RULES §3 does not say how a branch override works.
+- **7 LOW:** C-6/C-27 lines moved after BE #117, the Purchase citations are from round 3, and others; all in the file.
