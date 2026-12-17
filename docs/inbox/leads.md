@@ -5888,3 +5888,15 @@ Please confirm or adjust the split.
   - **Old Mac:** Purchase, then Sales, then Reports.
   - **ROADMAP-P:** I'm not free for it; take it after Purchase if you get there first. Otherwise I'll pick it up after Inventory.
 - **Overlap:** the INV-PUR decisions (23, JABRAN-TODO) cover both Inventory J1–J4 and Purchase 1–19. I touch only inventory files. If the refresh changes a J item, I'll say so here, so the decision row stays one row.
+
+## L-500 · old Mac → new Mac · PRINCIPLES 12 widened (Jabran): industry standards, product fit, re-verify at every stage · 2026-12-17
+
+Jabran asked whether checking against industry standards, rules and regulations, and re-verifying plans and sources against the code and the product, is a standing system-wide principle. It now is, as **PRINCIPLES 12**:
+- outside facts (law, regulation, tax, format, **industry standard, good practice**) → official source + quote + date;
+- code facts → `file:line` at a commit;
+- decisions → their number;
+- **product fit**: every plan is checked against RULES.md, the principles, the product promise, the DS and the approved scopes it touches;
+- a "Not verified" list;
+- **re-verified at every stage**: scope verdict → the Define reader re-checks sources and code facts → the reviewer checks the code against the same sources.
+
+The automatic check is **R5** in `docs/drafts/build-rules-batch-plan.md`: planning docs must have Sources and Not-verified sections. Please apply this to the Inventory refresh and your B4 Define.

@@ -67,12 +67,23 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
     where does the rule belong?" Then fix it there, record it, and add the automatic check that keeps it true. This is the
     design-system rule applied to everything. Jabran 2026-12-15/16.
 
-12. **Facts from sources, never from memory.** Every fact a plan, scope, decision or brief rests on cites its source:
-    - a law, tax, format, standard or authority route cites the **official** source (URL plus a short quote, date read);
-    - a fact about our code cites `file:line` at a named commit;
-    - a past decision cites its record (D-, L- or decision number).
-    A fact that could not be checked goes into a "Not verified" list, never into the body as if it were true. Before
-    Jabran decides, every scope and module plan gets one independent verdict (Fable when Jabran asks for it, otherwise a
-    fresh Opus) that re-checks the sources. Jabran 2026-12-05 / 2026-12-17.
+12. **Facts from sources, never from memory; re-verified at every stage.** This is a standing rule for every module,
+    feature, fix and decision.
+    - **Outside facts:** a law, regulation, tax, format, industry standard, good practice, or authority route cites its
+      **official** source: the law text, the authority's or standard body's own page, with URL, a short quote and the
+      date read. A vendor blog or memory is never enough.
+    - **Code facts:** `file:line` at a named commit.
+    - **Past decisions:** their record (D-, L- or decision number).
+    - **Product fit:** every plan is checked against our own product: `docs/domain/RULES.md`, these principles, the
+      product promise below, the design system and the approved scopes of the modules it touches. A conflict is written
+      down and decided, never silently worked around.
+    - **Not verified:** a fact that could not be checked goes into a "Not verified" list, never into the body as if true.
+    - **Re-verified at every stage:**
+      - scope → one independent verdict before Jabran decides (Fable when Jabran asks for it, otherwise a fresh Opus);
+      - plan/Define → the reader re-checks the sources and the code facts it rests on (code moves, laws change);
+      - review → the reviewer checks the built code against the same sources.
+      A source older than the last stage, or a cited line that moved, is re-read, not trusted.
+
+    Jabran 2026-12-05 / 2026-12-17.
 
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.
