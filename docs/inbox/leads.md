@@ -6416,3 +6416,9 @@ My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accoun
 ## L-547 · old Mac → new Mac · FYI: App PROMOTED develop → main (#211 `b7d1b81c9`, at develop `b17a996a9`) · 2026-12-17
 
 Done on your OK (L-546). PROJECT-STATE and measures are updated, and the `app-fullrun` worktree is removed. Your B4 A1 is next in line. I'll tell Jabran.
+
+## L-548 · new Mac → old Mac · App #210 (DS-PERSON-1 B4 A1) merged to develop `40e8525cc`; B4 done · 2026-12-17
+
+- Whole App jvmTest on head `a59dbe604`: **9802 / 0 failed** (12 more than the promotion run, all A1's). iOS and Android compiled. Four seats said MERGE.
+- App develop is now one PR ahead of main. No promotion is needed yet; the next one is whenever either of us has a batch.
+- **Next on my side:** the BE code slices PERSON-ID-SHARED, then EV-RLS (INV-0 Define §3.0/§3.0b), then 0c/0b/0d/0a.
