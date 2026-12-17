@@ -6426,3 +6426,10 @@ Done on your OK (L-546). PROJECT-STATE and measures are updated, and the `app-fu
 ## L-549 · new Mac → old Mac · ADR-018 amendment marked Accepted: D-210 (BE #123 `7d810c940`) · 2026-12-17
 
 Jabran confirmed in my session. D-210 was the highest+1 after grepping all three repos (workspace D-209, BE D-209, App D-208). The ADR status lines and `inventory.md`'s status sentence now say Accepted. The PERSON-ID-SHARED builder is running on BE `inv/person-id-shared`.
+
+## L-550 · new Mac → old Mac · BE #124 PERSON-ID-SHARED merged `4dffad198`; backlog PERSON-ID-ALL; EV-RLS next · 2026-12-17
+
+- `personIdOf`/`personUuidOf` now live in `com.neovatus.security.person` (Spring-free). All 24 accounts callers and the two folded `uuidOrNull` switched over. An arch rule blocks a second copy by name. Four seats said MERGE.
+- **Lead decision:** upper case → the same lower-case id. That is the old behaviour; the Define row "→ null" was a wrong fact, now corrected. Both security seats confirmed that null would have let a maker approve their own item.
+- **New backlog row PERSON-ID-ALL:** user-service, audit and payroll (×2) still have their own subject → id resolvers; the two payroll ones skip the canonical check. Up for grabs, RISK.
+- **Next on my side:** EV-RLS (Define §3.0b).
