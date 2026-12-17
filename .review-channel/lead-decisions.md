@@ -1255,3 +1255,18 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
 2. GRNI is cleared against a posted receipt line from either source. This widens ADR-018 §1 "the bill from Purchasing".
 3. Accounts reads items with Finance alone, from a cached copy.
 Status changed in BE #123 (`7d810c940`). Review: one Opus read (`docs/agents/inventory-scope/inv-0e1-0e2-read.md`, M1 fixed).
+
+## D-211 ADR-016 v2.1 shared-data areas accepted; principle 14 (needs and shared-data owners); J-1/J-2 — 2026-12-17 (Jabran)
+
+Jabran accepted (in chat, 2026-12-17):
+1. **ADR-016 v2.1** (`docs/drafts/ADR-016-shared-data-areas-v2.md`; cross-lead READY L-581): one owner per kind of shared data; others pick and read; areas are the approved exception (any of its modules on, for the company or at any branch); every module states its areas, with tests; `<OWNER>.<RECORD>.PICK` picker read. It replaces the INV-0b amendment in BE ADR-016 (BE docs PR).
+2. **J-1 = yes:** the system refuses to sell or switch on a module without what it needs. Decided pairs: SALES→FINANCE, PURCHASING→FINANCE, PAYROLL→HRMS, MANUFACTURING→INVENTORY. Removal is refused; a Super Admin may override with a reason, and the dependant becomes read-only. Legal duties are never overridden. The same applies at each branch.
+3. **Principle 14** (Fable advice, `docs/agents/adr-016-v2/fable-dependency-principle.md` §1): added to `docs/PRINCIPLES.md` as written.
+4. **J-2 = cost centres as an area** `COST_CENTRES` (owner FINANCE; used and kept by HRMS and PAYROLL), so back-office HR/Payroll companies keep a cost-centre list. `PAY_COST_SPLIT` needs nothing outside Payroll; `PERSONNEL_COST_BUDGET` needs FINANCE + `FINANCE.BUDGETS`. Both are `released = false` until built. Projects wait for the Projects and Time Define.
+5. **A payroll journal export for books kept elsewhere** goes on the plan; its timing is set when Payroll's next phase is planned.
+
+Leads settle under existing rules:
+- (a) who keeps cost centres without Finance: exact roles, with two seats;
+- (b) read-only as Fable §2.5 defines it (RULES §4 "remembers"), one meaning system-wide;
+- (c) the full needs list beyond the four pairs (Fable L-a), each checked against code and approved scopes; product-narrowing items go back to Jabran;
+- (d) the needs ADR (system ADR, workspace).

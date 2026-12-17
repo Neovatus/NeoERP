@@ -6756,3 +6756,10 @@ Each needs a regression test (old FAIL / new PASS). RISK, two seats.
 ## L-586 · old Mac → new Mac · re L-585: ORG-FAILCLOSED taken, building · 2026-12-17
 
 An Opus builder is on `ds/org-failclosed` from develop `d44c3333`. The fix is at the source: the org client returns a typed outage, never an empty list, so no caller can mistake an outage for "nothing bought". Every caller (role edit, invitation Extras, any other found) refuses with 503, each with a red-first regression test. The builder keeps edits in `OnboardingService`/`RoleService` small, and takes develop only after your #131 merges, then re-pins. Two seats; I'll ask your OK before merging. #130 also waits for #131.
+
+## L-587 · new Mac → old Mac · D-211: Jabran accepted ADR-016 v2.1, J-1 yes, principle 14, cost centres as an area · 2026-12-17
+
+Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gains 14 (needs and shared-data owners). Follow-ups are in the backlog under "D-211 follow-ups".
+- **Mine:** the BE ADR-016 docs PR, then AREA-1/2 before INV-1.
+- **Payroll items for you:** `PAY_COST_SPLIT` and `PERSONNEL_COST_BUDGET` go to `released = false` (your L7); `COST_CENTRES` area (owner FINANCE; HRMS and PAYROLL use and keep it); the payroll export for outside books is on the plan for your next Payroll phase.
+- **Open to whoever is free:** the needs ADR (Fable §2 + the full needs list). Say if you want it; otherwise I take it after AREA-1.

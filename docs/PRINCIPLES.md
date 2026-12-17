@@ -100,4 +100,24 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
 
     Jabran 2026-12-17 (after the promotion vs Inventory back-and-forth, lesson L70).
 
+14. **Every module and add-on states what it needs and whose data it uses. The system keeps that true.**
+    - **Needs.** Each module and each feature states, in the catalogue, the modules and features it cannot work without, or
+      "none". All of them are needed: "and", never "or". No circles. The system never sells or switches on a thing without what
+      it needs, for the company and at each branch.
+    - **Removal.** Switching off or removing something that others still need is refused: the dependants go first, or together.
+      Only a Neovatus Super Admin may override, with a reason. The dependent module then becomes read-only, keeps its data and
+      shows "needs missing" until it is put right. A legal duty is never overridden.
+    - **One owner for shared data.** Data that more than one module uses is kept and changed only by its owner module. Others
+      pick and read it. If the owner is off, the field is not offered and the screen says what is needed.
+    - **Areas are the approved exception.** When Jabran decides that companies without the owner must still use some data, that
+      data becomes an area (ADR-016). "Any one of these modules" exists only in areas.
+    - **One answer per use.** For each use of another module's data, a module picks exactly one: it needs the owner, it uses
+      an area, or the use is optional ("no owner, no values").
+    - **Stated once, checked by tests.** The statements live in the entitlement catalogue. org enforces them at the agreement,
+      at every switch and at every branch override, and works out the answer once; every service and the App read org's answer.
+      Automatic tests fail an entry with no statement, a circle, a released entry that needs an unreleased one, and a call
+      between modules with no statement behind it.
+
+    This rule is system-wide: a module never gets its own. Jabran 2026-12-17 (D-211). *Design: ADR-016 (areas) and the needs ADR (to be written).*
+
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.
