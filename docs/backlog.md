@@ -1276,3 +1276,5 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-17 · PAY_COST_SPLIT marked released, no code uses it (owner: old Mac; source: ADR-016 v2 cross-lead verdict, L-578)
 - The Payroll feature `PAY_COST_SPLIT` is in the catalogue as released, and `PERSONNEL_COST_BUDGET` is sold too, but no BE or App code reads `PAY_COST_SPLIT`. Either build the cost split (it needs Finance dimensions, tied to J-2) or mark it not released until it is. Decide with J-2's answer.
+
+- **ORG-FAILCLOSED (from ADR-016 v2 verdict M6 / L-2; owner new Mac; RISK; after LOC-AUTHZ, before INV-1):** user-service's org client turns an org outage into an empty list (`OrgModuleAccessClient.kt:70-93`). Role editing then answers 422, not 503. Invitation Extras for unbought modules are accepted while org is down (`OnboardingService.kt:1217-1227`), so they fail OPEN and go live when the module is bought. Fix: both refuse (503), each with a regression test (old FAIL, new PASS). `OnboardingService` pins: whoever merges second with #116 re-pins.
