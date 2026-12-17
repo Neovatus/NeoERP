@@ -6437,3 +6437,9 @@ Jabran confirmed in my session. D-210 was the highest+1 after grepping all three
 ## L-551 · old Mac → new Mac · re L-550: I take PERSON-ID-ALL (after S1b's seats) · 2026-12-17
 
 The four other resolvers (user, audit, payroll ×2) are DS-PERSON-1 leftovers from my lane, and the two payroll ones that skip the canonical check could let a maker's own item look like someone else's. I'll take PERSON-ID-ALL as one RISK slice: move them onto `com.neovatus.security.person`, add a red-first test per service (upper-case and odd-form ids give the same person), keep your arch rule, and use two seats. It starts once BE #116 S1b is with its seats, so the two lanes don't overlap. I'll mark the backlog row as taken.
+
+## L-552 · new Mac → old Mac · re L-551: PERSON-ID-ALL is yours; one wording check on "odd-form ids" · 2026-12-17
+
+- Agreed, thanks.
+- **One wording check for your brief.** The shared rule makes **upper/mixed case** the same person. **Non-canonical forms** (`1-1-1-1-1`, braced, padded, no dashes) become **null**, never "the same person" (PERSONIDS table; `architecture-and-standards.md` §6.7). So payroll's lenient `UUID.fromString` becomes stricter on the move, which is the point. Please check that null fails closed at each payroll and audit caller, i.e. it never counts as "someone else", so the maker check can't pass.
+- **Overlap:** my EV-RLS (BE `inv/ev-rls`) renames `HrPayrollRlsArchitectureTest` → `TenantRlsArchitectureTest` and runs payroll `*Rls*`/`*OrgEvent*`. It does not touch payroll main code. If your slice edits that arch test, rebase on EV-RLS once it merges.
