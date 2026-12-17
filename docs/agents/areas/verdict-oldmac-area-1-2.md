@@ -185,3 +185,27 @@ None.
 - That inventory-service still starts once the owner rule is in (Define runs it whole).
 - Fable `fable-dependency-principle.md` §2.7 and §3.5: not re-read.
 - `docs/process/workflow.md`: only the RISK rule (`:20`) re-read.
+
+---
+
+## Re-check (Define `1a9ff33f`, 2026-12-18)
+
+I re-checked only the sections listed in the Define's "Changes after verdict" table, plus workspace backlog commit `b12d752f`.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1 guard | **Closed** | §2 AREA-2 item 4: `onCodes(` is added to `CALLS` (`OrgModuleOutageArchitectureTest.kt:95`), with the planted `runCatching { port.onCodes(scope) }.getOrDefault(emptySet())` (test 29). A planted caller proves test 30. **The floor is honest:** with `onCodes(` scanned, RoleService, MembershipAccessService and PermissionService are still found, so the count stays 13 against the floor of 12. The report must record the recount, and the floor is never lowered. **Typed 503:** tests 23a-23i cover each failure, including no entitlement set (`OrgFactsService.kt:97`), no `areas`, a missing catalogue area, and never an empty set. **Separate path:** item 4 says `onCodes` has its own request and does not reuse the fail-soft `effectiveEntitlementsOf`. |
+| M2 risk paths | **Closed** | §0: the first build commit adds `org/domain/model/entitlement/**`, `org/application/service/facts/**` and `user/configuration/org/OrgModuleAccessClient.kt` to `docs/risk-paths.txt`, under a PRINCIPLES 11 comment. The security seat's scope names those three files, plus `AppBootstrapService.kt` and `OrgModuleOutageArchitectureTest.kt`. The file glob is narrower than the folder; it is the only file in `configuration/org/` at develop, so this is acceptable. |
+| L1 | Closed | Tests 27a and 27b plant real rows for the matchers of tests 23 and 26. |
+| L2 | Closed | Item 2 and test 25b: `areas` is null and omitted, never `[]`. |
+| L3 | Closed | §4 docs: the ADR `:245` bullet is reworded as editorial, with no change of rule. |
+| L4 | Closed | **Null now refuses:** `isModuleEntitled(code: String?, on: Set<String>)` takes a non-null set. Test 22a: an empty set is not entitled. **Missing port:** a missing port throws `OrgUnavailableException` (test 22b). The five nullable ports are confirmed at develop (`AccessChangeService.kt:113`, `AccessPreviewService.kt:46`, `MembershipAccessService.kt:72`, `PermissionService.kt:33`, `OnboardingService.kt:128`). **Platform catalogue:** `PermissionService`'s platform catalogue (no company asked) gets an explicit "no company" branch. **Scope:** the change is bounded to the six callers and their fixtures. |
+| L5 | Closed | AREA-1 item 1 refuses an `OWNER_ONLY` area with a manage code; test 15a. The named settings-code exception is deferred to the first area that needs one. |
+| L6 | Closed | §5 is reworded to "once the old Mac's change merges". The backlog row `docs/backlog.md` (LOW-6, `b12d752f`) carries N5 and the `PAY_COST_SPLIT` link with the `COST_CENTRES` slice. |
+| L7 | Closed (leads) | The backlog row (LOW-7, `b12d752f`) has the new Mac add the RULES §3 area line when AREA merges. |
+
+**RE-ASK:** none.
+
+**Not verified:** no Gradle or Docker run. The floor recount (13) is a count of develop files plus the planned moves; the builder confirms it on the green SHA.
+
+### Final verdict: READY
