@@ -6,7 +6,7 @@ may start now. None of the findings touches them, except that the feed text in I
 
 **Read.** Define: BE PR #120 at `a30e61985`, `docs/agents/inventory/inv-0-define.md` (924 lines). Code: BE
 `origin/develop` `dc9a1842`, App `origin/develop` `e729997f9`. All reads used `git show` / `git grep`; nothing was
-checked out. Context: the plan (`docs/agents/inventory/inv-0-plan.md`), D-196 (WS `.review-channel/lead-decisions.md:1235-1248`),
+checked out. Context: the plan (`docs/agents/inventory/inv-0-plan.md`), D-209 (WS `.review-channel/lead-decisions.md:1235-1248`),
 accounts-roadmap AL-SHARED (`docs/drafts/accounts-roadmap.md:300-370`), workflow §2–§3, PRINCIPLES 9–12, and L-529.
 
 ## Findings
@@ -100,7 +100,7 @@ instead.**
 
 ### LOW
 
-- **L1. Wrong repo for D-196.** §Inputs and §3.6 cite D-196 as `.review-channel/lead-decisions.md:1235-1248` inside a
+- **L1. Wrong repo for D-209.** §Inputs and §3.6 cite D-209 as `.review-channel/lead-decisions.md:1235-1248` inside a
   BE file. The file is in the **workspace**; BE `develop` has no `.review-channel/lead-decisions.md`. Prefix it with
   "WS". My own brief made the same mistake.
 - **L2. Wrong ADR folder fact.** §2.2 says "`docs/adr/` holds 016–028, 035 and 037".
@@ -172,7 +172,7 @@ The numbers and names the Define reserves are free:
 - The any-of rule has one source: the catalogue's `modulesSatisfying`. Both the library and user-service read it. The
   two private copies are folded in (C5), and an architecture check fails on a planted copy.
 - PERSON-ID-SHARED moves the function rather than copying it, with the "no second copy" rule (see M3).
-- Approvals come from D-196 with no local copy. `company_settings` has no amount (M1 of the plan), the
+- Approvals come from D-209 with no local copy. `company_settings` has no amount (M1 of the plan), the
   `INVENTORY.APPROVAL_LIMIT.*` codes are used, and limits live in the shared part. INV-3 waits for that part.
 - Connectors (ADR-037): INV-0 uses no outside service. Later imports and exports, FBR reads and barcode handling are
   routed to R2 and the D8b rows (§4). This is consistent.
@@ -212,7 +212,7 @@ There is no cycle. INV-0e2 blocks INV-3 only. Add the L4 edges.
 - **All correct at `dc9a1842`.** C1–C11 and C13 were re-read; C12 holds through the library's auto-config. Accounts
   calls `EffectivePermissions` only through `ServiceAuthorization`, not directly.
 - **None changes a Jabran decision:**
-  - C8 and K1 (kinds registered per slice) and K9 (limits move to `INVENTORY.APPROVAL_LIMIT.*` under D-196 C5) keep the
+  - C8 and K1 (kinds registered per slice) and K9 (limits move to `INVENTORY.APPROVAL_LIMIT.*` under D-209 C5) keep the
     J4 holders. UPDATE and CONFIRM stay with the Owner and the Finance Manager. READ goes to the same four roles that
     hold `SETTINGS.READ`.
   - Tell Jabran in one line with the INV-0 approval, as information.

@@ -16,7 +16,7 @@ me today (§2). Quotes are short; the rest is paraphrase.
 |---|---|---|---|
 | H1 | Yes | §7.1 S23; IN2, IN3, IN4, IN8, IN15, SO14, QT9, RP3; §3 rows "IN1-IN4, IN15"; J6; §12 "Invoice timing"; roadmap row PACK-SAL | Every quote holds against the official text (§2). Precision points: F6, F7, F8 |
 | M1 | Yes | §5.2, §6.1; roadmap section, 10 Sales rows, each with size, risk, owner | Two rows short: F9 |
-| M2 | Yes | §1 "Approvals"; S25; PR7, PR18, CM2, CR1, LG3, RP6; §13 RULES §10 row | C-numbers follow the roadmap's AL-SHARED list. The leads' line beside D-196 is not written yet: F5 |
+| M2 | Yes | §1 "Approvals"; S25; PR7, PR18, CM2, CR1, LG3, RP6; §13 RULES §10 row | C-numbers follow the roadmap's AL-SHARED list. The leads' line beside D-209 is not written yet: F5 |
 | M3 | Yes | SO5, SO20, §2.16, §5.5, §6.1 | INV §9.2 row INV-4 "reservations model" |
 | M4 | Yes | RT2, §2.16, §5.1, §5.2, §6.1 | Matches BE `inv-0-define.md` §3.8. Who builds it and when: F10 |
 | M5 | Yes | IN1; §6.2 "Invariants to add"; roadmap ACC-SAL-API | Invoice side typed. Credit-note side and the kit group: F10 |
@@ -70,13 +70,13 @@ controllers at the cited lines (`BooksStateController.kt:24`, `CostCentresIntern
 C-48; `accounts-approval-limits.md:167` (three kinds). `git diff 6eb2610c..dc9a1842a` over `services`, `shared`, B,
 DO, AL, `docs/adr`, `standard-roles.md`: empty, as the scope says.
 
-## 4. D-196 and the Inventory interfaces
+## 4. D-209 and the Inventory interfaces
 
-- **D-196.** Cited consistently by the roadmap's numbering (C1 opt-in, C5 two-person change, C6 passes visible, C7
+- **D-209.** Cited consistently by the roadmap's numbering (C1 opt-in, C5 two-person change, C6 passes visible, C7
   re-approval). `SALES_RETURN` has no auto-pass in both the scope (§2.16) and BE `inv-0-define.md` §3.8. Three gaps,
-  all on the leads' side (F5): the S25 line beside D-196 is not written; item 3a (bills: one approver, no bands in
+  all on the leads' side (F5): the S25 line beside D-209 is not written; item 3a (bills: one approver, no bands in
   the first round) has no Sales counterpart; the five `SALES_*` kinds have no `feature_code` (C9). The short C-list
-  inside D-196 in `lead-decisions.md` is numbered differently from the roadmap and from its own item 3a.
+  inside D-209 in `lead-decisions.md` is numbered differently from the roadmap and from its own item 3a.
 - **Customer return.** Original delivery cost, Returns location, Inventory's own document before the credit note,
   event `inventory.sales_return.posted`: the scope (RT2, §5.1, §5.2) matches the Define §3.8. F10.
 - **Reservations.** INV-4 before SAL-3 everywhere. Right.
@@ -118,12 +118,12 @@ Nothing on the list is already decided by our rules or by an earlier answer.
 - **F3 (J8).** CM2 reads "earned on invoice or on payment" as a plan setting; J8 reads as one rule. Say which. My
   suggestion: each plan chooses; the default is "when the customer pays"; A and B then differ only in the default.
 - **F4 (J4).** Add: "Unlike purchase orders, where you chose one approver on every order (Purchase decision 6)."
-- **F5 (leads, before J2).** Write the line beside D-196 (I do it, the old Mac agrees): no `SALES_*` kind may
+- **F5 (leads, before J2).** Write the line beside D-209 (I do it, the old Mac agrees): no `SALES_*` kind may
   auto-pass; a price or discount inside the role's floor creates no approval item, the floor is a pricing rule and
   not an approval amount under check 2, and each such pass is recorded and reported (C6); a change to a floor, a
   hold setting, a commission plan or an active price list uses the C5 propose and confirm pattern; in the first
   round the `SALES_*` kinds get one approver and no amount bands, as item 3a does for bills (bands in the first
-  round would be a new line for Jabran); each kind names its `feature_code` (C9). Renumber the short C-list in D-196
+  round would be a new line for Jabran); each kind names its `feature_code` (C9). Renumber the short C-list in D-209
   to match the roadmap. In the scope, S25 and §2.16 then cite it.
 
 **Same commit or first Define**
