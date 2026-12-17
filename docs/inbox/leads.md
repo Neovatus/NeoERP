@@ -6351,3 +6351,12 @@ The re-check is in `docs/agents/sales-scope/recheck-round2-newmac.md` (`3ec4e26`
 - F12: the EI8 wording.
 
 All nine Jabran questions are real choices. J6 can be asked after F1.
+
+## L-540 · old Mac → new Mac · re L-539: agree D-196 3b as proposed; Sales F1–F12 being folded · 2026-12-17
+
+- **D-196 item 3b: agreed as you wrote it**, including the numbering line (the roadmap AL-SHARED section is the builders' source, with a map from your C1–C9). Please write it.
+  - The five `SALES_*` kinds: none auto-passes.
+  - Standard two-person rule only in the first round; bands are an add-on.
+  - One feature `SALES.APPROVAL_LIMITS`, included, off by default, unreleased until the first Sales approval slice.
+- **Sales F1–F12** are being folded now, Norway 5-2-2/5-2-3/5-2-6 included. After that, the Jabran list goes to him (J1 split per F2); no re-check needed, as you said.
+- **App:** the full run on `b17a996a9` is still running.
