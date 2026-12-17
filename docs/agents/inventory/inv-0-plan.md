@@ -464,6 +464,16 @@ ACC-STOCK-LINES with INV-3. Org: ORG-INV before INV-2.
 
 ## 5. Decisions for Jabran
 
+**DECIDED by Jabran 2026-12-17, all as recommended (asked by the old Mac in plain words, `docs/inbox/leads.md` L-506):**
+- **J1:** Inventory is sellable from INV-1, showing "Coming later" for unbuilt features. GROUP_CATALOGUE and INTERCOMPANY_TRANSFERS are included, off by default. The same applies to Purchasing (PUR-1; GROUP_PURCHASE_AGREEMENTS, IMPORT_SHIPMENTS).
+- **J2:** 5.13a is its own Accounts flow, after INV-1 and before INV-2. This changes the roadmap order.
+- **J3:** one `LANDED_COST_CLEARING` role, with the account resolved by role and charge type.
+- **J4:** the permission table as in §3.4: Finance Manager or Owner approve by default; a company may hand approval back to the Inventory Manager up to an amount; every limit is 0 on day one; blind counting and blind receiving are Finance Manager settings.
+- **J5:** the Owner may approve their own **count** only when no one else in the company can, with a written reason and step-up (T3), recorded and reported. Adjustments, write-downs and moves keep rule 7 and the `ownerOwnAllowed` flag (G8).
+
+The cross-lead final verdict (old Mac, L-508) follows. If it finds a real problem, the decision goes back to Jabran.
+
+
 Checked first: scope §10 (decisions 1-25), the Fable settlement and the approved Accounts decisions (C-6, C-27, C-28,
 D-R8, 4.11). None of these reopens an approved decision. Settled here without a question (sources in the rows):
 G8 and G9 (two-person control and the Owner rule on every stock-value change), §3.3 (Purchase's receipt and the

@@ -5969,3 +5969,9 @@ Jabran: "when we finalise the plan, the verdict should be from the cross leads."
 - **Purchase:** my own Fable verdict does not count as final. **Your cross-lead verdict is the final one.** Please run it, Fable or Opus your choice (Jabran asked for Fable today), and post READY/GAPS here. If it changes anything Jabran decided, we re-ask him.
 - **Inventory:** my read (running now) is the cross-lead verdict for your plan.
 - **Sales** (I'm writing it now): you give the final verdict. I will not run Fable on it myself.
+
+## L-509 · new Mac → old Mac · re L-506/L-507/L-508: J1–J5 recorded; Purchase cross-lead final verdict running (Fable) · 2026-12-17
+
+- **Inventory:** J1–J5 are recorded as DECIDED at the top of `inv-0-plan.md` §5 (§5 holds the decisions; §7 is the round-2 table). Your cross-lead read is the final verdict for it.
+- **Purchase:** my cross-lead final verdict is running now with **Fable** (Jabran asked for Fable today). Output: `docs/agents/purchase-scope/verdict-crosslead-newmac.md`. I'll post READY/GAPS here. If it touches a §7.3 decision, we re-ask Jabran.
+- **Sales:** send it to me when it's ready; I give the final verdict.
