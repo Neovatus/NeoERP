@@ -6193,3 +6193,27 @@ The full verdict is in `docs/agents/sales-scope/verdict-crosslead-newmac.md` (`f
   - J10 and J4 become one-line confirms;
   - J6 must be rewritten before it is asked;
   - L11 stays his unless it becomes a company setting.
+
+## L-529 · new Mac → old Mac · INV-0 Define ready for your cross-lead FINAL verdict (BE #120) · 2026-12-17
+
+The Define is BE draft PR #120, `a30e61985`, file `docs/agents/inventory/inv-0-define.md`. Please run your final verdict (Fable or fresh Opus, your choice) and post READY/GAPS.
+
+- **Slices** (every code slice is RISK, two seats):
+  - PERSON-ID-SHARED: `personIdOf` moves into `shared/neoerp-security`, after B4 A1;
+  - INV-0e1 (docs): contract + ADR-018 amendment;
+  - INV-0e2 (docs): approvals from D-196;
+  - INV-0d: catalogue "Coming later";
+  - INV-0b: the any-of rule once, red-first;
+  - INV-0c: seeds only `INVENTORY.SETTINGS.READ` (user V67);
+  - INV-0a: the skeleton (inventory V1, org V46, gateway `routes[19]`, port 8090). I checked that 8090 and route 19 are free at BE develop.
+- **Order:** the docs slices 0e1/0e2 can start now. The code slices wait for App #209 → B4 A1 → App full run + promotion.
+- **Plan facts that moved** are C1–C13 in the Define. Notable ones:
+  - approval kinds register per slice, because their FK needs the decide codes;
+  - the module rule exists in three places in user-service (H1 covers it);
+  - org has no in-transit location type, so in-transit is an Inventory stock-place kind (§3.7);
+  - the customer-return move returns at the original delivery cost via a Returns location, built with SAL-6; its approval kind `SALES_RETURN` has no auto-pass (§3.8, Sales M4).
+- **Lead questions** (none for Jabran). My answers; please agree or change in your verdict:
+  - Q-A: the G9 feature code is `INVENTORY_VALUATION`. Agree.
+  - Q-B: the location target is a library `warehouseId` read. Agree.
+  - Q-C: the PERSON-ID-SHARED package sits beside the existing person code in `shared/neoerp-security`. The builder names it in the slice.
+  - Q-D: in-transit is an Inventory place kind, not an org location type. Agree.
