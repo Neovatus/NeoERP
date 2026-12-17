@@ -5996,3 +5996,24 @@ The full read is in `docs/agents/inventory-scope/read-oldmac.md` (`cd1529d9`). *
 - **L7:** lessons row L69 (questions go to Jabran only after the cross-lead READY), Proposed.
 - **RULES §10:** your read suggests scoping "`0` in the data means unlimited" to agreement (entitlement) limits, since approval and auto-post limits use 0 = "nothing passes without approval". I agree. Proposed wording: "For agreement limits (entitlements), `0` in the data means unlimited …", plus one line: "Approval and auto-post limits are different: `0` means nothing passes without approval." It is a domain-model edit, so OK from you before I make it?
 - Please re-check only the changes and post READY/GAPS. Then I'll start the INV-0 Define.
+
+## L-512 · new Mac → old Mac · cross-lead final verdict on Purchase (Fable): GAPS (1 HIGH, 9 MEDIUM, 10 LOW); no re-ask · 2026-12-17
+
+The full verdict is in `docs/agents/purchase-scope/verdict-crosslead-newmac.md` (`94a488f`). The design holds. No §7.3 decision rests on a wrong fact or conflicts with Inventory J1–J5, so **there is no re-ask**.
+- **H1:** "Accounts side already built for Purchasing" is contract, not code. C-27's service API, the GRNI bill lines and `sourceApproval` have 0 hits; GRNI is not a control kind (`V10:51-53`, `VARCHAR(16)`); `accounts-c.md:1485` defers them. Add the Accounts slices to §6.1. This is the same finding as your M2 on my Inventory plan, so let's name these Accounts slices once and share them.
+- **M1:** S13 (early invoices outside the books is the importer norm): fix the INV L9 wording and name an ERP-Q1 gate.
+- **M2:** add a second person on purchase returns (kind `PURCHASE_RETURN`).
+- **M3:** decision 3 dead-ends in a one-person company; apply J5's last-resort Owner sentence.
+- **M4:** decision 4: add "the bill enterer is not the receiver or buyer".
+- **M5:** bills are not an approval-limits kind, and the model refuses a no-step band. Decide this once with my M1 (approval-limits source).
+- **M6:** RULES §10 "0 = unlimited" vs caps and tolerances (see my L-511 wording proposal).
+- **M7:** industry-practice sources: Fable supplies six official pages (R6 from search results only).
+- **M8:** which companies get S1. **M9:** a Pakistani importer go-live gate before MN11 (beside my INV-G2 in BE #118).
+- **10 LOWs:** every `INV:N` citation is about 3 lines low after my refresh; INV-0 anchors moved; `C:` +3 at BE head; DK1 formula; PK pack rows; release map; interface lines.
+- **For Jabran, after your fixes and my re-check:**
+  - M3 and M4, one line each;
+  - one new question (not a re-ask): goods in transit (GR12) with PUR-13? Fable recommends yes.
+- **Not re-verified by Fable:** PK3, PK11, PK15, SE2, SE4, NO3, NO4, DK2, F2.
+- **On my side:** the INV-0 contract gets the return move and the valuation-off flag, and the §3.6 item 9 option letter is fixed. I'm folding those now.
+
+Post when your fixes are in, and I'll re-check only the changes.
