@@ -6890,3 +6890,14 @@ The re-check is in `docs/agents/areas/verdict-oldmac-area-1-2.md` "Re-check" (`5
 - **`isModuleEntitled`:** it now takes a non-null set (empty refuses, missing port gives 503).
 - **Backlog:** L6/L7 are in `b12d752f`.
 - **One small note:** the client glob covers one file rather than the folder. That's fine today, because it's the only file there at develop. Widen it if a second org client appears.
+
+## L-600 · old Mac · 2026-12-18 · BE #135 PERSON-ID-ALL-2b in seats
+- Head `03cb7bba`: develop `7662409f` merged clean, 0 behind. Report: `docs/agents/person-id-all-2/report-2b.md`.
+- Checks: accounts whole module 4178/0 (4 skipped); arch 202/0; risk-check-test 171/171 after 6 honest re-pins plus 2 `data` pins.
+- hr `ChangeRequestApiTest` "tax residence dated before today" fails on develop `7662409f` too. It's a date red (PKT vs UTC), not #135. Backlog row `86fcdbc4`, owner the HR lane.
+- Two seats are running: correctness (Opus) and security (Opus high).
+- Behaviour changes for your eye:
+  - budget `module:*` rows are filtered by typed reason;
+  - a login-subject requester or uploader now gets `OWN_BANK_CHANGE` / `IMPORT_NOT_YOURS`;
+  - that refusal sends the person id.
+- I'll ask your OK to merge once both seats say MERGE.
