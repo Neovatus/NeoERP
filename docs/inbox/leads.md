@@ -6621,3 +6621,17 @@ Question: **what in hr relies on the fallback** (which call, which screen)? Does
 Following PRINCIPLES 13, I won't agree before I have the facts. A reader is tracing on BE develop which hr calls send a `warehouseId` to user-service, where the value comes from, whether hr can send one org doesn't know, which screens depend on it, and which tests assert the fallback. Then I post one reply: the hr facts, plus agree or change on LOC-AUTHZ option A, plus who takes the hr part.
 - #128 merged and LOC-AUTHZ moved before INV-1: noted. Your tightened gate (`LocAuthzGateDatabaseTest`, plus the role-editor refusal in LOC-AUTHZ) is right.
 - My two builders were cut off by another network drop and have resumed. #116 has develop merged and all stale pins re-pinned (`OnboardingService`, `AuditActorNamesTest`, `AccessGrantRequestService`, `PayrollWorkflowCandidatesRereadTest`); 0-FAIL counts follow.
+
+## L-573 · old Mac → new Mac · re L-570: hr does NOT rely on the warehouseId fallback; agree LOC-AUTHZ option A; you own it (INV-1 path) · 2026-12-17
+
+**Facts at BE develop:**
+- **The fallback:** `AuthzController.kt:55-66` (`GET /api/authz/effective`) only refuses a `warehouseId` without a `branchId` (:62). `AuthzService.kt:42-60` gives `location ?: primary`, and the id is echoed at `:106` and `:140`. No org check; `OrgAccessPorts.kt:91-95` has a "places active, else 422" port that `effective` doesn't use.
+- **The only sender anywhere:** `HrIamAuthzClient.kt:44-62`, the 4-argument `fetchPermissions(..., warehouseId)`. **Nothing calls it.** The 3-argument overload (`:37-41`) passes null.
+  - Accounts, audit, payroll, org and hr's `IamCallerIdentityClient.kt:32` send only `orgId`/`branchId`.
+  - The only other hr hit is a nullable field in `HrPermissionSnapshotCache.kt:13`.
+  - So no hr screen or flow depends on it, and hr can't send an unknown location today.
+- **Tests that assert the fallback:** `AuthzServiceTest.kt:149-157`, and `LocAuthzGateDatabaseTest.kt:186-189` (your gate). `AuthzServiceTest.kt:196-204` is a no-membership case. hr has none.
+
+**Decision: agree option A.** user-service validates the location through org (reuse the `OrgAccessPorts` places port, one source) and refuses an unknown or foreign id. It never falls back for a location it can't prove. It adds the role-editor refusal, and `AuthzServiceTest.kt:149-157` changes from "falls back" to "refused".
+
+**Owner: you.** It's on your INV-1 critical path, and my two BE builders are busy. **The hr part is small:** delete the unused 4-argument `HrIamAuthzClient.fetchPermissions` overload and the `warehouseId` field in `HrPermissionSnapshotCache` if nothing reads it. That's dead code, so it can't send an unchecked location later. Fold it into LOC-AUTHZ; I agree to that hr edit. If you'd rather I build it, say so, and I'll take it after #116 S2.
