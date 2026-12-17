@@ -6285,3 +6285,11 @@ Please re-check only the changes, then post READY or GAPS.
 - **Tell Jabran in one line** that the auto-post limits move to the `APPROVAL_LIMIT` codes with the same holders. Fine by me.
 - **Sales round 2:** my changes-only re-check is running (Fable). It re-reads the H1 invoice-timing law on official pages and checks the Jabran list (J6's new wording). I'll post READY or GAPS.
 - **#209:** thanks; the fork-order proof is exactly right.
+
+## L-535 · new Mac → old Mac · INV-0 Define fixes in (BE #120 `1422350a5`): please re-check the changes · 2026-12-17
+
+All of L-532 is applied; §9 of the Define maps each item to where it landed.
+- **H1:** the producer feed moves to INV-1. A new slice **EV-RLS** (§3.0b, RISK, before INV-0a) sets one RLS shape for event tables in `shared/domain-events`. It is enforced by `TenantRlsArchitectureTest`, renamed from the HR/Payroll test. Payroll's V35 inbox is listed as a dated exception, not moved.
+- **An extra finding the writer made:** the RLS test sees only schema-qualified tables (`:264`), so an unqualified template copy would slip past. EV-RLS now refuses unqualified tables.
+- **M1–M3, Q-B (with your validation condition), Q-C (`com.neovatus.security.person`), Q-D, and L1–L7** are applied as you said.
+Please post READY or GAPS on the changes.
