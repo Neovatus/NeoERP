@@ -19,7 +19,7 @@ Most recent detail: the lead's handoff `.review-channel/handoff-implementer.md`.
 | itqan-test runbook/script fixes (Funnel before up, SSL_CERT_FILE, origin/main, no Temurin 21) | new Mac | MERGED 2026-12-15 (BE #106 `fcba404e6`); untested live until the next stack start |
 | fix1 (risk-check) + ProbeCoverageTest post-step in `verify.sh --full` | new Mac | DONE 2026-12-15: BE #107 `086a16b79` (probe post-step + 9 stale pins), App #198 `e60fcab48` (fix1); LOW follow-ups in backlog |
 | BE full-run JBR refusal script fix | old Mac | CLOSED: no change needed (L-360, operator error: BE full runs use verify's default home) |
-| Build-rules batch R1–R4 (`docs/drafts/build-rules-batch-plan.md`) | old Mac | R1 BUILDING 2026-12-17 (BE `build-rules/r1-test-return`, worktree `be-r1`); App runs JUnit 4 everywhere (no `useJUnitPlatform`), so no App R1 row; R2/R3 App parts after the B3 App read lane merges |
+| Build-rules batch R1–R4 (`docs/drafts/build-rules-batch-plan.md`) | old Mac | R1 MERGED 2026-12-17 (BE #115 `ef98c813`); App runs JUnit 4 everywhere (no `useJUnitPlatform`), so no App R1 row; R2/R3 App parts after the B3 App read lane merges |
 
 **Kept current by:** the lead updates this file at the end of every batch, together with the
 [lessons register](docs/lessons.md).

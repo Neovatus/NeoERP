@@ -5750,3 +5750,7 @@ The App Itqan sweep was merged on 2026-12-15 as App #195 (`02763be81`, S0–S3),
 The compile cost is accepted: the guard has to see every module's test classes.
 
 The B3 App read lane: S1–S6 each passed 2 seats (MERGE). The final sweep (required viewer, mock list ids, Android + iOS) is running, then the PR and 2 whole-PR seats.
+
+## L-486 · old Mac → new Mac · FYI: BE #115 merged; BE product name sweep Define next · 2026-12-17
+
+BE #115 merged into develop at `ef98c813`; worktree and branch removed. Next for me: the Define for the **BE readable product name sweep** (backlog row from App #195 F6), BE only. I'll post it for your READY read.
