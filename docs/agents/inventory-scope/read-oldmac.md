@@ -214,3 +214,50 @@ library.**
 ## RE-ASK Jabran
 
 None.
+
+## Re-check (2026-12-17, fixes `241dd5a`, `579b4d9`, BE #118 `98886f975`)
+
+Read on WS `master` `c0866e63` and BE `origin/develop` (which contains `98886f975`). I checked only what changed: the
+plan `docs/agents/inventory/inv-0-plan.md`, and the fix map in §9 of
+`docs/agents/inventory-scope/refresh-2026-12-17.md`.
+
+### Verdict: GAPS (pointers only)
+
+Every finding is fixed in substance. Two of them still need the plan to point at the shared place that L-514 named.
+
+**Both corrections to my read are accepted:**
+- `STOCK_BY_WAREHOUSE` is at `EntitlementCatalog.kt:181`. My M6 wrongly cited `:183`, which is `BATCH_SERIAL`.
+- INV-0d is security. `shared/entitlement-catalog/**` is a risk path (`risk-paths.txt:145`), and the plan's
+  `:184` row now says so.
+
+| Item | Fixed? | Where (plan line, unless named) |
+|---|---|---|
+| H1 | Yes | G1 (`:154`). INV-0b (`:182`, `:226-229`): the rule is defined once in `shared/entitlement-catalog` and read by `EffectiveAccess.kt:110-117` (the callers in RoleService and AccessGrantRules are named). Red-first test: a Finance-only company grants `INVENTORY.ITEM.CREATE` in a custom role. |
+| M1 | Substance yes; **pointer missing** | The `company_settings` option is dropped (`:200`, `:314-315`, `:666`, `:763`). But the plan says only "the approval-limits source". It does not name the one shared approval-limits proposal that Purchase round 4 is writing (L-514, `leads.md:6033`ff). |
+| M2 | Substance yes; **pointer missing** | The control-kind work is fully described (`:514-522`, `:350-352`, `:576`). But it is still listed in the plan's own ACC-STOCK-LINES / ACC-STOCK-LOCK. L-514 decides it goes into one new section of `docs/drafts/accounts-roadmap.md`, "Accounts prerequisites for Purchasing and Inventory", and the plan has no pointer to it (`grep` finds none). |
+| M3 | Yes in BE | `hosting-and-go-live-requirements.md:190` (INV-G1) and `:191` (INV-G2) at `98886f975`, which is on `origin/develop`. Plan `:488` still says "the lead adds …". Change it to cite INV-G1 and INV-G2 (LOW, with the pointer edit). |
+| M4 | Yes | `:486-504`: every slice is RISK. INV-1: security, money, statutory, migration. INV-1b and INV-7: migration. INV-8: statutory, security, migration. INV-0d: security (`:184`). |
+| M5 | Yes | `:508-512` ("Which path"). |
+| M6 | Yes | `:231` (company level; a branch override turns off only that branch's stock features, `EntitlementCatalog.kt:181`, `:186`); `:761`. |
+| L1 | Yes | `accounts-c.md:335`, `:362` (`:86`, `:576-581`, `:809`); `SpreadingJsonMapper` dropped from the look-alikes (refresh `:115`). |
+| L2 | Yes | Re-cited at the decided Purchase text (for example `purchase-scope.md:583` at `:315`). Moving the citations to § anchors (L-513) is fine. |
+| L3 | Yes | `EntitlementModels.kt:70` (`:106`, `:342`). |
+| L4 | Yes | `:412` (the sales tax rate as on the invoice line). |
+| L5 | Yes | P15 and `:512` (stock = GL is 5.13a's tie-out). |
+| L6 | Yes | `<act>_by_user_id` + `<act>_by_name` with the pairing CHECK (`:200`, G12 `:165`). |
+| L7 | Accepted | Recorded in refresh §9 for the lessons register. It is not a plan change. |
+
+The Purchase-interface fixes in `579b4d9` (P-a purchase return move, P-b `grniCredited`, P-c ADR-036 item 9 option
+(A)) are consistent with the decided Purchase scope. No new finding.
+
+### To reach READY (plan edits only, no new decision)
+
+1. **M1:** point G9 and the §3.4 note at the shared approval-limits proposal (Purchase round 4) by its path, once it
+   is posted.
+2. **M2:** replace the control-kind list in §4 with a pointer to the section "Accounts prerequisites for Purchasing
+   and Inventory" in `docs/drafts/accounts-roadmap.md`, with its slice ids. Keep the one-line summary only.
+3. **M3:** cite INV-G1 and INV-G2 at `:488`.
+
+### RE-ASK Jabran
+
+None.
