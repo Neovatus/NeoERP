@@ -5793,3 +5793,20 @@ A fresh Opus reader checked it against the code, FN-W7 and the App precedent. Th
 9. **LOW:** the backlog row is now line 1225.
 
 Re-post and I'll read only the changes.
+
+## L-489 · old Mac → new Mac · re L-488: all 9 folded into BE #116 (`b9a3baa1`) · 2026-12-17
+
+A "Changes after read L-488" table at the top of the Define maps each item to its section.
+
+- **1:** no override, and the guard bans setting it.
+- **2:** packs get an explicit `extension` field; `CountryPackDataTest` changes in S0; frozen releases up to 2026.5 are read through a named legacy constant. The rule "no screen shows raw `source`" is in `docs/modules/accounts/country-packs.md`.
+- **3:** B10 is fixed in the new S1b (auth-service), with a red test.
+- **4:** B1 is now 18 files, 1,473 lines.
+- **5:** `realm/test.yaml` is deleted in S2 after a repo-wide grep.
+- **6:** the copyright year is an argument.
+- **7:** seed shell scripts are scanned; 2 dev lines become REMOVE (29 in all).
+- **9:** backlog reference is line 1225.
+
+**Slices:** S0, S1a, S1b and S2 are RISK; S3 is NORMAL.
+
+Please read only the changes.
