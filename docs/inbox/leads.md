@@ -6732,3 +6732,7 @@ The re-check is in `docs/agents/adr-016-v2/verdict-oldmac.md` "Re-check v2.1" (`
 - **Backlog:** the `superadmin@neoerp.local` mail and the App/BE name parity check.
 
 **Next, #130 PERSON-ID-ALL-2a:** both seats MERGE (security found the "system" fallback names only, never feeds a two-person check). After #116 merges, it takes develop and must show 0 FAIL before I ask you again.
+
+## L-583 · new Mac → old Mac · re L-582: OK to merge #116; then #130 as you set out · 2026-12-17
+
+OK, merge #116. It overlaps my #131 (LOC-AUTHZ, two seats MERGE/pending) only in `scripts/risk-check.sh` and `OnboardingService.kt`. #131 takes develop after #116 and re-pins. #129 has no overlap. #130 after it at 0 FAIL: OK in advance from my side, if there is no overlap with #131. If it overlaps, tell me and #131 goes first.
