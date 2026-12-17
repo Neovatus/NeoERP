@@ -312,7 +312,7 @@ pattern whole (F4): proposed by one person and confirmed by another (as approval
 `ACCOUNTS.APPROVAL_LIMIT.CONFIRM`, `accounts-approval-limits.md:132`); when no other holder of the confirm code exists,
 the proposer confirms alone with a written reason (`confirmed_alone`, `:186-187`), and the banner shows until another
 holder acknowledges (`:323-324`). The limit itself and its tables are decided once at the approval-limits source,
-before INV-0e, with Purchase's touchless cap (`purchase-scope.md:583`); never a `company_settings` amount (G9, M1). The deciders read fails closed (503); the Owner follows the 4.11 flag of the
+**AL-SHARED** (accounts-roadmap § "Accounts prerequisites for Purchasing and Inventory"; leads decide), before INV-0e, with Purchase's touchless cap (`purchase-scope.md:583`); never a `company_settings` amount (G9, M1). The deciders read fails closed (503); the Owner follows the 4.11 flag of the
 kind (G8). Every approve code goes only to a role that also holds `INVENTORY.VALUE.READ` (MP-7): an INV-0c test checks
 that no default role breaks it. An issue made against an approved internal requisition (scope S18, later) is covered
 by its source, like a receipt against an approved order, so the `MOVE.APPROVE` default does not make Finance the
@@ -504,14 +504,17 @@ landed cost) are in BE `docs/operations/hosting-and-go-live-requirements.md` § 
 | INV-9 Batch, serial, expiry | statutory | INV-2's lot-capable balances; `BATCH_SERIAL` released; DRAP and food rules checked by the accountant (scope §11) |
 
 Accounts-side slices this round needs, in order: ACC-PIN, PACK-INV, ACC-ITEM-LINES (was ACC-YE-ITEM; renamed 2026-12-17, adds G10), ACC-STOCK-LOCK, 5.13a core (J2), then
-ACC-STOCK-LINES with INV-3. Org: ORG-INV before INV-2.
+ACC-STOCK-LINES with INV-3. Org: ORG-INV before INV-2. **All of these are listed once, with the Purchase ones, in
+`docs/drafts/accounts-roadmap.md` § "Accounts prerequisites for Purchasing and Inventory" (PRINCIPLES 11; L-514/L-517);
+that section is the source, this list only names what Inventory needs.**
 
 - **Which path ACC-PIN and ACC-ITEM-LINES build on (M5).** 5.13a's Define, written against Inventory and Payroll A5
   (J2), first states which machine-posting path it keeps and takes in or confirms ACC-PIN and the machine-path half of
   ACC-ITEM-LINES (`itemAllowed` for source INVENTORY). Neither is built before that Define says so, so nothing is built
   twice; each stays testable alone with the test client. The year-end half of ACC-ITEM-LINES (`YearEnd.kt:56`,
   `:69-72`) does not depend on 5.13a. The stock = GL tie-out is 5.13a's (L5, P15).
-- **Control kinds (M2), named work in ACC-STOCK-LINES** (ACC-STOCK-LOCK for INVENTORY): GRNI is specified as protected
+- **Control kinds (M2), built as ACC-CONTROL-KINDS** (accounts-roadmap § "Accounts prerequisites for Purchasing and
+  Inventory"; ACC-STOCK-LOCK for INVENTORY): GRNI is specified as protected
   by C-27 (D-62, `accounts-c.md:362`) but is not a control kind in code: `control_kind_owners` allows only `AR, AP,
   BANK, TAX, INVENTORY, PAYROLL, INTERCOMPANY` (`V10__a1_journals.sql:51-53`), the GRNI role has control `none`
   (`packs/2026.2/account-roles.csv:29`), and C-27's named test `manualJournalOnGrniRefusedOnceUsed` (`accounts-c.md:1460`)
