@@ -1,8 +1,8 @@
 # Sales scope (draft for Jabran)
 
-Status: **round 2 applied** (cross-lead final verdict GAPS, `docs/agents/sales-scope/verdict-crosslead-newmac.md`,
-L-528). The new-Mac lead re-checks only the changes (§11 maps each finding to where it landed); then §7.3 goes to
-Jabran one question at a time. The final verdict is the new-Mac lead's (cross-lead rule, L-507/L-508).
+Status: **cross-lead READY** (new-Mac re-check `docs/agents/sales-scope/recheck-round2-newmac.md`, L-539; old Mac
+agreed L-540). Round 3 folded its wording fixes F1-F12 (§11). §7.3 now goes to Jabran one question at a time; no
+further re-check (L-540).
 
 Progress notes:
 - 2026-12-17 (1): sources read: PRINCIPLES (all), RULES, the approved Inventory scope and the INV-0 plan (J1-J5
@@ -19,6 +19,9 @@ Progress notes:
   Cross-plan citations are now § or heading anchors (L-513). BE code facts re-checked at `origin/develop` `dc9a1842`:
   no change since `6eb2610c` in `services/`, `shared/`, B, DO, the ADRs or `standard-roles.md`. Catalogue recounted
   by script (§2.17).
+- 2026-12-17 (4): round 3, wording only (F1-F12 of the re-check). Norway timing re-read in bokføringsforskriften
+  §§ 5-2-2 to 5-2-6, the 2028 org-number change in FOR-2026-09-29-1933, DK momsbekendtgørelsen § 58 stk. 6, PK STA
+  s.2(1AA) and s.23(1) (Finance Act 2026) and STR r.150S(1), all from the authority's own text, 2026-12-17.
 
 Model: the decided Purchase scope `docs/drafts/purchase-scope.md` (structure and rules) and the approved Inventory
 scope `docs/drafts/items-inventory-scope.md` (decided 2026-11-21). Neither is reopened here. In particular: **Inventory
@@ -57,7 +60,7 @@ roadmap; the reason says when to revisit.
 
 - **Sales is its own commercial module** in the catalogue: `SALES`, "Quotes, orders, invoicing, point of sale, and
   customer records", `implemented = false`, off by default (Catalogue:32). No agreement may include it yet. When it
-  becomes sellable is part of J1 (§7.3).
+  becomes sellable is J1b (§7.3).
 - **Six features are catalogued** (Catalogue:190-197; V41:121-126):
 
   | Code | Name | Default | Kind | Scope |
@@ -233,7 +236,7 @@ variant (INV §2.7), and the tax class and PK retail price as item facts (INV §
 | SO11 | Shared dimensions on every line, copied to the invoice | Built now | `ADR-021:78`, `:85` |
 | SO12 | Tax proposal per line from the item's tax class and the customer's tax profile, read from Accounts (ACC-SAL-TAX); Accounts decides the final tax at the invoice | Built now (needs ACC-SAL-TAX and PACK-INV tax classes) | One tax place (§7.2 L2); B C-12 |
 | SO13 | Orders in a foreign currency | Built now (fields); use waits for 5.9 | A **go-live gate** for exporters; rates via `ExchangeRateSource` (§5.7) |
-| SO14 | Prepayment before delivery, per country's rule (PACK-SAL): **NO** the customer is asked with a pro-forma (QT9), never a sales document before delivery; **PK** a payment before delivery is the time of supply, so Accounts issues an advance receipt invoice (FBR-reported, B-FBR); **SE, DK** a separate invoice for the prepayment. Accounts records the advance (C-42) and the final invoice deducts it | Built now | IT-NO, IT-PK2, IT-SE, IT-DK; B C-42 (B:492); Sales only asks and shows status |
+| SO14 | Prepayment before delivery, per country's rule (PACK-SAL): **NO** a sales document **with VAT** only after delivery, except the listed services; for other taxable supplies the customer is asked with a pro-forma (QT9); exempt supplies and zero-rated supplies whose zero rate is documented at issue (exports) may be invoiced in advance; **PK** a payment before delivery is the time of supply; an advance receipt invoice only for persons the Board has notified, in the notified format, otherwise the tax invoice at payment (the notification is not read, §8; roadmap 5.4 PK-ADVANCE); **SE, DK** an invoice for the prepayment (SE not for intra-EU goods). Accounts records the advance (C-42) and the final invoice deducts it | Built now | IT-NO, IT-PK2, IT-PK4, IT-SE, IT-DK; B C-42 (B:492); Sales only asks and shows status |
 | SO15 | Customer's order number (BT-13) and buyer reference (BT-10) on the order, carried to the invoice | Built now (needs B-REF) | B-REF amendment (B:222-276); Peppol BIS needs BT-10 or BT-13 (P:F1); public buyers require them (§3) |
 | SO16 | Copy, repeat order, order templates | Built now | Fewest steps |
 | SO17 | Order import from a spreadsheet | Built now | Shared import flow |
@@ -243,7 +246,7 @@ variant (INV §2.7), and the tax class and PK retail price as item facts (INV §
 | SO21 | Inter-company sales: a linked pair with a sister company, started from either side (L10) | Built now (SAL-11; needs PR-9) | PUR §7.2 decision 18; `ADR-018:49` |
 | SO22 | Incoming Peppol orders; order response | Later feature (backlog) | No ordering duty found in the sources read (§8); the port covers orders (ADR-037:377) |
 | SO23 | Project-linked orders and milestone billing | Later feature (backlog), with Projects | Project is a dimension today (ADR-021) |
-| SO24 | Consignment stock at the customer's site | Later feature (backlog) | Needs a customer-owned location type in Inventory |
+| SO24 | Consignment stock at the customer's site | Later feature (backlog) | When built, an Inventory place kind (BE `inv-0-define.md` §3.7), never a Sales table or an org location |
 
 ### 2.5 Delivery and shipping (the boundary with Inventory)
 
@@ -262,7 +265,7 @@ same shape" (verdict §5).
 | DL7 | Proof of delivery (signature, photo) | Later feature (backlog) | Needs mobile capture |
 | DL8 | Despatch advice sent by Peppol | Later feature (backlog) | Same port as orders (ADR-037:377) |
 | DL9 | Delivery reversal (wrong delivery) with a reason; once the invoice is issued in PK, its correction follows the 72-hour rule (RT11) | Built now | Inventory reverses the move (`inventory.delivery.reversed`); Sales reopens the line |
-| DL10 | Delivery terms (Incoterms) on the delivery: they set where **risk and costs** pass, not ownership or the revenue date; goods in transit to the customer later | Built now (field); goods in transit later | P:ICC1; when revenue is recognised is ERP-Q1's (§8), as Purchase decision 20 does for goods in transit |
+| DL10 | Delivery terms (Incoterms) on the delivery: they set where **risk and costs** pass, not ownership or the revenue date; goods in transit to the customer later, as an Inventory place kind (BE `inv-0-define.md` §3.7), never a Sales table or an org location | Built now (field); goods in transit later | P:ICC1; when revenue is recognised is ERP-Q1's (§8), as Purchase decision 20 does for goods in transit |
 | DL11 | PK delivery linked to the e-Bilty the invoice must be linked to when goods are transported | Built now (field); the e-Bilty rule before SAL-4's plan | STA s.23(1) third proviso (Finance Act 2025, IT-PK1); the e-Bilty rule under s.40C not read (§8) |
 | DL12 | Export documents: commercial invoice, packing list, export declaration number | Built now (fields and PDF); filing With `CustomsDeclarant` (later) | Exporters in PK and the Nordics; zero rating needs export evidence (§3) |
 | DL13 | Route planning and own fleet | With Fleet and delivery (sector) | ROADMAP-P sector 6 (`PROJECT-STATE.md`, row ROADMAP-P) |
@@ -276,8 +279,8 @@ B makes the invoice, numbers it, checks its legal content, posts it, reports it 
 | # | Feature | Phase | Why |
 |---|---|---|---|
 | IN1 | Invoice from deliveries: B invoice lines point to their source lines with a source type (Inventory Delivery line, Sales service-confirmation line, Sales order line for drop ship), with item, unit, quantity, price, discount, dimensions, PK line fields | Built now (needs ACC-SAL-API) | `ADR-018:25`; B C-47 (B:497); INV decision 8; verdict M5 |
-| IN2 | Invoice from the order for services and non-stock lines. Before delivery only where the country allows (PACK-SAL): never in NO except the listed services (bokføringsforskriften § 5-2-6) | Built now | IT-NO; service firms do not deliver stock |
-| IN3 | Invoice run: collective invoicing per customer and period with a proposal a person checks; the period is bounded by the pack rule (NO: monthly within fifteen working days of the next month; SE, DK, EU: summary invoices inside the limits, intra-EU by the 15th); **off for PK taxable supplies**, where IN4 is the path | Built now | IT-NO, IT-SE, IT-DK, IT-EU, IT-PK1 (one invoice per supply, at the time of supply, real time) |
+| IN2 | Invoice from the order for services and non-stock lines. Before delivery only where the country allows (PACK-SAL): in NO a sales document with VAT before delivery only for the listed services, while exempt and documented zero-rated supplies may be invoiced in advance (bokføringsforskriften § 5-2-6) | Built now | IT-NO; service firms do not deliver stock |
+| IN3 | Invoice run: collective invoicing per customer and period with a proposal a person checks; the period is bounded by the pack rule per kind of supply (NO: monthly within fifteen working days of the next month, continuous services one month after the VAT period ends, metered services up to a year; SE: collective invoices keep the 16-18 §§ deadlines, no calendar-month limit; DK: one collective invoice when the VAT falls due in the same month; intra-EU by the 15th); **off for PK supplies** (taxable and, since Finance Act 2026, exempt: re-read at the SAL-5 Define), where IN4 is the path | Built now | IT-NO, IT-SE, IT-DK, IT-EU, IT-PK1 (one invoice per supply, at the time of supply, real time) |
 | IN4 | "Deliver and invoice" in one screen (the PK path for taxable supplies) | Built now | INV decision 8; IT-PK1, IT-PK3 |
 | IN5 | Invoice-proposal approval in Sales by a second person, which fills `sourceApproval`; otherwise an Accounts approver approves each invoice | Built now (decided, S13) | B C-48 (B:498, §5.5), Jabran 2026-10-09 |
 | IN6 | Advance invoices and deductions | With Accounts (built: C-42) | Sales asks (SO14) |
@@ -296,7 +299,7 @@ B makes the invoice, numbers it, checks its legal content, posts it, reports it 
 | # | Feature | Phase | Why |
 |---|---|---|---|
 | RT1 | Return authorisation with a reason per line, against the invoice or delivery | Built now | `ADR-018:29` (sales return is Sales'); `design-brief-common.md` § "Features Jabran named…" |
-| RT2 | Return receipt into a Returns location through Inventory's **customer-return move** at the original cost; inspection; restock or scrap | Built now (needs the customer-return move, which the new-Mac lead adds to the INV-0 Define, L-528 M4) | INV §5 (returns location first, return moves at original cost); this scope does not define the move |
+| RT2 | Return receipt into a Returns location on Inventory's customer-return document at the original Delivery cost; a stock return line names the original Delivery line, quantity at most delivered less already returned; inspection; restock or scrap | Built now (SAL-6; the INV-0 Define reserves the contract, BE `docs/agents/inventory/inv-0-define.md` §3.8; the document and the events `inventory.sales_return.posted` and `.reversed` are built in inventory-service with SAL-6, on INV-3's documents) | INV §5; Define §3.8; this scope does not define the move |
 | RT3 | Credit note from the return through B (`POST …/credit-notes` against a posted invoice, lines with the return line as `sourceLineId`). PK: a credit note to an **unregistered** buyer only with the Commissioner's prior approval, shown as a state ("awaiting approval") | Built now (needs ACC-SAL-API step 4) | `ADR-018:25`, B C-16 (B:460), B:1832; PK-RET1 |
 | RT4 | Price-only credit (late discount, price correction) asked in Sales with a reason and approval; PK rules as RT3 and RT9 | Built now | Same approval as overrides (J2); B owns the credit note |
 | RT5 | Restocking fee on a return | Built now | `design-brief-common.md` § "Features Jabran named…" |
@@ -330,7 +333,7 @@ B makes the invoice, numbers it, checks its legal content, posts it, reports it 
 | RB1 | Recurring invoices (fixed lines, frequency, next date, end date, price change by index or %) | Decision J7 | B:424; Dynamics 365 keeps them in receivables (R8) |
 | RB2 | Subscriptions, usage, proration, plan changes, MRR reports | Later feature: Subscription billing sector | ROADMAP-P sector 2 |
 | CM1 | Salesperson on customer, order and line (split between several) | Built now | Commission and report basis |
-| CM2 | Commission plans: % of revenue or margin, per salesperson, item group or customer group; earned on invoice or on payment (J8); reversed by credit notes. A change to an active plan is proposed by one person and confirmed by another (S25) | Built now (SAL-9) | Decision J8 |
+| CM2 | Commission plans: % of revenue or margin, per salesperson, item group or customer group; earned on payment (default) or on invoice, chosen per plan (J8); reversed by credit notes. A change to an active plan is proposed by one person and confirmed by another (S25) | Built now (SAL-9) | Decision J8 |
 | CM3 | Commission statement per salesperson per period, approved by a second person | Built now (SAL-9) | Money; two people |
 | CM4 | Commission paid to employees through Payroll | With Payroll (input not yet confirmed with the Payroll owner, §8) | Payroll owns pay and its tax |
 | CM5 | Commission paid to outside agents through a supplier bill | With Accounts C | C owns bills |
@@ -371,7 +374,7 @@ B:420). Sales gives it the data and adds no transport (PRINCIPLES 10).
 | EI5 | Quote, order confirmation, delivery note, pro-forma PDFs and e-mail on the same pipeline | Built now (needs ACC-DOCOUT-TYPES) | One pipeline (PRINCIPLES 10) |
 | EI6 | Outgoing Peppol order responses and despatch advice | Later feature (backlog) | SO22, DL8 |
 | EI7 | EU digital reporting for intra-EU business sales (ViDA): invoice within 10 days for intra-EU supplies | Later feature (backlog), With Accounts | Applies from 2030-07-01 (EU-5) |
-| EI8 | Norway: to **bookkeeping-obliged** buyers, from 2028-01-01 the buyer's organisation number on every invoice (followed by "MVA" when VAT-registered) and the sales document sent to them; e-invoice format duty from 2027-01-01 | With Accounts (ACC-DOCOUT-TYPES; B §6.4's NO row WARN → REQUIRED) | NO-BL10; bokføringsforskriften § 5-1-2, § 5-2-1 (4) (P:NO2, read by the verdict) |
+| EI8 | Norway, from 2028-01-01: the buyer's organisation number on every invoice to a **bookkeeping-obliged** buyer, followed by "MVA" only for a VAT-registered buyer under § 5-1-1 nr. 7 (reverse charge); the sales document is sent to the buyer, today unless agreed otherwise, from 2028-01-01 always to bookkeeping-obliged buyers; e-invoice format duty from 2027-01-01 | With Accounts (ACC-DOCOUT-TYPES; B §6.4's NO row WARN → REQUIRED) | NO-BL10, NO-2028 (bokføringsforskriften § 5-1-2, § 5-2-1 (4) as amended) |
 
 ### 2.12 Point of sale (a sales channel inside this scope)
 
@@ -452,7 +455,7 @@ now must not block them: the price engine, the tax proposal and the Delivery lin
 | Item master, base price, cost, tax class, PK fields | Inventory | Reads them | INV-1 | With Inventory |
 | Delivery document, stock issue, COGS, returns location | Inventory | Order line link, customer, ship-to | INV-3, INV-9 | Built now |
 | Reservations and available-to-promise | Inventory (INV-4) | Reserve and release per order line | INV-4 | Built now (SAL-3) |
-| Customer-return move and its event | Inventory (new-Mac lead, INV-0 Define, L-528 M4) | Return line, original Delivery line | INV-0 Define | Built now (SAL-6) |
+| Customer-return document and its events | Inventory (contract reserved in the INV-0 Define, BE `inv-0-define.md` §3.8; built with SAL-6) | Return line, original Delivery line | INV-3 | Built now (SAL-6) |
 | Kits explode, deposit lines | Sales with Inventory | Kit line on the order | INV I2, I5 | Built now (SAL-12) |
 | Drop ship, special orders, inter-company purchase side | Purchase | Linked sales order | PUR-3; PR-9 | Built now (SAL-11) |
 | Drop-ship cost of sales | Accounts C (bill line to cost of sales) | Sales order line as source | ACC-DROPSHIP | Built now (SAL-11) |
@@ -460,7 +463,7 @@ now must not block them: the price engine, the tax proposal and the Delivery lin
 | Commission payment | Payroll; Accounts C for agents | Approved commission statement | Payroll input (§8); C bill | With Payroll / C |
 | Revenue spread for subscriptions | Accounts 4.15 | — | Roadmap 4.15 | With the sector |
 | EU sales list, Intrastat, Annex-C, VAT returns | Accounts E | Invoice and delivery data | E | With Accounts E |
-| Approval kinds, policies, stand-ins, owner flag | AL-SHARED (D-196), user-service | Kinds `SALES_PRICE_OVERRIDE`, `SALES_CREDIT_RELEASE`, `SALES_INVOICE_PROPOSAL`, `SALES_RETURN`, `SALES_COMMISSION`; none opts in to auto-pass | AL-SHARED (not built) | Built now |
+| Approval kinds, policies, stand-ins, owner flag | AL-SHARED (D-196 item 3b), user-service | Kinds `SALES_PRICE_OVERRIDE`, `SALES_CREDIT_RELEASE`, `SALES_INVOICE_PROPOSAL`, `SALES_RETURN`, `SALES_COMMISSION`; none auto-passes; first round the Standard two-person rule only, bands an add-on; feature `SALES.APPROVAL_LIMITS` | AL-SHARED (not built) | Built now (SAL-0) |
 | Fact tables for reports | Reporting service (ADR-023) | Order, delivery and price facts | ADR-023 level 2 | Built now (facts) |
 | Till, fiscal units, cash-register law | Sales POS slices | — | POS slices | Later |
 | Public API, webshops | Platform (ROADMAP-P) | Order and price endpoints | Platform ADR | Later |
@@ -496,9 +499,9 @@ no official source confirmed is in §8. Rates live in the packs, never in Sales.
 | SO12, TX1 | FI, IS | None | Pack rows only; FI 25.5 %, reduced 13.5 % from 2026-01-01, IS 24 % (rates seen by the verdict, not law, §8) | As NO | — | As NO |
 | SO12, TX7-TX8 | PK | None | 18 % (PK-1); further tax 4 % to unregistered or non-active buyers (PK-2); invoice content s.23(1), Urdu or English, the FBR invoice number "from the time as notified by the Board" (PK-3); exports zero-rated (PK-10) | Annex-C auto-filled from the electronic invoices (PK-4, r.150R(5)) vs posted invoices | Lines missing HS, unit or SRO data | FBR line fields from the item (TX8) |
 | TX9 | PK | Customer withholds at payment; Accounts records it at receipt (B C-21, C-46) | Income tax s.153 from the gross incl. sales tax; minimum tax except for a company that manufactures the goods or a listed company (s.153(3) proviso, PK-7); sales tax withheld by the buyer as agent, e.g. 1/5 from an active taxpayer, and the seller files "taking due credit" of it (PK-6) | Withheld amounts vs certificates (Accounts E / H-PK) | Expected vs actual withholding per customer | Expected net receivable on the order and invoice from the customer's agent status |
-| IN1-IN4, IN15 | NO | Customer pays the invoice in B | Sales document "snarest mulig og senest en måned etter levering"; monthly invoicing within fifteen working days of the next month; a sales document before delivery only for the listed services (IT-NO) | Delivered = invoiced + delivered not invoiced, per order line | RP3 with deliveries past one month marked | Invoice run bounded by the pack rule |
-| IN1-IN4, IN15 | SE | As NO | No general deadline; intra-EU goods and the listed services by the 15th of the next month; collective invoices allowed inside those limits; an invoice for prepayments (IT-SE) | As NO | As NO | As NO |
-| IN1-IN4, IN15 | DK | As NO | An invoice for every supply and a separate invoice for a prepayment (§ 52 a); intra-EU supplies by the 15th of the next month (§ 52 b) (IT-DK); summary invoices for one calendar month (IT-EU, Art. 223) | As NO | As NO | As NO |
+| IN1-IN4, IN15 | NO | Customer pays the invoice in B | Sales document "snarest mulig og senest en måned etter levering" (§ 5-2-2); monthly invoicing within fifteen working days of the next month (§ 5-2-3); continuous services one month after the VAT period ends (§ 5-2-4); metered services up to one year (§ 5-2-5); a sales document **with VAT** before delivery only for the listed services, exempt and documented zero-rated supplies may be invoiced in advance (§ 5-2-6) (IT-NO) | Delivered = invoiced + delivered not invoiced, per order line | RP3 with deliveries past the date for their kind of supply marked | Invoice run bounded by the pack rule |
+| IN1-IN4, IN15 | SE | As NO | No general deadline; construction by the end of the second month (16 §); intra-EU goods and the listed services by the 15th of the next month (17-18 §§); collective invoices allowed keeping those deadlines, no calendar-month limit (19 §); an invoice for prepayments, not for intra-EU goods (14 §) (IT-SE) | As NO | As NO | As NO |
+| IN1-IN4, IN15 | DK | As NO | An invoice for every supply and a separate invoice for a prepayment (§ 52 a); intra-EU supplies by the 15th of the next month (§ 52 b); a collective invoice when the VAT falls due in the same month (momsbekendtgørelsen § 58 stk. 6) (IT-DK) | As NO | As NO | As NO |
 | IN1-IN4, IN15 | PK | As NO | A tax invoice "at the time of supply", "not more than one tax invoice" per supply (IT-PK1); time of supply = delivery or payment, whichever is earlier (IT-PK2); real-time electronic invoice for every taxable supply (IT-PK3). So no collective invoicing of taxable supplies (IN3 off) | Posted invoices vs FBR accepted | Deliveries without an invoice the same day | Deliver and invoice in one step (IN4) |
 | IN8 | All | None | Revenue for delivered goods in the right period: ERP-Q1's (IFRS 15 not read, §8) | Delivered not invoiced at period end vs the J6 proposal | RP3 | Proposal per J6 |
 | EI1, EI2 | NO | None | E-invoice format duty for sales to bookkeeping-obliged buyers from 2027-01-01, EHF / Peppol BIS Billing and Self-Billing 3.0, other formats by agreement until 2029-12-31; buyer's org number from 2028-01-01 (NO-BL10, P:NO2, P:NO3) | Sent vs posted invoices (DO) | Delivery status per invoice (DO) | Sent at approval by DO |
@@ -582,11 +585,13 @@ ACC-STOCK-LINES (invoice line → Delivery link) and AL-SHARED. This scope keeps
 | Change | Owner | Why |
 |---|---|---|
 | ADR-018:29 wording: stock lines are delivered on Inventory's Delivery; Sales owns the order, the commercial delivery and the return | Lead (INV-0e single ADR-018 amendment) | §7.2 L1 |
-| Customer-return move, document type and event (`inventory.sales_return.posted` or as INV-0 names it) | New-Mac lead, INV-0 Define (L-528 M4) | RT2; not defined here |
+| Customer-return document and the events `inventory.sales_return.posted` and `.reversed`, built in inventory-service with SAL-6 on INV-3's documents (money, two seats) | Inventory (contract reserved in BE `inv-0-define.md` §3.8) | RT2 |
 | Reservation model with reserve and release per order line | Inventory INV-4 | SO5, SO20 |
-| Drop-ship cost posting (ACC-DROPSHIP) recorded in Purchase decision 16 as well | Purchase scope owner | One rule in both scopes (verdict M9) |
+| Kit Delivery group: one kit invoice line invoiced through its component Delivery lines | Inventory, with SAL-12 | PR16, §6.2 invariants |
+| Goods on the way to the customer and consignment stock, when built, as Inventory place kinds | Inventory (BE `inv-0-define.md` §3.7) | DL10, SO24 |
+| Drop-ship cost posting (ACC-DROPSHIP) and the inter-company rule (L10) written under Purchase decisions 16 and 18 (text in §10) | Purchase scope owner (lead) | One rule in both scopes (verdict M9, M8; re-check F11) |
 | ADR-037 slices with owners: `MailSender` (slice 2), `BusinessRegisterLookup` with the VIES adapter; FBR STRN/ATL as an adapter (also asked by Purchase) | ADR-037 owner | §5.7 |
-| A gate row beside INV-G1 in BE `docs/operations/hosting-and-go-live-requirements.md` naming SALES | Lead | J1 (M11) |
+| A gate row beside INV-G1 in BE `docs/operations/hosting-and-go-live-requirements.md` naming SALES | Lead | J1b (M11) |
 
 ### 5.3 Dimensions (ADR-021)
 
@@ -643,7 +648,7 @@ Accounts rows are named in ACC-PRE, not repeated here; this table gives the slic
 | Needed | Source | For |
 |---|---|---|
 | Inventory INV-0 to INV-3 merged (items, stock ledger, Delivery document); INV-4 (reservations) before SAL-3; INV-9 for batches | INV §9.2; INV §4.6; INV-0 §4 | DL1, DL3, SO5, SO20 |
-| The customer-return move in the INV-0 Define | L-528 M4 | RT2 (SAL-6) |
+| The customer-return contract reserved in the INV-0 Define; the document built with SAL-6 | BE `inv-0-define.md` §3.8 | RT2 (SAL-6) |
 | ACC-SAL-API step 1 (customers) | ACC-PRE | SAL-1 |
 | ACC-SAL-TAX and PACK-INV tax classes | ACC-PRE | SAL-3 |
 | ACC-SAL-API step 2 (open items) | ACC-PRE | SAL-3 (credit check) |
@@ -660,7 +665,7 @@ Accounts rows are named in ACC-PRE, not repeated here; this table gives the slic
 | Posting core 5.13a (Inventory needs it anyway; INV-0 J2) | INV-0 §5 (J2) | COGS from deliveries |
 | ADR-019 relay consumers for `accounts.sales_invoice.posted`, `.fiscal_changed`, `.rejected`, `accounts.credit_note.posted` | `ADR-018:76-77`; `AccountsDomainEventWriter.kt:30-33` | Invoiced status, FBR status, refusals |
 | `linkedCompanyId` (PR-9) | `accounts-f-design.md:47` | IC1, SO21 only |
-| Catalogue changes of L3 and J1's flip at SAL-2 | Catalogue:190-197 | SAL-0, SAL-2 |
+| Catalogue changes of L3 and J1b's flip at SAL-2 | Catalogue:190-197 | SAL-0, SAL-2 |
 | Purchase PUR-3 merged | PUR §6.2 | SAL-11 only |
 
 ### 6.2 Slices
@@ -669,7 +674,7 @@ Accounts rows are named in ACC-PRE, not repeated here; this table gives the slic
 |---|---|---|
 | SAL-0 | Contract: sales-service, permission manifest and defaults, roles (Sales Manager, Salesperson), events, reporting facts, entitlement mapping, approval kinds on AL-SHARED with the owner flag (none opts in to auto-pass, S25), the internal order-link API for Inventory's Delivery (S14), separation-of-duties rules (LG3); the ACC-PRE rows agreed with the Accounts lead; this scope's decisions applied. From here on, in every slice's definition of done: audit trail (IX3), retention (IX4), keyset lists and stored totals (LG2) | **security** |
 | SAL-1 | Customer sales data, delivery addresses, contacts, customer groups, customer item numbers, quick add, walk-in customer, starter setups (CU1-CU5, CU7, CU13, CU14); base price list per currency with validity, rounding, import, two-person change of an active list (PR2, PR7, PR8, PR22) | **security** (CU5 creates customers in Accounts) |
-| SAL-2 | Quotes with versions, PDF, to order, won/lost, pro-forma (QT1-QT5, QT9); `SALES` flips to implemented here if J1 = A | normal |
+| SAL-2 | Quotes with versions, PDF, to order, won/lost, pro-forma (QT1-QT5, QT9); `SALES` flips to implemented here if J1b = yes | normal |
 | SAL-3 | Orders with versions, approval on exceptions, credit check and hold, reservations and ATP, schedules, prepayment request per country, references, copy and import, tax proposal (SO1-SO17, CR2-CR4, TX1-TX3, TX7-TX9) | **money** (credit), security (approvals) |
 | SAL-4 | Deliveries on Inventory's Delivery with the order-link check; service delivery confirmation; pick list; delivery note; shipping and Intrastat fields; reversal; PK e-Bilty field; export fields (DL1-DL5, DL9-DL12) | **money**, security (cross-service check) |
 | SAL-5 | Invoicing through B: invoice proposals from deliveries and orders, invoice run within PACK-SAL, deliver-and-invoice, invoice-proposal approval filling `sourceApproval`, invoiced status from events, deliveries past the legal date (IN1-IN5, IN8 warning) | **money**, statutory |
@@ -698,6 +703,8 @@ Invariants to add (verdict M5), per invoice line source type:
 - **Service or non-stock line**: points to exactly one Sales confirmation line (or, where the country allows invoicing
   before delivery, to the order line, IN2) and never above its quantity.
 - **Drop-ship line**: points to the sales order line and never above the supplier's confirmed delivered quantity.
+- **Credit-note lines** are typed too: a stock return line points to Inventory's customer-return line, a price-only
+  credit to the invoice line it corrects; the credited stock quantity is never above the quantity received back.
 - For every order line: delivered = invoiced + delivered not invoiced; a credit note's quantity never above the
   invoiced quantity of the lines it credits; every price on an order line has a recorded source (list, level, offer,
   customer price, or manual with the right or an approval).
@@ -732,10 +739,10 @@ Sales and Purchase share no slice and may run side by side; the order between th
 | S19 | Revenue is never blocked by a budget. | `ADR-022:260` |
 | S20 | Point of sale is a channel inside Sales; till slices come after the core Sales slices. | ROADMAP-P row (`PROJECT-STATE.md`, Jabran 2026-11-21) |
 | S21 | Subscription billing is its own later sector. | ROADMAP-P sector order |
-| S22 | *Moved into J1 (verdict M11).* | — |
-| S23 | **Invoice timing is law, kept as one pack rule per country** (PACK-SAL) and read by Sales: NO within one month of delivery, monthly within fifteen working days, no sales document before delivery except the listed services; SE, DK, EU intra-EU supplies by the 15th of the next month, summary invoices inside one calendar month, a prepayment invoiced; PK one tax invoice per supply at the time of supply, real time. | IT-NO, IT-SE, IT-DK, IT-EU, IT-PK1-IT-PK3; verdict H1 |
+| S22 | *Moved into J1b (verdict M11; re-check F2).* | — |
+| S23 | **Invoice timing is law, kept as one pack rule per country and kind of supply** (PACK-SAL) and read by Sales: **NO** at the latest one month after delivery; monthly invoicing within fifteen working days; continuous services one month after the VAT period ends; metered services up to one year; no sales document **with VAT** before delivery except the listed services, while exempt and documented zero-rated supplies may be invoiced in advance. **SE** no general deadline; intra-EU supplies and the listed services by the 15th of the next month; construction by the end of the second month; collective invoices keep those deadlines with no calendar-month limit; a prepayment invoiced (not intra-EU goods). **DK** an invoice per supply, a separate one for a prepayment, intra-EU by the 15th, a collective invoice within one month of the VAT falling due. **PK** one tax invoice per supply at the time of supply (delivery or payment, whichever is earlier), real time; an advance receipt invoice only for persons the Board notifies. | IT-NO, IT-SE, IT-DK, IT-EU, IT-PK1-IT-PK4; verdict H1; re-check F6-F8 |
 | S24 | **Pakistan returns and corrections:** a credit note to an unregistered buyer needs the Commissioner's prior approval; an issued e-invoice may be cancelled or edited only within 72 hours, later with prior approval; credit or debit notes within 180 days, electronic. The rules stay with Accounts (5.4, PK-CANCEL, C-45); Sales shows the states. | PK-RET1, PK-RET2, PK-8; verdict M13 |
-| S25 | **Sales approvals under D-196:** no `SALES_*` kind opts in to pass without approval (turning it on is Jabran's, D-196 C1); a price or discount inside the floor creates no approval item (it is a pricing rule) and every such pass is recorded and reported (RP6, as D-196 C6); a change to a floor, a credit-hold setting, a commission plan or an **active price list** is proposed by one person and confirmed by another with step-up, as approval limits (D-196 C5), because loosening it removes the control. The leads record this line once beside D-196 (§10). | D-196 (`.review-channel/lead-decisions.md`, D-196; ACC-PRE § AL-SHARED); verdict M2 |
+| S25 | **Sales approvals under D-196 item 3b** (agreed L-539/L-540): the five kinds `SALES_PRICE_OVERRIDE`, `SALES_CREDIT_RELEASE`, `SALES_INVOICE_PROPOSAL`, `SALES_RETURN`, `SALES_COMMISSION` never auto-pass (C1); first round the Standard two-person rule only, amount bands an add-on (as bills in item 3a); gated by one feature `SALES.APPROVAL_LIMITS`, included, off by default, unreleased until the first Sales approval slice (C9). A price or discount inside the role's floor creates no approval item (the floor is a pricing rule, not an approval amount) and every such pass is recorded and reported (RP6, C6); a change to a floor, a credit-hold setting, a commission plan or an **active price list** is proposed by one person and confirmed by another with step-up (C5). C-numbers follow ACC-PRE § AL-SHARED. | D-196 item 3b (`.review-channel/lead-decisions.md`, D-196); ACC-PRE § AL-SHARED; verdict M2; re-check F5 |
 
 ### 7.2 Lead settles (follows from approved sources or a safe default)
 
@@ -743,13 +750,13 @@ Sales and Purchase share no slice and may run side by side; the order between th
 |---|---|---|---|
 | L1 | Reword ADR-018:29 so the delivery of stock lines **is** Inventory's Delivery, service lines are confirmed in Sales, and Sales owns the order, the commercial delivery and the return | Yes, in INV-0e's single ADR-018 amendment beside Purchase's receipt | INV decision 8 already approved it; only wording is left |
 | L2 | Where tax is decided | One place: Accounts' tax proposal (ACC-SAL-TAX, the ADR-037 internal port `TaxCalculator`) from tax class × customer profile × countries × date; Sales asks and shows, never holds a rate | PRINCIPLES 10; B C-12; not built today (verdict M6) |
-| L3 | Catalogue rows | `POINT_OF_SALE` `released = false` until PS1 ships; rename `CUSTOMER_RECORDS` to "Customer sales data" and `SALES_BUDGET_CONTROL` to "Credit checks"; new rows (`COMMISSIONS`, `DROP_SHIP_SPECIAL_ORDERS`, `INTERCOMPANY_SALES`) follow J1's kind | PUR S21 and decision 12 did the same; nothing sold under them yet; S19 (no budget blocks a sale) |
+| L3 | Catalogue rows | `POINT_OF_SALE` `released = false` until PS1 ships; rename `CUSTOMER_RECORDS` to "Customer sales data" and `SALES_BUDGET_CONTROL` to "Credit checks"; new rows (`COMMISSIONS`, `DROP_SHIP_SPECIAL_ORDERS`, `INTERCOMPANY_SALES`) follow J1b (included, off by default) | PUR S21 and decision 12 did the same; nothing sold under them yet; S19 (no budget blocks a sale) |
 | L4 | Sales documents (quote, order confirmation, delivery note, pro-forma) | Through document output as new document types (ACC-DOCOUT-TYPES); no Sales PDF path | One pipeline (PRINCIPLES 10); ADR-037:377 |
 | L5 | References | Customer order number → BT-13, buyer reference → BT-10, both on the order, frozen on the invoice | B-REF; P:F1 |
 | L6 | Credit exposure formula | B open items (B §9.4) + delivered not invoiced + released open orders, in company currency | The three places money is owed or promised; Dynamics 365 uses the same three (R4) |
 | L7 | Re-approval of a changed quote or order | When the change takes a price or discount below the floor again, or raises the total above an approved exception; only ever adds approval (D-196 C7, as PUR decision 7) | One rule for all modules |
 | L8 | Separation-of-duties pairs | Warn by default, may be set to refuse; in the system-wide duty-pair list in `standard-roles.md`; RP15 always on; the change-confirmer pair of S25 always refuses (D-196 C5) | As PUR decision 13 |
-| L9 | Drop ship: who posts the cost of the goods sold | The supplier bill line posts straight to cost of sales with the sales order line's dimensions (ACC-DROPSHIP); the sale is invoiceable from the supplier's delivery confirmation; no stock move, no GRNI. Rejected: a pass-through receipt and delivery in a drop-ship place (Business Central / Dynamics 365 pattern, R9), because Purchase decision 16 already says "no stock move" | Keeps decision 16 as Jabran approved it; one posting owner (verdict M9) |
+| L9 | Drop ship: who posts the cost of the goods sold | The supplier bill line posts straight to cost of sales with the sales order line's dimensions (ACC-DROPSHIP); the sale is invoiceable from the supplier's delivery confirmation; no stock move, no GRNI. A drop-ship sale invoiced before the supplier's bill joins Purchase decision 2's month-end accrual, to cost of sales. Rejected: a pass-through receipt and delivery in a drop-ship place (Business Central / Dynamics 365 pattern, R9), because Purchase decision 16 already says "no stock move" | Keeps decision 16 as Jabran approved it; one posting owner (verdict M9) |
 | L10 | Inter-company sales: the one rule (both scopes) | A linked pair found only by `linkedCompanyId`; either side may start it (the buyer's purchase order, Purchase decision 18, or the seller's sales order); the other company's document is drafted only where it holds the module, and a person there confirms; a pair with a franchise needs both companies to opt in; one link id; VAT by the company pair; same-country pairs first | PUR decision 18; RULES §3, §7, §8; `ADR-018:49`; Business Central's inter-company inbox works from either side (R11) |
 | L11 | How the price is found | A **company setting** with two modes, shown on every line (PR19): **most specific wins** (default: customer price → price level list → branch or store list → default list → item base price; an offer only if lower) or **lowest price wins**; then discounts in the order line, customer, order. Recommended default: most specific wins | No single fixed order exists in the reference systems: Business Central takes the lowest price (R1); Dynamics 365 and SAP use a configured sequence with an optional best-price switch (R2, R3). A company setting with a safe default is the lead's; a single hard-coded order would be a money rule for Jabran (verdict M10) |
 | L12 | Peppol orders and despatch advice | Later features; the order snapshot keeps stable line ids so it can map later | No ordering duty in the sources read (§8); PUR decision 14 |
@@ -759,78 +766,87 @@ Sales and Purchase share no slice and may run side by side; the order between th
 
 ### 7.3 Jabran's decisions
 
-Nine questions, each with options (recommended first) and a one-line reason. J4 and J10 are one-line confirms. J5 is
-gone: it was already decided (S13).
+Ten questions in plain words, each with options (recommended first) and a one-line reason. J1b, J4 and J10 are
+one-line confirms. J5 is gone: it was already decided (S13).
 
-**J1. What is in base Sales, what is in the "Price lists and discounts" add-on, and when can Sales be sold?**
-- *Options:* **(A, recommended)** Base: one price list per currency with start dates, and manual line and order
-  discounts within the limits of J2. Add-on (`PRICE_LISTS_DISCOUNTS`, off by default): price levels, branch and store
-  lists, customer prices, quantity breaks, discount matrices, offers, free goods, near-expiry rules. **Sales follows
-  the Inventory rule you decided (INV-0 J1): it becomes sellable at SAL-2, the first step with a document a customer
-  can use, unbuilt features show "Coming later"; the new rows `COMMISSIONS`, `DROP_SHIP_SPECIAL_ORDERS` and
-  `INTERCOMPANY_SALES` are included, off by default.** **(B)** Everything in base, sellable at SAL-1. **(C)** No price
-  list in base; only the item's base price.
+**J1. Which pricing tools come with every Sales customer, and which are sold as the extra "Price lists and discounts" add-on?**
+- *Options:* **(A, recommended)** Every Sales customer gets one price list per currency with start dates, and can
+  change prices and give line or order discounts within the limits of J2. The add-on (off until a customer buys it)
+  adds price levels, branch and store lists, customer prices, quantity breaks, discount matrices, offers, free goods
+  and near-expiry rules. **(B)** Everything in base, no add-on. **(C)** No price list in base; only the item's base
+  price.
 - *Why A:* the catalogue already sells pricing as an add-on (Catalogue:196); a small firm needs one list, a
-  distributor needs the rest; SAL-1 alone gives a customer nothing to use.
+  distributor needs the rest.
+
+**J1b. (confirm) When can Sales be sold?** Same rule as you decided for Inventory and Purchasing (INV-0 J1): Sales can
+be sold from SAL-2, the first step with a document a customer can use; unbuilt features show "Coming later";
+commissions, drop ship and special orders, and inter-company sales are part of Sales at no extra price, switched off
+until the company turns them on. **Recommended: yes.**
 
 **J2. Who may change a price or give a discount?**
 - *Options:* **(A, recommended)** A salesperson may change price and discount above a floor the company sets per role
   (largest discount %, lowest price, lowest margin); below it the quote or order goes to an approver who is not the
-  salesperson; every change is logged with a reason. Day one the floor is 0 % for Salesperson: every manual change
-  below the list goes to approval until the company sets a floor (0 = nothing passes without approval, RULES §10).
-  Changing a floor needs two people (S25, already settled). **(B)** Anyone may change anything; only logged. **(C)** No
-  manual prices.
+  salesperson; every change is logged with a reason. On day one the floor is 0 % for Salesperson, so every manual
+  change below the list goes to approval until the company sets a floor (RULES §10). **(B)** Anyone may change
+  anything; it is only logged. **(C)** No manual prices.
 - *Why A:* price changes are where margin leaks; the floor keeps normal work fast and puts a second person only on
-  exceptions. It is our own control: the nearest reference is the Dynamics 365 Commerce price-override cap with
-  workflow approval (R5); Business Central has approval workflows but no floor (R12).
+  exceptions. How the approval itself works is already agreed by both leads (D-196 item 3b, S25): no Sales approval
+  ever passes on its own, one second person approves in the first round, and changing a floor needs two people. It
+  is our own control: the nearest reference is the Dynamics 365 Commerce price-override cap with workflow approval
+  (R5); Business Central has approval workflows but no floor (R12).
 
-**J3. What happens when a customer is over their credit limit or overdue?**
-- *Options:* **(A, recommended)** Base: a warning on the order, as Accounts warns today. With the "Credit checks"
-  add-on: the order is held at release and before delivery when exposure (L6) is above the limit, or an invoice is
-  overdue more than the days the company sets; a credit controller (not the salesperson) releases it with a reason.
-  **(B)** Warning only, always. **(C)** Refuse the order.
-- *Why A:* refusing loses sales the controller would allow; a hold stops the goods, which is the risk. Business
+**J3. What happens when a customer is over their credit limit or has overdue invoices?**
+- *Options:* **(A, recommended)** Every Sales customer gets a warning on the order, as Accounts warns today. With the
+  "Credit checks" add-on the order is held at release and before delivery when what the customer owes and has on
+  order (L6) is above the limit, or an invoice is overdue by more than the days the company sets; a credit
+  controller (not the salesperson) releases it with a reason. **(B)** Warning only, always. **(C)** Refuse the order.
+- *Why A:* refusing loses sales the controller would allow; a hold stops the goods, which is the real risk. Business
   Central only warns (R6); Dynamics 365 holds and releases by rule (R4).
 
-**J4. (confirm) Only exceptions need approval on a sales order?** With J2 = A and J3 = A, an order inside the price
-floor and the credit limit needs no second person; a sales order spends no company money and the invoice has its own
-two-person rule (S13). **Recommended: yes.**
+**J4. (confirm) Does a sales order need a second person only when something is unusual?** With J2 = A and J3 = A, an
+order inside the price floor and the credit limit needs no second person. This is unlike purchase orders, where you
+chose one approver on every order (Purchase decision 6): a sales order spends no company money, and the invoice has
+its own two-person rule (S13). **Recommended: yes.**
 
-**J6. Goods delivered but not invoiced at month end**
-- *Facts first:* Inventory books the cost (COGS) on the delivery day. The law already sets when the invoice must
-  come: Norway at the latest one month after delivery, Pakistan at the time of supply (one invoice, real time), the
-  EU countries by the 15th of the next month for EU sales (S23). So in Norway and Pakistan "wait for the invoice" is
-  not lawful as a habit. When revenue counts for goods delivered but not invoiced is the country accountant's
-  answer (ERP-Q1), asked before this is built. Business Central and Dynamics 365 do this automatically at delivery
-  (an accrued revenue line that the invoice reverses, R7); we propose a checked journal instead because Sales posts
-  nothing on its own.
-- *Options:* **(A, recommended)** Every month end the system lists deliveries not yet invoiced, marks those past the
-  legal invoice date, and prepares one revenue journal that reverses itself on the first day of next month; an
-  accountant checks and posts it; the close checklist shows the row. **(B)** Block the month close until every
-  delivery is invoiced (close to Pakistan's rule; hard for Nordic monthly invoicing). **(C)** Nothing until the
+**J6. Goods delivered but not yet invoiced at month end: what should the system do?**
+- *Facts first:* Inventory books the cost on the delivery day. The law already sets when the invoice must come:
+  Norway at the latest one month after delivery (monthly invoicing fifteen working days into the next month),
+  Pakistan at the time of supply (one invoice, real time), the EU countries by the 15th of the next month for EU
+  sales (S23). So in Norway and Pakistan "wait for the invoice" is not lawful as a habit. When revenue counts for
+  goods delivered but not invoiced is the country accountant's answer (ERP-Q1), asked before this is built. Dynamics
+  365 can do this automatically at delivery as an option (accrued revenue that the invoice reverses, R7); Business
+  Central moves only the cost at delivery (R13). We propose a checked journal because Sales posts nothing on its
+  own.
+- *Options:* **(A, recommended)** Every month end the system lists deliveries not yet invoiced and marks those past
+  the legal invoice date; where the country accountant confirms that revenue counts at delivery, it also prepares
+  one revenue journal that reverses itself on the first day of next month, which an accountant checks and posts;
+  elsewhere only the list and the marks. The close checklist shows the row. **(B)** Block the month close until
+  every delivery is invoiced (close to Pakistan's rule; hard for Nordic monthly invoicing). **(C)** Nothing until the
   invoice comes.
 - *Why A:* the month shows cost and revenue together, the legal invoice date is visible, and nothing posts without a
   person, as Purchase decision 2 does for bills.
 
-**J7. Where do simple recurring invoices live?**
-- *Options:* **(A, recommended)** In Accounts receivables (Finance): fixed lines, frequency, next and end date, price
+**J7. Where do simple repeating invoices (same lines every month) live?**
+- *Options:* **(A, recommended)** In Accounts receivables (Finance): fixed lines, how often, next and end date, price
   change by % or index; usable without the Sales module. Full subscription billing stays the later sector.
-  **(B)** In Sales (needs the Sales module).
-- *Why A:* landlords, consultancies and clubs use only Accounts and need monthly invoices; the documents are B's
-  anyway; Dynamics 365 keeps recurring invoices in receivables too (R8).
+  **(B)** In Sales (the customer then needs the Sales module).
+- *Why A:* landlords, consultancies and clubs use only Accounts and need monthly invoices; the documents are
+  Accounts' anyway; Dynamics 365 keeps recurring invoices in receivables too (R8).
 
-**J8. Commissions for salespeople**
-- *Options:* **(A, recommended)** Built now: plans as % of revenue or margin; earned when the customer pays; reversed
-  by credit notes; a monthly statement approved by a second person; employees paid through Payroll, agents through a
-  supplier bill. **(B)** Earned when the invoice is made. **(C)** Later feature.
-- *Why A:* paying on money collected needs no claw-back for bad debts. Dynamics 365 earns commission at the invoice
-  (R7) and NetSuite offers "paid in full" as an option (R10), so B is the common default and A is the safer one.
+**J8. Commissions for salespeople: build now, and when is a commission earned?**
+- *Options:* **(A, recommended)** Built now: plans as % of revenue or margin; each plan chooses when commission is
+  earned, and the default is **when the customer pays** (the other choice: when the invoice is made); reversed by
+  credit notes; a monthly statement approved by a second person; employees paid through Payroll, agents through a
+  supplier bill. **(B)** Built now, the same, but the default is when the invoice is made. **(C)** Later feature.
+- *Why A:* paying on money collected needs no claw-back for bad debts, and a company that pays at invoice can still
+  choose it. Dynamics 365 earns commission at the invoice (R7) and NetSuite offers "paid in full" as an option (R10),
+  so the reference systems support both as a choice.
 
-**J9. Which offers are built now?**
+**J9. Which offers and promotions are built now?**
 - *Options:* **(A, recommended)** Built now: offers by date range (price or % off by item, category, customer group,
   branch or store), free goods ("buy 10, get 1", once the tax rule per country is read), near-expiry markdowns. With
-  POS later: mix-and-match, bundles as a set, coupons, loyalty and gift cards. **(B)** All offers with POS. **(C)** All
-  now.
+  the till (POS) later: mix-and-match, bundles as a set, coupons, loyalty and gift cards. **(B)** All offers with
+  POS. **(C)** All now.
 - *Why A:* distributors and back-office sales need date offers and free goods now; the rest needs a till.
 
 **J10. (confirm) Price lists shared by the companies of a group: same route as Purchase decision 10?** A later
@@ -846,6 +862,8 @@ accountant gate (ERP-Q1, roadmap G.10) before the slice that depends on it.
 - **Load-bearing:** revenue recognition for delivered-not-invoiced goods (IFRS 15 not read): the condition of SAL-8
   (J6, IN8, DL10).
 - **Load-bearing:** the PK e-Bilty rule under STA s.40C (DL11); only s.23(1)'s link to it is confirmed (IT-PK1).
+- **Load-bearing:** the Board's notification of who may issue an advance receipt invoice, and its format (STA
+  s.2(1AA), s.23(1) proviso, IT-PK4); before SO14's PK path (roadmap 5.4 PK-ADVANCE).
 - Who reports a till sale to FBR, and whether a second AR tax invoice for a Tier-1 till sale is allowed (was S10;
   ADR-037 D8a says "verify", ADR-037:442-444). The old POS chapter XIV-AA was omitted by SRO 69(I)/2025, POS and
   Digital Invoicing are one chapter now, and Finance Act 2026 changed the Tier-1 definition (verdict L3). Re-read at
@@ -925,9 +943,16 @@ question (settled by D-196, S25).
   floor, hold, commission plan and active price list changes follow the propose/confirm pattern).
 - `purchase-scope.md` and `inv-0-plan.md` cite the ACC-PRE section by its old name "… for Purchasing and Inventory";
   the section was renamed "… for Purchasing, Inventory and Sales" and says so in its first lines.
-- Purchase decision 16: add the drop-ship cost owner (ACC-DROPSHIP, L9); Purchase decision 18: point to L10 as the one
-  inter-company rule.
-- BE `docs/operations/hosting-and-go-live-requirements.md`: a gate row beside INV-G1 naming SALES (J1).
+- `purchase-scope.md` (re-check F11, not edited by this draft): under decision 16 add "Cost of sales: the supplier
+  bill line posts to cost of sales with the sales order line's dimensions (ACC-DROPSHIP, `sales-scope.md` §7.2 L9);
+  a drop-ship sale invoiced before the bill joins decision 2's month-end accrual, to cost of sales." Under decision
+  18 add "Either side may start the pair; the one rule is `sales-scope.md` §7.2 L10." Neither changes an approved
+  answer.
+- BE `docs/agents/inventory/inv-0-define.md` §3.8 cites this scope and the verdict by line; use § anchors (RT2,
+  §2.16, §6.2 SAL-6) (re-check, new-Mac lead's item).
+- Inventory: a "kit Delivery group" (one kit line invoiced through its component Delivery lines) is a new ask, with
+  SAL-12 (§5.2).
+- BE `docs/operations/hosting-and-go-live-requirements.md`: a gate row beside INV-G1 naming SALES (J1b).
 - ADR-037: owners and slices for `MailSender` (slice 2), `BusinessRegisterLookup` with VIES, the FBR STRN/ATL lookup;
   D8a "verify" stays open until the POS Define; ADR-010:70-77 still names `FiscalProvider` for the till (now
   `PosFiscalUnit`, ADR-037:388).
@@ -971,6 +996,23 @@ question (settled by D-196, S25).
 | L11 wording | Controllers' folders; pro-forma never a sales document or tax invoice | §1, QT9 |
 | L12 for the lead | Listed | §10 |
 
+### Round 3 (re-check `docs/agents/sales-scope/recheck-round2-newmac.md`, L-539, L-540)
+
+| Fix | What changed | Where |
+|---|---|---|
+| F1 | Business Central moves only cost at delivery (R13); accrued revenue is a Dynamics 365 option; journal only where ERP-Q1 confirms | J6; §12 R13 |
+| F2 | "When sellable" split into its own confirm | J1, J1b |
+| F3 | Each plan chooses; default "when the customer pays" | J8, CM2 |
+| F4 | Contrast with Purchase decision 6 | J4 |
+| F5 | D-196 item 3b cited: five kinds, none auto-passes, Standard two-person first round, bands add-on, `SALES.APPROVAL_LIMITS` | S25, §2.16, J2; ACC-PRE AL-SHARED row |
+| F6 | NO: the ban is on a sales document with VAT; exempt and documented zero-rated in advance; §§ 5-2-4, 5-2-5 added | S23, SO14, IN2, IN3, §3 NO row, IT-NO |
+| F7 | SE: no calendar-month limit, 14 § and 16 § added; DK: § 58 stk. 6 | S23, IN3, §3 SE and DK rows, IT-SE, IT-DK, IT-EU |
+| F8 | PK advance receipt invoice only for notified persons; s.23(1) covers exempt supplies; r.150S(1) "and service" | S23, SO14, IN3, IT-PK3, IT-PK4, §8 |
+| F9 | ACC-PRE: PACK-SAL also before SAL-3; new ACC-SAL-UNBILLED row (J6 = A); AL-SHARED row names SAL-0 and the five kinds | `accounts-roadmap.md` |
+| F10 | Customer-return document built with SAL-6 on the Define §3.8 contract; in-transit and consignment as Inventory place kinds (§3.7); credit-note line typed; kit Delivery group asked | RT2, DL10, SO24, §2.16, §5.2, §6.1, §6.2 invariants, §10; ACC-SAL-API |
+| F11 | The two lines for Purchase decisions 16 and 18 written out for the lead; drop-ship accrual sentence | L9, §10 |
+| F12 | EI8: "MVA" only for § 5-1-1 nr. 7 buyers; sending rule today vs 2028 | EI8, §12 NO-2028 |
+
 ## 12. Sources (PRINCIPLES 12)
 
 Read 2026-12-17 from the official page (text extraction of the authority's PDF, or the page itself). EUR-Lex refuses
@@ -982,13 +1024,14 @@ same day by its verdict. Round 2 sources marked **(r2)** were read by the drafte
 
 | Id | Supports | Source and quote |
 |---|---|---|
-| IT-NO | NO: one month after delivery; monthly within fifteen working days; before delivery only listed services (IN2, IN3, SO14, QT9) | Bokføringsforskriften § 5-2-2, `https://lovdata.no/dokument/SF/forskrift/2004-12-01-1558`: "snarest mulig og senest en måned etter levering"; § 5-2-3: "innen femten virkedager i måneden etter leveringsmåneden"; § 5-2-6 lists persontransport, servering, abonnementer, leier and the like for invoicing before delivery, up to one year |
-| IT-SE | SE: intra-EU by the 15th; collective invoices inside the limits; prepayments invoiced (IN3, SO14) | Mervärdesskattelagen (2023:200) 17 kap. 17 §, `https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/`: "senast den femtonde dagen i den månad som följer"; 19 §: "Samlingsfaktura får utfärdas"; heading "Faktureringsskyldighet vid betalningar i förskott eller a conto" |
-| IT-DK | DK: separate prepayment invoice; intra-EU by the 15th (SO14, IN3) | Momsloven §§ 52 a, 52 b, `https://www.retsinformation.dk/eli/lta/2024/209`: "skal der udstedes særskilt faktura herfor" (§ 52 a); "skal udstedes senest den 15. i måneden" (§ 52 b) |
-| IT-EU | EU: intra-Community supplies by the 15th; summary invoices one calendar month (IN3) | Directive 2006/112/EC Art. 222, Art. 223, `http://publications.europa.eu/resource/celex/02006L0112-20250414`: "no later than on the fifteenth day of the month following"; Art. 223: summary invoices when VAT "becomes chargeable during the same calendar month" |
+| IT-NO | NO: timing per kind of supply (IN2, IN3, SO14, QT9) | Bokføringsforskriften, `https://lovdata.no/dokument/SF/forskrift/2004-12-01-1558`: § 5-2-2 "snarest mulig og senest en måned etter levering"; § 5-2-3 "innen femten virkedager i måneden etter leveringsmåneden"; § 5-2-4 continuous services "senest en måned etter utløpet av den alminnelige skattleggingsperioden"; § 5-2-5 metered supplies up to one year; § 5-2-6 (1) listed services before delivery, otherwise no sales document "inklusive merverdiavgift" before delivery; § 5-2-6 (2) exempt and documented zero-rated supplies may be invoiced in advance |
+| IT-SE | SE: prepayments; construction; intra-EU by the 15th; collective invoices (IN3, SO14) | Mervärdesskattelagen (2023:200) 17 kap., `https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/`: 14 § an invoice for a prepayment, not for intra-EU goods (10 kap. 42 §); 16 § construction by the end of the second month; 17-18 §§ "senast den femtonde dagen i den månad som följer"; 19 § "Samlingsfaktura får utfärdas", keeping the 16-18 §§ deadlines (no calendar-month limit) |
+| IT-DK | DK: separate prepayment invoice; intra-EU by the 15th; collective invoice (SO14, IN3) | Momsloven §§ 52 a, 52 b, `https://www.retsinformation.dk/eli/lta/2024/209`: "skal der udstedes særskilt faktura herfor" (§ 52 a); "skal udstedes senest den 15. i måneden" (§ 52 b); momsbekendtgørelsen BEK 1435/2023 § 58 stk. 6, `https://www.retsinformation.dk/eli/lta/2023/1435`: a samlefaktura when the VAT "forfalder inden for samme måned" |
+| IT-EU | EU: intra-Community supplies by the 15th; summary invoices (IN3) | Directive 2006/112/EC Art. 222, Art. 223, `http://publications.europa.eu/resource/celex/02006L0112-20250414`: "no later than on the fifteenth day of the month following"; Art. 223: Member States allow summary invoices for one calendar month and may allow longer |
 | IT-PK1 | PK: at the time of supply; one invoice per supply; e-Bilty link (IN3, IN4, QT9, DL11) | STA s.23(1): "issue a serially numbered tax invoice at the time of supply"; second proviso: "not more than one tax invoice shall be issued for a taxable supply"; third proviso (Finance Act 2025): linkage "with the e-Bilty generated under section 40C" |
 | IT-PK2 | PK: time of supply = delivery or payment, whichever is earlier (SO14) | STA s.2(44)(a): "the time at which the goods are delivered or made available"; "or the time when any payment is received … whichever is earlier" |
-| IT-PK3 | PK: real-time electronic invoice for every taxable supply; notes electronic (IN3, RT9) | STR r.150S(1): "issue a real-time verifiable electronic sales tax invoice for every taxable supply"; r.150S(2) debit and credit notes "issued electronically through the integrated system" |
+| IT-PK3 | PK: real-time electronic invoice for every taxable supply; notes electronic (IN3, RT9) | STR r.150S(1): "real-time verifiable electronic sales tax invoice for every taxable supply and service"; r.150S(2) debit and credit notes "issued electronically through the integrated system" |
+| IT-PK4 | PK: advance receipt invoice only for notified persons; s.23(1) covers exempt supplies (SO14, IN3) | STA s.2(1AA) (Finance Act 2026): "an invoice in the format as may be notified by the Board"; s.23(1) proviso: "the Board may notify any person or class of persons who may be allowed to issue an advance receipt invoice"; s.23(1) now "taxable as well as exempt supply" |
 
 **Pakistan returns and corrections (r2, M13)**
 
@@ -1008,7 +1051,8 @@ same day by its verdict. Round 2 sources marked **(r2)** were read by the drafte
 | NO-V2 | Remote services to foreign recipients zero-rated (TX3) | Mval § 6-22 (2): "fjernleverbare tjenester er fritatt for merverdiavgift når mottakeren er hjemmehørende utenfor" |
 | NO-B2G | Public buyers require e-invoices (EI4) | FOR-2019-04-01-444 § 5, `https://lovdata.no/dokument/SF/forskrift/2019-04-01-444`: "skal i sine kontrakter stille krav om bruk av elektronisk faktura" |
 | NO-R | 2026 rates 25 / 15 / 12 % | Skatteetaten, `https://www.skatteetaten.no/satser/merverdiavgift/` (paraphrase); 2027 in §8 |
-| P:NO2, P:NO3, P:NO5 | E-invoice formats and dates; EHF; retention | PUR §12; § 5-1-2 (org number "skal kjøpers organisasjonsnummer alltid angis", from 2028-01-01) and § 5-2-1 (4) read by the verdict |
+| P:NO2, P:NO3, P:NO5 | E-invoice formats and dates; EHF; retention | PUR §12 |
+| NO-2028 | Org number and sending from 2028-01-01 (EI8) | FOR-2026-09-29-1933, `https://lovdata.no/LTI/forskrift/2026-09-29-1933`: § 5-1-2 "Ved salg til bokføringspliktig kjøper skal kjøpers organisasjonsnummer alltid angis"; "MVA" only for a buyer under § 5-1-1 nr. 7; § 5-2-1 (4) "Salgsdokument skal oversendes bokføringspliktig kjøper", in force 2028-01-01 |
 
 **Sweden**
 
@@ -1083,6 +1127,7 @@ STR = Sales Tax Rules 2006 updated to 31 July 2026, `https://download1.fbr.gov.p
 | R10 | NetSuite commission eligibility, "paid in full" option | docs.oracle.com, NetSuite help (commission eligibility) |
 | R11 | Business Central inter-company inbox; combined shipments; sales returns | `https://learn.microsoft.com/en-us/dynamics365/business-central/intercompany-how-manage-intercompany-inbox`; `…/sales-how-to-combine-shipments-on-a-single-invoice`; `…/sales-how-process-sales-returns-orders` |
 | R12 | Business Central approval workflows | `https://learn.microsoft.com/en-us/dynamics365/business-central/across-use-workflows` |
+| R13 | Business Central: at shipment only the cost moves, on interim accounts | `https://learn.microsoft.com/en-us/dynamics365/business-central/design-details-accounts-in-the-general-ledger` (opened by the re-check 2026-12-17) |
 
 **Code and records** (PRINCIPLES 12): BE `origin/develop` `6eb2610c` (re-checked unchanged at `dc9a1842`) and App
 `origin/develop` `e729997f9`, read 2026-12-17 with `git show` / `git grep`. Decisions: D-114; D-196 (AL-SHARED);
@@ -1094,7 +1139,7 @@ decided 2026-12-17); PUR decisions by number (decided 2026-12-17); B C-48 (Jabra
 | Checked against | Result |
 |---|---|
 | RULES §1 nobody signs up | CU10 (portal) and QT7 (online acceptance) bring outside people in: they get access only through an invitation by the company, never a sign-up; noted on both backlog rows |
-| RULES §3 entitlement chain | Sales features follow agreement ceiling, company default, branch override (`POINT_OF_SALE`); new rows off by default; J1's go-live rule; an inter-company draft only where the other company holds the module (L10) |
+| RULES §3 entitlement chain | Sales features follow agreement ceiling, company default, branch override (`POINT_OF_SALE`); new rows off by default; J1b's go-live rule; an inter-company draft only where the other company holds the module (L10) |
 | RULES §7 books belong to companies | One order per company (S6); inter-company is a link found by `linkedCompanyId`, never by company type, consolidation or billing flags (L10); group price lists only through their own ADR-036 section (J10) |
 | RULES §8 franchise | A franchise pair needs both companies to opt in (L10); group price lists reach a franchise only by opt-in (J10) |
 | RULES §10 limits | Floor 0 % = nothing passes without approval (J2); a credit limit is NULL (no check) or a number, and 0 means no credit, never unlimited (CR1); the overdue days and minimum order value have no "unlimited" value either |
