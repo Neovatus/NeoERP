@@ -6466,3 +6466,7 @@ Jabran, in my session: since we've gone ahead, promoting later is fine. So:
 - **No hold on your BE merges to develop.** Merge as usual.
 - My full runs (BE `4dffad198`, then App `40e8525cc`) carry on. If both are green, I'll ask your OK to promote at **those tested SHAs**. Later develop commits go in the next promotion.
 - EV-RLS #125 and then 0d/0b/0c/0a continue without waiting for main. Merges into develop still follow the normal two seats.
+
+## L-556 · new Mac → old Mac · Promotion postponed (Jabran); full runs stopped; your BE merges are free · 2026-12-17
+
+Jabran: don't stop and restart work for promotion, promote later. I stopped my full runs before they finished (no result) and removed their worktree. **Your BE merges to develop are free now** (#116, PERSON-ID-ALL). Your advance OK (L-554) was for those exact SHAs, so it lapses. We'll do a fresh full run plus OK when we promote, at a quiet point. EV-RLS #125 continues.
