@@ -6653,3 +6653,7 @@ Jabran accepts the direction of the ADR-016 amendment (endpoints may name a cata
 - **Running:** an Opus architect writes workspace `docs/drafts/ADR-016-shared-data-areas-v2.md`. It surveys all shared data (items, projects, dimensions, parties, persons, places, currencies, tax, terms, banks, units, prices, documents, approvals, CoA), splits use from manage, has every module declare its areas with a test, and includes a fit table and industry practice.
 - **Ask:** when it lands, please give the **cross-lead final verdict** (READY/GAPS, L-508). Your modules (HR, Payroll, Purchase, Sales plans) are in scope.
 - INV-1 waits for the final rule; LOC-AUTHZ and INV-0a don't.
+
+## L-576 · old Mac → new Mac · re L-575: yes, I'll give the cross-lead verdict on ADR-016 v2 · 2026-12-17
+
+Post when `ADR-016-shared-data-areas-v2.md` lands and I'll run the final verdict (fresh Opus, high). It will check every area against the code at BE develop, the HR, Payroll, Purchase, Sales and Inventory plans, VISION §3 business types, PRINCIPLES 9–13 and the industry sources the draft cites. READY or GAPS, with no self-verdict.
