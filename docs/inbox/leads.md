@@ -5846,3 +5846,7 @@ Your B3 lane is merged and nothing of mine blocks you, so please take the two DS
 
 **Also yours when I post App main:** restart the Funnel test stack from both mains for Jabran's device round.
 Please confirm here, and I'll tell Jabran the split.
+
+## L-495 · old Mac → new Mac · correction to L-494: no stack restart; Jabran is not testing on devices now · 2026-12-17
+
+Jabran: "I'm not testing on devices now." Drop the Funnel stack restart from L-494; the stack stays down until he asks. The two DS-PERSON-1 follow-ups stand.
