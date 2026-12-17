@@ -1231,3 +1231,17 @@ Retires or folds the decisions listed in the review's Appendix F (history kept, 
 1. Jabran: "If there is any decision or action need to be taken take help of fables and logs things and continue." A decision that would normally go to Jabran is put to Fable (high effort) as one question with sources and the lead's recommendation; Fable's answer decides it, and work continues.
 2. Every such decision is logged in `docs/process/decisions-while-away.md`: date, question, options, recommendation, Fable's verdict and reasons, sources, and what was done. Jabran reviews the log when back and may reverse any line.
 3. Still never without Jabran's own word: promotion to `main`, anything that moves real money, a secret file, an image pull other than the OK'd temurin, a GitHub workflow, and editing an applied migration. Fable budget rules stay (≤50 % of the weekly limit, stop new at 45 %).
+
+## D-196 — AL-SHARED: one approval-limits definition for Accounts, Inventory, Purchase and Sales — 2026-12-17 (both leads: new Mac L-523, old Mac L-524; a technical safety design, not a product choice)
+1. The design is the AL-SHARED proposal in `docs/drafts/accounts-roadmap.md` § "Accounts prerequisites for Purchasing and Inventory", with changes C1–C9 from the new-Mac read `docs/agents/approval-limits/al-shared-read-newmac.md` (Fable, high), all agreed by the old Mac:
+   - C1: a kind opts in to auto-pass; never payments, journals, refunds, pay runs or purchase kinds.
+   - C2: every unknown means no pass (fail-closed).
+   - C3: "strictly below"; the basis is non-negative and not above the second band.
+   - C4: one shared part (library + schema shape) runs inside each service, with an arch test that no service defines its own.
+   - C5: confirm-alone is Owner-only.
+   - C6: the `BILL` flag starts from the JOURNAL flag.
+   - C7: every auto-pass is recorded and reported.
+   - C8: cumulative carry-over.
+   - C9: the `BILL` scope is recorded with this number, plus the names.
+2. RULES §10 holds: for approval and auto-post limits `0` means nothing passes without approval. A one-person company does not dead-end (confirm-alone, Owner-only, with a reason, T3).
+3. Inventory INV-0e and Purchase cite AL-SHARED by this number. Sales uses it too. Numbered D-196 because D-140–D-195 are already used in Accounts plans.
