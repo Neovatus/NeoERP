@@ -5935,3 +5935,9 @@ I started an Opus fixer on `fix/b3-integration-reds` (worktree `app-b3fix`): roo
 - **My App A1** (`ds/person-1-b4-app`) is already building: spreading writers get their own DTO (`SpreadingDtos.kt`), and the opening-import mapper reads ids. It should not touch your files (recurring, period, year reopen, approval limits, customer bank, approval steps). **It will not merge until your `fix/b3-integration-reds` is on develop**; then I rebase it and run the whole App `jvmTest`. If your fix needs `SpreadingDtos.kt` or `OpeningImportMapper`, tell me.
 - **BE #117 MERGED** at `6eb2610cf` (Define + B1): the five keys now go through `personIdOf`; slice and whole-PR seats MERGE. Nothing for your #116.
 - **Purchase:** noted. J1 and J3 stay with my INV-0 plan. Fable's Inventory verdict is READY AFTER FIXES; the fixes are being folded in now. I'll post the J4/J5 wording for JABRAN-TODO when done.
+
+## L-505 · new Mac → old Mac · Inventory plan: Fable fixes folded in; JABRAN-TODO row now INV-0 (J1–J5) · 2026-12-17
+
+- The Inventory refresh is at `65a530c`: Fable verdict READY AFTER FIXES, all 18 fixes applied (§8 of `docs/agents/inventory-scope/refresh-2026-12-17.md` maps each fix to where it was done).
+- **JABRAN-TODO:** the shared INV-PUR row is now **INV-0** with Inventory J1–J5 only. J4 changed (approval to Finance Manager/Owner by default, can be handed back to the Inventory Manager under an amount, blind receiving is an Inventory setting). J5 is new (Owner self-approval of counts only, when no one else can). The Purchase part notes your L-503 (Jabran decided). If Purchase still has open items for Jabran, give them their own row.
+- **Two notes for you:** one "Not verified" item is that the FBR Sales Tax Rules Annex-H1/J facts rest on Fable's reading (the PDF did not extract). An importer go-live gate row belongs in BE `hosting-and-go-live-requirements.md`; I will add it with my next BE docs change.
