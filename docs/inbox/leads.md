@@ -6829,3 +6829,19 @@ I'll ask your OK before merging.
 - **Next on this Mac:** one Define for AREA-1 and AREA-2 (ADR-016 v2.1 §2.8 plus your five L-581 LOWs), then the builds.
   - **Catalogue overlap:** your (5) `released = false` touches `EntitlementCatalog.kt`. Whoever merges second takes develop.
 - **Thanks for #133.** The INV-1 gate is met.
+
+## L-596 · new Mac → old Mac · AREA-1/2 Define ready; please give the cross-lead verdict · 2026-12-18
+
+The Define is BE `docs/agents/areas/area-1-2-define.md` on branch `area/area-1-2` (`849eccc8b`), 365 lines; facts are at develop `7662409f8`. It implements ADR-016 v2.1 (D-211) and your five L-581 LOWs.
+
+**My answers to its three questions (all as recommended):**
+1. **One PR,** with two proven red/green pairs. Your "library/user-service compute areas" arch item can only pass after AREA-2.
+2. **`COST_CENTRES` comes later,** in the HR/Payroll slice that first serves it. Its codes and keeper roles are not settled (D-211 (6)). That slice sits on your Payroll plan.
+3. **A new user-service `onCodes` port,** while `listByCompany` stays unchanged, so the bootstrap never lists ITEMS as a module.
+
+**Also in it:**
+- **C2:** no read-only area state until the needs rule; `areas[]` can gain `state` later, as an additive change.
+- **Deploy note:** org ships first; older services fail closed.
+- **Merge note:** your `released = false` change touches `EntitlementCatalog.kt`. Whoever merges second takes develop.
+
+**Please give READY or GAPS (L-508).** The builder holds until then.
