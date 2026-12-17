@@ -1289,3 +1289,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## 2026-12-17 · Product name follow-ups (owner: old Mac; source: BE #116 S3 review)
 - **Super Admin demo e-mail:** `superadmin@neoerp.local` does not fit Q8 (other platform staff use `@neovatus.local`). It needs its own slice with a reseed, because the address links Keycloak to IAM.
 - **App/BE name parity:** done row 2 ("BE name = App name") holds today (Itqan on both sides), but no test checks it; only the BR-1 rename list keeps them in step. Add a cross-repo check when BR-1 runs.
+
+- **ADR-016 v2.1, Jabran 2026-12-17:**
+  - **J-1 = YES:** refuse selling a module without the module it needs (Sales/Purchasing→Finance, Payroll→HR, Manufacturing→Inventory). Removal is refused unless a Super Admin overrides it with a reason; the dependent module becomes read-only; the same applies per branch.
+  - **J-2:** Jabran: "a whole-system question; take Fable's advice and set system principles or rules". Fable is advising on a system dependency principle (`docs/agents/adr-016-v2/fable-dependency-principle.md`); it goes back to Jabran before anything is set.

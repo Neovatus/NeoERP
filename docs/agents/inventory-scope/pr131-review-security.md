@@ -81,3 +81,67 @@ Reviewed: `git diff origin/develop...origin/inv/loc-authz` at head `3429a5cc8`. 
     - `scope_reads_the_real_graph` fails on the graph line.
 
     No new red.
+
+## Fix-round re-check (head `35b01702a`)
+
+**Verdict: FIX.** MEDIUM-1 is closed for memberships, but there is still a gap through invitations. An expired invitation is not counted as "held", and a resend brings it back to life. The fix is one SQL condition and one test. Everything else is closed.
+
+Read: the fix commits `83d64aaa2` (red), `87cec8bf3` (green) and `bd02cb3a1` (docs), the merge `942f163b8`, and the report's "Fix round" table. The workspace `pr131-review-correctness.md` LOWs 1-7 were read too. This was read-only, with no Gradle. The risk scripts were run from a scratchpad clone at `35b01702a`, and the clone was then deleted. `usr/` is as above.
+
+### MEDIUM-1R: `heldScopes` ignores EXPIRED invitations, which a resend brings back
+
+- **Where.** `usr/infrastructure/persistence/adapter/rbac/RoleUsageJdbcRepository.kt:114` (`i.status = 'PENDING'`).
+- **Scenario.**
+  1. Company role R (`fits = LOCATION`) is on an invitation at a stock location, and that invitation has lapsed to `EXPIRED`.
+  2. The admin saves R with `fits = BRANCH`. `heldScopes` returns no LOCATION, so `requireStillFitsWhereHeld` (`RoleService.kt:453`, `:934`) passes.
+  3. A second save adds `ITEMS.X`. A BRANCH role may take it.
+  4. The admin resends the invitation. `OnboardingInvite.resend` takes EXPIRED back to PENDING (`persistResend`, `OnboardingService.kt:774-793`).
+  5. The invitee accepts. Acceptance does not run `requireFits` again; the only `requireFits` calls are `OnboardingService.kt:1204` and `AccessChangeService.kt:222`, `:450`, `:999`.
+  6. Result: a location membership holds R, and R holds `ITEMS.X`. This is the same two-save bypass as before, through an invitation.
+- **The docs promise more.** They say "open invitations" (`inventory.md` §4.4, `people-access.md`, `standard-roles.md`). In this code, "open" means PENDING or EXPIRED and not withdrawn (`OnboardingService.kt:1132-1138`).
+- **Severity.** Latent, like MEDIUM-1: there are no stock codes until INV-1.
+- **Fix.**
+  - Change the invitation half of the query to `i.status IN ('PENDING','EXPIRED') AND i.revoked_at IS NULL`. Any status other than ACCEPTED or REVOKED is also acceptable.
+  - Add a DB pin for an EXPIRED invitation at a location next to the existing `LocAuthzGateDatabaseTest` "MEDIUM-1 - the levels …" test. It must be red on the current query.
+  - (`RoleUsageJdbcRepository.kt:63`, `:72` and `:91` also use PENDING only. They were there before this PR and are out of scope.)
+
+### LOW-2: the seed gate does not cover self-service roles
+
+- **Where.** `LocAuthzGateDatabaseTest.kt:116`, `:133` (`WHERE r.fits = 'LOCATION'`).
+- **Scenario.** LOW-1's runtime rule now also covers Employee and `fits = SELF` roles (`RoleService.kt:954`). The Flyway half still checks only LOCATION-fit roles. So a later seed that puts an Items code on `IAM.EMPLOYEE_SELF` (V27 seeds it as SELF) passes every gate.
+- **Fix.** Use `r.fits IN ('LOCATION','SELF')` in both gate queries, and reword `GATE_MESSAGE`.
+
+### Re-check items
+
+1. **MEDIUM-1, except the gap above.**
+   - `saveWrite` runs `requireStillFitsWhereHeld` before any write (`RoleService.kt:449-454`). It reads memberships of any status, scoped to the company (`ownsRole`, `m.org_id = :org`), and an unwired port refuses.
+   - The reds fail for the right reasons:
+     - the one-save form was already refused, with `LOCATION_ROLE_STOCK_CODES` from `applyPermissionChange` judging the old fits. The red asserts `ROLE_DOES_NOT_FIT`, which is the new rule.
+     - the two-save form ("nothing thrown") was the real bypass.
+   - The DB pin proves the query on memberships.
+   - My first review's one-save scenario was wrong: that form was already caught. The two-save form stands.
+2. **LOW-1 is sound.** `isEmployeeRole` = Employee code or `fits = SELF` (`AccessGrantRules.kt:210`).
+   - Roles reach a location membership four ways:
+     - by hand: `requireFits` allows only LOCATION there, since SELF fits nowhere;
+     - through the employee link: Employee only;
+     - through customise, reset or follow-up: the copy keeps its standard role's fits, and a standard role's fits cannot change;
+     - through a fits change: refused where the role is held.
+   - So, once MEDIUM-1R is fixed, every role on a location membership is either LOCATION-fit or self-service, and both are covered at runtime. Seeds are LOW-2.
+   - No stock codes exist today, so the SELF rule breaks nothing.
+3. **Correctness LOWs.**
+   - LOW-1 is fixed: customise checks the role rules before `requireEntitled` on both branches (`RoleService.kt:566-579`). Add access runs the Extras rule over every place before `requireEntitled` (`AccessChangeService.kt:210-211`). Both reds failed with `MODULE_NOT_ENTITLED`.
+   - LOW-2 and LOW-5 are fixed in comments.
+   - LOW-3 is fixed: the `inventory.md` §4.4 INV-2 library bullet is there.
+   - LOW-4 is fixed: the `user-iam.md` row and the `effective-permissions.md` text and 2026-10-03 row are reworded.
+   - LOW-6 is fixed: new tests for standard save, apply-update, invitation edit and `LocationStockRuleTest`.
+   - LOW-7 is fixed: a `BeansException` from `getObject()` gives 503 (`StockLocationProof.kt:62`), and `ownCompanyRead` stays outside the `try` (database failure → 500, still closed).
+4. **The develop merge.**
+   - `origin/develop` = `d44c33336`, which is an ancestor of the head.
+   - `git diff d44c33336 35b01702a` touches only this PR's files, so no #116 change is lost.
+   - `risk-check.sh` differs from develop by one line: `OnboardingService.kt` `8bff62c0` (develop's current blob) → `3550be1a1` (the head blob). That diff is this PR's 5 lines, and the only scan hit is still `service = "user-service"` (`:833`, data). No pin drift.
+   - `risk-check.sh d44c33336..35b01702a` gives RISK (15 paths).
+   - `--scope` gives FULL, `graph=04e7d60b…`; the only reason is `scripts/risk-check.sh` being in the diff.
+   - **`risk-check-test.sh`: all 171 cases passed.**
+5. **No new widening and no new fail-open.**
+   - `heldScopes` returns only a set of levels for the caller's own company's role. It leaks nothing, and an unwired port gives 500.
+   - The race between a fits change and a parallel role assignment is noted only (INFO); no lock was added.
