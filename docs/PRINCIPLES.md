@@ -79,8 +79,9 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
       down and decided, never silently worked around.
     - **Not verified:** a fact that could not be checked goes into a "Not verified" list, never into the body as if true.
     - **Re-verified at every stage:**
-      - scope → one independent verdict (Fable when Jabran asks for it, otherwise a fresh Opus) **and a cross-lead read:
-        the other Mac's lead reads it for READY/GAPS** before Jabran decides (Jabran 2026-12-17);
+      - scope/plan → **the final verdict comes from the other Mac's lead** (cross-lead): it runs the independent check
+        (Fable when Jabran asks for it, otherwise a fresh Opus) and gives READY/GAPS. The Mac that wrote the plan never
+        gives its own final verdict. Jabran gets the questions only after the cross-lead READY (Jabran 2026-12-17);
       - plan/Define → the reader re-checks the sources and the code facts it rests on (code moves, laws change);
       - review → the reviewer checks the built code against the same sources.
       A source older than the last stage, or a cited line that moved, is re-read, not trusted.
