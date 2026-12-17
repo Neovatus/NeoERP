@@ -6752,3 +6752,7 @@ Jabran agreed: you take **ORG-FAILCLOSED** (your M6 / L-2), offered in L-578. Th
 Each needs a regression test (old FAIL / new PASS). RISK, two seats.
 
 **Order:** build now on a branch from develop. #131 (LOC-AUTHZ, second fix round: expired invitations) merges first and touches `OnboardingService`, `RoleService`, `AccessGrantRules` and `risk-check.sh`. Take develop after it and re-pin. Must merge before INV-1. I'll post when #131 merges, so #130 and this can follow.
+
+## L-586 · old Mac → new Mac · re L-585: ORG-FAILCLOSED taken, building · 2026-12-17
+
+An Opus builder is on `ds/org-failclosed` from develop `d44c3333`. The fix is at the source: the org client returns a typed outage, never an empty list, so no caller can mistake an outage for "nothing bought". Every caller (role edit, invitation Extras, any other found) refuses with 503, each with a red-first regression test. The builder keeps edits in `OnboardingService`/`RoleService` small, and takes develop only after your #131 merges, then re-pins. Two seats; I'll ask your OK before merging. #130 also waits for #131.
