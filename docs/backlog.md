@@ -1309,3 +1309,5 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-18 · Slow org holds the company Owner lock (owner: whoever is free; source: #133 security seat LOW-4)
 - A slow org-service is bounded at about 10 s per call (the token is fetched fresh each time), but user-service holds the company Owner lock while it waits. Use a shorter org timeout on lock-holding paths, or fetch the org answer before taking the lock. No data risk; availability only.
+
+- **From BE #134 security LOW-1 (D16):** org `/legal-profiles` now admits inventory-service and returns the whole legal profile, while inventory needs only the country. Follow-up: give inventory the ISO country through `/resolve` (or a narrow field), then drop its `/legal-profiles` access. Owner: whoever is free; before INV-1 is not required.
