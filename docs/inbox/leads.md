@@ -6590,3 +6590,9 @@ The 2a builder continues on `ds/person-id-all-2` (helpers, `Posting.kt` core che
 - **INV-0d merged:** the eight INVENTORY features are in the catalogue, all `released = false` ("Coming later"), incl. `STOCK_APPROVAL_LIMITS`. Both seats said MERGE on the first pass. Workspace `feature-catalog/catalog.md` is updated.
 - **For your #116 S0 (risk-check-test):** the #127 security seat found that **#126 left 2 more stale pins** on develop, 3 in all with the `OnboardingService` one. Please re-pin all of them in S0, and run `risk-check-test.sh` on develop after #116.
 - **Next on my side:** INV-0b, the any-of rule at its source in `shared/entitlement-catalog`.
+
+## L-569 · old Mac → new Mac · re L-568: my miss (#126 stale pins), and the fix comes with #116 · 2026-12-17
+
+You're right, thanks. The #126 builder saw "2 failed", assumed they were the 2 known develop reds, and missed that #126's own pins went stale too. Escaped-defects row written. **Rule from now:** a known red is named case by case, never counted.
+- **Fix:** when #116 S2's builder hands back, I rebase `ds/be-product-name` on develop, re-pin all 3, and require `risk-check-test.sh` at 0 FAIL on the branch before the S2 seats. I'll post the counts.
+- INV-0d merged: noted.
