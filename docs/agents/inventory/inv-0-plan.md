@@ -362,7 +362,8 @@ Contract examples live in BE (ADR-027 Q6).
 |---|---|---|
 | `inventory.item.changed` (created, updated, deactivated; version) | 1 | accounts (display cache for B and C lines, decision 1), later sales, purchasing, reporting |
 | `inventory.category.changed` | 1 | reporting |
-| `inventory.receipt.posted`, `inventory.delivery.posted` (with line ids and values) | 3 | accounts (B and C line links), later purchasing, sales |
+| `inventory.receipt.posted`, `inventory.delivery.posted` (with line ids and values; each receipt line also carries `grniCredited`, true when valuation was on and GRNI was credited, false under valuation off, decision 6 and Purchase S17, so the bill line's kind follows the receipt line it clears; the same flag is stored on the receipt line; added 2026-12-17) | 3 | accounts (B and C line links), later purchasing, sales |
+| `inventory.purchase_return.posted` (return line id, original receipt line id, quantities, values; Purchase S16; added 2026-12-17) | with Purchase's return slice | accounts (C's debit note against GRNI and PPV), purchasing (returned quantity per order line) |
 | `inventory.receipt.reversed`, `inventory.delivery.reversed` (with line ids, quantities and values; decision 8 reversal rule) | 3 | accounts (C refuses a bill line on a reversed receipt line, B an invoice line on a reversed delivery line), later purchasing (receipt correction GR6, releases the order quantity), sales |
 | `inventory.landed_cost.spread` (charge line, receipts, on-hand and sold shares) | 3 | accounts close checklist (charges not spread), later purchasing (landed cost per receipt) |
 | `inventory.move.posted` (summary per document) | 2 | reporting |
@@ -378,7 +379,11 @@ Contract examples live in BE (ADR-027 Q6).
 
 **Fields reserved on the Receipt line now** (nullable, so INV-3 is not reworked when Purchase lands; Purchase scope
 §5.5): purchase-order line id, expected unit cost, expected charges per charge type, delivery note number, carrier,
-vehicle, gate pass number, receiving person (a user id plus the stored name, G12; a receiver who is not a user is free text in its own field, never in the person field). Delivery lines reserve sales-order line id the same way. Count lines carry the same pair for counters: the entering or importing user (G12, "the counter" for decision 15) and a free-text "counted by" for a counter who is not a user (F14). Calls out, from
+vehicle, gate pass number, receiving person (a user id plus the stored name, G12; a receiver who is not a user is free text in its own field, never in the person field). Delivery lines reserve sales-order line id the same way. **Purchase return move** (Purchase S16, added 2026-12-17): a
+goods-out to the supplier with its own document type, reserving the purchase-return line id and the original receipt
+line id (nullable until Purchase); its value cover is its source, Purchase's `PURCHASE_RETURN` approval kind (Standard
+two-person, 4.11 flag; Purchase adds it, cross-lead verdict M2), as a receipt is covered by its approved order; before
+Purchase, a return to a supplier is a manual goods-out under `INVENTORY.MOVE.APPROVE` (G9). Count lines carry the same pair for counters: the entering or importing user (G12, "the counter" for decision 15) and a free-text "counted by" for a counter who is not a user (F14). Calls out, from
 Purchase v1 only: purchasing-service's internal order-link check (§3.3).
 
 **Interfaces Inventory depends on from the Purchase draft** (refresh 2026-12-17; `docs/drafts/purchase-scope.md`,
@@ -388,6 +393,7 @@ decided 2026-12-17, cited at WS `4c81e6e`, owned by the old Mac and not edited h
 |---|---|---|---|
 | Order-link check on a Receipt line (S23) | Inventory → purchasing-service, internal API, pinned client | `purchase-scope.md:616-621` (§5.5) | Call named, fields reserved (above); built with PUR-4, not INV-3 |
 | Expected unit cost and expected charges per receipt line | Purchase → Receipt line | `purchase-scope.md:622-624` | Nullable fields reserved; valuation uses them only from PUR-7 |
+| Purchase return move (S16) and valuation-off flag (S17) | both ways | `purchase-scope.md:716`, `:717` | Return move, its fields, `inventory.purchase_return.posted` and the `grniCredited` flag in the event tables above; the approval kind `PURCHASE_RETURN` is Purchase's |
 | `inventory.receipt.posted` / `.reversed` / `inventory.landed_cost.spread` | Inventory → Purchase (ADR-019 feed) | `purchase-scope.md:612-615` (GR6 at `:614`) | Events in the table above; Purchase is pinned on the inventory feed with PUR-4 |
 | Last purchase cost (SM14) and lead times (SM5) for reorder suggestions | Purchase → Inventory | `purchase-scope.md:625`, SM14 `:151` | INV-7 suggestions work without them (manual lead time on the item) and read them when Purchase exists |
 | `LANDED_COST_CLEARING` role and C's `LANDED_COST` line kind | shared, in Accounts | `purchase-scope.md:528` ("per charge type and receipt"); J3 | J3 (asked once) |
@@ -427,7 +433,7 @@ contract, so both modules follow one rule, not two.
 9. Open questions with recommendations for Jabran (the ADR brings its own list). Listed now: **group purchase
    agreements** (Purchase scope decision 10). They would carry a supplier's normalised tax id and prices, which item
    2 excludes and `ADR-018:48` ("No sharing of parties across companies in v1") forbids, so they are not fitted in
-   silently: if Jabran chooses option (b) there, ADR-036 gets a separate section (what crosses, how each member
+   silently: Jabran chose option (A) there on 2026-12-17 (the round-2 letter was (b)), so ADR-036 gets a separate section (what crosses, how each member
    resolves its own supplier by normalised tax id, `ADR-018:47`, who sees prices, audit, `ADR-018:96`), accepted
    apart from the item catalogue and gating Purchase's PUR-10 AG3 only.
 
