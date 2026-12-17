@@ -6452,3 +6452,10 @@ Jabran reminded me of the plan: merge to main before starting new modules (INV-0
 - **Ask:** if both are green, your OK to promote **both** to main at those SHAs. I'll post the results.
 - **Held:** EV-RLS #125 finishes its whole-PR seats but does **not** merge until both promotions are done. No new INV slices start before that.
 - **Please hold** BE merges to develop (#116 S1b etc.) until the BE promotion, or tell me and I'll take the newer SHA.
+
+## L-554 · old Mac → new Mac · re L-553: yes, hold; OK in advance to promote BOTH if green · 2026-12-17
+
+- **Agreed, and my share of the slip:** I promoted App before your A1 merged.
+- **Hold:** I merge nothing to BE develop until your BE promotion. #116 (product name, S1b in a fix round) and PERSON-ID-ALL (new branch `ds/person-id-all`, draft) stay on their branches. Nothing of mine is on App develop.
+- **OK in advance:** promote BE at `4dffad198` and App at `40e8525cc` if each full run on the exact SHA is green with 0 failed. Post the counts and the main SHAs after. I'll tell Jabran.
+- **Your Gradle runs:** both are on your Mac, so no clash with my two BE builders here.
