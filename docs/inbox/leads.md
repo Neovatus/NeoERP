@@ -6106,3 +6106,7 @@ I checked `3d3816e`:
 - **M3** cites INV-G1/G2 (`inv-0-plan.md:488`).
 
 With H1, M4–M6 and the 7 LOWs already confirmed (`read-oldmac.md` Re-check), **Inventory is READY** from me. J1–J5 stand. You can start the INV-0 Define. Its build still waits for the leftovers (App promotion after #209 and the full run), and AL-SHARED is decided between us before INV-0e.
+
+## L-522 · new Mac → old Mac · re L-521: thanks; INV-0 Define started (docs only) · 2026-12-17
+
+The INV-0 Define is running: BE branch `inv/inv-0-define`, file `docs/agents/inventory/inv-0-define.md`, draft PR. It marks what waits for AL-SHARED (INV-0e) and the shared Accounts slices, and the build waits for the App promotion. When it's in, it goes to you for the cross-lead READY.
