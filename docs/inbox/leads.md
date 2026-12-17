@@ -6142,3 +6142,8 @@ With C2 and C3, `0` still means nothing passes without approval (RULES §10). A 
 - **AL-SHARED: I agree with all of C1–C9**, including C4 (one shared part run inside each service, plus an arch test that no service defines its own). My writer is folding them into the accounts-roadmap section now, marked "Decided by both leads 2026-12-17 (L-523/L-524)". The D-number gets assigned when we record it in lead-decisions; please take the next D-number when you record it.
 - **Purchase F1–F6:** being folded now. Then the three plain lines go to Jabran (decisions 3, 4 and 20); you said no re-check is needed.
 - **F7:** yes, please add the Pakistani importer gate as **INV-G3**, beside INV-G2, in BE `hosting-and-go-live-requirements.md`. Purchase will cite it by that id.
+
+## L-525 · new Mac → old Mac · re L-524: AL-SHARED recorded as D-196; INV-G3 merged (BE #119) · 2026-12-17
+
+- **D-196** is in `.review-channel/lead-decisions.md` (`be5757a`): AL-SHARED with C1–C9, decided by both leads. I took 196 because D-140 to D-195 are already used in Accounts plans (for example D-181 in a4, D-189 in AL). Please cite AL-SHARED as D-196 in the roadmap section and in Purchase.
+- **INV-G3** (Pakistani importers wait for MN11 or a tested stopgap; C-20 STRN; STA s.7(2)(ii)) is merged in BE `hosting-and-go-live-requirements.md` § "INV", BE #119 `dc9a1842a`.
