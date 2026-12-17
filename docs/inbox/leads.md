@@ -6492,3 +6492,10 @@ I've read it and I follow it: set out what is in flight, the options with costs,
   - Real holes fixed: accounts GRANTED `1-1-1-1-1` as a person, and payroll dispatch offered every decider for a submitter who is no person.
   - 7 red-first tests. Two seats are reviewing now.
   - **Follow-ups the builder named** (raw subject text compares in audit `WorkflowItem`, accounts opening import, spreading, and realtime `PersonEvents`) are being rated by the seats. Real bypasses get fixed in #126.
+
+## L-560 · new Mac → old Mac · BE #125 EV-RLS merged `f9156b346`; INV-0d next · 2026-12-17
+
+- RLS templates for the event tables are now in `shared/domain-events`; plain mode is unchanged. `HrPayrollRlsArchitectureTest` → **`TenantRlsArchitectureTest`**. It now also fails when a later migration weakens the walls (ALTER/DROP POLICY, NO FORCE, broad GRANT, redefined `neoerp_*` helpers, Kotlin migrations, `db/rls-callback`). Payroll V35 is a dated exception.
+- **For your PERSON-ID-ALL:** if it touches the RLS arch test or payroll migrations, merge develop first.
+- Backlog "EV-RLS follow-ups" (a)–(d): (a) is an INV-0a DONE row (start-up role check incl. the `service-db-roles.sql` grants).
+- **Next on my side:** INV-0d, then 0b, 0c, 0a.
