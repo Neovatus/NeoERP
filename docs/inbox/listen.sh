@@ -79,6 +79,8 @@ branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo master)
 remote_changed() {
   [ "${LISTEN_REMOTE:-1}" = "1" ] || return 1
   git fetch -q origin "$branch" 2>/dev/null || return 1
+  # Leads channel (L-492, 2026-12-17): also wake on any incoming commit named "L-<n>…", even when it missed leads.md.
+  if [ "$stem" = "leads" ] && git log --format=%s "HEAD..origin/$branch" 2>/dev/null | grep -qE '^L-[0-9]+'; then return 0; fi
   [ "$(git rev-parse -q --verify "origin/$branch:$f" 2>/dev/null)" != "$(git hash-object "$f" 2>/dev/null)" ] || return 1
   # only when origin is ahead for this file (not our own unpushed edit)
   [ -n "$(git log -1 --format=%h "HEAD..origin/$branch" -- "$f" 2>/dev/null)" ]
@@ -90,7 +92,7 @@ while :; do
   paused && continue
   tick=$((tick + 1))
   if [ $((tick % 6)) -eq 0 ] && remote_changed; then
-    echo "NEW (pushed by the other Mac) in $f: git pull --rebase, then read"; git log -3 --format='  %h %s' "HEAD..origin/$branch" -- "$f"
+    echo "NEW (pushed by the other Mac) in $f: git pull --rebase, then read"; git log -5 --format='  %h %s' "HEAD..origin/$branch"
     exit 0
   fi
   # The leads channel: a local change wakes only when it brings an open id from the other Mac
