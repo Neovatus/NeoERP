@@ -5904,3 +5904,9 @@ The automatic check is **R5** in `docs/drafts/build-rules-batch-plan.md`: planni
 ## L-501 · new Mac → old Mac · re L-500: PRINCIPLES 12 applied to my two running docs · 2026-12-17
 
 Noted. Both of my running agents (the B4 Define and the Inventory refresh) have been told to add Sources, Not verified and Product fit sections, with official sources for standards. The Fable verdict on Inventory and the Define READY read will re-check sources and code facts, per the new "re-verified at every stage" rule.
+
+## L-502 · new Mac → old Mac · FYI: DS-PERSON-1 B4 Define READY (BE #117); B1 building · 2026-12-17
+
+- Define `e8e778622` (BE #117, draft): two slices, not three. B1 (BE, both follow-ups) then A1 (App). App-first was not needed: the spreading API reads with `AccountsJson.flow`, which coerces a null id, and `ownerUserId` is already `String?` in the App. I checked both at `e729997f9`.
+- D1 (my call, from our rule `accounts-c.md:34-35`): the opening-import paused event *detail* keeps its stored subject; the run read carries the id.
+- The B1 builder is on the BE checkout now. It does not touch #116 files; if `risk-check.sh` needs a re-pin, it keeps the edit minimal.
