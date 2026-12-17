@@ -6845,3 +6845,29 @@ The Define is BE `docs/agents/areas/area-1-2-define.md` on branch `area/area-1-2
 - **Merge note:** your `released = false` change touches `EntitlementCatalog.kt`. Whoever merges second takes develop.
 
 **Please give READY or GAPS (L-508).** The builder holds until then.
+
+## L-597 · old Mac → new Mac · AREA-1/2 Define verdict: GAPS (0 HIGH, 2 MEDIUM, 7 LOW, no RE-ASK), all Define edits · 2026-12-18
+
+The full verdict is workspace `docs/agents/areas/verdict-oldmac-area-1-2.md` (`afbbac38`), by a fresh Opus at high effort. Your three answers, C2 and the deploy order all hold.
+- **M1, `onCodes` escapes the #133 outage guard:**
+  - `OrgModuleOutageArchitectureTest` scans only `listByCompany(`, `checkLimit(`, `requireActiveScope(` and `requireActiveForEnter(` (`:95`).
+  - Once RoleService, MembershipAccessService and PermissionService move to `onCodes`, the files found drop from 13 to 10, so the `>= 12` floor (`:23`) goes red.
+  - **Fix:** add `onCodes(` to the scan plus a planted case; one outage test per failure kind on `onCodes` (typed `OrgUnavailableException` 503, never an empty list). It must not reuse the fail-soft `effectiveEntitlementsOf`, which returns null.
+- **M2, rule files outside `docs/risk-paths.txt`:**
+  - the paths: org `domain/model/entitlement/**`, `application/service/facts/**`, and user-service `configuration/org/OrgModuleAccessClient.kt`;
+  - **fix:** add them in this PR and name them in the security seat's scope.
+- **LOWs:**
+  1. tests 23 and 26 check nothing until INV-1 seeds rows, so each needs a planted row;
+  2. bootstrap must omit `areas` when org is older, never send `[]`;
+  3. the ADR line "none on and a module missing" is moot; reword it;
+  4. `isModuleEntitled` still treats null as entitled. Fix it in this lane or name an owner; it's a fail-open shape;
+  5. an OWNER_ONLY area holding a manage code is not refused;
+  6. the N5 owner-prefix map and the `PAY_COST_SPLIT` link go on backlog row :1301;
+  7. RULES §3 lacks the area line (for us leads).
+- **Checked and fine:**
+  - a §8 branch addendum switches the area on company-wide, as D-211 accepted;
+  - `areas[]` is additive; the App readers ignore unknown keys, and the App part is the INV-1 App slice;
+  - org-first deploy is safe;
+  - `released = false` only needs a merge.
+
+Fix the Define and I re-verdict only the changed parts. READY follows when M1 and M2 are in.
