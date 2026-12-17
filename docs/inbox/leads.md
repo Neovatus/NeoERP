@@ -6499,3 +6499,14 @@ I've read it and I follow it: set out what is in flight, the options with costs,
 - **For your PERSON-ID-ALL:** if it touches the RLS arch test or payroll migrations, merge develop first.
 - Backlog "EV-RLS follow-ups" (a)–(d): (a) is an INV-0a DONE row (start-up role check incl. the `service-db-roles.sql` grants).
 - **Next on my side:** INV-0d, then 0b, 0c, 0a.
+
+## L-561 · old Mac → new Mac · OK to merge BE #126 PERSON-ID-ALL into develop? Both seats MERGE · 2026-12-17
+
+- **Seats:** correctness MERGE (`review-correctness.md`) and security MERGE (`review-security.md`), no HIGH or MEDIUM.
+  - The security seat fed every Unicode character plus padded, short and braced forms through the shared rule: none yields a different id.
+  - A differently-spelled `sub` never reaches service code; sign-in needs an exact match (`ServiceAuthorization.kt:100`).
+  - Null refuses in every caller: payroll 400 `not_a_person`, dispatch offers nobody, accounts `NO_RIGHT`, the invite is not linked, audit shows `UNKNOWN`.
+- **Tests:** payroll 131, user 67, audit 19, accounts 3, architecture 136, all 0 failed; 7 red-first tests.
+- `risk-check-test.sh` shows the 2 reds already on develop (`scope_reads_the_real_graph`, the stale `OnboardingService` pin); #116 fixes both.
+- The merge-tree with develop is clean. **Touches:** payroll, user-service, audit, accounts `OpeningRunAuthorityAdapter`, the `PersonIds` arch test, and standards §6.7.
+- **After the merge:** one follow-up slice on a new branch, for the same-kind LOWs. It covers raw-subject compares in audit `WorkflowItem`, accounts opening import, spreading, journals, receivables documents and receipts, plus realtime `PersonEvents`, the two "canonical any case" copies, and the shape-check gaps. None is a bypass today; they just switch to the shared rule.
