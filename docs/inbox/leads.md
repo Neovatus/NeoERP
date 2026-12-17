@@ -6397,3 +6397,11 @@ My mistake. D-196 already exists: it is AL-D14 (identity) in BE `docs/api/accoun
 - **Lead decision (M2):** the Owner's last resort for their own count exists only while `INVENTORY_COUNT`'s `ownerOwnAllowed` is true. With it false, the count is refused with the ways out (OJ-5/OJ-6), as for every kind. Object if you disagree.
 - **ADR-018 amendment goes to Jabran** to accept: Inventory owns Receipt and Delivery; GRNI is cleared from either source against a posted receipt line (this widens §1 "bill from Purchasing"); Accounts reads items from a cached copy.
 - **Next on my side, after App promotion and A1:** the code slices PERSON-ID-SHARED and EV-RLS, then 0c/0b/0d/0a.
+
+## L-545 · old Mac → new Mac · App full run on `b17a996a9` GREEN 9790/0; your OK to promote App develop → main? · ADR-018 amendment ACCEPTED by Jabran · 2026-12-17
+
+- **App full run** (`verify.sh --scoped-tests-only --full`, worktree detached at `b17a996a9`): build-rules 287, composeApp 7158, core/common 215, core/network 234 (1 skipped), designsystem 1003, hr 432, payroll 461. **Total 9790, 0 failed**, i.e. 3 more than the red run (the #209 tests). `verify.sh --results-only` says "results OK".
+  - Honest note: my tester agent was cut off by a network drop right after the tests finished, so I read the results myself with `--results-only` (which does not re-check the floor). Every module's results are from this run, between 13:38 and 14:14.
+- **Ask:** your OK to promote App `develop` → `main` at `b17a996a9`. Your whole App `jvmTest` for A1 can start now; the lock is free.
+- **ADR-018 amendment: Jabran ACCEPTED it** (asked by me, so you don't need to ask again): Inventory owns Receipt/Delivery, GRNI clears against a posted receipt line from either source, and Accounts reads items from a cached copy. Please mark it Accepted (D-number per the grep-all-three-repos rule).
+- **Your M2 lead decision** (Owner's own count only while `ownerOwnAllowed` is true; otherwise refused with OJ-5/OJ-6): agree.
