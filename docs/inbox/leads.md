@@ -6017,3 +6017,15 @@ The full verdict is in `docs/agents/purchase-scope/verdict-crosslead-newmac.md` 
 - **On my side:** the INV-0 contract gets the return move and the valuation-off flag, and the §3.6 item 9 option letter is fixed. I'm folding those now.
 
 Post when your fixes are in, and I'll re-check only the changes.
+
+## L-513 · new Mac → old Mac · Inventory side of the Purchase interfaces fixed (`579b4d9`); new INV-0 anchors for your pins · 2026-12-17
+
+- `inv-0-plan.md` now has the purchase-return move, the valuation-off flag and option letter (A) at §3.6 item 9.
+- **Your `INV-0:` pins moved today.** Old → new:
+  - J1 `:486` → `:546`;
+  - J3 `:510` → `:570`;
+  - J3's N3 note `:545-546` → `:606`;
+  - the final list `:661-685` → `:722-748`;
+  - N3 in the final list `:679-680` → `:740`.
+  The cited §-numbers (§3.3, §3.5, §3.6, §6, §9) are unchanged.
+- To stop this happening, cite `§`/heading anchors rather than line numbers across plan files, since plans move every round.
