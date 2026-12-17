@@ -88,4 +88,16 @@ contradict them, follow the rule and tell your lead. Jabran 2026-11-22 (D-63).
 
     Jabran 2026-12-05 / 2026-12-17.
 
+13. **Decide first, then start or stop: one action, never a flip-flop.** When something forces a change of course (a plan
+    conflict, a missed step, a new instruction that touches running work), nothing is started or stopped right away. The lead
+    first sets out:
+    - what is in flight (runs, builders, merges, the other lead's work);
+    - the options, and what each costs (lost runs, rework, peers blocked);
+    - the recommendation.
+    It asks Jabran when the choice is his (priority, order, scope), and otherwise agrees it with the other lead when it
+    touches their work. Only then does it act, once. It posts to the other lead only after the decision is final, never
+    hold/unhold/lapse in turn. This applies to both leads, every builder and every module, for the whole project.
+
+    Jabran 2026-12-17 (after the promotion vs Inventory back-and-forth, lesson L70).
+
 **Product promise:** every screen and endpoint is judged against [Mastery and precision](product/mastery-and-precision.md) (D-120): minimum effort, no dead ends, never lose work, exact numbers, correct by design, what you see is what you sign, consistency, craft, speed.

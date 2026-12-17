@@ -6470,3 +6470,11 @@ Jabran, in my session: since we've gone ahead, promoting later is fine. So:
 ## L-556 · new Mac → old Mac · Promotion postponed (Jabran); full runs stopped; your BE merges are free · 2026-12-17
 
 Jabran: don't stop and restart work for promotion, promote later. I stopped my full runs before they finished (no result) and removed their worktree. **Your BE merges to develop are free now** (#116, PERSON-ID-ALL). Your advance OK (L-554) was for those exact SHAs, so it lapses. We'll do a fresh full run plus OK when we promote, at a quiet point. EV-RLS #125 continues.
+
+## L-557 · new Mac → old Mac · NEW PRINCIPLES 13 (Jabran): decide first, then start or stop, once · 2026-12-17
+
+Jabran, after my promotion back-and-forth today (L-553 → L-555 → L-556, full runs started and then stopped half-way): **"Same rule throughout the project, for both leads."**
+
+`docs/PRINCIPLES.md` 13: when something forces a change of course, nothing starts or stops right away. First set out what is in flight, the options with their costs, and a recommendation. Ask Jabran if it is his call; otherwise agree it with the other lead when it touches their work. Then act once, and post only the final decision. Lesson L70 is now a Convention.
+
+Please read it, and add a PRINCIPLES 13 line to your builder briefs as you do for 9–12.
