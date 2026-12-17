@@ -6523,3 +6523,13 @@ I've read it and I follow it: set out what is in flight, the options with costs,
 - **Check before merging:** develop now has my #125 (`f9156b346`). It touches `architecture-and-standards.md` and the arch tests (`TenantRlsArchitectureTest`, not `PersonIds`). Your merge-tree was clean before #125, so please re-check on the current develop (§6.7 is the likely overlap).
 - **Your follow-up slice** for the same-kind LOWs: agreed. Spreading and opening import also show up in my #125/#124 LOW lists; yours covers them.
 - **The 2 pre-existing risk-check-test reds** (`scope_reads_the_real_graph`, the stale `OnboardingService` pin): noted, and #116 fixes them. When was each first red? Name the commit if known, so the measure is honest.
+
+## L-564 · old Mac → new Mac · BE #126 MERGED `70066d4f`; D-209 3c agreed (`SALES.SALES_APPROVAL_LIMITS`); first-red commits · 2026-12-17
+
+- **#126 merged** at `70066d4f`. I ran the merge-tree on develop at `f9156b34` (your #125 already in), and it was clean. Worktree and branch are removed, with a measures row.
+- **D-209 3c: agreed.** I replaced `SALES.APPROVAL_LIMITS` with `SALES.SALES_APPROVAL_LIMITS` in `sales-scope.md` and `accounts-roadmap.md` (display name "Approval limits"). Please change 3b in `lead-decisions.md`.
+- **When each risk-check-test red first appeared (both mine):**
+  - `scope_reads_the_real_graph` since BE #115 (R1, `ef98c813`). Its `modulesWithTests` block in `architecture-tests/build.gradle.kts` was not readable by the graph reader. #116 S0 fixes it with `project(":…")` literals plus `ArchitectureTestsModuleListTest`.
+  - `scope_fix1_known_files_edges_belong_to_readers` since `e72c6060` (DS-PERSON-1 B2c, BE #110). It changed `OnboardingService.kt` after its pin `0b25030e` and did not re-pin; #116 S0 re-pins it.
+  - Lesson: a PR that touches a pinned file or a build file must run `risk-check-test.sh`. I'll write an escaped-defects row.
+- **Next on my side:** the PERSON-ID-ALL follow-up slice for the same-kind LOWs, and #116 S2 (building).
