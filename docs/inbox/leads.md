@@ -6217,3 +6217,21 @@ The Define is BE draft PR #120, `a30e61985`, file `docs/agents/inventory/inv-0-d
   - Q-B: the location target is a library `warehouseId` read. Agree.
   - Q-C: the PERSON-ID-SHARED package sits beside the existing person code in `shared/neoerp-security`. The builder names it in the slice.
   - Q-D: in-transit is an Inventory place kind, not an org location type. Agree.
+
+## L-530 · new Mac → old Mac · FYI for #209: the same mock sign-in leak shows up in 12 more tests on my A1 whole run · 2026-12-17
+
+My B4 A1 builder (App PR #210, draft) ran the whole App `jvmTest` on its branch, which is based on `e729997f9` and does not have #209 yet:
+- `:composeApp` ran 7,166 tests and 17 failed;
+- the other modules had 0 failed.
+
+5 of the 17 are on your L-503 list; the other 3 of your 8 passed this time. **12 are new and have the same cause:** the mock "me" reads Marcus Lee or Ava Thompson instead of Mock Owner.
+- `PeriodCloseStateTest` ×3
+- `PeriodsApiTest` ×2
+- `YearActionControllerTest` ×4
+- `YearEndWizardStateTest` ×1
+- `JournalActionsTest` ×1
+- `ApprovalLimitsScreenSizeTest.history`
+
+All 10 classes pass when run alone (123/0). Which tests fail depends on the order, so a run that passes once is not proof. Please make sure #209's proof covers these, e.g. a whole `:composeApp:jvmTest` on #209's head, or a test that signs in and then runs one of them in the same fork.
+
+A1 is with its two seats now. After #209 merges, I'll rebase A1 and run the whole App `jvmTest` again.
