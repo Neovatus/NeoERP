@@ -140,14 +140,19 @@ No contracts exist for these. All rows below are inferred from existing codes; t
 
 ### INVENTORY
 
-| Code | Name | What the customer gets | Kind | Default on? | Region | Status | Existing? |
+From BE #127 (INV-0d, 2026-12-17; `shared/entitlement-catalog` `EntitlementCatalog.kt`). Every row is **Coming later**
+(`released = false`) until the slice named ships it. The PURCHASING feature row is gone: Purchasing is its own module (FE-1).
+
+| Code | Name | What the customer gets | Kind | Default on? | Scope | Status | Ships with |
 |---|---|---|---|---|---|---|---|
-| STOCK_BY_WAREHOUSE | Stock by warehouse | Stock levels per warehouse | INCLUDED | Yes | | Later | yes |
-| BATCH_SERIAL | Batch and serial tracking | Track batches and serial numbers | INCLUDED | Yes | | Later | yes |
-| INTER_BRANCH_TRANSFERS | Inter-branch transfers | Move stock between branches | INCLUDED | Yes | | Later | yes |
-| PURCHASING | Purchasing | Purchase orders, goods receipt, supplier bills link (GRNI) | ADD_ON | No | | Later; see Q2 | yes |
-| INVENTORY_VALUATION | Inventory valuation | Stock value posted to the ledger (FIFO or average) (inferred) | INCLUDED (inferred) | Yes | | Later (roadmap "valuation link") | no |
-| STOCK_COUNT | Stock counts | Cycle counts and adjustments (inferred) | INCLUDED (inferred) | Yes | | Later | no |
+| STOCK_BY_WAREHOUSE | Stock by warehouse | Stock levels per warehouse | INCLUDED | Yes | Branch | Coming later | INV-2 |
+| BATCH_SERIAL | Batch & serial tracking | Track batches and serial numbers | INCLUDED | Yes | Company | Coming later | INV-9 |
+| INTER_BRANCH_TRANSFERS | Inter-branch transfers | Move stock between branches | INCLUDED | Yes | Company | Coming later | INV-4 |
+| INVENTORY_VALUATION | Inventory valuation | Stock value posted to the ledger | INCLUDED | Yes | Company | Coming later | INV-2 |
+| STOCK_COUNT | Stock counts | Cycle counts and adjustments | INCLUDED | Yes | Branch | Coming later | INV-6 |
+| GROUP_CATALOGUE | Group catalogue | One item list shared across a group's companies (J1) | INCLUDED | No | Company | Coming later | INV-1c |
+| INTERCOMPANY_TRANSFERS | Intercompany transfers | Linked inter-company stock transfers (J1) | INCLUDED | No | Company | Coming later | INV-4b |
+| STOCK_APPROVAL_LIMITS | Approval limits | Amount limits and auto-pass for Inventory's approvals (D-209; named per 3c) | INCLUDED | No | Company | Coming later | INV-3 |
 
 ### SALES
 
