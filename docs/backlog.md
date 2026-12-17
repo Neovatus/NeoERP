@@ -1273,3 +1273,6 @@ Owner: core/design-system. All start after #16 lands (same components).
   - L2: `inventory.md:349` is stale. `standard-roles.md:289` says "Auditor gets no Inventory code", with no decision behind it. Reword to "Auditor's Inventory reads are decided with INV-1's read endpoints".
 - **INV-3 brief note (from #129 L3):** add a check that every holder of an approval-limit CONFIRM code also holds `APPROVAL_LIMIT.READ` (MP-7 covers `.APPROVE` only).
 - **Role copies vs later migrations (from #129 L4, LOW):** a company copy edited after a seed migration (e.g. V67) no longer follows later SQL seeds. Safe (no widening), but the owner gets no new codes. Decide one rule for new codes reaching customised copies (offer in the role editor? notify?), with Accounts' existing practice; owner whoever is free.
+
+## 2026-12-17 · PAY_COST_SPLIT marked released, no code uses it (owner: old Mac; source: ADR-016 v2 cross-lead verdict, L-578)
+- The Payroll feature `PAY_COST_SPLIT` is in the catalogue as released, and `PERSONNEL_COST_BUDGET` is sold too, but no BE or App code reads `PAY_COST_SPLIT`. Either build the cost split (it needs Finance dimensions, tied to J-2) or mark it not released until it is. Decide with J-2's answer.
