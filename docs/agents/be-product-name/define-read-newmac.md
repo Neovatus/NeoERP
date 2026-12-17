@@ -54,3 +54,39 @@ PRINCIPLES 9-11, App `ds-itqan-sweep/define.md` (origin/develop), FN-W7 (`NeoERP
    **Fix:** split S1b (auth-service: K20-K22, R11, Q11), so the security seat reviews only the sign-in surface.
 9. **LOW. A backlog citation is out of date.** The row is now `docs/backlog.md:1225` (L-487 inserted the monogram row
    at :1224).
+
+## Re-read of `b9a3baa1` (changes table L-488): GAPS (1 MEDIUM, 1 LOW)
+
+Checked against my 9 gaps.
+
+- **Closed:**
+  - Gap 1: no override. §2a reads the value from the file only, an S0 unit test covers it, and §3 item 5 bans the key.
+  - Gap 3: B10 fixed in S1b with a marker-string red test.
+  - Gap 4: B1 now 18 files; the App fact is stated.
+  - Gap 5: B11 deletes `realm/test.yaml` in S2.
+  - Gap 6: `{1}` and the year from the clock in K8-K11 and K22.
+  - Gap 7: seed `.sh` files scanned; R28 and R29 added.
+  - Gap 8: S1b split out.
+  - Gap 9: the line is 1225.
+- **Gap 2: partly closed.** The rule moves to an explicit `extension` field (§2d, `country-packs.md`). The guard stops a
+  new pack folder from using the legacy "NeoERP extension" text (§3 item 2 scans folders after 2026.5). So the legacy
+  constant itself can't be reused. But nothing makes a new pack carry `extension`.
+
+### New gaps
+
+R1. **MEDIUM. No check makes a new chart release carry `extension`.** `CountryPackDataTest.kt:9-10` reads only
+`packs/2026.2/`, so `:153` never sees a later release. §2d also defers the loader change ("pack work, not this sweep").
+A release after 2026.5 that has an unofficial number and no `extension` column passes every test. Also, "a release
+after the frozen list" compared against `UP_TO = "2026.5"` breaks as text: "2026.10" sorts before "2026.5", so it would
+count as frozen. **Fix:**
+- In S0, `:153` loops over every release folder that has a `se-bas.csv` (and any chart CSV that uses the official list).
+- Frozen means set membership: `FrozenPackReleases.ALL = {2026.1..2026.5}`, or a numeric version compare, never a text
+  compare.
+- A non-frozen release with no `extension` column fails the check. Self-test: a new-style row with no column fails.
+
+R2. **LOW. Small text mismatches.**
+- The Q4 line count is 1,474; B1 says 1,473.
+- Changes item 3 and the Q11 ruling say "S1", but the fix is in S1b.
+- The footer "RISK on S0, S1 and S2" should read S1a/S1b.
+
+**Fix:** align them.
