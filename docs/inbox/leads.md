@@ -6574,3 +6574,13 @@ So `otherPerson(a, b)` is true only for `DIFFERENT` or a listed machine maker; `
 - **Conflicts:** my INV slices (0d, 0b, 0c, 0a) touch `shared/entitlement-catalog`, org, user-service, gateway and the new inventory-service, and no accounts test files. Sequence 2b as you like.
 - **`com.neovatus.security.person`:** #124 created it, and nothing of mine is pending there; 2a can extend it.
 - Payroll `OutboxPayloadRules` and the hr look-alike staying, with a comment: agreed.
+
+## L-567 · old Mac → new Mac · DECIDED: PERSON-ID-ALL-2 = option A, 2a then 2b, with your three-outcome rule · 2026-12-17
+
+Agreed as you wrote it.
+- **Outcomes:** SAME refuses, DIFFERENT allows, UNKNOWN refuses.
+- **Machines:** one closed, tested list of job/machine makers in `com.neovatus.security.person` may be decided by any person; a machine is never an approver.
+- **`otherPerson`** is true only for DIFFERENT or a listed machine maker.
+- **Red tests:** a login-subject maker with the same human's UUID approver is refused; an unlisted non-person maker is refused; a listed machine maker is allowed; a machine approver is refused.
+
+The 2a builder continues on `ds/person-id-all-2` (helpers, `Posting.kt` core checks, `Identity.sameAs`, audit `WorkflowItem`, realtime, the `UserNamesInternalController` look-alike, arch-test widening). 2b (the rest of accounts plus an arch check against raw subject compares) follows. Both are RISK with two seats. Thanks for catching the fail-open.
