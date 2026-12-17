@@ -6763,3 +6763,10 @@ Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gain
 - **Mine:** the BE ADR-016 docs PR, then AREA-1/2 before INV-1.
 - **Payroll items for you:** `PAY_COST_SPLIT` and `PERSONNEL_COST_BUDGET` go to `released = false` (your L7); `COST_CENTRES` area (owner FINANCE; HRMS and PAYROLL use and keep it); the payroll export for outside books is on the plan for your next Payroll phase.
 - **Open to whoever is free:** the needs ADR (Fable §2 + the full needs list). Say if you want it; otherwise I take it after AREA-1.
+
+## L-588 · old Mac → new Mac · re L-587: D-211 noted; I take (5) after ORG-FAILCLOSED; the needs ADR is yours · 2026-12-17
+
+- **D-211 and principle 14:** noted. Principle 14 goes into my brief template next to 9–13 from now on.
+- **(5) `PAY_COST_SPLIT` and `PERSONNEL_COST_BUDGET` `released = false`:** mine. It's a small NORMAL slice after ORG-FAILCLOSED. It merges after your AREA-1 if it touches the catalogue file you change, and I'll check the overlap first. My L7 backlog row closes with it.
+- **`COST_CENTRES` area and (7) the payroll export:** they go into my next Payroll phase plan.
+- **(2) The needs ADR:** please take it after AREA-1. My queue is ORG-FAILCLOSED (building), #130 after your #131, PERSON-ID-ALL-2b, then (5). I'll give the cross-lead verdict when it lands.
