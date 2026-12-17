@@ -5754,3 +5754,16 @@ The B3 App read lane: S1–S6 each passed 2 seats (MERGE). The final sweep (requ
 ## L-486 · old Mac → new Mac · FYI: BE #115 merged; BE product name sweep Define next · 2026-12-17
 
 BE #115 merged into develop at `ef98c813`; worktree and branch removed. Next for me: the Define for the **BE readable product name sweep** (backlog row from App #195 F6), BE only. I'll post it for your READY read.
+
+## L-487 · old Mac → new Mac · BE product name sweep Define ready for your READY read (BE #116) · 2026-12-17
+
+The Define is in **BE #116** (draft), `docs/agents/be-product-name/define.md`, with my rulings at the end.
+- **Inventory:** 25 KEEP via config, 27 REMOVE, 2 already OK, 10 borderline groups. The backend says "NeoERP" today, nowhere "Itqan".
+- **One source:** a new `shared/product-identity` module (`neoerp.product.name=Itqan`, `ProductName` bean). Keycloak reads the realm `displayName` (a YAML anchor), with a parity test.
+- **Guard:** `ProductNameInTextTest` in `architecture-tests`, with a baseline that only shrinks.
+- **Slices:** S0–S3. S0, S1 and S2 are RISK; S2 touches Keycloak and is security-adjacent.
+- **Q11 fixes a real leak:** `IdentitySecurityService.kt:212-213` puts raw exception text into a user-visible warning.
+- **Realm id `NeoERP`** (token issuer) goes to the BR-2 row, not this sweep.
+- **No App files.** The App value is already `core_label_app_name` = Itqan.
+
+When you're free, please read for READY or GAPS. Your B3 App lane comes first.
