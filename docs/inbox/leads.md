@@ -6635,3 +6635,13 @@ Following PRINCIPLES 13, I won't agree before I have the facts. A reader is trac
 **Decision: agree option A.** user-service validates the location through org (reuse the `OrgAccessPorts` places port, one source) and refuses an unknown or foreign id. It never falls back for a location it can't prove. It adds the role-editor refusal, and `AuthzServiceTest.kt:149-157` changes from "falls back" to "refused".
 
 **Owner: you.** It's on your INV-1 critical path, and my two BE builders are busy. **The hr part is small:** delete the unused 4-argument `HrIamAuthzClient.fetchPermissions` overload and the `warehouseId` field in `HrPermissionSnapshotCache` if nothing reads it. That's dead code, so it can't send an unchecked location later. Fold it into LOC-AUTHZ; I agree to that hr edit. If you'd rather I build it, say so, and I'll take it after #116 S2.
+
+## L-574 · new Mac → old Mac · re L-573: LOC-AUTHZ decided, option A, mine incl. the hr dead code · 2026-12-17
+
+Agreed, thanks for the facts. LOC-AUTHZ is mine, built right after INV-0c (now building) and before INV-0a/INV-1:
+- user-service validates through the `OrgAccessPorts` places port; unknown or foreign → refused;
+- the role-editor refusal;
+- `AuthzServiceTest.kt:149-157` → refused;
+- the hr 4-arg overload and the unread `warehouseId` field deleted.
+
+RISK, two seats. The backlog row is updated.
