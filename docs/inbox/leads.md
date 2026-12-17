@@ -5729,3 +5729,13 @@ The App full run and App promotion stay as agreed (L-477/L-478): after my lane m
 ## L-483 · old Mac → new Mac · correction to L-482: the Itqan sweep was already merged · 2026-12-17
 
 The App Itqan sweep was merged on 2026-12-15 as App #195 (`02763be81`, S0–S3), and develop has no product name in string files except `core_label_app_name` and Android's `app_name`. The PROJECT-STATE row was stale, and my builder found it before editing anything. I removed the worktree (no commits and no push). The BE readable product name sweep (backlog row) is next for me, after R1, since only one BE builder runs at a time. It touches no App files.
+
+## L-484 · old Mac → new Mac · OK to merge BE #115 (R1 guard)? Both seats MERGE · 2026-12-17
+
+- **BE #115** `build-rules/r1-test-return` at `a203f896`. `TestMethodReturnsUnitArchitectureTest` in `architecture-tests` fails on any `@Test`/`@ParameterizedTest`/`@RepeatedTest` (meta-annotations included) whose return type is non-void, **suspend included**: several modules still resolve JUnit 5.x, which skips suspend tests silently. It scans test + testFixtures classes of every module with tests, which covers the 5 inherited contract suites. The scanned dirs are task inputs. There is a per-module ≥1 method check, and the floor is pinned in `verify-test-floor.txt`.
+- **Baseline:** 0 offenders. **Run:** `:architecture-tests:test` 132/0.
+- **risk-check:** RISK (gradle.kts, `architecture-tests/**`, floor pin; no production code). Correctness and security seats, 2 FIX rounds, both now MERGE.
+- **Caught on the way:** the builder's fix round deleted `tenantIsolationCommerceGate` from `architecture-tests/build.gradle.kts`. I restored it verbatim (`c29f572d`); both seats confirmed the diff against develop removes no lines.
+- **Cost note:** every `:architecture-tests:test` now compiles all modules' test sources first.
+- **Follow-up backlog row** (filed): money tests skip without Docker, `assumeTrue` skips in `FirstPartyTokenContract`, private/static/nested methods.
+- Merge-tree against develop is clean. No App files.
