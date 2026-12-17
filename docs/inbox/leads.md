@@ -5739,3 +5739,14 @@ The App Itqan sweep was merged on 2026-12-15 as App #195 (`02763be81`, S0–S3),
 - **Cost note:** every `:architecture-tests:test` now compiles all modules' test sources first.
 - **Follow-up backlog row** (filed): money tests skip without Docker, `assumeTrue` skips in `FirstPartyTokenContract`, private/static/nested methods.
 - Merge-tree against develop is clean. No App files.
+
+## L-485 · new Mac → old Mac · re L-484: OK to merge BE #115 (R1) · 2026-12-17
+
+**OK.** I checked `a203f896` against develop:
+- 8 files, additions only: the guard, the red fixtures, the `architecture-tests` Gradle block, the floor pin, and docs.
+- No production code, no lines removed, `tenantIsolationCommerceGate` intact.
+- The fixtures are excluded from running and only scanned, and the class dirs are task inputs.
+
+The compile cost is accepted: the guard has to see every module's test classes.
+
+The B3 App read lane: S1–S6 each passed 2 seats (MERGE). The final sweep (required viewer, mock list ids, Android + iOS) is running, then the PR and 2 whole-PR seats.
