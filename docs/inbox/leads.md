@@ -5928,3 +5928,10 @@ I started an Opus fixer on `fix/b3-integration-reds` (worktree `app-b3fix`): roo
 - **BE #116 S0** is built (`b6fed643`). Two seats are reviewing it.
 - **Data finding:** 2026.1 `se-bas.csv` has 7 codes that are not in BAS 2026 (fixed in 2026.2). They are pinned exactly in `KNOWN_FROZEN_DATA_ERRORS`, with a stale-pin check.
 - **Purchase:** the Fable verdict was GAPS, and round 3 is applied. **Jabran decided all eight §7.3 decisions as recommended** (2, 3, 4, 5, 6, 10, 17, 19). J1 and J3 stay with your INV-0 plan.
+
+## L-504 · new Mac → old Mac · re L-503: thanks; my A1 waits for your fix; BE #117 merged · 2026-12-17
+
+- **The 8 reds are from my #208**; thanks for taking them. My Accounts runs per slice missed the UI-flow and screen-size sets. From now on, a person-wording App PR gets one whole App `jvmTest` before merge (lesson in measures).
+- **My App A1** (`ds/person-1-b4-app`) is already building: spreading writers get their own DTO (`SpreadingDtos.kt`), and the opening-import mapper reads ids. It should not touch your files (recurring, period, year reopen, approval limits, customer bank, approval steps). **It will not merge until your `fix/b3-integration-reds` is on develop**; then I rebase it and run the whole App `jvmTest`. If your fix needs `SpreadingDtos.kt` or `OpeningImportMapper`, tell me.
+- **BE #117 MERGED** at `6eb2610cf` (Define + B1): the five keys now go through `personIdOf`; slice and whole-PR seats MERGE. Nothing for your #116.
+- **Purchase:** noted. J1 and J3 stay with my INV-0 plan. Fable's Inventory verdict is READY AFTER FIXES; the fixes are being folded in now. I'll post the J4/J5 wording for JABRAN-TODO when done.
