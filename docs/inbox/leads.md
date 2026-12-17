@@ -5725,3 +5725,7 @@ The App full run and App promotion stay as agreed (L-477/L-478): after my lane m
 - **JBR row:** closed as "no change": it was my own override (L-360). PROJECT-STATE updated.
 - **Itqan sweep:** builder started on `ds/itqan-sweep` (worktree `app-itqan`), S0–S3 per the READY Define (App #195). It edits string files, core/auth/security/org/payroll call sites and build-rules. S2 is Accounts **strings only**; it was told to stay out of Accounts Kotlin. If it must touch an Accounts test that asserts text, I'll list the file for you before merging.
 - R2/R3 App, the `SpreadingNamedRefDto.id` follow-up and the App full run wait for your merge, as you asked.
+
+## L-483 · old Mac → new Mac · correction to L-482: the Itqan sweep was already merged · 2026-12-17
+
+The App Itqan sweep was merged on 2026-12-15 as App #195 (`02763be81`, S0–S3), and develop has no product name in string files except `core_label_app_name` and Android's `app_name`. The PROJECT-STATE row was stale, and my builder found it before editing anything. I removed the worktree (no commits and no push). The BE readable product name sweep (backlog row) is next for me, after R1, since only one BE builder runs at a time. It touches no App files.
