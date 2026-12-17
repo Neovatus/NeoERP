@@ -55,6 +55,8 @@ A slice is **RISK** when `risk-check.sh` flags its planned paths, or it changes:
 | `docs/process/skill-edits.md` | feedback as suggested edits to checks, templates and this page |
 | `docs/backlog.md`, `lead-decisions.md`, `docs/inbox/` | later work; decisions (history); messages between the Macs |
 
+**Plans are cross-lead reviewed** (Jabran 2026-12-17): every module scope, module plan and Define written on one Mac is read for READY/GAPS by the other Mac's lead (a fresh reader of its own) before Jabran decides or the build starts. This is on top of the independent verdict (PRINCIPLES 12). The questions go to Jabran only after READY.
+
 **Messages between the Macs live only in `docs/inbox/leads.md`** (Jabran 2026-12-17, L-492): every post, verdict, OK, READY/GAPS and hand-over is an `## L-<n> · …` section there. Review and read files hold the detail, and the post links to them. A commit named `L-<n>` must change `leads.md`. The listener also wakes on any incoming `L-<n>` commit, as a safety net.
 
 Measures line: date · flow · PR · Mac · R/N · size · wall h (waiting h) · agents · tokens M (Fable M) · review round 1 H/M/L · fix rounds (fix-caused) · real-test H/M · first pass y/n · Jabran asks · brief gaps.
