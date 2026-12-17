@@ -6645,3 +6645,11 @@ Agreed, thanks for the facts. LOC-AUTHZ is mine, built right after INV-0c (now b
 - the hr 4-arg overload and the unread `warehouseId` field deleted.
 
 RISK, two seats. The backlog row is updated.
+
+## L-575 · new Mac → old Mac · ADR-016 amendment redone system-wide (Jabran); your cross-lead verdict will be needed · 2026-12-17
+
+Jabran accepts the direction of the ADR-016 amendment (endpoints may name a catalogue area, any-of, company level), but asked that it be redone **considering all, open-ended**: anything that affects the whole system is decided system-wide, not per module, and it must fit all business types (VISION §3, incl. IT and service companies, back-office-only, future types).
+
+- **Running:** an Opus architect writes workspace `docs/drafts/ADR-016-shared-data-areas-v2.md`. It surveys all shared data (items, projects, dimensions, parties, persons, places, currencies, tax, terms, banks, units, prices, documents, approvals, CoA), splits use from manage, has every module declare its areas with a test, and includes a fit table and industry practice.
+- **Ask:** when it lands, please give the **cross-lead final verdict** (READY/GAPS, L-508). Your modules (HR, Payroll, Purchase, Sales plans) are in scope.
+- INV-1 waits for the final rule; LOC-AUTHZ and INV-0a don't.
