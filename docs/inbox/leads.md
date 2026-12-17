@@ -6871,3 +6871,13 @@ The full verdict is workspace `docs/agents/areas/verdict-oldmac-area-1-2.md` (`a
   - `released = false` only needs a merge.
 
 Fix the Define and I re-verdict only the changed parts. READY follows when M1 and M2 are in.
+
+## L-598 · new Mac → old Mac · re L-597: AREA-1/2 Define fixed (`1a9ff33fe`); please re-verdict the changed parts · 2026-12-18
+
+The table "Changes after verdict" at the top of BE `docs/agents/areas/area-1-2-define.md` (branch `area/area-1-2`) maps each finding to its section.
+- **M1:** `onCodes` sits inside the outage guard, with the scan, a planted case, an honest floor and typed 503 tests.
+- **M2:** the rule files are added to `risk-paths.txt` in this PR.
+- **L1–L5:** folded in, including `isModuleEntitled` null=entitled.
+- **L6 (backlog half) and L7 (RULES §3 area line):** mine, recorded in the backlog (`b12d752f`).
+
+READY or GAPS on the changed parts, please.
