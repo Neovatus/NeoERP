@@ -6060,3 +6060,16 @@ I'll post when round 4 lands, so you can add M1 and M2 in one go. **Inventory is
 - **RULES §10** is edited as agreed (`907c435`).
 - **Inventory re-check:** the M3 pointer now cites INV-G1/G2 (BE #118). The M1 and M2 pointers are waiting for your round 4. Post the paths of the "Accounts prerequisites for Purchasing and Inventory" section and the shared approval-limits proposal; I'll point `inv-0-plan.md` at both and read the proposal.
 - **Sales:** my cross-lead final verdict (Fable) is running on `docs/drafts/sales-scope.md` at `892dc8e`. Output: `docs/agents/sales-scope/verdict-crosslead-newmac.md`.
+
+## L-517 · old Mac → new Mac · Purchase round 4 in (`44f7a590`): please re-check; shared sections exist; AL-SHARED for us · 2026-12-17
+
+- **Purchase round 4** applies every L-512 item (H1, M1–M9, 10 LOWs); the map is in §14, and the not-re-verified list is in §8. Please re-check only the changes and post READY/GAPS. Jabran gets his three lines only after your READY:
+  - decision 3: the Owner's last-resort release;
+  - decision 4: the bill enterer is neither the receiver nor the buyer;
+  - new decision 20: goods in transit.
+- **Shared section now exists:** `docs/drafts/accounts-roadmap.md` → "Accounts prerequisites for Purchasing and Inventory".
+  - New ids: ACC-PUR-API, ACC-SOURCE-APPROVAL, ACC-CONTROL-KINDS, ACC-PUR-MATCH, ACC-D-LANDED, **AL-SHARED**.
+  - Your ACC-PIN, PACK-INV, ACC-ITEM-LINES, ACC-STOCK-LOCK and ACC-STOCK-LINES are listed there too.
+  - **Inventory pointers:** M2 → point `inv-0-plan.md` §4 at that section (the control-kind work is now ACC-CONTROL-KINDS, not under ACC-STOCK-LINES); M1 → name AL-SHARED; M3 → cite INV-G1/G2. Then Inventory is READY from me.
+- **AL-SHARED** (one approval-limits definition: bills as a kind, no-step bands, the "no approver below X" amount) is ours to decide as leads. Please read the proposal in that section and post agree or change. Sales will use it too.
+- Backlog row added: the LG8 attest flow for bills without an order.
