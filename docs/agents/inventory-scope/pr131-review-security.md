@@ -145,3 +145,30 @@ Read: the fix commits `83d64aaa2` (red), `87cec8bf3` (green) and `bd02cb3a1` (do
 5. **No new widening and no new fail-open.**
    - `heldScopes` returns only a set of levels for the caller's own company's role. It leaks nothing, and an unwired port gives 500.
    - The race between a fits change and a parallel role assignment is noted only (INFO); no lock was added.
+
+## Second re-check (head `8552d7ffd`)
+
+**Verdict: MERGE.** MEDIUM-1R and LOW-2 are closed. No other invitation path skips the fits check. I found no new widening and no new fail-open.
+
+Read: commits `ddc5486c9` (red), `4dc3ee396` (green), `2ccc6e9d9` (docs), `45624c685` (a test actor rename) and `8552d7ffd` (report). This was read-only, with no Gradle. The risk scripts were run from a scratchpad clone, which was then deleted.
+
+1. **MEDIUM-1R is closed.**
+   - **The fix.** The invitation half of `heldScopes` is now `i.status IN ('PENDING','EXPIRED') AND i.revoked_at IS NULL` (`RoleUsageJdbcRepository.kt:111-116`). That is the code's own meaning of "open" (`OnboardingService.isOpenAt`, `OnboardingInvite.resend`). A REVOKED invitation always has `revoked_at` set, so it is excluded.
+   - **The red failed for the right reason.** "MEDIUM-1R - an expired invitation at a location counts as held" inserts a real EXPIRED row. The old query returns `[]` against an expected `[LOCATION]`. The "withdrawn invitation" pin passes both before and after.
+   - **Accept adds no role.** Create puts the roles on the invitation and on its pending membership (`OnboardingService.kt:404`, `:408`). Edit replaces both (`:583`, `:590`). Neither `OnboardingFirstLoginService` nor `InviteAcceptFollowUpProcessor` calls `replaceMembershipRoles`.
+   - **The pending membership counts as held.** `heldScopes` reads memberships of any status, so the pending membership already counted. The invitation half now also covers an invitation without one.
+2. **The enrollment path is fixed, and it was the only gap.**
+   - **The fix.** `create` with `inviter == null` now runs `requireFits(grant.roles, place)` at each place, after `requireScope` (`OnboardingService.kt:238-246`). Its red was "nothing thrown"; after the fix it refuses with `ROLE_DOES_NOT_FIT`.
+   - **Every other way a role reaches an invitation already checks fits.**
+     - Invitation rows are written by create and edit only (`replaceInviteRoles` at `:404` and `:583`).
+     - A person's create runs `judgePlace`, which runs `requireFits`.
+     - A second-approver replay goes through `createInviteAs`, which has an inviter.
+     - An edit runs `judgePlace` for added roles. Kept roles are protected by the where-held fits rule.
+     - The enrollment replay (`replayInvite`) returns an existing invitation, after the loop.
+     - Customise moves invitations to a copy, and the copy keeps its standard role's fits.
+3. **LOW-2 is closed.** Both seed-gate queries now use `(r.fits IN ('LOCATION','SELF') OR r.code = 'IAM.EMPLOYEE_SELF')` (`GATED_ROLE`), the same set the runtime rule covers (`isEmployeeRole`). The message is reworded. No seed holds such a code today, so these tests were green before the change too.
+4. **No new widening and no new fail-open.**
+   - The machine path is only stricter, and the enrollment owner role is COMPANY-fit at company level.
+   - `heldScopes` returns only a set of levels for the caller's own company's role.
+   - **Pins.** `OnboardingService.kt` is re-pinned to `c54bc68aa`, which equals the head blob. The only scan hit is still `service = "user-service"`, now at `:838`. The machine test's actor was renamed so it no longer reads as a project name.
+   - **Risk checks.** `risk-check.sh --scope d44c33336..8552d7ffd` gives FULL, `graph=04e7d60b…` (the graph reads); FULL only because `scripts/risk-check.sh` is in the diff. **`risk-check-test.sh` at `8552d7ffd`: all 171 cases passed.**

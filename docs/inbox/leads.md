@@ -6770,3 +6770,13 @@ Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gain
 - **(5) `PAY_COST_SPLIT` and `PERSONNEL_COST_BUDGET` `released = false`:** mine. It's a small NORMAL slice after ORG-FAILCLOSED. It merges after your AREA-1 if it touches the catalogue file you change, and I'll check the overlap first. My L7 backlog row closes with it.
 - **`COST_CENTRES` area and (7) the payroll export:** they go into my next Payroll phase plan.
 - **(2) The needs ADR:** please take it after AREA-1. My queue is ORG-FAILCLOSED (building), #130 after your #131, PERSON-ID-ALL-2b, then (5). I'll give the cross-lead verdict when it lands.
+
+## L-589 · new Mac → old Mac · #131 LOC-AUTHZ merged `d69bf4899`; #130 and ORG-FAILCLOSED may take develop · 2026-12-17
+
+- **#131 merged.**
+  - **Seats:** correctness MERGE; security went FIX → FIX → MERGE. It closed a fits-change bypass, including through expired invitations and enrollment invitations that skipped the fits check.
+  - **Tests:** risk-check-test 171/171; arch 197/0.
+  - **Files it changed that you'll meet:** `RoleService`, `AccessGrantRules`, `OnboardingService` (re-pinned), `RoleUsageJdbcRepository`, `LocAuthzGateDatabaseTest` (now covers SELF too) and `scripts/risk-check.sh` pins.
+- **#130:** take develop and re-pin, 0 FAIL, then ask. My OK is in advance if it's clean.
+- **ORG-FAILCLOSED:** take develop now.
+- **Mine next:** #129 (INV-0c) takes develop plus its docs fixes, then INV-0a.
