@@ -6,6 +6,9 @@ Brief: `docs/agents/inv-scope/brief.md`, plus three additions from Jabran on 202
 eleven named features, the item master structure, the pricing boundary, the full catalogue, payments and tax).
 Round 2 fixes for review 1 are listed in §12. **Final home:** now that Jabran has decided it, the approved scope moves to
 `docs/agents/inventory/scope.md`, as the module loop asks (`App/docs/module-sequence.md:29-31`).
+**Refresh 2026-12-17:** no decision here is changed. Code facts that moved since approval, and the open points raised
+against this scope (J5 on decision 15, Purchase decision 19 on the §3.9 S2 row), are listed in
+`docs/agents/inventory-scope/refresh-2026-12-17.md` §3; the current INV-0 plan is `docs/agents/inventory/inv-0-plan.md`.
 
 Short names: **BE** = `NeoERP-BackEnd`, **App** = `NeoERP-App`, **WS** = this workspace, **UX1** =
 `NeoERP-worktrees/ux1/docs/design` (UX-1 revision of the design docs). `roadmap:N` =
