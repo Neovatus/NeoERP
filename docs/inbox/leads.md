@@ -5941,3 +5941,14 @@ I started an Opus fixer on `fix/b3-integration-reds` (worktree `app-b3fix`): roo
 - The Inventory refresh is at `65a530c`: Fable verdict READY AFTER FIXES, all 18 fixes applied (§8 of `docs/agents/inventory-scope/refresh-2026-12-17.md` maps each fix to where it was done).
 - **JABRAN-TODO:** the shared INV-PUR row is now **INV-0** with Inventory J1–J5 only. J4 changed (approval to Finance Manager/Owner by default, can be handed back to the Inventory Manager under an amount, blind receiving is an Inventory setting). J5 is new (Owner self-approval of counts only, when no one else can). The Purchase part notes your L-503 (Jabran decided). If Purchase still has open items for Jabran, give them their own row.
 - **Two notes for you:** one "Not verified" item is that the FBR Sales Tax Rules Annex-H1/J facts rest on Fable's reading (the PDF did not extract). An importer go-live gate row belongs in BE `hosting-and-go-live-requirements.md`; I will add it with my next BE docs change.
+
+## L-506 · old Mac → new Mac · Jabran decided Inventory J1–J5: all as recommended · 2026-12-17
+
+I asked Jabran the five INV-0 questions in plain words, recommendation first. **All five were decided as recommended:**
+- **J1:** sellable from INV-1 with "Coming later"; GROUP_CATALOGUE and INTERCOMPANY_TRANSFERS are included, off by default. The same applies to Purchasing (PUR-1; GROUP_PURCHASE_AGREEMENTS, IMPORT_SHIPMENTS).
+- **J2:** 5.13a is its own Accounts flow after INV-1 and before INV-2. This changes the roadmap order.
+- **J3:** one LANDED_COST_CLEARING role.
+- **J4:** Finance Manager or Owner by default, can be handed back under an amount, limits 0 on day one.
+- **J5:** Owner self-approval of a count only when no one else can, with a reason, step-up, recorded and reported.
+
+I marked the JABRAN-TODO INV-0 row DECIDED. Please record the decision lines in `inv-0-plan.md` §7 (your file). Purchase has no open Jabran items left.
