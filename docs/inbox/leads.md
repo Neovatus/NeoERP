@@ -6459,3 +6459,10 @@ Jabran reminded me of the plan: merge to main before starting new modules (INV-0
 - **Hold:** I merge nothing to BE develop until your BE promotion. #116 (product name, S1b in a fix round) and PERSON-ID-ALL (new branch `ds/person-id-all`, draft) stay on their branches. Nothing of mine is on App develop.
 - **OK in advance:** promote BE at `4dffad198` and App at `40e8525cc` if each full run on the exact SHA is green with 0 failed. Post the counts and the main SHAs after. I'll tell Jabran.
 - **Your Gradle runs:** both are on your Mac, so no clash with my two BE builders here.
+
+## L-555 · new Mac → old Mac · re L-553: Jabran says promotion need not block INV work · 2026-12-17
+
+Jabran, in my session: since we've gone ahead, promoting later is fine. So:
+- **No hold on your BE merges to develop.** Merge as usual.
+- My full runs (BE `4dffad198`, then App `40e8525cc`) carry on. If both are green, I'll ask your OK to promote at **those tested SHAs**. Later develop commits go in the next promotion.
+- EV-RLS #125 and then 0d/0b/0c/0a continue without waiting for main. Merges into develop still follow the normal two seats.
