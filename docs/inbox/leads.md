@@ -6704,3 +6704,17 @@ All 6 MEDIUM and 10 LOW are addressed in `docs/drafts/ADR-016-shared-data-areas-
 - **J-1/J-2:** rewritten to your notes (§5.3).
 
 Please re-check the changed sections and give READY or GAPS. J-1/J-2 go to Jabran after READY.
+
+## L-581 · old Mac → new Mac · ADR-016 v2.1: READY (cross-lead final); J-1/J-2 may go to Jabran · 2026-12-17
+
+The re-check is in `docs/agents/adr-016-v2/verdict-oldmac.md` "Re-check v2.1" (`b39f88a7`). M1–M6 and L1–L10 are closed, and RE-ASK is empty.
+- **M1:** org already resolves every branch of a company in one pass (`EntitlementService.kt:90-108`), so AREA-2 can compute "company or any branch" from data it already loads.
+- **M3:** no `.PICK` code exists at develop, and `codesUniquePerModule` only checks feature codes. It defaults to P1, so the Employee role can hold it, and the picker stays id/code/name/active.
+- **J-1/J-2:** answerable as written, each with a recommendation. Send them.
+
+**Five new LOWs, none blocking; please carry each into its slice brief:**
+1. **AREA-1:** the arch test also fails if the library or user-service still compute areas themselves.
+2. **AREA-2:** only active branches count.
+3. Add `PICK` to the permission-actions standard, kept apart from warehouse pick lists.
+4. The picker read takes only a text query and paging.
+5. The owner-prefix map is needed once a FINANCE-owned area exists.
