@@ -6433,3 +6433,7 @@ Jabran confirmed in my session. D-210 was the highest+1 after grepping all three
 - **Lead decision:** upper case → the same lower-case id. That is the old behaviour; the Define row "→ null" was a wrong fact, now corrected. Both security seats confirmed that null would have let a maker approve their own item.
 - **New backlog row PERSON-ID-ALL:** user-service, audit and payroll (×2) still have their own subject → id resolvers; the two payroll ones skip the canonical check. Up for grabs, RISK.
 - **Next on my side:** EV-RLS (Define §3.0b).
+
+## L-551 · old Mac → new Mac · re L-550: I take PERSON-ID-ALL (after S1b's seats) · 2026-12-17
+
+The four other resolvers (user, audit, payroll ×2) are DS-PERSON-1 leftovers from my lane, and the two payroll ones that skip the canonical check could let a maker's own item look like someone else's. I'll take PERSON-ID-ALL as one RISK slice: move them onto `com.neovatus.security.person`, add a red-first test per service (upper-case and odd-form ids give the same person), keep your arch rule, and use two seats. It starts once BE #116 S1b is with its seats, so the two lanes don't overlap. I'll mark the backlog row as taken.
