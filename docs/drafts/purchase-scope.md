@@ -19,15 +19,19 @@ Progress notes:
   +68 checked line by line); S16 aligned with INV-0 N3; one place per rule; decisions split into "Lead settles"
   (§7.2) and "Jabran's decisions" (§7.3); "Product fit" (§13). §11 maps each verdict change to where it landed.
   Catalogue recounted by script.
+- 2026-12-17 (5): round 4 for the cross-lead verdict (new Mac, Fable; L-512, L-513): H1, M1-M9 and the 10 LOWs.
+  The Accounts slices are named once in the Accounts roadmap. AL-SHARED is proposed there. There are two "Jabran:
+  confirm" lines (decisions 3, 4) and one new question (decision 20). Cross-plan citations are now § anchors. §14 maps
+  each finding to where it landed.
 
-Status: **draft, not decided.** Asked by the lead (`docs/inbox/leads.md:4736`, `:4747`): a Purchase scope that fits
+Status: **draft, not decided.** Asked by the lead (`docs/inbox/leads.md` L-401): a Purchase scope that fits
 the approved Items and Inventory scope, with decisions for Jabran. Docs only; nothing built.
 
 Model: the approved Inventory scope `docs/drafts/items-inventory-scope.md` (decided by Jabran 2026-11-21, §10) and
 its settlement `docs/agents/inv-scope/fable-settlement.md`. Those decisions are **not reopened** here. In particular:
 Inventory owns the Receipt document and Purchase's goods receipt builds on it (Inventory decision 8,
-`items-inventory-scope.md:923`); expected and accrued landed costs belong to Purchase (Inventory decision 9,
-`items-inventory-scope.md:975`); the Purchase boundary in Inventory §2.8 (`items-inventory-scope.md:185-186`) and
+`items-inventory-scope.md` §10 decision 8); expected and accrued landed costs belong to Purchase (Inventory decision 9,
+`items-inventory-scope.md` §10 decision 9); the Purchase boundary in Inventory §2.8 (`items-inventory-scope.md` §2.8) and
 every "With Purchase" row in Inventory §3 and §5 are Purchase's to define (this draft does so in §9).
 
 Short names: **BE** = `NeoERP-BackEnd` on `origin/develop` `ef98c813` (2026-12-17, re-read in round 3); **App** =
@@ -37,15 +41,17 @@ Short names: **BE** = `NeoERP-BackEnd` on `origin/develop` `ef98c813` (2026-12-1
 `BE/docs/api/accounts-packs-2026-2.md`. **Catalogue** =
 `BE/shared/entitlement-catalog/src/main/kotlin/com/neovatus/entitlement/catalog/EntitlementCatalog.kt`. **V41** =
 `BE/services/org-service/src/main/resources/db/migration/V41__fe_upgrade_entitlement_rows.sql`.
+Code citations are `file:line` at a named commit. Citations into other plans and drafts (INV, INV-0, roadmap, backlog,
+RULES, other drafts) use § or heading anchors, because plans move every round (L-513).
 
 **Sources (PRINCIPLES 12).** Every law, tax, format and authority statement cites an official source by its id in
 §12 (for example PK4 = Sales Tax Act s.73), with URL, a short quote or the section to open, and the date read. A
 statement no official source confirmed is in §8 "Not verified" and not in the body as if true. Reference systems
 (SAP, Dynamics, Business Central, Odoo, Visma and others) were not read from vendor documents: they may illustrate
 structure, never justify a rule (§8). Rates and dates are re-read at plan/Define, and the country accountant gate
-(ERP-Q1, roadmap:228) still checks the statutory rows before they drive a build.
+(ERP-Q1, roadmap G.10) still checks the statutory rows before they drive a build.
 
-**Scope words** (one product, no versions, D-114, `.review-channel/lead-decisions.md:1066`; `docs/templates/brief.md:9`):
+**Scope words** (one product, no versions, D-114, `.review-channel/lead-decisions.md` D-114; `docs/templates/brief.md:9`):
 **Built now** = in this module's proposed slices PUR-0 to PUR-13 (§6). It is a proposal until Jabran decides; what a
 customer release contains is decided in ROADMAP-P. **Later feature (backlog)** = a named later Purchase feature; it
 gets a backlog row with its trigger when this scope is decided. **With X** = arrives with module X, which owns it.
@@ -74,36 +80,52 @@ gets a backlog row with its trigger when this scope is decided. **With X** = arr
   and three-way quantity matching were left to Purchasing (`ADR-018:98`).
 - **Inventory decision 8 changes the receipt part.** Inventory owns a Receipt document; bill lines point to its lines
   (`sourceLineId`); Purchase's goods receipt builds on it; INVENTORY was added beside PURCHASING as a source module
-  (INV:923). ADR-018:30 still names the goods receipt as Purchasing's. Decision 1 (§7) aligns the wording.
+  (INV §10 decision 8). ADR-018:30 still names the goods receipt as Purchasing's. Decision 1 (§7) aligns the wording.
 - **How a receipt is checked across two services (settled S23, shared with the INV-0 plan §3.3).** The security
   library checks one module per service: an endpoint's `features` are "the feature codes of the service's module",
   and "an unknown code, or another module's, fails startup" (`BE/shared/neoerp-security/src/main/kotlin/com/neovatus/
   security/web/authz/Endpoints.kt:48-54`). So inventory-service cannot check `PURCHASING.GOODS_RECEIPT` (a BRANCH
   feature, Catalogue:202) on its own endpoints, and should not. Answer: each service checks only its own module.
-  Stock lines are received on Inventory's Receipt (INVENTORY needed, INV decision 1, INV:867); when the Receipt
+  Stock lines are received on Inventory's Receipt (INVENTORY needed, INV decision 1, INV §10); when the Receipt
   names an order line, inventory-service calls purchasing-service's internal API (`@InternalEndpoint`, machine token,
   `Endpoints.kt:123-137`), and purchasing-service checks, fresh, PURCHASING and `GOODS_RECEIPT` at the receipt's
   branch, that the order is approved and open, and the quantity against the receipt tolerance. Non-stock and service
   lines are confirmed in purchasing-service (a receipt confirmation), so a
   PURCHASING-only company receives them without INVENTORY. The shared library changes once (INV-0b, items only).
-- **The Accounts side is already built for Purchasing.** C has a service API for Purchasing: create a bill from a
-  goods receipt, a debit note from a purchase return, read suppliers and open items, quick-add a supplier for a person
-  (C:359, C-27). A stock line on such a bill posts DR `GRNI` the `receivedValue` and DR or CR
-  `PURCHASE_PRICE_VARIANCE` the difference (C:359). GRNI is a protected control kind; manual journals on it are refused
-  once used (C:359). A bill from Purchasing waits for an Accounts approver unless the order or receipt already had two
-  people (`sourceApproval`, C:360, C-28; the B mirror is `BE/docs/api/accounts-b.md:498`, C-48). Advance payments
-  against a supplier's prepayment invoice exist (C:357, C-25). Withholding at payment for Pakistan exists (C:339,
-  C-13). C says plainly: "Not in C: purchase orders, goods receipts and quantity matching (Purchasing owns them; C stores
-  the links and clears GRNI)" (C:302-303).
+- **The Accounts side for Purchasing is written as a contract, not built** (round 4, cross-lead verdict H1).
+  - **What C-27 specifies (C:359):**
+    - a service API for Purchasing: create a bill from a goods receipt, a debit note from a purchase return, read
+      suppliers and open items, and quick-add a supplier for a person;
+    - a stock line on such a bill posts DR `GRNI` the `receivedValue` and DR or CR `PURCHASE_PRICE_VARIANCE` the
+      difference;
+    - GRNI is a protected control kind, and manual journals on it are refused once used.
+  - **What C-28 specifies:** a bill from Purchasing waits for an Accounts approver unless the order or receipt already
+    had two people (`sourceApproval`, C:360, C-28; the B mirror is `BE/docs/api/accounts-b.md:498`, C-48).
+  - **What the code has (BE `origin/develop` `98886f97`):**
+    - None of the above is built. accounts-service has four internal controllers only, and `git grep` finds no
+      `sourceApproval` or `receivedValue` in its Kotlin.
+    - Bills refuse GRNI lines: "Not here (reported): GRNI lines (SC8)", `BillRules.kt:58`.
+    - GRNI is not a control kind: the CHECK of `V10__a1_journals.sql:51-53` lists AR, AP, BANK, TAX, INVENTORY,
+      PAYROLL and INTERCOMPANY; the column is `VARCHAR(16)`, too short for `LANDED_COST_CLEARING`; and the GRNI pack role
+      has control `none` (`account-roles.csv:29`).
+    - C's slice SC8 (`accounts-c.md:1488` at `98886f97`) holds this work.
+    - Two things Purchase relies on are in code: the supplier record with its bank-detail guard, and advance payments
+      against a prepayment invoice (C:357, C-25). For Pakistan, `paymentChannel` (C-29) and the withholding codes such
+      as `PK-WHT-ST` (C-13) are also in code.
+  - **Where the missing work is named:** once, as slices ACC-PUR-API, ACC-SOURCE-APPROVAL, ACC-STOCK-LINES,
+    ACC-CONTROL-KINDS and ACC-PUR-MATCH, in the Accounts roadmap section "Accounts prerequisites for Purchasing and
+    Inventory" (`docs/drafts/accounts-roadmap.md`), shared with the Inventory plan. §6.1 links to them.
+  - C says plainly: "Not in C: purchase orders, goods receipts and quantity matching (Purchasing owns them; C stores
+    the links and clears GRNI)" (C:302-303).
 - **Roles are reserved**: Purchasing Manager and Buyer (`BE/docs/security/standard-roles.md:296`). They are seeded with
   the module's first slice (`standard-roles.md:46-48`).
 - **The old App roadmap's Purchase phase** (its heading says "Purchase v1") lists commercial supplier fields, purchase requests, orders, GRNs, bills through C
   and returns through C debit notes (`App/docs/master-roadmap.md:170-182`). Module order: Inventory, Sales and the
   rest come after HR and Payroll (`App/docs/module-sequence.md:22`). Inventory's build order puts Purchase after the
-  Inventory slices INV-0 to INV-9 (INV decision 20, INV:1046).
+  Inventory slices INV-0 to INV-9 (INV decision 20, INV §10).
 - **Product direction:** large multi-company customers from day one, sold by module; every large-customer feature is
-  optional per company and off by default (`WS/docs/large-customer-roadmap.md:7`, `:11`). Purchase carries the shared
-  dimensions and the budget contract from its first spec (`large-customer-roadmap.md:20`, `:28`, `:70`, `:82`;
+  optional per company and off by default (`WS/docs/large-customer-roadmap.md` "Why"). Purchase carries the shared
+  dimensions and the budget contract from its first spec (`large-customer-roadmap.md` §1 F2, §2 row 1, §5, §6;
   ADR-021:79 "Purchase order / goods receipt line | Purchasing | Design from the start",
   `BE/docs/adr/ADR-021-shared-dimensions.md:79`).
 - **No purchasing service exists.** Nothing in BE or App builds purchase orders today.
@@ -136,12 +158,12 @@ cross-module rows).
 | # | Feature | Phase | Why |
 |---|---|---|---|
 | SM1 | Purchasing data per supplier, in Purchasing's extension table: buyer, lead time, order channel (e-mail, Peppol), minimum order value, delivery terms and Incoterms, purchase block, order currency | Built now | `ADR-018:53`; the supplier record itself stays in Accounts |
-| SM2 | Supplier item numbers and descriptions | Built now | INV I23 (INV:240) is Purchase's; orders and e-invoices quote the supplier's number |
-| SM3 | Supplier price lists: per supplier, item, unit, currency, valid from-to, quantity breaks | Built now | INV §2.8 (INV:185-186); every order needs a price source |
+| SM2 | Supplier item numbers and descriptions | Built now | INV I23 (INV §3.1) is Purchase's; orders and e-invoices quote the supplier's number |
+| SM3 | Supplier price lists: per supplier, item, unit, currency, valid from-to, quantity breaks | Built now | INV §2.8; every order needs a price source |
 | SM4 | Supplier discounts: line %, quantity breaks, order discount | Built now | INV §2.8; settlement discounts at payment are Accounts' (C:356, C-24) |
-| SM5 | Lead time, minimum order quantity and order multiple per supplier × item | Built now | INV P14 takes lead time from Purchase (INV:308) |
+| SM5 | Lead time, minimum order quantity and order multiple per supplier × item | Built now | INV P14 takes lead time from Purchase (INV §3.4) |
 | SM6 | Purchase unit per supplier item (box of 12, pallet) with conversion to the base unit | Built now | Units are Inventory's (INV §4.8); the supplier's pack is Purchase's |
-| SM7 | Approved supplier list per item or category; warn or refuse others | Built now | Large customers control sources from day one (`large-customer-roadmap.md:7`) |
+| SM7 | Approved supplier list per item or category; warn or refuse others | Built now | Large customers control sources from day one (`large-customer-roadmap.md` "Why") |
 | SM8 | Procurement categories (a spend tree) and a buyer per category | Built now | Spend reports and buyer routing need it; the item category tree (INV §2.2) is reused where it fits |
 | SM9 | New supplier by quick add from a Purchasing screen, created in Accounts (D-69) | Built now | `ADR-018:24`; no bank details through this path (`ADR-018:137`) |
 | SM10 | Supplier onboarding workflow: request, documents, checks, approval | Later feature (backlog) | Needs attachments and a request flow; SM9 covers the start |
@@ -156,15 +178,15 @@ cross-module rows).
 |---|---|---|---|
 | RQ1 | Purchase requisitions with stock, non-stock, service and free-text lines, each with account and dimensions | Built now | `ADR-018:30`; every large buyer separates asking from buying |
 | RQ2 | Requisition approval through the shared approval model | Built now | One model for all modules (AL §3, AL:71-117); decision 6 |
-| RQ3 | Requisitions created from Inventory's reorder suggestions | Built now | INV P2 and S10 (INV:279, :296) |
+| RQ3 | Requisitions created from Inventory's reorder suggestions | Built now | INV P2 and S10 (INV §3.3) |
 | RQ4 | Requisitions from material planning (MRP) | With Manufacturing | Needs bills of material (INV P6) |
 | RQ5 | Buyer workbench: group approved requisitions into orders by supplier, price and date | Built now | Without it every requisition is one order |
 | RQ6 | Request for quotation to several suppliers, quote entry, side-by-side comparison, award with a reason | Built now | Large customers audit awards; the Pakistani comparative-statement practice is not verified (§8); decision 11 |
 | RQ7 | Internal shopping catalogue for requesters | Later feature (backlog) | A screen over SM3 price lists; after the first round |
 | RQ8 | Punch-out catalogues (cXML, OCI, Peppol punch-out) | Later feature (backlog) | Needs outside-system integration (IX5) |
 | RQ9 | E-auctions and sealed electronic tenders | Not planned | No customer type in the sources needs it; revisit on a customer ask |
-| RQ10 | Public procurement procedures (Pakistan PPRA rules, EU and Nordic public tender law) | Not planned | Our customers are businesses, not public buyers (`large-customer-roadmap.md:7`); the procurement laws were not read (§8) |
-| RQ11 | Internal store requisitions (ask the store for stock) | With Inventory | INV S18 (INV:287); a stock issue, not a purchase |
+| RQ10 | Public procurement procedures (Pakistan PPRA rules, EU and Nordic public tender law) | Not planned | Our customers are businesses, not public buyers (`large-customer-roadmap.md` "Why"); the procurement laws were not read (§8) |
+| RQ11 | Internal store requisitions (ask the store for stock) | With Inventory | INV S18 (INV §3.3); a stock issue, not a purchase |
 
 ### 2.3 Purchase orders
 
@@ -175,13 +197,13 @@ cross-module rows).
 | PO3 | Order approval: Standard two-person always; amount bands with `PURCHASE_APPROVALS` | Built now | Decision 6 |
 | PO4 | Change orders with numbered versions and re-approval rules | Built now | The supplier and the auditor need to see what changed; decision 7 |
 | PO5 | Cancel, short-close and close lines and orders; commitments released | Built now | ADR-022 `RELEASE` (`BE/docs/adr/ADR-022-budget-control.md:201`) |
-| PO6 | Order PDF and e-mail to the supplier, in the supplier's language. Every order carries our legal name and tax ids (PK NTN and STRN; NO organisation number; VAT number where registered) and the text "quote our order number and line on your invoice" | Built now (needs 5.1) | Document output pipeline (roadmap:139); port `MailSender` (ADR-037 D8, `ADR-037:384`; docout C-12, `accounts-docout.md:203`). PK input tax needs an invoice "in his name and bearing his registration number" (§12 PK5); Norway requires the buyer's organisation number on sales documents from 2028-01-01 (§12 NO2). The rule "our legal name and tax ids on every outgoing document" belongs in document output's snapshot rule, for sales and purchase documents alike (for the lead, §11) |
+| PO6 | Order PDF and e-mail to the supplier, in the supplier's language. Every order carries our legal name and tax ids (PK NTN and STRN; NO organisation number; VAT number where registered) and the text "quote our order number and line on your invoice" | Built now (needs 5.1) | Document output pipeline (roadmap 5.1); port `MailSender` (ADR-037 D8, `ADR-037:384`; docout C-12, `accounts-docout.md:203`). PK input tax needs an invoice "in his name and bearing his registration number" (§12 PK5); Norway requires the buyer's organisation number on sales documents from 2028-01-01 (§12 NO2). The rule "our legal name and tax ids on every outgoing document" belongs in document output's snapshot rule, for sales and purchase documents alike (for the lead, §11) |
 | PO7 | Supplier confirmation: confirmed dates, quantities and prices, kept beside the ordered ones | Built now (typed); automatic with IX1 (later feature) | Expediting needs the confirmed date |
 | PO8 | Delivery schedule: several dates per line | Built now | Common for monthly deliveries |
 | PO9 | Ship-to another branch or stock location of the same company | Built now | Locations are Org's (INV §8.5) |
 | PO10 | Shared dimensions on every line | Built now | `ADR-021:79`; producer resolves defaults (`ADR-021:101`) |
-| PO11 | Tax estimate per line from the item's tax class and the supplier | Built now | Tax class (INV decision 23, INV:1063-1068); the bill decides the real tax (C:333, C-7) |
-| PO12 | Orders in a foreign currency | Built now (fields); use waits for 5.9 | Multi-currency is roadmap 5.9 (roadmap:147); a **go-live gate** for any importing customer: nothing foreign can be received or billed before 5.9; rates through `ExchangeRateSource` (§2.15) |
+| PO11 | Tax estimate per line from the item's tax class and the supplier | Built now | Tax class (INV decision 23, INV §10); the bill decides the real tax (C:333, C-7) |
+| PO12 | Orders in a foreign currency | Built now (fields); use waits for 5.9 | Multi-currency is roadmap 5.9 (roadmap 5.9); a **go-live gate** for any importing customer: nothing foreign can be received or billed before 5.9; rates through `ExchangeRateSource` (§2.15) |
 | PO13 | Expediting: overdue lines, reminder to the supplier | Built now | Late deliveries stop production and sales |
 | PO14 | Copy an order; order templates | Built now | Fewest steps (ux §14) |
 | PO15 | Recurring orders on a schedule | Later feature (backlog) | Blanket orders (AG1) cover most cases first |
@@ -190,8 +212,8 @@ cross-module rows).
 | PO18 | Milestone and progress orders (construction, projects) | Later feature (backlog) | With the Projects module |
 | PO19 | Retention money held back on orders (construction; common in Pakistan) | Later feature (backlog) | Needs a retention balance in C; the practice is not verified (§8) |
 | PO20 | Capex orders for fixed assets | With fixed assets (AC-FA) | INV I4; ADR-022 check point `CAPEX_REQUEST` (ADR-022:220) |
-| PO21 | Drop-ship orders linked to a sales order | With Sales | INV P7 (INV:301); decision 16 |
-| PO22 | Subcontracting orders: send components, receive processed goods | With Manufacturing | INV L10 (INV:260); decision 16 |
+| PO21 | Drop-ship orders linked to a sales order | With Sales | INV P7 (INV §3.4); decision 16 |
+| PO22 | Subcontracting orders: send components, receive processed goods | With Manufacturing | INV L10 (INV §3.2); decision 16 |
 | PO23 | Special orders: buy for one sales order, through stock | With Sales | Needs sales orders and reservations (INV S6) |
 | PO24 | Inter-company orders: the supplier is another company of the group | Built now: marker (needs PR-9); the linked sales order With Sales | Decision 18; `ADR-018:49` |
 | PO25 | Import orders: shipment with several orders, bill of lading, customs entry, letter of credit | Built now (PUR-13, off by default) | Importers in Pakistan and the Nordics; decision 17; MN11 asked with it |
@@ -206,27 +228,27 @@ cross-module rows).
 | AG3 | Group agreements negotiated once and used by several companies of a group | Built now, feature off by default, after the ADR-036 section is accepted | Decision 10; large customers from day one; crosses the company boundary, so it needs its own ADR-036 section (§4) |
 | AG4 | Contract records: documents, renewal and expiry alerts | Later feature (backlog) | With attachments; AG1 and AG2 carry dates and alerts first |
 | AG5 | Supplier rebates and volume bonuses, paid after the period | Later feature (backlog) | Needs a rebate accrual design; retail practice not verified (§8) |
-| AG6 | Consignment agreements (supplier-owned stock in our store) | Not planned | INV L6 is Not planned (INV:256); revisit together |
+| AG6 | Consignment agreements (supplier-owned stock in our store) | Not planned | INV L6 is Not planned (INV §3.2); revisit together |
 | AG7 | Scheduling agreements with delivery call-offs | With Manufacturing | A production planning tool |
 
 ### 2.5 Receiving
 
 | # | Feature | Phase | Why |
 |---|---|---|---|
-| GR1 | Goods receipt of stock lines against order lines on Inventory's Receipt document; partial and several receipts | Built now | INV decision 8 (INV:923); decision 1; S23 (order link checked by purchasing-service) |
-| GR2 | Over- and under-delivery tolerances per company, supplier and item | Built now | Decision 9 |
-| GR3 | Receipt confirmation of non-stock and service lines in purchasing-service (no stock move; works without INVENTORY) | Built now | Three-way match needs a received quantity; S23; decision 2 |
-| GR4 | Receive into a Returns location and release after a check | Built now | INV S14 (INV:283): "kept apart until checked" |
-| GR5 | Delivery note number, carrier, vehicle and gate inward pass number on the receipt | Built now (fields) | INV S19 names gate passes (INV:288); a reserved field for the Cargo Tracking System "digital transport document" number (STA s.2(9B), PK note in §12; the rule itself is in §8) |
+| GR1 | Goods receipt of stock lines against order lines on Inventory's Receipt document; partial and several receipts | Built now | INV decision 8 (INV §10); decision 1; S23 (order link checked by purchasing-service) |
+| GR2 | Over- and under-delivery tolerances per company, supplier and item (or unit group) | Built now | Decision 9. The per-item or unit-group tolerance is a field on Inventory's item (reserved in INV-0 §3.6, built with INV-1); company and supplier tolerances are Purchase's settings |
+| GR3 | Receipt confirmation of non-stock and service lines in purchasing-service (no stock move; works without INVENTORY) | Built now | Three-way match needs a received quantity; S23; decision 2. The confirmer sees the ordered quantity: blind receiving (GR13) covers Inventory's Receipt only, and a blind mode for confirmations is a later feature |
+| GR4 | Receive into a Returns location and release after a check | Built now | INV S14 (INV §3.3): "kept apart until checked" |
+| GR5 | Delivery note number, carrier, vehicle and gate inward pass number on the receipt | Built now (fields) | INV S19 names gate passes (INV §3.3); a reserved field for the e-Bilty number: STA s.40C, which a s.23 proviso links to the tax invoice (PK note in §12; the rule itself is in §8) |
 | GR6 | Receipt correction before the bill: reverse and receive again | Built now | A wrong count must be fixable before money moves |
 | GR7 | Batch, serial and expiry captured at receipt | Built now, after INV-9 | INV decision 14 |
-| GR8 | Quality inspection with results and sampling | Later feature (backlog) | INV §5 places it with Manufacturing `QUALITY_CONTROL` or Purchase receiving (INV:637) |
-| GR9 | Multi-step receiving: receive, inspect, put away | Later feature (backlog) | INV P9 (INV:303); needs bins (INV L4) |
+| GR8 | Quality inspection with results and sampling | Later feature (backlog) | INV §5 places it with Manufacturing `QUALITY_CONTROL` or Purchase receiving (INV §5) |
+| GR9 | Multi-step receiving: receive, inspect, put away | Later feature (backlog) | INV P9 (INV §3.4); needs bins (INV L4) |
 | GR10 | Receipt drafted from a supplier's despatch advice (ASN) | Later feature (backlog) | With IX2 |
-| GR11 | Phone scanning at receipt | Later feature (backlog) | INV P10 reuses the count scanner later (INV:304) |
-| GR12 | Goods in transit: ours before arrival, by Incoterms | Later feature (backlog) | INV L9 (INV:259); needs PO16 and an in-transit receipt |
+| GR11 | Phone scanning at receipt | Later feature (backlog) | INV P10 reuses the count scanner later (INV §3.4) |
+| GR12 | Goods in transit: ours before arrival, by Incoterms | Later feature (backlog) | INV L9 (INV §3.2); needs PO16 and an in-transit receipt |
 | GR13 | Blind receiving: the receiver does not see the ordered quantity | With Inventory (a setting on Inventory's Receipt, off by default) | Stops "receive what was ordered"; the Receipt is Inventory's document, so its settings live with Inventory's, as blind counting moved (INV-0 J4, review N4); Purchase only supplies the ordered quantity |
-| GR14 | Printed goods received note | With Inventory | INV P13 (INV:307), with document output |
+| GR14 | Printed goods received note | With Inventory | INV P13 (INV §3.4), with document output |
 
 ### 2.6 Matching and bills
 
@@ -240,7 +262,7 @@ cross-module rows).
 | MT6 | Match exceptions (price or amount outside tolerance): the bill posts with a payment hold until someone with the right releases it; a stock line billed above the received quantity waits as a draft instead (S13) | Built now (needs a C amendment) | Decision 3; S13 |
 | MT7 | Bills typed in Accounts or received as e-invoices, matched three-way within tolerance, post without a second Accounts approver (Purchasing-created bills already do under C-28) | Built now, off by default | Decision 4 |
 | MT8 | Automatic match of an inbound e-invoice: order reference BT-13 (header), order line BT-132 (line match), contract BT-12 (agreement), despatch advice BT-16 (receipt); an invoice with only the buyer reference BT-10 is routed by PO26 to the requester or cost centre and matched to that person's open order lines as a proposal a person confirms; a Svefaktura or other unsupported format gets a "format not supported" answer, not silence | Built now (after 5.3) | Peppol BIS Billing 3.0 requires BT-10 **or** BT-13 and allows BT-132, BT-12, BT-16 (§12 F1), so many invoices arrive with BT-10 only; Svefaktura is withdrawn (§12 SE4). Inbound e-invoices become draft bills with lines, dates and payment reference but no order reference (docout C-21, `accounts-docout.md:212`); the §5.2 row "order reference on bill lines" adds it. (`accounts-docout.md:205` is the mapping for invoices we send.) Transport is `EInvoiceTransport.fetchInbound`, owned by document output (§2.15) |
-| MT9 | Price difference on a stock line corrects stock cost (on-hand share) and COGS (sold share) | Built now | INV C9 (INV:323); settled S1 |
+| MT9 | Price difference on a stock line corrects stock cost (on-hand share) and COGS (sold share) | Built now | INV C9 (INV §3.5); settled S1 |
 | MT10 | Rate difference between receipt and bill goes to exchange gain or loss | Built now (with 5.9) | S15 (IAS 21 reading not verified, §8) |
 | MT11 | "No order, no pay" policy per company, supplier or category | Built now (setting, off) | Decision 8 |
 | MT12 | Four-way match (with an inspection result) | Later feature (backlog) | Needs GR8 |
@@ -250,11 +272,11 @@ cross-module rows).
 
 ### 2.7 Returns to the supplier
 
-Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md:56`).
+Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md` "Features Jabran named for later scope drafts").
 
 | # | Feature | Phase | Why |
 |---|---|---|---|
-| RT1 | Purchase return against a receipt or an order line, with a reason per line | Built now | `ADR-018:30`; INV §5 (INV:634) |
+| RT1 | Purchase return against a receipt or an order line, with a reason per line; approved by a second person (approval kind `PURCHASE_RETURN`, Standard two-person, 4.11 flag) before Inventory moves the goods out | Built now | `ADR-018:30`; INV §5. Goods leaving to a supplier change stock value like a manual goods-out, which INV-0 G9 puts under a second person; the return move is reserved in the INV-0 contract (§3.6) and covered by its approved source |
 | RT2 | Debit note from the return, through C's service API | Built now | C:336 (C-10), C:359 |
 | RT3 | Replacement delivery: return, then a new receipt on the same order line, no new bill | Built now | Jabran's list; the order line's billed quantity is unchanged |
 | RT4 | Supplier credit tracking: returns not yet credited, expected credits per supplier | Built now | Jabran's list; reconciles to GRNI and the supplier statement |
@@ -266,7 +288,7 @@ Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md:5
 | # | Feature | Phase | Why |
 |---|---|---|---|
 | MN1 | Prepayment terms on the order (percentage or amount, due when); a payment request to Accounts | Built now | C-25 (C:357); settled S5 |
-| MN2 | Expected charges on order lines: freight, duty, insurance, handling, by charge type | Built now | INV decision 9 gives them to Purchase (INV:975) |
+| MN2 | Expected charges on order lines: freight, duty, insurance, handling, by charge type | Built now | INV decision 9 gives them to Purchase (INV §10 decision 9) |
 | MN3 | Expected charges accrued at receipt into stock cost on the landed-cost clearing role; cleared by the charge bills | Built now | S14 (INV decision 9); the role is INV-0 J3 |
 | MN4 | Period-end accrual for received-not-billed non-stock and service lines, and stock lines of companies with valuation off | Built now | Decision 2; S17 |
 | MN5 | Commitments to budgets at requisition and order (ADR-022 stage 2) | Built now, check points off by default | `ADR-022:259`; decision 5 |
@@ -274,7 +296,7 @@ Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md:5
 | MN7 | Pakistan withholding on the order: expected net payable after income-tax withholding (ITO s.153) and buyer sales-tax withholding (STA s.3(7), Eleventh Schedule); a warning when the supplier is not an active taxpayer (ATL), whose rates are higher | Built now | Law (§12 PK1-PK3, PK16); withholding itself is taken at payment in C (C-13, C:339, codes `PK-WHT-153-*`, `PK-WHT-ST`) |
 | MN8 | Cash-flow forecast from open orders | Later feature (backlog) | With Accounts D and the reporting layer |
 | MN9 | Letters of credit for imports (margin, bank charges, retirement) | Later feature (backlog), with Accounts D | Import payment practice not verified (§8); bank side is D's |
-| MN10 | GRNI: Inventory posts at receipt, C clears at the bill | Built now (C built; Inventory INV-3) | `ADR-018:41`; C:359; INV §4.2 |
+| MN10 | GRNI: Inventory posts at receipt, C clears at the bill | Built now (C's GRNI clearing is contract only: ACC-STOCK-LINES, ACC-CONTROL-KINDS; Inventory INV-3) | `ADR-018:41`; C:359; INV §4.2 |
 | MN11 | Charges paid without a supplier bill (PK duty and taxes on the goods declaration; any customs duty paid straight to the customs authority where no forwarder bills it), linked to receipts or a shipment and spread like a charge bill | With Accounts D; asked with PUR-13 (decision 17) | Accounts D owns bank-out lines (AL:29-30: D adds kind `BANK_OUT`); the line debits the landed-cost clearing role of INV-0 J3; §5.1. Import sales tax is claimable on the goods declaration (STA s.7(2)(ii), §12 PK7); payment by PSID is not verified (§8) |
 
 ### 2.9 Reports
@@ -283,14 +305,14 @@ Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md:5
 |---|---|---|---|
 | RP1 | Open orders and back orders | Built now | Daily buyer list |
 | RP2 | Order status per line: ordered, confirmed, received, billed, returned | Built now | The three-way picture |
-| RP3 | GRNI ageing by supplier and receipt | With Inventory | INV R11 (INV:340) |
+| RP3 | GRNI ageing by supplier and receipt | With Inventory | INV R11 (INV §3.6) |
 | RP4 | Purchase register by supplier, item, category and dimension | Built now | Level 1 module report (ADR-023 D1, `BE/docs/adr/ADR-023-reporting-layer.md:26`) |
 | RP5 | Price history and price variance | Built now | Buyers and controllers |
 | RP6 | Supplier performance: on time, in full, returns, price kept | Built now | Feeds SV1 |
 | RP7 | Match exceptions and bills on hold | Built now | Work list for MT6 |
 | RP8 | Bills without an order ("maverick spend") | Built now | Policy check for MT11 |
 | RP9 | Commitments against budget | With reporting (ADR-023 level 2) | `ADR-023:59` |
-| RP10 | Landed cost per receipt and shipment | Built now | INV §3.9 C8 report (INV:417) |
+| RP10 | Landed cost per receipt and shipment | Built now | INV §3.9 C8 report (INV §3.9) |
 | RP11 | Agreement use and expiry | Built now | AG1, AG2 |
 | RP12 | Separation-of-duties conflicts, including the person who created the supplier | Built now | Decision 13 |
 | RP13 | Spend analysis across modules and companies | Later feature (backlog) | ADR-023 level 2 |
@@ -311,15 +333,15 @@ Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md:5
 | IX2 | Peppol despatch advice | Later feature (backlog) | With GR10 |
 | IX3 | Peppol catalogue from suppliers | Later feature (backlog) | With SM3 import |
 | IX4 | Supplier portal: the supplier sees orders, confirms, uploads invoices | Later feature (backlog) | Decision 12 |
-| IX5 | Public API and EDI for suppliers | Later feature (backlog) | Waits for the public API platform ADR (roadmap:28) |
-| IX6 | Intrastat arrivals (SE, DK, FI) | With Accounts E | INV X3 (INV:352); fields on items built now (Inventory) |
-| IX7 | Pakistan input-tax register (Annex-A) | With Accounts E | `BE/docs/api/accounts-e.md:88`; backlog:287 (tax-return flow decision) |
+| IX5 | Public API and EDI for suppliers | Later feature (backlog) | Waits for the public API platform ADR (roadmap §1 (public API platform)) |
+| IX6 | Intrastat arrivals (SE, DK, FI) | With Accounts E | INV X3 (INV §3.7); fields on items built now (Inventory) |
+| IX7 | Pakistan input-tax register (Annex-A) | With Accounts E | `BE/docs/api/accounts-e.md:88`; backlog "tax return flow" decision (Jabran 2026-11-05) |
 | IX8 | Pakistan supplier STRN and ATL status at bill approval | With Accounts (built) | C:352 (C-20); a live check needs FBR in `BusinessRegisterLookup` (ADR-037 amendment, for the lead, §2.15) |
 | IX9 | Import of price lists, open orders and agreements (CSV or Excel, check then confirm, refusals per row) | Built now | Large customers start with thousands of prices and open orders |
 | IX10 | Audit trail of every change, with before and after | Built now | Module definition of done (`App/docs/module-sequence.md:61`) |
 | IX11 | Retention of purchase documents per country | Built now | One retention table per country in the packs, used by every module (§5.2): NO vouchers 5 years and agreements 3 years 6 months, SE 7, DK 5, PK 6 (§12 NO5, SE3, DK2, PK15) |
 | IX12 | Construction reverse charge on purchases (SE, FI) | With Accounts (tax codes) | SE domestic reverse charge is in E (`accounts-e.md:69-70`; Skatteverket, §12 SE2); FI not verified (§8) |
-| IX13 | Pakistan Annex-H1 stock statement for commercial importers: import and purchase quantities by HS code feed it | With Accounts E (report: Inventory X8, INV:357) | Purchase supplies receipts by goods declaration and HS code; filing is E's (Fable flag 8). SRO 55(I)/2025 was not opened: §8 |
+| IX13 | Pakistan Annex-H1 stock statement for commercial importers: import and purchase quantities by HS code feed it | With Accounts E (report: Inventory X8, INV §3.7) | Purchase supplies receipts by goods declaration and HS code; filing is E's (Fable flag 8). SRO 55(I)/2025 was not opened: §8 |
 
 ### 2.12 Large multi-company
 
@@ -330,9 +352,9 @@ Jabran named these for the Purchase draft (`docs/agents/design-brief-common.md:5
 | LG3 | Approval limits per branch or cost centre | Later feature (backlog) | AL-D10: approval limits are per company only (AL:33-34) |
 | LG4 | Cost-centre owner approval steps | Later feature (backlog) | No cost-centre owners exist (AL:48, L-7) |
 | LG5 | Line-manager approval steps | With HR | The step type exists; HR must register a resolver (AL:48) |
-| LG6 | Volumes: keyset lists, stored totals, search | Built now | ADR-024 D3 (`WS/docs/drafts/ADR-024-data-at-scale.md:60`) |
+| LG6 | Volumes: keyset lists, stored totals, search | Built now | ADR-024 §2 D3 (`WS/docs/drafts/ADR-024-data-at-scale.md`) |
 | LG7 | Separation-of-duties rules enforced in the backend | Built now | `standard-roles.md:49-52`; S9; decision 13 |
-| LG8 | Attest flow for supplier invoices without an order: the bill is routed to the cost-centre or project owner before the Accounts approval (Nordic practice, not verified, §8) | With Accounts | Bills keep today's two-person rule (AL:30-31) and Accounts has no cost-centre owners yet (AL:48, L-7); it needs the `COST_CENTRE_OWNER` step resolver |
+| LG8 | Attest flow for supplier invoices without an order: the bill is routed to the cost-centre or project owner before the Accounts approval (Nordic practice, §12 R6) | With Accounts | Bills keep today's two-person rule (AL:30-31) and Accounts has no cost-centre owners yet (AL:48, L-7); it needs the `COST_CENTRE_OWNER` step resolver |
 
 ### 2.13 Count
 
@@ -351,9 +373,9 @@ round 3: PO26 and MT15 added, MN7 moved to built now, GR13 moved to Inventory).
 
 | Feature | Owner | Purchase provides | Depends on | Phase |
 |---|---|---|---|---|
-| Supplier record, tax ids, bank details, terms | Accounts C | Quick add from Purchasing (SM9) | Built (C:328-329, C:359) | Built |
-| Bills, debit notes, GRNI clearing, price variance | Accounts C | Source links, `receivedValue`, match result, hold flag | C amendments (§6.1) | Built now |
-| Supplier payments, advances, withholding | Accounts C | Payment request with order reference (MN1) | Built (C:337, C:339, C:357) | Built |
+| Supplier record, tax ids, bank details, terms | Accounts C | Quick add from Purchasing (SM9) | Supplier record built (C:328-329); quick add through C-27 not built: ACC-PUR-API (C:359) | Record built; quick add before PUR-1 |
+| Bills, debit notes, GRNI clearing, price variance | Accounts C | Source links, `receivedValue`, match result, hold flag | ACC-PUR-API, ACC-SOURCE-APPROVAL, ACC-STOCK-LINES, ACC-CONTROL-KINDS, ACC-PUR-MATCH (§6.1) | Built now |
+| Supplier payments, advances, withholding | Accounts C | Payment request with order reference (MN1) | Payments, advances and withholding built (C:337, C:339, C:357); the request from Purchasing uses ACC-PUR-API | Built; the request built now |
 | Receipt document, stock move, GRNI credit | Inventory | Order line link, expected price and charges | INV-3 | Built now |
 | Landed-cost spread engine and the clearing role | Inventory (INV-3); role in PACK-INV (INV-0 J3) | Expected and accrued charges (MN2, MN3) | INV-3; C's landed-cost line kind (§5.2) | Built now |
 | Charges paid without a supplier bill (MN11) | Accounts D (bank-out line) | Link to receipts or shipment | D's `BANK_OUT` kind (AL:29-30) | With Accounts D |
@@ -362,9 +384,9 @@ round 3: PO26 and MT15 added, MN7 moved to built now, GR13 moved to Inventory).
 | Approval model, stand-ins, re-approval on change, carry-over from an approved requisition | Shared approval model (AL §3) and user-service | Kinds `PURCHASE_REQUISITION`, `PURCHASE_ORDER` (AL:47, L-6); its change and carry-over cases (decisions 6, 7) | AL built; the two general rules added to AL once (§5.2) | Built now |
 | Touchless amount cap for matched bills (decision 4) | Approval limits (AL), as a policy of the bill kind | Match result (three-way, within tolerance) | AL amendment (§5.2) | Built now, if decision 4 is yes |
 | Blind receiving, who sees cost on the Receipt | Inventory (Receipt settings; value-read code, INV decision 18) | Expected unit cost and ordered quantity on the Receipt line | INV-0 J4 | With Inventory |
-| Order PDF and e-mail | Document output (5.1) | Order content | roadmap:139 | Built now |
+| Order PDF and e-mail | Document output (5.1) | Order content | roadmap 5.1 | Built now |
 | Peppol orders, order responses, despatch advice, catalogue | Purchasing, through the ports `EInvoiceFormat` and `EInvoiceTransport` (ADR-037 D8, direct route) | Order snapshot, mapped to Peppol Order | ADR-037 slices; 5.2, 5.3 | Later feature (backlog) |
-| Inbound e-invoices | Accounts (docout C-21) | Matching by BT-13, BT-132, BT-12, BT-16, and the BT-10 route (MT8, PO26) | 5.3 (roadmap:141) | Built now, after 5.3 |
+| Inbound e-invoices | Accounts (docout C-21) | Matching by BT-13, BT-132, BT-12, BT-16, and the BT-10 route (MT8, PO26) | 5.3 (roadmap 5.3) | Built now, after 5.3 |
 | Invoice Response to suppliers (MT15) | Document output (Accounts) | Match status and reason | 5.3 | With Accounts; in scope for a Danish go-live |
 | Retention per country | Packs (Accounts), one table for every module | Document kinds and dates | Pack edition (§5.2) | Built now (cross-cutting) |
 | Drop ship, special orders, inter-company sales side | Sales | Linked purchase order | Sales scope | With Sales |
@@ -380,7 +402,7 @@ round 3: PO26 and MT15 added, MN7 moved to built now, GR13 moved to Inventory).
 Every outside service Purchase touches sits behind a port of ADR-037 (accepted 2026-12-16; D8 ports,
 `BE/docs/adr/ADR-037-integration-ports-and-connectors.md:369-403`; D8b inventory `:405-430`). The default adapter is the
 **official direct route** (our own access point, the authority's own API); no vendor is assumed (L-442, Jabran
-2026-12-16, `docs/inbox/leads.md:5220`). Purchase adds **no** port of its own and no transport.
+2026-12-16, `docs/inbox/leads.md` L-442). Purchase adds **no** port of its own and no transport.
 
 | Purchase feature | Port (ADR-037) | Default adapter (direct) | Note |
 |---|---|---|---|
@@ -396,7 +418,7 @@ Every outside service Purchase touches sits behind a port of ADR-037 (accepted 2
 
 ## 3. Payments, tax, reconciliation, reports and automation per feature and country
 
-Answers the common brief's five questions (`docs/agents/design-brief-common.md:22-29`). **Payments** are always made
+Answers the common brief's five questions (`docs/agents/design-brief-common.md` "Not only an ERP"). **Payments** are always made
 by Accounts people in C (`ADR-018:28`); Purchase only asks and shows status. Country rows split a feature. Law
 and tax cells cite §12 by id; what no official source confirmed is in §8, not in a cell. The last row lists the
 features where all five answers are "none".
@@ -408,14 +430,14 @@ features where all five answers are "none".
 | RQ1-RQ6, PO1-PO5 | All | None | None until the bill | Commitment = open order value (MN5) | Open orders (RP1) | Requisition from reorder suggestions; order from an approved requisition with a preferred supplier and price |
 | PO11 | NO, SE, DK, FI, IS | None | VAT estimate per line from the item's tax class; services bought abroad use the packs' reverse-charge codes (NO import codes 81 and 83, `accounts-packs-2026-2.md:1107`; DK, FI, IS `:617`, `:647`, `:669`); the reverse-charge law per country was not re-read (§8) | Order tax vs bill tax (information only) | — | Tax code proposed from tax class and supplier |
 | PO11 | PK | None | Sales tax on goods, standard rate from the pack. Input tax needs an invoice in **our** name with **our** STRN (STA s.7(2)(i), §12 PK5: the order prints them, PO6) and the supplier's STRN (C-20, C:352); it is refused for goods the supplier did not declare in its return (STA s.8(1)(l), §12 PK6) | Claimed input tax vs supplier's reported sales (Annex-A, IX7) | — | As above |
-| PO1-PO3, MN7 | PK | Accounts withholds at payment: income tax (ITO s.153, base gross including sales tax, §12 PK1-PK2; yearly floors Rs 75,000 goods and Rs 30,000 services, PK3) and **sales tax withheld by the buyer** (STA s.3(7) and Eleventh Schedule, §12 PK16: 1/5 of the invoice's sales tax from an active taxpayer, 1/10 from a wholesaler, dealer or distributor, 5% of gross value from a non-active supplier); codes `PK-WHT-153-*` and `PK-WHT-ST` exist in C-13 (C:339) | Rates and floors live in the pack, never in Purchase | Withheld amounts vs payment (C-13) | Expected withholding on open orders | The order shows the expected net payable; a warning when the supplier is not on the ATL (rates are higher); ATL status read from C-20's snapshot until FBR is a `BusinessRegisterLookup` adapter (§2.15) |
+| PO1-PO3, MN7 | PK | Accounts withholds at payment: income tax (ITO s.153, base gross including sales tax, §12 PK1-PK2; yearly floors Rs 75,000 goods and Rs 30,000 services, PK3) and **sales tax withheld by the buyer** (STA s.3(7) and Eleventh Schedule, §12 PK16: 1/5 of the invoice's sales tax from an active taxpayer, 1/10 from a wholesaler, dealer or distributor, 5% of gross value from a non-active supplier); codes `PK-WHT-153-*` and `PK-WHT-ST` exist in C-13 (C:339) | Rates and floors live in the pack, never in Purchase. Pack data still to add (cross-lead verdict L3): Eleventh Schedule rows 5-13 (advertisement services: the whole tax; lead, coal, waste paper, plastic waste, gypsum: 80 %) and its exclusion clauses; row 4 now also binds associations of persons and individuals (Finance Act 2026) | Withheld amounts vs payment (C-13) | Expected withholding on open orders | The order shows the expected net payable; a warning when the supplier is not on the ATL (rates are higher); ATL status read from C-20's snapshot until FBR is a `BusinessRegisterLookup` adapter (§2.15) |
 | PO17 | PK | As All | Provincial sales tax on services (Sindh, Punjab and others) withheld by service buyers: provincial law not read (§8, verdict A8); STA s.3(7) excludes provincially taxed services | — | — | Row completed once the provincial laws are read (before PUR-3's plan) |
 | PO25, MN2, MN3 | NO | Import VAT not paid at the border (§12 NO1); how duty is collected (forwarder or customs credit) is not verified (§8) | Import VAT calculated by the VAT-registered business and entered in the VAT return (Skatteetaten, §12 NO1), codes 81 and 83 (`accounts-packs-2026-2.md:1107`) | Charges accrued at receipt vs charge bills | Landed cost per receipt (RP10) | Charges spread by value, quantity or weight (INV-3 engine) |
 | PO25, MN2, MN3 | SE | Import VAT reported and paid to Skatteverket; what is paid to Tullverket is part of the base (§12 SE1) | Import VAT boxes 50 (base), 60-62 (output VAT by rate 25 %, 12 %, 6 %), 48 (deduction) (§12 SE1; `accounts-e.md:265` maps SE-MOMS-IMPORT to 50, 60, 48; boxes 61 and 62 exist with no rule in the pack, `:267-268`: import at 12 % and 6 % needs codes, for the lead) | As NO | As NO | As NO |
-| PO25, MN2, MN3 | DK | Duty to customs (collection not verified, §8); import VAT on the VAT return | Import VAT is 25 % of the customs value plus transport and insurance, entered as VAT on purchases abroad (Skattestyrelsen, §12 DK1); DK-MOMS-IMPORT (`accounts-packs-2026-2.md:617`) | As NO | As NO | As NO |
+| PO25, MN2, MN3 | DK | Duty to customs (collection not verified, §8); import VAT on the VAT return | Import VAT is reported as "Moms af varekøb i udlandet" and deducted as input VAT (Skattestyrelsen, §12 DK1); the base formula is not on that page (§8); DK-MOMS-IMPORT (`accounts-packs-2026-2.md:617`) | As NO | As NO | As NO |
 | PO25, MN2, MN3 | FI | Not verified (§8) | FI-ALV-IMPORT, AVL 86 a § (pack row, `accounts-packs-2026-2.md:647`); the law was not re-read (§8, verdict A3) | As NO | As NO | As NO |
 | PO25, MN2, MN3 | IS | Duty and VAT paid at customs | IS-VSK-IMPORT-PAID, VAT paid at customs deducted as input (pack row, `accounts-packs-2026-2.md:670`; the law was not re-read, §8) | As NO | As NO | As NO |
-| PO25, MN2, MN3, MN9, MN11 | PK | Duty, sales tax and income tax at import are paid on the goods declaration, not through a supplier bill (MN11); payment by PSID and letters of credit are not verified (§8) | Sales tax at import is claimable input tax on a goods declaration in our name with our registration number (STA s.7(2)(ii), §12 PK7). Income tax at import (ITO s.148) is a minimum tax for commercial importers, not for an industrial undertaking importing for its own use (s.148(7), §12 PK8); whether any part may enter stock cost is an accountant question (ERP-Q1, §8). Value-addition sales tax at import: not verified (§8) | Goods declaration totals vs charges spread (charge bills and MN11 payments) and LC retirement | Landed cost per shipment | Shipment cost sheet from the declaration |
+| PO25, MN2, MN3, MN9, MN11 | PK | Duty, sales tax and income tax at import are paid on the goods declaration, not through a supplier bill (MN11); payment by PSID and letters of credit are not verified (§8) | Sales tax at import is claimable input tax on a goods declaration in our name with our registration number (STA s.7(2)(ii), §12 PK7). Income tax at import (ITO s.148) is a minimum tax for commercial importers, not for an industrial undertaking importing for its own use (s.148(7), §12 PK8), and for **every** importer of edible oil, packaging material, paper and board, and plastics (s.148(7A)), pack data; whether any part may enter stock cost is an accountant question (ERP-Q1, §8). Value-addition sales tax at import: not verified (§8) | Goods declaration totals vs charges spread (charge bills and MN11 payments) and LC retirement | Landed cost per shipment | Shipment cost sheet from the declaration |
 | IX6 | SE, DK, FI | None | Intra-EU acquisitions by reverse charge and Intrastat arrivals above a threshold: not verified (§8; SCB and the Danish and Finnish authorities not read) | Intrastat arrivals vs EU acquisitions on the VAT return | Intrastat draft (Accounts E) | Draft from posted receipts and bills |
 | IX6 | NO, IS | None | No Intrastat (EEA, not EU; Catalogue:37-38) | — | — | — |
 | GR1, GR3, MN10 | All | None | None on the receipt | GRNI per receipt line = received not billed (`ADR-018:41`); stock receipts only | GRNI ageing (RP3, Inventory) | Draft receipt from a despatch advice later (GR10); a person confirms |
@@ -434,19 +456,19 @@ features where all five answers are "none".
 | MN4 | All | None | Accrued costs in the period's accounts | Accrual = received not billed (non-stock and service; stock lines too when valuation is off, S17) at period end; reversed on day one of the next period (`BE/docs/api/accounts-a4.md:173`) | Received not billed, non-stock | Accrual journal proposed at period end; a person posts it |
 | MN5 | All | None | None | Commitments + actuals ≤ budget (`ADR-022:192`) | Commitments vs budget (RP9) | Reserve on approve, release on close, consume at posting (`ADR-022:199-205`) |
 | MN6 | NO, SE, DK, FI | Payment reference from the bill (KID, OCR, FIK, viite, RF; C:354) | — | — | — | Terms and reference copied to the bill |
-| PK s.73 | PK | Payment channel recorded (C-29, C:361) | Input tax is lost when purchases from **one supplier in one tax period** exceed Rs 50,000 **in aggregate** and are not paid through a bank (utility bills excluded), and when a credit purchase is not paid through a bank within **180 days** of the tax invoice: STA s.73(1), (2) (§12 PK4; the aggregate words were added by Finance Act 2024). C-29 tests per bill and marks the threshold and the 180-day rule "verify"; both are law (for the lead: C-29 amendment, §11) | Per supplier per tax period: non-bank payments vs the Rs 50,000 aggregate; credit purchases unpaid through a bank vs 180 days | Suppliers near or above the aggregate this period; credit bills nearing 180 days | Warn on the order when the supplier's non-bank payments this period would pass the aggregate, or the supplier is usually paid in cash |
+| PK s.73 | PK | Payment channel recorded (C-29, C:361) | Input tax is lost when purchases from **one supplier in one tax period** exceed Rs 50,000 **in aggregate** and are not paid through a bank (utility bills excluded), and when a credit purchase is not paid through a bank within **180 days** of the tax invoice: STA s.73(1), (2) (§12 PK4; the aggregate words were added by Finance Act 2024). A proviso treats approved netting between the same two parties as payment (Finance Act 2021): pack data. C-29 tests per bill and marks the threshold and the 180-day rule "verify"; both are law (for the lead: C-29 amendment, §11) | Per supplier per tax period: non-bank payments vs the Rs 50,000 aggregate; credit purchases unpaid through a bank vs 180 days | Suppliers near or above the aggregate this period; credit bills nearing 180 days | Warn on the order when the supplier's non-bank payments this period would pass the aggregate, or the supplier is usually paid in cash |
 | IX9-IX11 | All | None | Retention from the packs' one table per country (IX11): NO vouchers 5 years after the year end and agreements 3 years 6 months (Bokføringsloven § 13, §12 NO5; § 13 changes on 2027-01-01, re-read before build); SE 7 years (§12 SE3); DK 5 years (§12 DK2); PK 6 years (STA s.24, ITO s.174(3), §12 PK15) | — | — | Import with refusals per row |
 | All others: SM2, SM5-SM12, SM14, RQ7-RQ11, PO6-PO10, PO12-PO24, AG1, AG3-AG7, GR2, GR4-GR14, MT11-MT14, RT5, RT6, MN8, RP1-RP14 (as listed), SV1, SV2, IX1-IX5, IX7, IX8, IX12, LG1-LG8, PO26, MT15 | All | None beyond the bill and payment in C | None beyond the rows above | Covered by the rows above where they post | Their own report rows (§2.9) | None built now beyond the rows above |
 
 ## 4. Large multi-company needs
 
-- **One purchase order belongs to one company.** Books belong to companies (`WS/docs/domain/RULES.md:121-128`) and one
-  company never posts into another's books (INV S3c-1, INV:483). So an order never has lines for two companies. This is
+- **One purchase order belongs to one company.** Books belong to companies (`WS/docs/domain/RULES.md` §7) and one
+  company never posts into another's books (INV S3c-1, INV §4.3). So an order never has lines for two companies. This is
   settled (S6).
 - **Central purchasing**, three models:
   1. **Group agreements, local orders** (decision 10): a parent negotiates once; each company orders, receives, is
      billed and pays in its own books. Feature `GROUP_PURCHASE_AGREEMENTS`, company scope, off by default, the parent's
-     switch counts and a franchise opts in (RULES §8, `RULES.md:154-167`). **This is a change of the company
+     switch counts and a franchise opts in (RULES §8). **This is a change of the company
      boundary, not a fit inside it.** The agreement names a supplier (a party) and carries prices (values). ADR-018
      says (quoted as written) "No sharing of parties across companies in v1" and "Two companies that deal with the same firm hold two
      independent records" (`BE/docs/adr/ADR-018-parties-and-ledger-documents.md:48`), and any cross-company view
@@ -468,11 +490,11 @@ features where all five answers are "none".
   INV decision 13 says. Creating the other company's sales order automatically comes With Sales.
 - **Volumes (assumed large tenant, to confirm):** 30 companies (the ADR-023 D14 tenant, INV §7), 50,000 suppliers,
   500,000 order lines, 1 million receipt lines and 600,000 bill lines a year, 2 million price list rows. Consequences:
-  keyset paging and capped counts on orders, receipts, requisitions and price lists (ADR-024 D3,
-  `ADR-024-data-at-scale.md:60`); trigram search on order number, supplier and item (Stage 1, `:85`); stored totals
-  per order line (ordered, received, billed, returned), never summed on read (`:17`); UUID v7 on order and receipt
-  lines (`:81`); the price lookup reads one indexed row per supplier, item, unit and date; load test on a generated
-  large tenant before the first large customer (G.12, roadmap:230).
+  keyset paging and capped counts on orders, receipts, requisitions and price lists (ADR-024 §2 D3,
+  `ADR-024-data-at-scale.md`); trigram search on order number, supplier and item (§3 Stage 1); stored totals
+  per order line (ordered, received, billed, returned), never summed on read (§Summary); UUID v7 on order and receipt
+  lines (§3 N6); the price lookup reads one indexed row per supplier, item, unit and date; load test on a generated
+  large tenant before the first large customer (G.12, roadmap G.12).
 - **Rights.** Reserved roles Purchasing Manager and Buyer (`standard-roles.md:296`). Codes are decided in the contract
   step, one per action (`App/docs/module-sequence.md:36-43`). Proposed principles: separate codes for requisition
   create and approve, order create, approve, send and close, agreement maintenance, price maintenance, receipt
@@ -481,7 +503,7 @@ features where all five answers are "none".
   the app). **One rule per document for hiding cost:** Purchase's price-read code governs Purchase's own documents
   (requisitions, orders, agreements, price lists, Purchase reports); on Inventory's Receipt, every cost field,
   including Purchase's expected unit cost and charges, is hidden by Inventory's value-read code alone (INV decision
-  18, INV:1036), never by a second Purchase code. A stock receipt against an order has **one** code, Inventory's `INVENTORY.RECEIPT.CREATE` on the one
+  18, INV §10 decision 18), never by a second Purchase code. A stock receipt against an order has **one** code, Inventory's `INVENTORY.RECEIPT.CREATE` on the one
   Receipt document (INV-0 plan §3.4); Purchase adds no second code for it, and its order link is checked by
   purchasing-service's internal API (S23). Branch-limited
   access follows the platform lane (INV §7). The Owner gets every code (`standard-roles.md:40`, `:75`).
@@ -498,11 +520,17 @@ features where all five answers are "none".
   (branch) → GR at that branch, checked by purchasing-service on its receipt confirmations and on the order-link
   call from Inventory's Receipt (S23); `PURCHASE_APPROVALS` (add-on) → amount bands and budget check points
   (decision 6); `SUPPLIER_PORTAL` → IX4 (decision 12). Proposed new rows, company scope, off by default as
-  large-customer features are (`large-customer-roadmap.md:11`): `GROUP_PURCHASE_AGREEMENTS` (decision 10) and
+  large-customer features are (`large-customer-roadmap.md` "Why"): `GROUP_PURCHASE_AGREEMENTS` (decision 10) and
   `IMPORT_SHIPMENTS` (decision 17). Their kind (included or add-on) and the timing of the PURCHASING
   `implemented` flip follow Jabran's answer to INV-0 J1, applied the same way: the module flips when its first
-  functional slice (PUR-1) merges, every feature `released = false` until its slice ships. A company with PURCHASING
-  and without INVENTORY buys non-stock and service items only (INV decision 1, INV:867-879) and receives them on
+  functional slice (PUR-1) merges, every feature `released = false` until its slice ships. **Release map** (cross-lead
+  verdict L4): `PURCHASE_ORDERS` released with PUR-3 (the first order); `GOODS_RECEIPT` with PUR-4;
+  `PURCHASE_APPROVALS` with PUR-3 (amount bands), its budget check points joining with PUR-8 (off by default);
+  `GROUP_PURCHASE_AGREEMENTS` with PUR-10, after its ADR-036 section; `IMPORT_SHIPMENTS` with PUR-13;
+  `SUPPLIER_PORTAL` stays unreleased (a later feature). SM, RP, SV and IX9-IX11 belong to no feature: they come with
+  the PURCHASING module itself. J1's go-live gate reads this map: no real agreement includes PURCHASING before
+  `PURCHASE_ORDERS` and `GOODS_RECEIPT` are released. A company with PURCHASING
+  and without INVENTORY buys non-stock and service items only (INV decision 1, INV §10) and receives them on
   Purchasing's receipt confirmation; stock items need INVENTORY.
 
 ## 5. Links to Accounts, Inventory and Budgets
@@ -580,13 +608,20 @@ valuation was off by an ordinary line, so a switch at a period start (INV decisi
 | Valuation off: Purchasing creates ordinary bill lines for stock (not the GRNI kind), by the rule of the receipt line | C-27 wording | S17 |
 | `sourceLineId` points to the Inventory Receipt line, which carries the order line | C-27 wording | INV decision 8; decision 1 |
 | C-28 is unchanged for Purchasing-created bills. If decision 4 is approved: a bill typed in Accounts or an inbound e-invoice that is matched three-way within tolerance may post without an Accounts approver. C only reads the match result; **the amount cap is not a C rule** | docout C-21 wording (`accounts-docout.md:174`); C reads the AL policy | Decision 4 |
-| The touchless amount cap lives in approval limits, as a policy of the bill kind ("no Accounts approver below X when the match is three-way within tolerance"). If AL cannot express a band with no step, AL records why and the smallest change that lets it; no second threshold grows in C | AL amendment (Accounts lead) | Decision 4; PRINCIPLES 10 |
-| Two general approval rules defined once in the shared approval model, for every kind (purchase orders now, sales orders and journals later): **re-approval on change** (value above the approved band or up by more than a company %, supplier, line, account, prepayment terms, currency or ship-to company address) and **carry-over** (a document made from an approved one, same counterparty and not above the approved value, carries that approval) | AL §3 amendment (AL:71-117) | Decisions 6, 7; PRINCIPLES 10 |
+| The touchless amount cap lives at the approval-limits source. Two facts: bills are not an approval-limits kind today (policies exist for `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND` only, `accounts-approval-limits.md:167`; bills "keep today's two-person rule", `:30-31`), and the shared model refuses a band with no step ("1–10 bands, 1–3 steps", `shared/approval-model/.../PolicyChecks.kt:29`). One proposal, shared with Inventory's auto-post limits: AL-SHARED in the Accounts roadmap section "Accounts prerequisites for Purchasing and Inventory" (`docs/drafts/accounts-roadmap.md`) (a new kind `BILL` and a per-kind pass-without-approval amount beside the bands). No second threshold grows in C | AL-SHARED (the leads decide) | Decision 4; PRINCIPLES 10, 11 |
+| Two general approval rules defined once in the shared approval model, for every kind (purchase orders now, sales orders and journals later): **re-approval on change** (value above the approved band or up by more than a company %, supplier, line, account, prepayment terms, currency or ship-to company address) and **carry-over** (a document made from an approved one, same counterparty and not above the approved value, carries that approval) | AL-SHARED item 5 (shared approval model) | Decisions 6, 7; PRINCIPLES 10 |
 | One retention table per country in the packs, used by every module: NO vouchers 5 years, agreements and correspondence 3 years 6 months (re-read: § 13 changes 2027-01-01); SE 7; DK 5; PK 6 (§12) | Pack edition (Accounts lead) | IX11; PRINCIPLES 11 |
 | C-29: the s.73 test sums non-bank payments **per supplier per tax period** against Rs 50,000 (utility bills excluded), and the 180-day bank rule for credit purchases is law, not a proposal (§12 PK4) | C-29 amendment (Accounts lead) | PK s.73 row of §3 |
 | New roles `LANDED_COST_CLEARING` (protected control kind like GRNI: PAYABLES, BANK and Inventory's machine client only; manual journals refused once used) and `ACCRUED_PURCHASES` | Pack edition (PACK-INV) | Decision 2, INV-0 J3 |
 | Close checklist rows (A2): "bills awaiting receipt" (with the list for a manual accrual where control of the goods has passed; the accounting rule is not verified, §8), "landed-cost estimates not billed for more than N days", "charges billed or paid and not spread", "open match exceptions"; for non-stock "accrual not posted" as a warning. Received-not-billed stock ageing is Inventory's GRNI row (INV §8.7, R11), not a second Purchase row | A2 amendment (INV §8.7 pattern) | Period close |
-| Roadmap L.12 reworded: GRNI stays Inventory-posted and C-cleared; Purchasing does quantity matching | roadmap:207; backlog:252 (GRNI owner row) | §9.2 |
+| Roadmap L.12 reworded: GRNI stays Inventory-posted and C-cleared; Purchasing does quantity matching | roadmap L.12; backlog "GRNI owner row moves to Purchasing/Inventory" (M5 D7) | §9.2 |
+
+**Zero is never "unlimited" in Purchase (RULES §10, cross-lead verdict M6).** Every amount or percent limit in this
+scope (the touchless cap, price and amount tolerances, the re-approval %, over-delivery %, blanket-order and
+agreement limits) is stored NOT NULL and `>= 0`, with no "unlimited" value: `0` means "nothing passes" (exact match,
+no over-delivery, every change re-approved, no touchless posting). RULES §10 is being worded by the leads so that `0`
+means unlimited only for agreement limits (entitlements), and approval and auto-post limits are different: `0` means
+nothing passes without approval (L-514; the RULES edit is the new Mac's). The App never offers "Unlimited" for these.
 
 ### 5.3 Dimensions (ADR-021)
 
@@ -623,6 +658,15 @@ valuation was off by an ordinary line, so a switch at a period start (INV decisi
   charges per charge type, delivery note number, carrier, vehicle, gate pass number, receiver (INV-0 plan §3.6).
 - Purchase sends Inventory the expected price and charges per receipt line; Inventory values the receipt (INV §4.2).
 - Purchase feeds Inventory's last purchase cost (SM14) and lead times (SM5) for reorder suggestions (INV P14).
+- **S1's owner (cross-lead verdict M8).** The bill-price correction of stock and COGS (S1) is Inventory valuation:
+  inventory-service posts it on `accounts.purchase_bill.posted`, and PUR-5 builds that consumer change. Once built it
+  applies to **every company with valuation on**, with or without PURCHASING (a bill typed in Accounts on a GRNI line
+  corrects stock the same way); it is not a Purchasing feature switch. Before PUR-5 merges, PPV stays a cost as INV
+  decision 9 approved for Inventory's slices.
+- **Purchase returns** move stock out through Inventory on an approved `PURCHASE_RETURN` (RT1); INV-0 §3.6 reserves the
+  return line id, the receipt line id and the event (L-513).
+- **Valuation off:** the receipt line and `inventory.receipt.posted` carry whether GRNI was credited, so the bill line's
+  kind can follow it (S17); reserved in INV-0 §3.6 (L-513).
 
 ## 6. Dependencies and slice order
 
@@ -630,39 +674,42 @@ valuation was off by an ordinary line, so a switch at a period start (INV decisi
 
 | Needed | Source | For |
 |---|---|---|
-| Inventory's slices INV-0 to INV-9 merged: items, stock ledger, Receipt document, landed-cost engine, reorder suggestions (INV-7, for RQ3), batches (INV-9, for GR7) | INV §9.2 (INV:836-858); INV decisions 14, 20 (INV:1009, :1046) | Every stock receipt; S19 |
+| Inventory's slices INV-0 to INV-9 merged: items, stock ledger, Receipt document, landed-cost engine, reorder suggestions (INV-7, for RQ3), batches (INV-9, for GR7) | INV §9.2; INV decisions 14, 20 (INV §10) | Every stock receipt; S19 |
 | ADR-018 wording for the Receipt (decision 1), Jabran's explicit yes, folded into INV-0e's single ADR-018 amendment | `ADR-018:30` | GR1 |
-| C amendments of §5.2 | C:359-360 | MT1-MT10 |
+| Accounts slices, named once in the Accounts roadmap section "Accounts prerequisites for Purchasing and Inventory" (`docs/drafts/accounts-roadmap.md`): ACC-PUR-API (suppliers before PUR-1, bills before PUR-5, debit notes before PUR-6), ACC-SOURCE-APPROVAL, ACC-STOCK-LINES, ACC-CONTROL-KINDS (GRNI and `LANDED_COST_CLEARING` as protected control kinds; the column is `VARCHAR(16)`; C-27's missing test), ACC-PUR-MATCH (§5.2), ACC-D-LANDED (MN11) | C:359-360 (contract); `V10__a1_journals.sql:51-53`; `accounts-c.md:1488` (SC8) at `98886f97` | PUR-1, PUR-5, PUR-6, PUR-13 |
+| AL-SHARED: one approval-limits definition (new kinds, pass-without-approval amount, re-approval and carry-over), decided by the leads | Same section | PUR-0, decisions 4, 6, 7 |
 | ADR-022 stage 2 accepted | `ADR-022:7` | PUR-8 only |
-| Document output 5.1 | roadmap:139 | PO6 |
-| Inbound e-invoices 5.3 (NO first) | roadmap:141 | MT8 |
-| Multi-currency 5.9 | roadmap:147 | PO12, MT10, PO25 |
-| Posting core 5.13a (Inventory needs it anyway) | roadmap:151 | All stock postings |
+| Document output 5.1 | roadmap 5.1 | PO6 |
+| Inbound e-invoices 5.3 (NO first) | roadmap 5.3 | MT8 |
+| Multi-currency 5.9 | roadmap 5.9 | PO12, MT10, PO25 |
+| Posting core 5.13a (Inventory needs it anyway) | roadmap 5.13a | All stock postings |
 | ADR-019 relay consumers | `ADR-018:83` | Status from bills and receipts |
 | `linkedCompanyId` (PR-9) | `accounts-f-design.md:47` | PO24 only |
 | ADR-036 section for group purchase agreements, accepted by Jabran apart from the item-catalogue part (decision 10) | `ADR-018:48`, `:96`; INV decision 3 | AG3 only |
 | purchasing-service internal API for the order-link check, and Inventory's client pinned to it | S23; `Endpoints.kt:123-137` | GR1 |
-| Approval kinds `PURCHASE_REQUISITION`, `PURCHASE_ORDER` with the 4.11 Owner flag (`ownerOwnAllowed`) | AL:47 (L-6); `accounts-approval-limits.md:333` | S9 |
-| Approval kinds registered in user-service | AL:47 (L-6) | RQ2, PO3 |
+| Approval kinds `PURCHASE_REQUISITION`, `PURCHASE_ORDER`, `PURCHASE_RETURN` with the 4.11 Owner flag (`ownerOwnAllowed`) | AL:47 (L-6); `accounts-approval-limits.md:333` | S9 |
+| Approval kinds registered in user-service | AL:47 (L-6) | RQ2, PO3, RT1 |
 | Catalogue change: `SUPPLIER_PORTAL` `released = false` until built (S21), renamed and default per decision 12; two new feature rows (kind per INV-0 J1) | Catalogue:199-204 | PUR-0 |
 | Org flips `PURCHASING` to implemented when PUR-1 merges, by INV-0 J1's rule | Catalogue:31 | Agreements can include it |
-| AL amendments: the touchless cap as a policy of the bill kind; re-approval on change and carry-over defined once in the shared approval model (§5.2) | AL §3 (AL:71-117) | Decisions 4, 6, 7 |
+| (moved: the approval-limits amendments are AL-SHARED, row above) | — | — |
 | ADR-037 amendment: FBR STRN and ATL status as a `BusinessRegisterLookup` adapter (§2.15) | `ADR-037:387` | IX8, MN7 live checks (until then the C-20 snapshot) |
 | Attachments slice (requisitions, quotes, orders, agreements) | roadmap Phase 5 attachments slice | Quote behind an award (RQ6), agreements (AG1, AG2; NO keeps agreements 3 years 6 months, §12 NO5); each slice adds attachments as soon as the attachments slice exists |
-| Multi-currency 5.9 as a **go-live gate** for any importing customer | roadmap:147 | PO12, PO25, MT10 |
+| Multi-currency 5.9 as a **go-live gate** for any importing customer | roadmap 5.9 | PO12, PO25, MT10 |
+| **Go-live gate: Pakistani importers (cross-lead verdict M9).** A Pakistani importer goes live only with MN11 (PUR-13 and ACC-D-LANDED), or after the interim "bill to a customs supplier" path passes an end-to-end test. C-20 refuses a PK input-tax bill without the supplier's STRN (C:352), and the evidence for import sales tax is the goods declaration, not an invoice (STA s.7(2)(ii), §12 PK7). Beside INV-G2 (importers need foreign-currency bills before Inventory go-live), BE #118, `docs/operations/hosting-and-go-live-requirements.md` row INV-G2 | BE #118; INV-0 J3 | Any PK importing customer |
+| **ERP-Q1 gate: when a bill must be booked (cross-lead verdict M1).** The country accountant settles, per country, whether an importer's invoice that arrives before the goods (S13) may wait outside the books: Sweden books other business events "så snart det kan ske" (§12 SE6); Norway keeps the books up to date at least every four months (§12 NO7). Before PUR-5's plan; for importers before PUR-13 | roadmap G.10 (ERP-Q1) | S13, decision 3, GR12 question |
 
 ### 6.2 Slices
 
 | Slice | Holds | Risk |
 |---|---|---|
-| PUR-0 | Contract: purchasing-service, permission manifest and defaults, roles, events, reporting facts, entitlement mapping (incl. LG2: `GOODS_RECEIPT` per branch), approval kinds with the 4.11 Owner flag, the internal order-link API for Inventory's Receipt (S23), separation-of-duties rules (LG7); the C amendments agreed with the Accounts lead; this scope's decisions applied. Cross-cutting from here on, in every slice's definition of done: audit trail with before and after (IX10), retention per country (IX11), keyset lists and stored totals (LG6), the LG7 checks of the slice's own actions | **security** |
+| PUR-0 | Contract: purchasing-service, permission manifest and defaults, roles, events, reporting facts, entitlement mapping (incl. LG2: `GOODS_RECEIPT` per branch), approval kinds with the 4.11 Owner flag, the internal order-link API for Inventory's Receipt (S23), which resolves the receipt's branch itself, fresh, because the library checks a BRANCH feature at the person's trusted branch (`Endpoints.kt:50`) and a machine call has none; separation-of-duties rules (LG7); approval kind `PURCHASE_RETURN`; the release map (§4 Entitlement); the C amendments agreed with the Accounts lead; this scope's decisions applied. Cross-cutting from here on, in every slice's definition of done: audit trail with before and after (IX10), retention per country (IX11), keyset lists and stored totals (LG6), the LG7 checks of the slice's own actions | **security** |
 | PUR-1 | Supplier purchasing data, supplier item numbers, units, price lists, discounts, lead times, approved supplier list, procurement categories, imports (SM1-SM9, SM14, IX9); first functional slice, so `PURCHASING` flips to implemented here (INV-0 J1 rule) | **security** (SM9 creates suppliers in Accounts through C's service API, a rights path) |
 | PUR-2 | Requisitions with approval; from reorder suggestions; buyer workbench (RQ1-RQ3, RQ5) | security (rights, approvals) |
 | PUR-3 | Purchase orders, change orders, approval bands, close and cancel, output by PDF and e-mail, expediting, service orders, inter-company marker, buyer reference, expected net payable with PK withholding (PO1-PO14, PO16, PO17, PO24 marker, PO26, MN7; PO15 is a later feature) | security (approvals) |
 | PUR-3b | RFQ and quote comparison (RQ6), supplier rating (SV1) | normal |
 | PUR-4 | Goods receipt of stock lines on Inventory's Receipt with the order-link check (S23); tolerances; receipt confirmation of non-stock and service lines in purchasing-service; Returns location; receipt reversal; batches at receipt (INV-9 is built before Purchase, so it is merged by then); the ordered quantity for Inventory's blind-receiving setting (GR1-GR7; GR13 is Inventory's) | **money**, security (cross-service check) |
-| PUR-5 | Matching: bill from receipt, matching Accounts and e-invoice bills, two- and three-way, tolerances, payment hold, matched-bill posting switch, price-difference cost correction, FX split, "no order, no pay" (MT1-MT11) | **money** |
-| PUR-6 | Returns, debit notes, replacement deliveries, supplier credit tracking (RT1-RT5) | **money** |
+| PUR-5 | Matching: bill from receipt, matching Accounts and e-invoice bills, two- and three-way, tolerances, payment hold, matched-bill posting switch, price-difference cost correction (S1: the inventory-service consumer change, for every company with valuation on), FX split, "no order, no pay" (MT1-MT11) | **money** |
+| PUR-6 | Returns with a second person (`PURCHASE_RETURN`), debit notes, replacement deliveries, supplier credit tracking (RT1-RT5) | **money** |
 | PUR-7 | Expected charges on orders, accrual at receipt on `LANDED_COST_CLEARING`, clearing by charge bills, spread of differences (MN2, MN3, RP10) | **money** |
 | PUR-8 | Commitments: ADR-022 stage 2 check points, reserve, release, consume (MN5) | **money** |
 | PUR-9 | Prepayment terms and payment requests (MN1, MN6) | **money** |
@@ -676,11 +723,12 @@ valuation was off by an ordinary line, so a switch at a period start (INV decisi
 Order: PUR-0 → PUR-1 → PUR-2 → PUR-3 → PUR-4 → PUR-5 → PUR-6 → PUR-7 → PUR-9 → PUR-11 → PUR-3b → PUR-10 →
 PUR-12 → PUR-8 → PUR-13. Why: the purchase-to-pay chain (order, receipt, bill, return) first, because it is the
 money path and everything else hangs on it; landed costs right after, because importers cannot go live on actual cost
-without them (INV decision 9 note, INV:978-980); PUR-8 late because it waits for ADR-022 stage 2; PUR-13 last because it
+without them (INV decision 9 note, INV §10); PUR-8 late because it waits for ADR-022 stage 2; PUR-13 last because it
 waits for 5.9 and, for charges paid without a bill (MN11) and letters of credit, Accounts D. Money slices get the money guardrails: a test per finding,
 invariant checks before push, the second seat on money and rights. Invariants to add: GRNI per receipt line never
 debit; a GRNI bill line's quantity never above the received-not-billed quantity of its receipt lines (S13); PPV per
-receipt line nets to zero for FIFO and average items, returns after the bill included (S1, S16); the
+receipt line nets to zero for FIFO and average items, returns after the bill included, for bills posted after PUR-5
+merges (S1, S16, M8); the
 `LANDED_COST_CLEARING` balance per receipt (or shipment) equals the estimates posted at receipt not yet billed minus
 the charges billed or paid not yet spread, and each of those two parts is never negative; every open commitment
 points to an open source line.
@@ -698,29 +746,29 @@ that builds it.
 
 | # | Settled | Source |
 |---|---|---|
-| S1 | On FIFO and average items, the bill's price difference moves into stock (on-hand share) and COGS (sold share); the PPV account nets to zero per receipt line. PPV stays a real result only for standard cost, which comes with Manufacturing. | `ADR-018:78` ("Inventory adjusts valuation"); INV decision 9 ("actual-cost correction of the on-hand share come with Purchase v1", INV:976-977); IAS 2 summary page: all costs of purchase (§12 A1; the standard text is in §8) |
+| S1 | On FIFO and average items, the bill's price difference moves into stock (on-hand share) and COGS (sold share); the PPV account nets to zero per receipt line. PPV stays a real result only for standard cost, which comes with Manufacturing. Once PUR-5 builds it, S1 applies to every company with valuation on, with or without PURCHASING (§5.5). | `ADR-018:78` ("Inventory adjusts valuation"); INV decision 9 ("actual-cost correction of the on-hand share come with Purchase v1", INV §10 decision 9); IAS 2 summary page: all costs of purchase (§12 A1; the standard text is in §8) |
 | S2 | GRNI for stock: Inventory credits it at receipt; C clears it at the bill; Purchasing matches quantities. | `ADR-018:41`; C:359; INV decision 8 |
 | S3 | Purchasing never stores supplier names, tax ids or bank details; it reads them from Accounts. | `ADR-018:55`, `:61` |
 | S4 | Payment terms and default accounts come from the Accounts supplier record. An order may show agreed terms; the bill's due date decides. | `ADR-018:57` |
 | S5 | Prepayments: Purchase asks; Accounts pays with C-25 (or a payment on account where no prepayment invoice exists, NO and IS); the final bill deducts it. | `ADR-018:28`; C:341, C:357 |
-| S6 | One order belongs to one company; no order spans companies. | `RULES.md:121-128`; `ADR-018:49` |
+| S6 | One order belongs to one company; no order spans companies. | RULES §7; `ADR-018:49` |
 | S7 | Commitment mechanics follow ADR-022 D11: reserve on approval, the order replaces the requisition, the bill consumes. | `ADR-022:199-205`, `:259` |
 | S8 | Approvals use the shared approval model with kinds registered in user-service; no Purchase-only approval engine. | AL:47 (L-6), AL:71-117; `iam.approval_kinds` (`BE/services/user-service/src/main/resources/db/migration/V48__approval_stand_ins.sql:9-21`) |
-| S9 | Nobody approves a record they submitted, enforced in the backend: the requester does not approve their requisition, the buyer does not approve their order. The Owner is the audited exception (D-R8) **unless** the company has set the approval kind's `ownerOwnAllowed` flag to false (own-journal switch 4.11): then the Owner's own item is refused, and the "another approver exists" read fails closed. Purchase registers `PURCHASE_REQUISITION` and `PURCHASE_ORDER` with that flag, as INV-0 does for its kinds (INV-0 plan G8). | `standard-roles.md:49-53`, `:368` (D-R8); `BE/docs/api/accounts-approval-limits.md:333` (`ownerOwnAllowed`, 4.11 OD-2); `BE/docs/agents/own-journal-switch/decisions.md:21-22` (OJ-1, OJ-4 fail closed) |
+| S9 | Nobody approves a record they submitted, enforced in the backend: the requester does not approve their requisition, the buyer does not approve their order. The Owner is the audited exception (D-R8) **unless** the company has set the approval kind's `ownerOwnAllowed` flag to false (own-journal switch 4.11): then the Owner's own item is refused, and the "another approver exists" read fails closed. Purchase registers `PURCHASE_REQUISITION`, `PURCHASE_ORDER` and `PURCHASE_RETURN` with that flag, as INV-0 does for its kinds (INV-0 plan G8). | `standard-roles.md:49-53`, `:368` (D-R8); `BE/docs/api/accounts-approval-limits.md:333` (`ownerOwnAllowed`, 4.11 OD-2); `BE/docs/agents/own-journal-switch/decisions.md:21-22` (OJ-1, OJ-4 fail closed) |
 | S10 | Order lines carry the shared dimensions from the first slice. | `ADR-021:79` |
-| S11 | Purchase returns and replacement deliveries are Purchase's; returns move stock through Inventory at the receipt line's corrected cost (S16). | `design-brief-common.md:56`; INV §5 (INV:634) |
+| S11 | Purchase returns and replacement deliveries are Purchase's; returns move stock through Inventory at the receipt line's corrected cost (S16). | `design-brief-common.md` "Features Jabran named for later scope drafts"; INV §5 |
 | S12 | Supplier quick add from Purchasing creates the supplier in Accounts without bank details. | `ADR-018:24`, `:137` |
-| S13 | **A stock bill line posts only against received quantity.** Its quantity may not exceed the received-not-billed quantity of its receipt lines. A supplier invoice that arrives before the goods (or bills more than arrived) stays a **draft bill marked "awaiting receipt"**; it becomes submittable when the receipt posts, or is discarded with a reason when the supplier corrects its invoice. A quantity difference is never price variance; only a unit-price difference goes to PPV and through S1. A bill posted later keeps its own VAT tax point. The full solution for goods owned at shipment (Incoterms) is goods in transit, GR12, a later feature as Inventory placed it (INV L9); until then the close row "bills awaiting receipt" lists them for a manual accrual where control has passed (the accounting rule is in §8). | INV §9.1 invariant "GRNI cleared only against a posted receipt" (INV:834) and decision 8 (b) (INV:972); C-27 needs `receivedValue` and `source_line_id` (C:359; `V31__c_payables.sql:644-648`); C-5 `taxPointDate` (C:331); review P2, P15 |
-| S14 | **Expected charges and accrual at receipt.** Expected charges per order line by charge type (freight, duty, insurance, handling), with a supplier per charge when known; at receipt Inventory adds them to stock cost against the one landed-cost clearing role; charge bills (and charges paid without a bill, MN11) debit that role; Inventory spreads the difference to stock and COGS as S1. Charges with no estimate use the same role through the INV-3 path. The role itself is asked once, in INV-0 plan J3. | INV decision 9: "Purchase later adds expected charges on orders and accrued landed costs" (INV:975-977); INV decision 20 note (INV:1046) |
+| S13 | **A stock bill line posts only against received quantity.** Its quantity may not exceed the received-not-billed quantity of its receipt lines. A supplier invoice that arrives before the goods (or bills more than arrived) stays a **draft bill marked "awaiting receipt"**; it becomes submittable when the receipt posts, or is discarded with a reason when the supplier corrects its invoice. A quantity difference is never price variance; only a unit-price difference goes to PPV and through S1. A bill posted later keeps its own VAT tax point. **Importers** (invoice weeks before the goods under FOB or CIF): the money can still go out before the receipt, as a payment on account (C-15, C:341) or an advance against a prepayment invoice (C-25, C:357); the close row "bills awaiting receipt" lists every such invoice at month end for a manual accrual where control has passed. When the books must carry the invoice is an ERP-Q1 gate per country (§6.1) before PUR-5's plan, and before PUR-13 for importers. Goods in transit: INV L9 places it "With Purchase"; this scope lists it as GR12, a later feature, and asks Jabran whether to build it with PUR-13 (§7.3, decision 20). Business Central also refuses an invoice for goods not received (§12 R3). | INV §9.1 invariant "GRNI cleared only against a posted receipt" (INV §9.1) and decision 8 (b) (INV §10); C-27 needs `receivedValue` and `source_line_id` (C:359; `V31__c_payables.sql:644-648`); C-5 `taxPointDate` (C:331); review P2, P15 |
+| S14 | **Expected charges and accrual at receipt.** Expected charges per order line by charge type (freight, duty, insurance, handling), with a supplier per charge when known; at receipt Inventory adds them to stock cost against the one landed-cost clearing role; charge bills (and charges paid without a bill, MN11) debit that role; Inventory spreads the difference to stock and COGS as S1. Charges with no estimate use the same role through the INV-3 path. The role itself is asked once, in INV-0 plan J3. | INV decision 9: "Purchase later adds expected charges on orders and accrued landed costs" (INV §10 decision 9); INV decision 20 note (INV §10) |
 | S15 | **Exchange difference between receipt and bill.** C-27's `net − receivedValue` is split: the unit-price difference at the receipt-date rate goes to PPV (then S1); the difference caused by the rate between receipt and bill goes to exchange gain or loss. Needs the C-27 amendment with 5.9 (§5.2). | C:359; the IAS 21 reading (GRNI is monetary, rate changes to profit or loss, stock at the transaction-date rate) is **not verified** (§8, verdict A2): ERP-Q1 confirms it before the C-27 split is built with 5.9 |
-| S16 | **Return after the bill.** Inventory credits stock at the receipt line's corrected unit cost and debits GRNI (received value) and PPV (the S1 correction) for the returned quantity, and the charge type's expense account for any landed-cost share (`INVENTORY_ADJUSTMENT` only as the fallback when the charge type has none); C's debit note credits GRNI at the received unit value and PPV for the rest. GRNI and PPV then net to zero (worked numbers in §5.1). | C-10 (C:336); S1; INV-0 plan J3 note taking review N3 (`docs/agents/inventory/inv-0-plan.md:498-499`, `:611-612`: freight on returned units to its own expense account, not shrinkage) |
-| S17 | **Valuation off.** Receipt posts nothing but records quantity and cost; the bill posts an ordinary line on the purchase account; received-not-billed stock lines join the decision 2 accrual; S1 and S14's spread do not apply; the bill line's kind follows the receipt line it clears (§5.1). | INV decision 6 (INV:907); INV decision 22's named exception (INV:1059) |
+| S16 | **Return after the bill.** Inventory credits stock at the receipt line's corrected unit cost and debits GRNI (received value) and PPV (the S1 correction) for the returned quantity, and the charge type's expense account for any landed-cost share (`INVENTORY_ADJUSTMENT` only as the fallback when the charge type has none); C's debit note credits GRNI at the received unit value and PPV for the rest. GRNI and PPV then net to zero (worked numbers in §5.1). | C-10 (C:336); S1; INV-0 plan J3 note taking review N3 (`docs/agents/inventory/inv-0-plan.md` §5 J3 and its final list: freight on returned units to its own expense account, not shrinkage) |
+| S17 | **Valuation off.** Receipt posts nothing but records quantity and cost; the bill posts an ordinary line on the purchase account; received-not-billed stock lines join the decision 2 accrual; S1 and S14's spread do not apply; the bill line's kind follows the receipt line it clears (§5.1). | INV decision 6 (INV §10); INV decision 22's named exception (INV §10 decision 22) |
 | S18 | **Non-deductible input tax on a stock line** goes to stock cost: C adds it to the PPV line with tag `NON_DEDUCTIBLE`, and S1 moves it to stock and COGS. | C-21 "added to the line's cost" (C:353); C-9 (C:335); IAS 2 cost of purchase includes non-recoverable taxes (§12 A1 summary; detail in §8) |
-| S19 | **Build order.** Purchase is built after Inventory's slices INV-0 to INV-9; the order inside Purchase is §6.2's. | INV decision 20 (INV:1046) and decision 14 (INV:1009), approved |
-| S20 | **Who sees purchase prices.** A price-read code; receivers and requesters see quantities only by default; the backend leaves prices out of responses, exports and reports. This code governs Purchase's own documents; on Inventory's Receipt, cost fields (including Purchase's expected unit cost) are hidden by Inventory's value-read code alone, and blind receiving (GR13) is a setting on Inventory's Receipt, off by default (§4 Rights; PRINCIPLES 10). | INV decision 18 as the Fable settlement settled it (INV:1036); large-customer features off by default (`large-customer-roadmap.md:11`) |
+| S19 | **Build order.** Purchase is built after Inventory's slices INV-0 to INV-9; the order inside Purchase is §6.2's. | INV decision 20 (INV §10) and decision 14 (INV §10), approved |
+| S20 | **Who sees purchase prices.** A price-read code; receivers and requesters see quantities only by default; the backend leaves prices out of responses, exports and reports. This code governs Purchase's own documents; on Inventory's Receipt, cost fields (including Purchase's expected unit cost) are hidden by Inventory's value-read code alone, and blind receiving (GR13) is a setting on Inventory's Receipt, off by default (§4 Rights; PRINCIPLES 10). | INV decision 18 as the Fable settlement settled it (INV §10 decision 18); large-customer features off by default (`large-customer-roadmap.md` "Why") |
 | S21 | `SUPPLIER_PORTAL` is not offered until IX4 is built: `released = false`, shown as "Coming later". | The released flag approved 2026-11-15 (`EntitlementService.kt:528-531`; INV-0 plan §1) |
 | S22 | A Purchasing-created bill keeps C-28 as approved: it posts without an Accounts approver only when the order or receipt already had two people (`sourceApproval`, verified fresh). | C-28 (C:360), `ADR-018:67`, Jabran 2026-10-09 |
-| S23 | **Receipt checks across services.** Each service checks only its own module's features. Stock lines are received on Inventory's Receipt (needs INVENTORY); its order link is checked by purchasing-service's internal API (PURCHASING, `GOODS_RECEIPT` at the branch, order status, tolerance). Non-stock and service lines are confirmed in purchasing-service, so a PURCHASING-only company needs no INVENTORY. One code for the stock receipt (`INVENTORY.RECEIPT.CREATE`). The shared security library changes once (INV-0b, items only). | `Endpoints.kt:48-54` (another module's feature code fails startup), `:123-137` (internal endpoint); INV decision 1 (INV:867); `ADR-018:65-67`, `:89-90` (documents created by other modules, fresh checks) |
+| S23 | **Receipt checks across services.** Each service checks only its own module's features. Stock lines are received on Inventory's Receipt (needs INVENTORY); its order link is checked by purchasing-service's internal API (PURCHASING, `GOODS_RECEIPT` at the branch, order status, tolerance). Non-stock and service lines are confirmed in purchasing-service, so a PURCHASING-only company needs no INVENTORY. One code for the stock receipt (`INVENTORY.RECEIPT.CREATE`). The shared security library changes once (INV-0b, items only). | `Endpoints.kt:48-54` (another module's feature code fails startup), `:123-137` (internal endpoint); INV decision 1 (INV §10); `ADR-018:65-67`, `:89-90` (documents created by other modules, fresh checks) |
 
 ### 7.2 Lead settles (follows from approved sources or a safe default)
 
@@ -730,10 +778,10 @@ are kept from round 2 so earlier reviews still match.
 
 | # | Question | Recommendation | Reason |
 |---|---|---|---|
-| 1 | Reword ADR-018:30 so the goods receipt of stock lines **is** Inventory's Receipt (with order links and Purchase's fields), non-stock and service lines are confirmed in Purchasing, and Purchasing owns the order and the match | Yes, written into INV-0e's single ADR-018 amendment, so ADR-018 changes once | Jabran already approved it as INV decision 8 ("this changes ADR-018", INV:923); only the wording is left (S23 is the cross-service check) |
+| 1 | Reword ADR-018:30 so the goods receipt of stock lines **is** Inventory's Receipt (with order links and Purchase's fields), non-stock and service lines are confirmed in Purchasing, and Purchasing owns the order and the match | Yes, written into INV-0e's single ADR-018 amendment, so ADR-018 changes once | Jabran already approved it as INV decision 8 ("this changes ADR-018", INV §10 decision 8); only the wording is left (S23 is the cross-service check) |
 | 7 | Re-approval of changed orders | Yes: again when the value goes above its approved band or rises by more than a company % (default 0 %), or the supplier, a line, an account, the prepayment terms, the currency or the ship-to company address changes; not for lower quantities, dates or text. Every change is a new version the supplier gets. Defined once in the shared approval model (§5.2), not in Purchase | Stops "approve small, raise later"; follows from S9 |
 | 8 | "No order, no pay" per company, supplier or category | Yes: off / warn / refuse, off by default; the maverick-spend report (RP8) always | A setting with a safe default |
-| 9 | Receipt tolerances | Yes: over-delivery refused by default (0 %), a % allowed per company, supplier, and item or unit group for weight- and length-based goods; a short delivery leaves the line open until a person closes it or a set number of days passes | A setting with a safe default; an over-delivery is a cost nobody approved |
+| 9 | Receipt tolerances | Yes: over-delivery refused by default (0 %), a % allowed per company, supplier, and item or unit group for weight- and length-based goods; a short delivery leaves the line open until a person closes it or a set number of days passes | A setting with a safe default; an over-delivery is a cost nobody approved; Business Central keeps the same tolerance on the item or vendor (§12 R4) |
 | 11 | A simple RFQ (quote entry, comparison, award reason, no auctions) built now | Yes, late in the order (PUR-3b) | Small; auditors ask for the comparison behind an award |
 | 12 | Rename `SUPPLIER_PORTAL` ("Supplier records and portal", on by default, Catalogue:204) to "Supplier portal", default off, hidden until built (S21) | Yes | Nothing was sold under it, and the name claims Accounts' data (supplier records are Accounts', `ADR-018:24`) |
 | 13 | Separation-of-duties links beyond S9 (supplier creator ≠ buyer of that supplier; receiver ≠ buyer; bill approver ≠ buyer or receiver of that order) | Warn by default, may be set to refuse; defined in the **system-wide** duty-pair list in `standard-roles.md` (§4), the conflicts report RP12 always on; Accounts' own rules stay (bank-detail changes C:329, payments by a second person C:337) | Small companies cannot split roles; the report shows it |
@@ -759,13 +807,14 @@ are kept from round 2 so earlier reviews still match.
 
 J1 and J3 (shared with INV-0) stay with the Inventory plan, as one row each; they are not repeated here.
 
-These touch money, the law, product direction or an approved scope, so they are Jabran's (verdict §4). Each has a
+These touch money, the law, product direction or an approved scope, so they are Jabran's (verdict §4). Round 4 adds
+two "Jabran: confirm" lines (decisions 3 and 4) and one new question (decision 20); nothing is re-asked. Each has a
 plain question, the options with the recommended one first, and the reason. Two more are asked once in the INV-0 plan
 and **not repeated here**: **J1** (when a module can be sold and the kind of its new features; Purchase's
 `GROUP_PURCHASE_AGREEMENTS`, `IMPORT_SHIPMENTS` and the PURCHASING switch follow the same answer) and **J3** (one
 account for freight, duty and other charges until they are spread into stock, now including the round-3 change that
-freight on returned goods goes to its own expense account): `docs/agents/inventory/inv-0-plan.md` J1 (`:440`), J3
-(`:465`) and its final list (`:597-612`), as refreshed 2026-12-17 (`ca90ca70`).
+freight on returned goods goes to its own expense account): `docs/agents/inventory/inv-0-plan.md` §5 (J1, J3) and its
+"Final list of decisions for Jabran (INV-0)".
 
 **Decision 2. Costs received but not yet billed at month end**
 - *Question:* Services and non-stock goods sometimes arrive before the supplier's bill. How should the month's
@@ -784,8 +833,13 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   someone with the release right lets it go; that person is not the order's buyer. Prices must match exactly unless
   the company sets a tolerance. **(B)** The bill cannot be recorded until the difference is fixed.
 - *Why A:* blocking the bill hides a real debt and delays the VAT deduction; the hold stops the money, which is the
-  risk. Later feature: tell the supplier through an electronic Invoice Response (MT15, §12 F3). A bill for more goods
-  than arrived is not this case: it waits as a draft until the goods arrive (S13).
+  risk. SAP posts such an invoice and blocks its payment until released (§12 R2); Dynamics 365 instead holds it from
+  posting (§12 R1), so both options exist. Later feature: tell the supplier through an electronic Invoice Response
+  (MT15, §12 F3). A bill for more goods than arrived is not this case: it waits as a draft until the goods arrive (S13).
+- **Jabran: confirm (round 4, cross-lead verdict M3).** In a company where nobody but the buyer can release the hold,
+  the Owner may release it as a last resort, as decided for counts in J5: only when no one else in the company can,
+  with a written reason and step-up (T3), recorded and shown in the conflicts report (RP12). Without this a one-person
+  company could never pay a held bill.
 
 **Decision 4. Booking a matched bill without an accountant's approval**
 - *Question:* When a bill typed in Accounts or received as an e-invoice agrees with the order and the delivery, may it
@@ -797,6 +851,10 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   company sets in its **approval limits** (§5.2). Where it is on, "receiver is not the buyer" is enforced, not only
   warned. Bills Purchasing creates itself keep today's rule (S22). **(B)** No: every bill typed or received waits for
   an accountant.
+- **Jabran: confirm (round 4, cross-lead verdict M4).** One more condition: the person who entered the bill is neither
+  the receiver nor the buyer; otherwise the bill waits for an approver. Without it, one person who may both receive and
+  enter bills (the Finance Manager and Accountant hold `INVENTORY.RECEIPT.CREATE` by default, INV-0 J4) could confirm
+  a delivery and enter the bill that then books itself.
 - *Why A:* large customers get thousands of bills a month and this is the main saving; the identity checks stop a
   forged invoice from riding a real order; the amount cap lives in one place, approval limits. It changes document
   output's rule "always a draft bill a person approves" (`accounts-docout.md:174`).
@@ -816,8 +874,8 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   add-on?
 - *Options:* **(A, recommended)** Every request and order needs one approver other than the person who made it, in the
   base feature. Amount bands, up to three steps and budget checks come with the add-on `PURCHASE_APPROVALS`
-  (Catalogue:203). An order made from an approved request (same supplier, not above the approved value) carries that
-  approval and is asked again only when it rises or changes; this carry-over is defined once in the shared approval
+  (Catalogue:203). An order made from an approved request that named the supplier (same supplier, not above the
+  approved value) carries that approval; a request that named no supplier carries none and is asked again only when it rises or changes; this carry-over is defined once in the shared approval
   model (§5.2). **(B)** Bands and steps in the base feature too, no add-on. **(C)** No approval in the base feature.
 - *Why A:* two people on every purchase is the floor (S9); without the carry-over the same spend is approved twice;
   what is sold as an add-on is a product call. Line-manager steps come when HR registers its resolver, cost-centre
@@ -832,10 +890,12 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   only if it opts in (RULES §8). Built in PUR-10 after the section is accepted; until then a person who belongs to both
   companies copies an agreement by import (IX9). **(B)** No sharing: each company keeps its own agreements and copies
   by import.
-- *Why A:* large groups buy centrally from day one (`large-customer-roadmap.md:7`); one price list for 30 companies
+- *Why A:* large groups buy centrally from day one (`large-customer-roadmap.md` "Why"); one price list for 30 companies
   instead of copies that drift; each company's books and supplier records stay its own. It does move the company
   boundary (`ADR-018:48`) and adds a shared-data policy to review. The section must say that a sole trader's tax id is
-  a personal number in Pakistan and Sweden (personal data crossing companies).
+  a personal number in Pakistan and Sweden (personal data crossing companies), and that a franchise with its own
+  agreement (RULES §8) uses a shared agreement only when its own agreement includes PURCHASING; the parent's switch
+  never entitles it.
 
 **Decision 17. Import shipments, and customs charges paid without a supplier bill**
 - *Question:* Should this module handle import shipments (one shipment for several orders, with bill of lading and
@@ -853,11 +913,23 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
 
 **Decision 19. Deliveries announced by the supplier's own documents**
 - *Question:* The approved Inventory scope offers "auto-receipt from a matching supplier e-invoice or ASN" (INV §3.9
-  S2, INV:394). When a supplier's e-invoice or delivery notice arrives, may it book the goods into stock by itself?
+  S2, INV §3.9). When a supplier's e-invoice or delivery notice arrives, may it book the goods into stock by itself?
 - *Options:* **(A, recommended)** No: it prepares a **draft** receipt that a person counts and confirms (GR10, a later
   feature with IX2). **(B)** Yes: it posts the receipt by itself, as the approved Inventory wording allows.
 - *Why A:* a receipt records a physical delivery and its count; a supplier's own document must not decide our stock
   and what we owe. It narrows approved Inventory wording, so it needs your yes.
+
+**Decision 20 (new in round 4, not a re-ask). Goods on the way from abroad**
+- *Question:* An importer often owns the goods once they are shipped, weeks before they arrive. Should the system show
+  those goods as ours "on the way" (goods in transit) when import shipments (decision 17) are built, or only when they
+  arrive?
+- *Options:* **(A, recommended)** Yes: build goods in transit (GR12) together with import shipments in PUR-13, so goods
+  shipped under terms that make them ours (Incoterms on the order, PO16) are in our stock "on the way", and the
+  supplier's invoice can be booked against them. **(B)** No: keep it a later feature; until then the month-end list
+  "bills awaiting receipt" and a manual accrual cover these goods.
+- *Why A:* for importers an invoice before the goods is the normal case, not the exception (S13); without goods in
+  transit their debt and stock stay outside the books until arrival. INV L9 already places goods in transit "With
+  Purchase". The bookkeeping-timing rule per country is the ERP-Q1 gate of §6.1.
 
 ## 8. Not verified
 
@@ -894,6 +966,16 @@ or by the country accountant gate (ERP-Q1) before the slice that depends on it.
 - How the Annex-A import row is evidenced when customs, not a supplier, is paid (MN11); the review named Swedish duty
   through the tax account, which §12 SE1 does not settle.
 
+**Not re-verified in round 4** (the cross-lead verdict, 2026-12-17, could not re-read them: the FBR PDF text layer is
+partly encoded, or the page was not opened; they stand on the round-3 verdict's reading and are re-read at Define):
+PK3 (floors and rates), PK11, PK15, SE2, SE4, NO3, NO4, DK2, F2.
+
+**Load-bearing items and their gates** (cross-lead verdict §7): A5 and the manual-accrual rule (S13) → the ERP-Q1
+bookkeeping-timing gate of §6.1, before PUR-5's plan and before PUR-13 for importers; A8 → before PUR-3's plan; PK14
+and the Annex-A import row → before PUR-13's plan, and the Pakistani importer gate of §6.1 now; A1 → ERP-Q1 before
+PUR-5; PK13 → before PUR-6's plan; DK4's BEK, DK3's dates and NO5's 2027 change → at Define. DK1's base formula (25 %
+of the customs value plus transport and insurance) is not on the cited page.
+
 **Sources the verdict did not open directly** (quoted from a search result or a secondary path; re-open at Define):
 - DK2: Bogføringsloven § 12 quote taken from the search result for the law text; the retsinformation page itself was
   not opened.
@@ -902,24 +984,24 @@ or by the country accountant gate (ERP-Q1) before the slice that depends on it.
 - PK3: the withholding rates are from FBR's rate card, not the Finance Act text; rates belong in the pack.
 - NO5: Bokføringsloven § 13 changes on 2027-01-01 (lov 19 juni 2026 nr. 39): re-read before build.
 
-**Reference systems.** SAP S/4HANA, Dynamics 365, Business Central, NetSuite, Odoo, Visma, Tripletex, Fortnox,
-e-conomic, Basware, Coupa and the Pakistani local ERPs (§2 comparison, the attest flow LG8, rebates AG5, the service
-entry pattern, exact cost reversal on returns): no vendor document was read (verdict A7). They illustrate structure
-only and never justify a rule; round 3 removed them from the "Why" cells and the decisions.
+**Reference systems.** Round 4 adds official vendor pages for the practices the decisions lean on (§12 R1-R6:
+matching and tolerances, payment block, no invoice before receipt, over-receipt tolerance, landed cost, the Nordic
+attest flow); they illustrate the concept and never justify a rule. R6 was seen in search results only, and R2 is an
+old SAP release (pin an S/4HANA page at Define). The rest of the §2 comparison (NetSuite, Odoo, Tripletex, Fortnox,
+e-conomic, Basware, Coupa, the Pakistani local ERPs, rebates AG5, exact cost reversal on returns) was not read.
 
 **Other open points.**
 - The volume figures in §4 are assumptions, not customer data.
-- INV cites the catalogue at older line numbers (INV:27, `EntitlementCatalog.kt:173-178`); on `origin/develop` the
+- INV cites the catalogue at older line numbers (INV §1, `EntitlementCatalog.kt:173-178`); on `origin/develop` the
   Inventory features are at Catalogue:181-186 and Purchasing at :199-204. INV's `roadmap:N` citations also point at an
   older roadmap; current lines are used here.
 - ADR-022 stage 2 is Proposed; its D-numbers may change when accepted.
 - The Peppol BIS Ordering document set and versions (decision 14): the list is in §12 F2, the production release is
   not pinned.
-- Whether approval limits can express a band with no step (the touchless cap of decision 4, §5.2). If not, AL records
-  why and the smallest change; the cap is not moved into C.
+- Closed in round 4 (cross-lead verdict L7): the no-step band is answered (the shared model refuses it, `PolicyChecks.kt:29`; INV-0 §6) and handled by AL-SHARED.
 - Whether purchasing-service's order-link hold (S23) is better as a reservation or as a check at the
   `inventory.receipt.posted` event: the PUR-4 plan decides, with the security seat.
-- Whether the A2 close checklist can take Purchase rows without a contract change was not checked.
+- Closed in round 4 (L7): the A2 close checklist has an extension point for later slices' rows (INV-0 §4, INV-6 row, `PeriodCloseCheck.kt:28-38`).
 
 ## 9. Fit with the approved Inventory scope
 
@@ -927,27 +1009,27 @@ only and never justify a rule; round 3 removed them from the "Why" cells and the
 
 | Inventory row | What Inventory says | Purchase defines |
 |---|---|---|
-| §2.8 boundary (INV:185-186) | Supplier prices and price lists, discounts, item numbers, lead times | SM2-SM6, SM14 (built now) |
-| I23 (INV:240) | Supplier item numbers | SM2 (built now) |
-| I27 (INV:244) | Returnable packaging with Sales and Purchase | Later feature (backlog), with Sales; no Purchase row built now |
-| L9 (INV:259) | Goods in transit by Incoterms | GR12 (later feature), PO16 field (built now) |
-| L10 (INV:260) | Outside processor | PO22 With Manufacturing; L10 stays a later feature (decision 16) |
-| S10 (INV:279), P2 (INV:296) | Suggestions to purchase orders | RQ3 (built now) |
-| P7 (INV:301) | Drop shipment and special orders | PO21, PO23 With Sales (decision 16) |
-| P9 (INV:303) | Multi-step receiving | GR9 (later feature) |
-| P14 (INV:308) | Lead time from Purchase | SM5 (built now) |
-| C8 (INV:322) | Expected and accrued landed costs | MN2, MN3 (built now), S14, INV-0 J3 |
-| C9 (INV:323) | Late bill price corrects stock cost | MT9 (built now), S1 |
-| X3 (INV:352) | Intrastat with Sales and Purchase | IX6 With Accounts E |
-| §3.9 S2 automation (INV:394) | Auto-receipt from a matching e-invoice or ASN | GR10 (later feature): a **draft** receipt a person confirms (decision 19) |
-| §5 (INV:630) | Supplier prices, discounts, item numbers, lead times | SM2-SM6 |
-| §5 (INV:631) | Requests, orders, goods receipt, three-way matching | RQ1-RQ6, PO1-PO25, GR1, MT1-MT11 |
-| §5 (INV:634) | Purchase returns, credit tracking, replacements | RT1-RT5 |
-| §5 (INV:635) | Landed costs | MN2, MN3 |
-| §5 (INV:637) | Quality inspection | GR8 (later feature) |
-| §5 (INV:641) | Budget check on stock purchases | MN5, decision 5 |
-| §5 (INV:645) | EDI | IX1-IX3, IX5 (later feature) |
-| §5 (INV:646) | Intrastat | IX6 |
+| §2.8 boundary (INV §2.8) | Supplier prices and price lists, discounts, item numbers, lead times | SM2-SM6, SM14 (built now) |
+| I23 (INV §3.1) | Supplier item numbers | SM2 (built now) |
+| I27 (INV §3.1) | Returnable packaging with Sales and Purchase | Later feature (backlog), with Sales; no Purchase row built now |
+| L9 (INV §3.2) | Goods in transit by Incoterms | GR12 (later feature), PO16 field (built now) |
+| L10 (INV §3.2) | Outside processor | PO22 With Manufacturing; L10 stays a later feature (decision 16) |
+| S10 (INV §3.3), P2 (INV §3.4) | Suggestions to purchase orders | RQ3 (built now) |
+| P7 (INV §3.4) | Drop shipment and special orders | PO21, PO23 With Sales (decision 16) |
+| P9 (INV §3.4) | Multi-step receiving | GR9 (later feature) |
+| P14 (INV §3.4) | Lead time from Purchase | SM5 (built now) |
+| C8 (INV §3.5) | Expected and accrued landed costs | MN2, MN3 (built now), S14, INV-0 J3 |
+| C9 (INV §3.5) | Late bill price corrects stock cost | MT9 (built now), S1 |
+| X3 (INV §3.7) | Intrastat with Sales and Purchase | IX6 With Accounts E |
+| §3.9 S2 automation (INV §3.9) | Auto-receipt from a matching e-invoice or ASN | GR10 (later feature): a **draft** receipt a person confirms (decision 19) |
+| §5 (INV §5) | Supplier prices, discounts, item numbers, lead times | SM2-SM6 |
+| §5 (INV §5) | Requests, orders, goods receipt, three-way matching | RQ1-RQ6, PO1-PO25, GR1, MT1-MT11 |
+| §5 (INV §5) | Purchase returns, credit tracking, replacements | RT1-RT5 |
+| §5 (INV §5) | Landed costs | MN2, MN3 |
+| §5 (INV §5) | Quality inspection | GR8 (later feature) |
+| §5 (INV §5) | Budget check on stock purchases | MN5, decision 5 |
+| §5 (INV §5) | EDI | IX1-IX3, IX5 (later feature) |
+| §5 (INV §5) | Intrastat | IX6 |
 
 ### 9.2 Conflicts found
 
@@ -961,12 +1043,12 @@ No conflict with an approved Inventory decision is left open. Each point below i
    PURCHASING-only company therefore lives in purchasing-service, not on Inventory's Receipt (S23).
 4. INV decision 20 builds Inventory's first round (INV-0 to INV-9) before Purchase; the earlier draft said "after INV-3
    at least". Corrected to the approved order (S19).
-5. Roadmap L.12 says "GRNI clearing moves to Purchasing" (roadmap:207; backlog:252). Under INV decision 8 and C-27,
+5. Roadmap L.12 says "GRNI clearing moves to Purchasing" (roadmap L.12; backlog "GRNI owner row moves to Purchasing/Inventory" (M5 D7)). Under INV decision 8 and C-27,
    Inventory posts GRNI and C clears it; Purchasing only matches quantities. The roadmap row should be reworded (§5.2).
 
 Also noted: INV decision 9 kept PPV as a cost in Inventory's first round and moved the actual-cost correction to
 Purchase; S1 does that. INV-3's landed-cost credit side is settled in the INV-0 contract (INV decision 20 note,
-INV:1046); S14's accrual uses the same spread engine and the same role (INV-0 J3).
+INV §10); S14's accrual uses the same spread engine and the same role (INV-0 J3).
 
 ## 10. Round 2 (review 1, `docs/agents/purchase-scope/review-1-opus.md`)
 
@@ -1067,7 +1149,7 @@ withholding rate card as per Finance Act 2026,
 | Id | What it supports | Source and quote |
 |---|---|---|
 | PK1 | Income-tax withholding at payment, advances included (MN1, MN7) | ITO s.153(1): "at the time of making the payment, deduct tax from the gross amount payable"; also "including a payment by way of advance" |
-| PK2 | Base gross including sales tax (C-13) | ITO Division III: "gross amount payable (including sales tax, if any)" |
+| PK2 | Base gross including sales tax (C-13) | ITO s.153(1) itself: "gross amount payable (including sales tax, if any)" |
 | PK3 | Yearly floors and rates | ITO s.153(1)(a): "except where payment is less than seventy-five thousand Rupees in aggregate"; services thirty thousand. Card: goods 5 % ATL / 10 % non-ATL for a company supplier. Rates belong in the pack |
 | PK4 | s.73 cash test and the 180-day rule | STA s.73(1): "exceeding value of fifty thousand rupees in aggregate to a single supplier" (words added by Finance Act 2024; utility bills excluded); s.73(2): "transferred within one hundred and eighty days of issuance of the tax invoice" |
 | PK5 | Our name and STRN on the supplier's invoice (PO6, PO11) | STA s.7(2)(i): "holds a tax invoice in his name and bearing his registration number" |
@@ -1078,7 +1160,7 @@ withholding rate card as per Finance Act 2026,
 | PK11 | Printed retail price on Third Schedule goods | STA s.2(27): retail price "means the price fixed by the manufacturer" (or importer) |
 | PK15 | Retention 6 years | STA s.24: "retain the record and documents for a period of Six years"; ITO s.174(3): "shall be maintained for six years after the end of the tax year" |
 | PK16 | Buyer's sales-tax withholding (MN7) | STA s.3(7) and the Eleventh Schedule: a company buying from an active taxpayer withholds "1/5th of Sales Tax as shown on invoice" (1/10th from a wholesaler, dealer or distributor); from a non-active supplier "5% of gross value of supplies" |
-| PK note | Cargo Tracking System document (GR5 field only) | STA s.2(9B) defines a "digital transport document"; the rule is in §8 |
+| PK note | e-Bilty number (GR5 field only) | STA s.2(9B) defines a "digital transport document"; s.40C creates the e-Bilty and a s.23 proviso requires the tax invoice's "linkage" with it (cross-lead verdict); the rule itself is in §8 |
 
 **Norway.**
 
@@ -1103,9 +1185,9 @@ withholding rate card as per Finance Act 2026,
 
 | Id | What it supports | Source |
 |---|---|---|
-| DK1 | Import VAT on the VAT return (PO25) | Skattestyrelsen, "VAT and non-EU purchases", `https://skat.dk/en-us/businesses/vat/vat-on-international-trade/vat-on-sales-to-businesses/trading-with-non-eu-countries/buying-goods-and-services-in-countries-outside-the-eu` (paraphrase) |
+| DK1 | Import VAT on the VAT return (PO25) | Skattestyrelsen, "VAT and non-EU purchases", `https://skat.dk/en-us/businesses/vat/vat-on-international-trade/vat-on-sales-to-businesses/trading-with-non-eu-countries/buying-goods-and-services-in-countries-outside-the-eu` (paraphrase: import VAT is reported as "Moms af varekøb i udlandet" and deducted as input VAT; the base formula is not on this page, cross-lead verdict L2) |
 | DK2 | Retention 5 years | Bogføringsloven § 12 (LOV nr 700/2022), `https://www.retsinformation.dk/eli/lta/2022/700/pdf`: "i 5 år fra udgangen af det regnskabsår, materialet vedrører" (from the search result, §8); Erhvervsstyrelsen guide updated 2026-03-05, `https://erhvervsstyrelsen.dk/vejledning-bogfoeringsloven` |
-| DK3 | NemHandel and OIOUBL 2.1 (MT8) | Nemhandel document strategy note of 2026-03-05, `https://nemhandel.dk/sites/default/files/2026-03/Dokumentstrategi_h%C3%B8ringsnotat_ERST_040326_alirodocs-a_WA.pdf` (paraphrase; consultation note) |
+| DK3 | NemHandel and OIOUBL 2.1 (MT8) | Nemhandel document strategy note of 2026-03-05, `https://nemhandel.dk/sites/default/files/2026-03/Dokumentstrategi_h%C3%B8ringsnotat_ERST_040326_alirodocs-a_WA.pdf` (paraphrase; consultation note). A later note of 2026-05-18 exists, `Hoeringsnotat-dokumentstrategi-18052026_WA.pdf` on nemhandel.dk, keeping the move from OIOUBL to Peppol (neither PDF opened by the cross-lead verdict) |
 | DK4 | A registered system must receive and answer e-invoices (MT15) | Erhvervsstyrelsen, guide for providers v3, updated 2026-11-26, `https://erhvervsstyrelsen.dk/vejledning-vejledning-til-udbydere-af-digitale-standard-bogfoeringssystemer` ch. 6.1 (paraphrase) |
 
 **Formats and standards.**
@@ -1117,9 +1199,28 @@ withholding rate card as per Finance Act 2026,
 | F3 | Invoice Response (MT15, decision 3) | `https://docs.peppol.eu/poacc/upgrade-3/profiles/63-invoiceresponse/` (profile 63 v3.2; status codes AB, IP, UQ, CA, RE, AP, PD) |
 | A1 | IAS 2 summary: all costs of purchase (S1, S18) | `https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/` (summary only; detail in §8) |
 
-**Decisions and records cited.** D-114 one product, no versions (`.review-channel/lead-decisions.md:1066`); L-442 no
-vendors, official routes (`docs/inbox/leads.md:5220`); ADR-037 accepted 2026-12-16 (L-451, L-453, L-455); L-500
-PRINCIPLES 12 widened (`docs/inbox/leads.md:5892`); INV decisions by number (`docs/drafts/items-inventory-scope.md`
+**Bookkeeping timing (round 4, quoted by the cross-lead verdict from the official law text, 2026-12-17).**
+
+| Id | What it supports | Source |
+|---|---|---|
+| SE6 | When an importer's early invoice must be booked (S13, ERP-Q1 gate) | Bokföringslagen 5 kap. 2 §, same riksdagen.se page as SE3: "Andra affärshändelser ska bokföras så snart det kan ske" |
+| NO7 | Same (Norway) | Bokføringsloven § 7, same lovdata.no page as NO5: up to date "ikke sjeldnere enn hver fjerde måned"; § 7 is amended from 2030-01-01 by lov 19 juni 2026 nr. 39 |
+
+**Industry practice (round 4, official vendor pages supplied by the cross-lead verdict, read 2026-12-17; concepts, not
+copies).**
+
+| Id | Practice | Supports | Official page |
+|---|---|---|---|
+| R1 | Two- and three-way matching with price tolerances per company, vendor and item; a line outside tolerance waits for approval | MT3-MT6, decision 3 | Microsoft Learn, Dynamics 365 Finance, "Accounts payable invoice matching overview" (updated 2026-09-01), `https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching` |
+| R2 | An invoice above tolerance posts but is blocked for payment until released | Decision 3 (A) | SAP Library, MM Invoice Verification, `https://help.sap.com/saphelp_470/helpdata/en/47/60fa3d49f011d1894c0000e829fbbd/content.htm` (old release; pin an S/4HANA page at Define) |
+| R3 | No invoice before the receipt | S13 | Microsoft Learn, Business Central, "Record purchases with purchase invoices" (updated 2026-11-16), `https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases` |
+| R4 | Over-receipt tolerance % on the item or vendor, with optional approval | Lead item 9, GR2 | Same page as R3 |
+| R5 | Landed cost on clearing accounts; item charges raise received stock value | S14, J3 | INV-0 plan §9 (S5, S6) |
+| R6 | Nordic attest flow: incoming invoices processed, then sent to managers for approval | LG8 | Visma Business NXT, "Handling of incoming invoices", `https://doc.visma.net/userdoc/businessnxt/en/Accounting/Incoming-invoices/handling_incoming_invoices.html` (seen in search results, page not opened) |
+
+**Decisions and records cited.** D-114 one product, no versions (`.review-channel/lead-decisions.md` D-114); L-442 no
+vendors, official routes (`docs/inbox/leads.md` L-442); ADR-037 accepted 2026-12-16 (L-451, L-453, L-455); L-500
+PRINCIPLES 12 widened (`docs/inbox/leads.md` L-500); INV decisions by number (`docs/drafts/items-inventory-scope.md`
 §10); INV-0 J1, J3, J4 and review N3 (`docs/agents/inventory/inv-0-plan.md`).
 
 ## 13. Product fit (PRINCIPLES 12)
@@ -1128,15 +1229,58 @@ Checked in round 3 against our own product. No conflict is left open; the one fo
 
 | Checked against | Result |
 |---|---|
-| `docs/domain/RULES.md` §3 entitlement chain (`:56`) | Purchase features follow the chain: agreement ceiling, company default, branch override (`GOODS_RECEIPT` is branch-scoped); new rows off by default; J1's go-live gate applies |
-| RULES §7 books belong to companies (`:121-127`) | One order per company (S6); group agreements cross only through their own ADR-036 section (decision 10); inter-company is a marker (decision 18) |
-| RULES §8 franchise (`:154`) | `GROUP_PURCHASE_AGREEMENTS` reaches a franchise only by opt-in (decision 10) |
+| `docs/domain/RULES.md` §3 entitlement chain | Purchase features follow the chain: agreement ceiling, company default, branch override (`GOODS_RECEIPT` is branch-scoped); new rows off by default; J1's go-live gate applies |
+| RULES §7 books belong to companies | One order per company (S6); group agreements cross only through their own ADR-036 section (decision 10); inter-company is a marker (decision 18) |
+| RULES §8 franchise | `GROUP_PURCHASE_AGREEMENTS` reaches a franchise only by opt-in (decision 10) |
+| RULES §10 (limits; `0` = unlimited only for agreement limits, as the leads word it, L-514) | Every Purchase cap, tolerance and re-approval % is NOT NULL, `>= 0`, no unlimited; `0` = nothing passes (§5.2, M6) |
 | PRINCIPLES 9 (connectors) | §2.15: every outside service on an ADR-037 port, direct route first; FBR lookup as an ADR-037 amendment |
 | PRINCIPLES 10 (one job, one place) | Touchless cap in AL; re-approval and carry-over in the shared approval model; duty pairs system-wide; one cost-hiding rule per document; blind receiving with Inventory; one import and PDF path; landed cost, GRNI, approvals engine and the receipt check each in one place |
 | PRINCIPLES 11 (decide at the source) | Release words fixed in `design-brief-common.md`; retention as one pack table; "our tax ids on every document" as a document-output rule (lead list, §11) |
 | PRINCIPLES 12 (sources) | §12 sources, §8 not verified, code pins at `ef98c813`, decisions by number |
-| Product promise, Mastery and precision (D-120, `docs/product/mastery-and-precision.md`) | Exact numbers: PPV nets to zero, GRNI only against a posted receipt, invariants in §6.2; never lose work: a bill awaiting receipt stays a draft (S13); what you see is what you sign: order versions (decision 7), our tax ids on the order (PO6); minimum effort: price from agreement (decision 15), carry-over of approvals (decision 6) |
+| Product promise, Mastery and precision (D-120, `docs/product/mastery-and-precision.md`) | No dead ends: the last-resort Owner release of a held bill (decision 3, Jabran: confirm); a second person where money moves: purchase returns (`PURCHASE_RETURN`) and the bill enterer on touchless bills (decision 4, Jabran: confirm). Exact numbers: PPV nets to zero, GRNI only against a posted receipt, invariants in §6.2; never lose work: a bill awaiting receipt stays a draft (S13); what you see is what you sign: order versions (decision 7), our tax ids on the order (PO6); minimum effort: price from agreement (decision 15), carry-over of approvals (decision 6) |
 | Design system (`NeoERP-App/docs/design/`) | No screen is designed in this scope; every Purchase screen goes through the DS and page-anatomy rules at its slice's design step. Copy and import reuse the shared import flow (IX9) |
 | Approved Inventory scope and INV-0 plan | §9; the Receipt is Inventory's (decision 1); landed-cost role J3 including N3; blind receiving and cost hiding with Inventory (J4, INV decision 18) |
 | Accounts (C, D, E, document output) | §5.2 lists every change; C-28 unchanged for Purchasing-created bills (S22); C-29, docout and pack items on the lead list (§11) |
 | Approval limits and the shared approval model | Kinds `PURCHASE_REQUISITION`, `PURCHASE_ORDER` with the 4.11 Owner flag (S8, S9); AL amendments for the cap, re-approval and carry-over (§5.2) |
+
+## 14. Round 4 (cross-lead verdict, `docs/agents/purchase-scope/verdict-crosslead-newmac.md`; L-512, L-513, L-514)
+
+Read 2026-12-17. New code facts were read on BE `origin/develop` `98886f97` with `git show` / `git grep` only. That
+head is later than the verdict's `6eb2610cf`; C lines are +3 there. Existing code pins stay at `ef98c813`, where the
+verdict found them right.
+- **Code citations** stay `file:line` at a named commit.
+- **Cross-plan citations** now use § or heading anchors, because plans move every round (L-513). This covers INV,
+  INV-0, the Accounts roadmap, the backlog, the large-customer roadmap, the ADR-024 draft, RULES, the leads inbox and
+  the common brief. §10 and §11 are records of earlier rounds and keep their line numbers.
+
+| Finding | What changed | Where |
+|---|---|---|
+| H1 Accounts side is contract, not code | §1 rewritten with the code facts. MN10 and §2.14 no longer say "built". The Accounts slices are named once in the new Accounts roadmap section "Accounts prerequisites for Purchasing and Inventory" (ACC-PUR-API, ACC-SOURCE-APPROVAL, ACC-STOCK-LINES, ACC-CONTROL-KINDS, ACC-PUR-MATCH, ACC-D-LANDED, AL-SHARED, beside Inventory's ACC-PIN, PACK-INV, ACC-ITEM-LINES, ACC-STOCK-LOCK), and §6.1 links there | §1, MN10, §2.14, §6.1; `docs/drafts/accounts-roadmap.md` |
+| M1 importer early invoices | S13 now gives the pay-before-receipt path (C-15, C-25) and the month-end list. The INV L9 wording is corrected ("With Purchase"). An ERP-Q1 bookkeeping-timing gate is named (§12 SE6, NO7). New question: decision 20 | S13, §6.1, §7.3 decision 20, §12 |
+| M2 second person on returns | Approval kind `PURCHASE_RETURN` added; the INV-0 contract reserves the return move | RT1, S9, §5.5, §6.1, PUR-0, PUR-6 |
+| M3 one-person company, decision 3 | J5's last-resort Owner release added (written reason, step-up T3, recorded and reported); marked "Jabran: confirm" | §7.3 decision 3, §13 |
+| M4 bill enterer, decision 4 | Condition added: the bill enterer is neither the receiver nor the buyer; marked "Jabran: confirm" | §7.3 decision 4, §13 |
+| M5 + Inventory M1, approval limits | Facts stated (no `BILL` kind; no-step band refused). One proposal, AL-SHARED, written once in the Accounts roadmap section, for both plans; the leads decide it | §5.2, §6.1, §8; Accounts roadmap |
+| M6 RULES §10 | Every Purchase cap, tolerance and re-approval % is NOT NULL, `>= 0`, with no "unlimited" value; `0` means nothing passes. Cites the leads' RULES §10 wording (L-514; the RULES edit is the new Mac's) | §5.2, §13 |
+| M7 industry practice | R1-R6 official pages added, as illustration | §12, decision 3, S13, LG8, §8 |
+| M8 who gets S1 | Every company with valuation on, once PUR-5 builds the inventory-service consumer; the invariant is scoped to bills after PUR-5 | S1, §5.5, PUR-5, §6.2 invariants |
+| M9 Pakistani importers | Go-live gate row: MN11 (PUR-13 with ACC-D-LANDED) or a tested stopgap; beside INV-G2 (BE #118) | §6.1; Accounts roadmap 5.6 and ACC-D-LANDED |
+| L1 citations | All cross-plan citations moved to § or heading anchors | whole draft except §10, §11 |
+| L2 DK1, DK3, PK2 | DK1's base formula removed from the cell and listed in §8; DK3's newer note of 2026-05-18 added; PK2's words are in s.153(1) | §3 DK row, §12, §8 |
+| L3 Pakistan pack notes | Eleventh Schedule rows 5-13 and exclusions; row 4 now also binds associations of persons and individuals; the s.73 netting proviso; ITO s.148(7A); GR5's field is the e-Bilty (STA s.40C) | §3 PK rows, GR5, §12 PK note |
+| L4 release map | Release map per feature; SM, RP, SV and IX9-IX11 come with the module | §4 Entitlement, PUR-0 |
+| L5 carry-over | No carry-over unless the approved request named the supplier | §7.3 decision 6 |
+| L6 attest flow | No Accounts row exists: added to the lead list below | lead list |
+| L7 stale §8 | The no-step band and the A2 checklist are closed | §8 |
+| L8 franchise | The ADR-036 section: a franchise's own agreement must include PURCHASING; the parent's switch never entitles it | §7.3 decision 10 |
+| L9 branch on a machine call | PUR-0: the internal endpoint resolves the receipt's branch itself, fresh (`Endpoints.kt:50`) | PUR-0 |
+| L10 interface points | S1 owner (§5.5); valuation-off flag (INV-0 §3.6, L-513); the item or unit-group tolerance lives on Inventory's item (GR2); GR3 has no blind mode built now; line references now anchors | §5.5, GR2, GR3 |
+| Not re-verified | PK3, PK11, PK15, SE2, SE4, NO3, NO4, DK2, F2 listed | §8 |
+
+**For the lead (round 4):**
+1. Point `docs/agents/inventory/inv-0-plan.md` §4 at the Accounts roadmap section "Accounts prerequisites for
+   Purchasing and Inventory", including ACC-CONTROL-KINDS, which INV-0 §4 now files under ACC-STOCK-LINES. Do the
+   same for its AL-SHARED reference.
+2. Decide AL-SHARED with the new Mac.
+3. Add a backlog row for the attest flow (LG8), with the `COST_CENTRE_OWNER` resolver as its trigger (verdict L6).
+4. Tell Jabran the two "confirm" lines (decisions 3 and 4) and ask decision 20.

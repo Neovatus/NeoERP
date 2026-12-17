@@ -141,7 +141,7 @@ by a public API platform ADR (decision 6). The other rows follow in table order 
 | 5.3 | NO e-invoice receive (Peppol) | First in Phase 5 with 5.2 (decision 7). NO gate needs both send and receive (roadmap:22-23, 154): no NO company live without 5.2 and 5.3; statutory receiving date 2030-01-01 (gates L-2, backlog:287) | 5.2 | M | statutory |
 | 5.4 | FBR Digital Invoicing provider F2 (PK): send at approval, dispatcher hardening, PK-REF, PK-ADVANCE, PK-CANCEL (backlog:276, 278; roadmap:36-43); **PK buyer tax profile (must, Jabran 2026-12-04):** buyer registration type, province, ATL check for 4 % further tax (STA s.3(1A)), walk-in handling, and the unregistered-distributor CNIC/NTN check (STA s.23(1)(b), s.8(1)(m): manufacturer or importer seller, no threshold), per `docs/drafts/pk-sales-tax-buyer-cnic-rule.md` and its 3 adviser points | PK go-live blocker (gates L-3, ACC-R25); builds on 5.1 (decision 7) | 5.1; FBR route D-125 decided before Phase 5 (decision 10) | L | statutory, security (token) |
 | 5.5 | Attachments (AC-AT) on journals, bills, later bank entries | Vouchers are bookkeeping records; DK needs them (ACC-R2) | ADR-020 (accepted); P-1 object storage; P-3 ClamAV; ACC-R1 (off in NO/IS until C4); ACC-R26 rescan | M | security (uploads) |
-| 5.6 | D + D2 bank and cash: bank accounts, transfers, reconciliation, camt.053 and PK CSV import; match on both references (backlog:280); bank entries under approval limits (`WS/docs/agents/approval-limits/plan.md:12`). Payroll, tax and contribution payable clearing (roadmap:125) is built in Phase 5 when A5 (5.15) lands (decision 5) | Old phase 5; daily need | B, C (done); AL (4.8); 5.15 for payroll-payable clearing | L | money |
+| 5.6 | D + D2 bank and cash (with ACC-D-LANDED, "Accounts prerequisites for Purchasing and Inventory"): bank accounts, transfers, reconciliation, camt.053 and PK CSV import; match on both references (backlog:280); bank entries under approval limits (`WS/docs/agents/approval-limits/plan.md:12`). Payroll, tax and contribution payable clearing (roadmap:125) is built in Phase 5 when A5 (5.15) lands (decision 5) | Old phase 5; daily need | B, C (done); AL (4.8); 5.15 for payroll-payable clearing | L | money |
 | 5.7 | Bank reconciliation reviewer sign-off (`BANK_RECONCILIATION.REVIEW`) + setting to make `BANK_NOT_RECONCILED` block the close (roadmap:69) | Finance-gap amendment | 5.6 | S | money |
 | 5.8 | Payment files D3 / PF-1 (pain.001, Bankgirot, PK formats) + standing bank rules (AC-BF) | Finance-gap amendment (roadmap:69) | 5.6; PF-1 shared with Payroll (roadmap:142) | L | money, security |
 | 5.9 | Multi-currency (AC-FX): FX documents, currency bank accounts, realised FX, revaluation with auto-reversal, close check | Finance-gap amendment; rated "Must" for companies with foreign suppliers (`WS/docs/agents/finance-gap-check/report.md:104`, written under the withdrawn SE-pilot assumption) | 5.6; A4 auto-reversal (done) | L | money |
@@ -209,6 +209,71 @@ Until it is built, no customer may depend on consolidation or inter-company auto
 | L.14 | Payee verification provider go-live: reason + second-person exception for NOT_POSSIBLE / NOT_VERIFIED (ACC-R17) | Provider go-live per country | C (done) | M | money, security |
 
 L.1 (A5) is now 5.15 and L.2 (Phase 7) is now 7.1.
+
+### Accounts prerequisites for Purchasing and Inventory
+
+Added 2026-12-17 (Purchase round 4; L-512 H1, L-514). **One** list of the Accounts work that Purchasing
+(`docs/drafts/purchase-scope.md` §6.1) and Inventory (`docs/agents/inventory/inv-0-plan.md` §4) need. Both plans link
+here and do not keep their own list. Much of it is written in Accounts contracts (C-27, C-28, C-6, C-9) but **not
+built**. Code facts are at BE `origin/develop` `98886f97` (2026-12-17); C lines are 3 higher there than at `ef98c813`.
+- accounts-service has four internal controllers only (books state, cost centres, events, machine postings).
+  `git grep` in `services/accounts-service/src/main/kotlin` finds no `sourceApproval` and no `receivedValue`.
+- `BillRules.kt:58`: "Not here (reported): GRNI lines (SC8)". `BillBodies.kt:18` refuses fields of slices not built
+  yet.
+- C's slice SC8 (`accounts-c.md:1488`) holds the service API and the GRNI lines. It defers the GRNI control-kind row,
+  `allowed_modules` and the account reclassification to the first Purchasing/Inventory checkpoint.
+- `control_kind_owners.control_kind` is `VARCHAR(16)`, with CHECK AR, AP, BANK, TAX, INVENTORY, PAYROLL, INTERCOMPANY
+  (`V10__a1_journals.sql:51-53`). The GRNI pack role has control `none` (`packs/2026.2/account-roles.csv:29`).
+
+| Id | What | Needed before | Source |
+|---|---|---|---|
+| ACC-PIN | Pinned machine clients: `allowedClients` from the pinned-client config, with the Inventory client added; a start-up test | INV-2 | INV-0 §2 (P1) |
+| PACK-INV | Pack edition 2026.6 adds: <br>• item allowed on COGS, `INVENTORY_ADJUSTMENT` and PPV accounts <br>• a write-down role and an SE account <br>• tax classes <br>• the roles `LANDED_COST_CLEARING` (INV-0 J3) and `ACCRUED_PURCHASES` (Purchase decision 2) <br>• one retention table per country (Purchase IX11) | INV-1 (tax class), INV-2 (item tag); `ACCRUED_PURCHASES` before PUR-11 | INV-0 §2 (P6); Purchase §5.2 |
+| ACC-ITEM-LINES | Closing lines carry the item; a blocking check with a code; `itemAllowed` for source INVENTORY | INV-2 | INV-0 §2 (P8, G10), §4 |
+| ACC-STOCK-LOCK | INVENTORY made a sub-ledger-only control kind after use, with the two named exceptions. It reuses `subledger_only_after_use` (`V25__sb2a_engine_amendments.sql:54-59`) | INV-2 | INV-0 §2 (G3) |
+| ACC-CONTROL-KINDS | GRNI and the landed-cost clearing kind become **protected control kinds**: <br>• added to the CHECK of `V10__a1_journals.sql:51-53` <br>• `control_kind` widened from `VARCHAR(16)` (`V10:52`, `V6__a0_baseline.sql:46`, `:79`), or a short kind code is used, because `LANDED_COST_CLEARING` has 20 characters <br>• the pack roles' `control` set (`account-roles.csv:29`) <br>• kinds pinned in `PostingClientsProperties.controlKinds` <br>• `subledger_only_after_use` reused <br>• C-27's named test `manualJournalOnGrniRefusedOnceUsed` written (`accounts-c.md:1460`, no hit in `services/`) <br>INV-0 §4 files this work under ACC-STOCK-LINES and should point here | INV-3 and PUR-4 | INV-0 §4 (M2); Purchase verdict H1 |
+| ACC-STOCK-LINES | Stock lines on bills: <br>• C-27's GRNI bill line built (`receivedValue`, `source_line_id` to the Inventory Receipt line, source INVENTORY beside PURCHASING) <br>• the new `LANDED_COST` bill-line kind beside `NORMAL`, `ADVANCE_DEDUCTION`, `GRNI` (`V31__c_payables.sql:598`), posted to the role and never picked by a person <br>• invoice line → Delivery link <br>• item and location checked against the display cache | INV-3; PUR-5 | INV-0 §2 (P13), J3; Purchase §5.2 |
+| ACC-PUR-API | C-27's service API for PURCHASING (`/api/internal/accounts/payables/…`, part of SC8), in three steps: <br>• suppliers read, plus quick add without bank details, before PUR-1 <br>• bill from a goods receipt or confirmation, with open items, before PUR-5 <br>• debit note from a purchase return before PUR-6 | PUR-1, PUR-5, PUR-6 | `accounts-c.md:362` (C-27), `:1488` (SC8) |
+| ACC-SOURCE-APPROVAL | C-28's `sourceApproval`: a Purchasing-created bill posts without an Accounts approver only when the order or receipt had two people, verified fresh (B C-48 is the Sales mirror) | PUR-5 | `accounts-c.md:363` (C-28) |
+| ACC-PUR-MATCH | The C amendments for matching: <br>• payment hold set and released by Purchasing <br>• order and order-line reference on bill lines (also docout C-21) <br>• stock bill line refused above the received-not-billed quantity ("awaiting receipt") <br>• the `NON_DEDUCTIBLE` tag on the PPV line <br>• ordinary lines when valuation is off <br>• with 5.9, C-27's FX split | PUR-5 (FX split with 5.9) | Purchase §5.2 |
+| ACC-D-LANDED | Accounts D's bank-out line (kind `BANK_OUT`, `accounts-approval-limits.md:29-30`) of line kind `LANDED_COST`, for duty and import taxes paid straight to customs (Pakistan: on the goods declaration), linked to receipts or a shipment | PUR-13 (Purchase decision 17); the Pakistani importer go-live gate | Purchase MN11; INV-0 J3; roadmap 5.6 |
+| AL-SHARED | The shared approval-limits definition (proposal below) | INV-0e and PUR-0 | Purchase verdict M5; INV-0 M1, G9 |
+
+**AL-SHARED: proposal for the approval-limits source (the leads decide it; not a question for Jabran).**
+
+*Facts:*
+- Approval-limit policies exist for three kinds only: `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND`
+  (`accounts-approval-limits.md:167`). Bills "keep today's two-person rule" (`:30-31`).
+- The shared model refuses a policy without steps: "1–10 bands, 1–3 steps" (`shared/approval-model/.../PolicyChecks.kt:29`).
+- The kinds registry is already shared in user-service (`iam.approval_kinds`, `V48__approval_stand_ins.sql:9-21`).
+- Purchase (the touchless cap of decision 4) and Inventory (the auto-post limits of G9) each need "no approver below
+  an amount".
+
+*Proposal:*
+1. **One definition, not one per service.** The shared library `shared/approval-model` holds:
+   - the policy shape;
+   - the checks;
+   - a new per-kind **pass-without-approval amount** (`autoPassBelow`).
+   Every service registers its kinds in `iam.approval_kinds` and stores its policies through that one model. No
+   service keeps an amount in its own settings (PRINCIPLES 10, 11).
+2. **`autoPassBelow` sits beside the bands, not inside them.** Bands keep "1–3 steps", so `PolicyChecks` is unchanged
+   for bands.
+   - The amount is NOT NULL and `>= 0`, with no "unlimited" value. The default is 0, and **0 means nothing passes
+     without approval** (RULES §10, as worded by the leads, L-514).
+   - Each kind states its own extra conditions for passing:
+     - Purchase bills: a three-way match within tolerance, plus the identity checks of decision 4.
+     - Inventory: the auto-post rules of G9.
+3. **A change to `autoPassBelow` follows the approval-limit change pattern** (`accounts-approval-limits.md`):
+   - one person proposes and another confirms;
+   - `confirmed_alone` with a written reason when nobody else can confirm, and a banner until acknowledged;
+   - step-up T3.
+4. **New kinds:**
+   - `BILL` (Accounts). Standard is today's two-person rule; `autoPassBelow` is the touchless cap. C-28's Purchasing-created bills are unchanged.
+   - `PURCHASE_REQUISITION`, `PURCHASE_ORDER`, `PURCHASE_RETURN` (Purchasing).
+   - Inventory's G9 kinds.
+   Each kind carries the 4.11 `ownerOwnAllowed` flag.
+5. **Re-approval on change and carry-over** (Purchase decisions 6 and 7) are general rules of the same model, written
+   once there.
 
 ### Go-live lane (runs beside Phases 5–6; owner ERP lead unless named)
 
