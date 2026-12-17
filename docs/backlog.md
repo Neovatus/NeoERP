@@ -1314,3 +1314,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-18 · Seat-limit race on invitations (owner: old Mac; money; source: #133 security re-check LOW-5)
 - The seat check inside the invite transaction (`OnboardingService.kt:1066`) takes no lock. Two invites at once with one seat left can both pass, which puts the company one seat over its agreement. This is older than #133 and money only, not wider access. Fix: a per-company lock (or `SELECT … FOR UPDATE` on the seat count) around the check and insert, with a concurrent test. RISK (money). Small leftovers from the same review: the org-unit allow-list matches by file; an org reply missing `companies` answers 422 instead of 503.
+
+- **From the AREA-1/2 Define verdict (L-597, leads):**
+  - **(LOW-6)** The N5 owner-prefix map is needed once a FINANCE-owned area exists (`COST_CENTRES`). It goes with that HR/Payroll slice, together with the `PAY_COST_SPLIT` link to `COST_CENTRES`.
+  - **(LOW-7)** RULES §3 (entitlement chain) gains one line on areas: an area is on when any of its modules is on for the company or at any active branch; it grants use only, never a feature. New Mac adds it with AREA merge.
