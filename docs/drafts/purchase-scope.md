@@ -246,7 +246,7 @@ cross-module rows).
 | GR9 | Multi-step receiving: receive, inspect, put away | Later feature (backlog) | INV P9 (INV §3.4); needs bins (INV L4) |
 | GR10 | Receipt drafted from a supplier's despatch advice (ASN) | Later feature (backlog) | With IX2 |
 | GR11 | Phone scanning at receipt | Later feature (backlog) | INV P10 reuses the count scanner later (INV §3.4) |
-| GR12 | Goods in transit: ours before arrival, by Incoterms | Later feature (backlog) | INV L9 (INV §3.2); needs PO16 and an in-transit receipt |
+| GR12 | Goods in transit: goods whose risk has passed to us under the order's delivery terms, before arrival | Later feature (backlog); decision 20 asks for it with PUR-13 | INV L9 (INV §3.2); needs PO16 and an in-transit receipt. Incoterms decide risk and costs, not ownership (§12 ICC1); when such goods count as stock is ERP-Q1's (§6.1) |
 | GR13 | Blind receiving: the receiver does not see the ordered quantity | With Inventory (a setting on Inventory's Receipt, off by default) | Stops "receive what was ordered"; the Receipt is Inventory's document, so its settings live with Inventory's, as blind counting moved (INV-0 J4, review N4); Purchase only supplies the ordered quantity |
 | GR14 | Printed goods received note | With Inventory | INV P13 (INV §3.4), with document output |
 
@@ -608,7 +608,7 @@ valuation was off by an ordinary line, so a switch at a period start (INV decisi
 | Valuation off: Purchasing creates ordinary bill lines for stock (not the GRNI kind), by the rule of the receipt line | C-27 wording | S17 |
 | `sourceLineId` points to the Inventory Receipt line, which carries the order line | C-27 wording | INV decision 8; decision 1 |
 | C-28 is unchanged for Purchasing-created bills. If decision 4 is approved: a bill typed in Accounts or an inbound e-invoice that is matched three-way within tolerance may post without an Accounts approver. C only reads the match result; **the amount cap is not a C rule** | docout C-21 wording (`accounts-docout.md:174`); C reads the AL policy | Decision 4 |
-| The touchless amount cap lives at the approval-limits source. Two facts: bills are not an approval-limits kind today (policies exist for `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND` only, `accounts-approval-limits.md:167`; bills "keep today's two-person rule", `:30-31`), and the shared model refuses a band with no step ("1–10 bands, 1–3 steps", `shared/approval-model/.../PolicyChecks.kt:29`). One proposal, shared with Inventory's auto-post limits: AL-SHARED in the Accounts roadmap section "Accounts prerequisites for Purchasing and Inventory" (`docs/drafts/accounts-roadmap.md`) (a new kind `BILL` and a per-kind pass-without-approval amount beside the bands). No second threshold grows in C | AL-SHARED (the leads decide) | Decision 4; PRINCIPLES 10, 11 |
+| The touchless amount cap lives at the approval-limits source. Two facts: bills are not an approval-limits kind today (policies exist for `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND` only, `accounts-approval-limits.md:167`; bills "keep today's two-person rule", `:30-31`), and the shared model refuses a band with no step ("1–10 bands, 1–3 steps", `shared/approval-model/.../PolicyChecks.kt:29`). One proposal, shared with Inventory's auto-post limits: AL-SHARED in the Accounts roadmap section "Accounts prerequisites for Purchasing and Inventory" (`docs/drafts/accounts-roadmap.md`) (a new kind `BILL` and a per-kind pass-without-approval amount beside the bands). No second threshold grows in C | AL-SHARED (decided by both leads 2026-12-17, L-523/L-524) | Decision 4; PRINCIPLES 10, 11 |
 | Two general approval rules defined once in the shared approval model, for every kind (purchase orders now, sales orders and journals later): **re-approval on change** (value above the approved band or up by more than a company %, supplier, line, account, prepayment terms, currency or ship-to company address) and **carry-over** (a document made from an approved one, same counterparty and not above the approved value, carries that approval) | AL-SHARED item 5 (shared approval model) | Decisions 6, 7; PRINCIPLES 10 |
 | One retention table per country in the packs, used by every module: NO vouchers 5 years, agreements and correspondence 3 years 6 months (re-read: § 13 changes 2027-01-01); SE 7; DK 5; PK 6 (§12) | Pack edition (Accounts lead) | IX11; PRINCIPLES 11 |
 | C-29: the s.73 test sums non-bank payments **per supplier per tax period** against Rs 50,000 (utility bills excluded), and the 180-day bank rule for credit purchases is law, not a proposal (§12 PK4) | C-29 amendment (Accounts lead) | PK s.73 row of §3 |
@@ -619,9 +619,9 @@ valuation was off by an ordinary line, so a switch at a period start (INV decisi
 **Zero is never "unlimited" in Purchase (RULES §10, cross-lead verdict M6).** Every amount or percent limit in this
 scope (the touchless cap, price and amount tolerances, the re-approval %, over-delivery %, blanket-order and
 agreement limits) is stored NOT NULL and `>= 0`, with no "unlimited" value: `0` means "nothing passes" (exact match,
-no over-delivery, every change re-approved, no touchless posting). RULES §10 is being worded by the leads so that `0`
-means unlimited only for agreement limits (entitlements), and approval and auto-post limits are different: `0` means
-nothing passes without approval (L-514; the RULES edit is the new Mac's). The App never offers "Unlimited" for these.
+no over-delivery, every change re-approved, no touchless posting). RULES §10 now says `0` means
+unlimited only for agreement limits (entitlements), and approval and auto-post limits are different: `0` means
+nothing passes without approval (`docs/domain/RULES.md` §10, L-516). The App never offers "Unlimited" for these.
 
 ### 5.3 Dimensions (ADR-021)
 
@@ -677,7 +677,7 @@ nothing passes without approval (L-514; the RULES edit is the new Mac's). The Ap
 | Inventory's slices INV-0 to INV-9 merged: items, stock ledger, Receipt document, landed-cost engine, reorder suggestions (INV-7, for RQ3), batches (INV-9, for GR7) | INV §9.2; INV decisions 14, 20 (INV §10) | Every stock receipt; S19 |
 | ADR-018 wording for the Receipt (decision 1), Jabran's explicit yes, folded into INV-0e's single ADR-018 amendment | `ADR-018:30` | GR1 |
 | Accounts slices, named once in the Accounts roadmap section "Accounts prerequisites for Purchasing and Inventory" (`docs/drafts/accounts-roadmap.md`): ACC-PUR-API (suppliers before PUR-1, bills before PUR-5, debit notes before PUR-6), ACC-SOURCE-APPROVAL, ACC-STOCK-LINES, ACC-CONTROL-KINDS (GRNI and `LANDED_COST_CLEARING` as protected control kinds; the column is `VARCHAR(16)`; C-27's missing test), ACC-PUR-MATCH (§5.2), ACC-D-LANDED (MN11) | C:359-360 (contract); `V10__a1_journals.sql:51-53`; `accounts-c.md:1488` (SC8) at `98886f97` | PUR-1, PUR-5, PUR-6, PUR-13 |
-| AL-SHARED: one approval-limits definition (new kinds, pass-without-approval amount, re-approval and carry-over), decided by the leads | Same section | PUR-0, decisions 4, 6, 7 |
+| AL-SHARED: one approval-limits definition (new kinds, pass-without-approval amount, re-approval and carry-over), decided by both leads 2026-12-17 (L-523/L-524; C1-C9) | Same section | PUR-0, decisions 4, 6, 7 |
 | ADR-022 stage 2 accepted | `ADR-022:7` | PUR-8 only |
 | Document output 5.1 | roadmap 5.1 | PO6 |
 | Inbound e-invoices 5.3 (NO first) | roadmap 5.3 | MT8 |
@@ -695,7 +695,7 @@ nothing passes without approval (L-514; the RULES edit is the new Mac's). The Ap
 | ADR-037 amendment: FBR STRN and ATL status as a `BusinessRegisterLookup` adapter (§2.15) | `ADR-037:387` | IX8, MN7 live checks (until then the C-20 snapshot) |
 | Attachments slice (requisitions, quotes, orders, agreements) | roadmap Phase 5 attachments slice | Quote behind an award (RQ6), agreements (AG1, AG2; NO keeps agreements 3 years 6 months, §12 NO5); each slice adds attachments as soon as the attachments slice exists |
 | Multi-currency 5.9 as a **go-live gate** for any importing customer | roadmap 5.9 | PO12, PO25, MT10 |
-| **Go-live gate: Pakistani importers (cross-lead verdict M9).** A Pakistani importer goes live only with MN11 (PUR-13 and ACC-D-LANDED), or after the interim "bill to a customs supplier" path passes an end-to-end test. C-20 refuses a PK input-tax bill without the supplier's STRN (C:352), and the evidence for import sales tax is the goods declaration, not an invoice (STA s.7(2)(ii), §12 PK7). Beside INV-G2 (importers need foreign-currency bills before Inventory go-live), BE #118, `docs/operations/hosting-and-go-live-requirements.md` row INV-G2 | BE #118; INV-0 J3 | Any PK importing customer |
+| **Go-live gate: Pakistani importers (cross-lead verdict M9).** A Pakistani importer goes live only with MN11 (PUR-13 and ACC-D-LANDED), or after the interim "bill to a customs supplier" path passes an end-to-end test. C-20 refuses a PK input-tax bill without the supplier's STRN (C:352), and the evidence for import sales tax is the goods declaration, not an invoice (STA s.7(2)(ii), §12 PK7). The gate row is INV-G3 (new Mac, BE), beside INV-G2 (importers need foreign-currency bills before Inventory go-live, BE #118) in `docs/operations/hosting-and-go-live-requirements.md` | INV-G3 (new Mac, BE); BE #118; INV-0 J3 | Any PK importing customer |
 | **ERP-Q1 gate: when a bill must be booked (cross-lead verdict M1).** The country accountant settles, per country, whether an importer's invoice that arrives before the goods (S13) may wait outside the books: Sweden books other business events "så snart det kan ske" (§12 SE6); Norway keeps the books up to date at least every four months (§12 NO7). Before PUR-5's plan; for importers before PUR-13 | roadmap G.10 (ERP-Q1) | S13, decision 3, GR12 question |
 
 ### 6.2 Slices
@@ -800,7 +800,7 @@ are kept from round 2 so earlier reviews still match.
 | 3 | A bill priced above its order is recorded but held from payment until someone other than the buyer releases it. |
 | 4 | Touchless booking of matched bills, strictly limited: the company turns it on; the receiver is not the buyer; never a supplier's first bill or the first after a bank-detail change; the e-invoice sender and bank account match; the amount cap lives in approval limits. |
 | 5 | Stock purchases use budget only when the company turns on "control stock purchases". |
-| 6 | Base: one approver on every request and order. Add-on: amount bands and budget checks. An order made from an approved request carries that approval. |
+| 6 | Base: one approver on every request and order. Add-on: amount bands and budget checks. An order made from an approved request that named the supplier carries that approval. |
 | 10 | A parent may share one supplier agreement with its companies through its own ADR-036 section, off by default and opt-in for franchises. Until then, companies copy it by import. |
 | 17 | Import shipments and customs payments without a supplier bill (Pakistan importers) are built together with Purchase, off by default; MN11 is asked with it. |
 | 19 | An inbound e-invoice or delivery notice creates only a draft receipt that a person confirms. |
@@ -836,10 +836,14 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   risk. SAP posts such an invoice and blocks its payment until released (§12 R2); Dynamics 365 instead holds it from
   posting (§12 R1), so both options exist. Later feature: tell the supplier through an electronic Invoice Response
   (MT15, §12 F3). A bill for more goods than arrived is not this case: it waits as a draft until the goods arrive (S13).
-- **Jabran: confirm (round 4, cross-lead verdict M3).** In a company where nobody but the buyer can release the hold,
-  the Owner may release it as a last resort, as decided for counts in J5: only when no one else in the company can,
-  with a written reason and step-up (T3), recorded and shown in the conflicts report (RP12). Without this a one-person
-  company could never pay a held bill.
+- **For Jabran (confirm; round 5 wording).** Suppose only the buyer could release a held bill, even when the Owner is
+  that buyer. May the Owner release it? **(A, recommended)** Yes, as a last resort, only when the system finds at that
+  moment that no one else can release it (if it cannot check, it refuses). The Owner writes a reason and signs in again
+  for this step; it is recorded and shown in the conflicts report. **(B)** No: the bill stays held until a second
+  person can release it.
+  *Why A:* without it a one-person company could never pay a held bill. This is the rule already decided for counts
+  (INV-0 J5). The check is read fresh and fails closed, as OJ-4 does (`BE/docs/agents/own-journal-switch/decisions.md:21-22`).
+  The extra sign-in is step-up T3.
 
 **Decision 4. Booking a matched bill without an accountant's approval**
 - *Question:* When a bill typed in Accounts or received as an e-invoice agrees with the order and the delivery, may it
@@ -851,10 +855,14 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   company sets in its **approval limits** (§5.2). Where it is on, "receiver is not the buyer" is enforced, not only
   warned. Bills Purchasing creates itself keep today's rule (S22). **(B)** No: every bill typed or received waits for
   an accountant.
-- **Jabran: confirm (round 4, cross-lead verdict M4).** One more condition: the person who entered the bill is neither
-  the receiver nor the buyer; otherwise the bill waits for an approver. Without it, one person who may both receive and
-  enter bills (the Finance Manager and Accountant hold `INVENTORY.RECEIPT.CREATE` by default, INV-0 J4) could confirm
-  a delivery and enter the bill that then books itself.
+- **For Jabran (confirm; round 5 wording).** May a matched bill book itself when the person who entered it or last
+  changed it also received the goods or placed the order? **(A, recommended)** No: such a bill waits for an approver,
+  as every bill does today, so nothing gets stuck. In a one-person company the Owner approves it, and that is logged.
+  **(B)** Yes: the other checks are enough.
+  *Why A:* by default the Finance Manager and the Accountant may both receive goods and enter bills (INV-0 §3.4,
+  `INVENTORY.RECEIPT.CREATE`, "Receive and bill"). Without this rule one person could confirm a delivery and enter the
+  bill that then books itself. An inbound e-invoice has no one who entered it, so whoever edits its draft counts. The
+  Owner's own approval is the audited exception of bills' two-person rule (rule 7, D-R8).
 - *Why A:* large customers get thousands of bills a month and this is the main saving; the identity checks stop a
   forged invoice from riding a real order; the amount cap lives in one place, approval limits. It changes document
   output's rule "always a draft bill a person approves" (`accounts-docout.md:174`).
@@ -875,7 +883,9 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
 - *Options:* **(A, recommended)** Every request and order needs one approver other than the person who made it, in the
   base feature. Amount bands, up to three steps and budget checks come with the add-on `PURCHASE_APPROVALS`
   (Catalogue:203). An order made from an approved request that named the supplier (same supplier, not above the
-  approved value) carries that approval; a request that named no supplier carries none and is asked again only when it rises or changes; this carry-over is defined once in the shared approval
+  approved value) carries that approval. A request that named no supplier carries no approval to its order. A carried
+  approval is asked again only when the order rises or changes (lead item 7). Orders made from one request together
+  may not exceed its approved value (AL-SHARED C7). This carry-over is defined once in the shared approval
   model (§5.2). **(B)** Bands and steps in the base feature too, no add-on. **(C)** No approval in the base feature.
 - *Why A:* two people on every purchase is the floor (S9); without the carry-over the same spend is approved twice;
   what is sold as an add-on is a product call. Line-manager steps come when HR registers its resolver, cost-centre
@@ -920,16 +930,21 @@ freight on returned goods goes to its own expense account): `docs/agents/invento
   and what we owe. It narrows approved Inventory wording, so it needs your yes.
 
 **Decision 20 (new in round 4, not a re-ask). Goods on the way from abroad**
-- *Question:* An importer often owns the goods once they are shipped, weeks before they arrive. Should the system show
-  those goods as ours "on the way" (goods in transit) when import shipments (decision 17) are built, or only when they
-  arrive?
-- *Options:* **(A, recommended)** Yes: build goods in transit (GR12) together with import shipments in PUR-13, so goods
-  shipped under terms that make them ours (Incoterms on the order, PO16) are in our stock "on the way", and the
-  supplier's invoice can be booked against them. **(B)** No: keep it a later feature; until then the month-end list
-  "bills awaiting receipt" and a manual accrual cover these goods.
-- *Why A:* for importers an invoice before the goods is the normal case, not the exception (S13); without goods in
-  transit their debt and stock stay outside the books until arrival. INV L9 already places goods in transit "With
-  Purchase". The bookkeeping-timing rule per country is the ERP-Q1 gate of §6.1.
+- **For Jabran (new question; round 5 wording).** An importer often carries the risk of the goods from the moment they
+  are shipped, weeks before they arrive, and the supplier's invoice comes with the shipment. Should the system show
+  such goods as "on the way" when import shipments are built? **(A, recommended)** Yes: build goods in transit together
+  with import shipments (PUR-13), for goods whose risk has passed to us under the order's delivery terms. Before the
+  work is planned, the country accountant confirms when such goods count as our stock. The cost: import shipments
+  grow, and Inventory needs an "on the way" stock place and receipt. **(B)** No, later: until then a month-end list
+  and a manual entry cover these goods.
+- *Why A:* for importers an invoice before the goods is the normal case, not the exception (S13). Without goods in
+  transit, their debt and stock stay outside the books until arrival.
+  - INV L9 already places goods in transit "With Purchase".
+  - Incoterms set where risk and costs pass, not ownership: the ICC says they "don't cover when ownership (title) of the
+    goods passes" (§12 ICC1). When goods on the way count as stock is an accounting rule (control of the goods),
+    settled per country by ERP-Q1 (§6.1 gate; §8 A1 and the manual-accrual item).
+  - The GRNI invariant of S13 holds, because an in-transit receipt is a posted receipt.
+  - If the answer is yes, the new Mac reserves the in-transit stock place and receipt in the INV-0 contract.
 
 ## 8. Not verified
 
@@ -1012,7 +1027,7 @@ e-conomic, Basware, Coupa, the Pakistani local ERPs, rebates AG5, exact cost rev
 | §2.8 boundary (INV §2.8) | Supplier prices and price lists, discounts, item numbers, lead times | SM2-SM6, SM14 (built now) |
 | I23 (INV §3.1) | Supplier item numbers | SM2 (built now) |
 | I27 (INV §3.1) | Returnable packaging with Sales and Purchase | Later feature (backlog), with Sales; no Purchase row built now |
-| L9 (INV §3.2) | Goods in transit by Incoterms | GR12 (later feature), PO16 field (built now) |
+| L9 (INV §3.2) | Goods in transit (risk passed under the delivery terms, before arrival) | GR12 (later feature; decision 20 asks for it with PUR-13), PO16 field (built now) |
 | L10 (INV §3.2) | Outside processor | PO22 With Manufacturing; L10 stays a later feature (decision 16) |
 | S10 (INV §3.3), P2 (INV §3.4) | Suggestions to purchase orders | RQ3 (built now) |
 | P7 (INV §3.4) | Drop shipment and special orders | PO21, PO23 With Sales (decision 16) |
@@ -1218,6 +1233,12 @@ copies).**
 | R5 | Landed cost on clearing accounts; item charges raise received stock value | S14, J3 | INV-0 plan §9 (S5, S6) |
 | R6 | Nordic attest flow: incoming invoices processed, then sent to managers for approval | LG8 | Visma Business NXT, "Handling of incoming invoices", `https://doc.visma.net/userdoc/businessnxt/en/Accounting/Incoming-invoices/handling_incoming_invoices.html` (seen in search results, page not opened) |
 
+**Delivery terms (round 5).**
+
+| Id | What it supports | Source |
+|---|---|---|
+| ICC1 | Incoterms set where risk and costs pass, not ownership (GR12, decision 20) | ICC, "Incoterms 2020", `https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/` (read by the new Mac 2026-12-17): "They don't cover when ownership (title) of the goods passes" |
+
 **Decisions and records cited.** D-114 one product, no versions (`.review-channel/lead-decisions.md` D-114); L-442 no
 vendors, official routes (`docs/inbox/leads.md` L-442); ADR-037 accepted 2026-12-16 (L-451, L-453, L-455); L-500
 PRINCIPLES 12 widened (`docs/inbox/leads.md` L-500); INV decisions by number (`docs/drafts/items-inventory-scope.md`
@@ -1232,16 +1253,16 @@ Checked in round 3 against our own product. No conflict is left open; the one fo
 | `docs/domain/RULES.md` §3 entitlement chain | Purchase features follow the chain: agreement ceiling, company default, branch override (`GOODS_RECEIPT` is branch-scoped); new rows off by default; J1's go-live gate applies |
 | RULES §7 books belong to companies | One order per company (S6); group agreements cross only through their own ADR-036 section (decision 10); inter-company is a marker (decision 18) |
 | RULES §8 franchise | `GROUP_PURCHASE_AGREEMENTS` reaches a franchise only by opt-in (decision 10) |
-| RULES §10 (limits; `0` = unlimited only for agreement limits, as the leads word it, L-514) | Every Purchase cap, tolerance and re-approval % is NOT NULL, `>= 0`, no unlimited; `0` = nothing passes (§5.2, M6) |
+| RULES §10 (limits; `0` = unlimited only for agreement limits, L-516) | Every Purchase cap, tolerance and re-approval % is NOT NULL, `>= 0`, no unlimited; `0` = nothing passes (§5.2, M6) |
 | PRINCIPLES 9 (connectors) | §2.15: every outside service on an ADR-037 port, direct route first; FBR lookup as an ADR-037 amendment |
 | PRINCIPLES 10 (one job, one place) | Touchless cap in AL; re-approval and carry-over in the shared approval model; duty pairs system-wide; one cost-hiding rule per document; blind receiving with Inventory; one import and PDF path; landed cost, GRNI, approvals engine and the receipt check each in one place |
 | PRINCIPLES 11 (decide at the source) | Release words fixed in `design-brief-common.md`; retention as one pack table; "our tax ids on every document" as a document-output rule (lead list, §11) |
-| PRINCIPLES 12 (sources) | §12 sources, §8 not verified, code pins at `ef98c813`, decisions by number |
+| PRINCIPLES 12 (sources) | §12 sources, §8 not verified, code pins at BE `ef98c813` (rounds 1-3) and `98886f97` (round 4 facts), decisions by number |
 | Product promise, Mastery and precision (D-120, `docs/product/mastery-and-precision.md`) | No dead ends: the last-resort Owner release of a held bill (decision 3, Jabran: confirm); a second person where money moves: purchase returns (`PURCHASE_RETURN`) and the bill enterer on touchless bills (decision 4, Jabran: confirm). Exact numbers: PPV nets to zero, GRNI only against a posted receipt, invariants in §6.2; never lose work: a bill awaiting receipt stays a draft (S13); what you see is what you sign: order versions (decision 7), our tax ids on the order (PO6); minimum effort: price from agreement (decision 15), carry-over of approvals (decision 6) |
 | Design system (`NeoERP-App/docs/design/`) | No screen is designed in this scope; every Purchase screen goes through the DS and page-anatomy rules at its slice's design step. Copy and import reuse the shared import flow (IX9) |
 | Approved Inventory scope and INV-0 plan | §9; the Receipt is Inventory's (decision 1); landed-cost role J3 including N3; blind receiving and cost hiding with Inventory (J4, INV decision 18) |
 | Accounts (C, D, E, document output) | §5.2 lists every change; C-28 unchanged for Purchasing-created bills (S22); C-29, docout and pack items on the lead list (§11) |
-| Approval limits and the shared approval model | Kinds `PURCHASE_REQUISITION`, `PURCHASE_ORDER` with the 4.11 Owner flag (S8, S9); AL amendments for the cap, re-approval and carry-over (§5.2) |
+| Approval limits and the shared approval model | Kinds `PURCHASE_REQUISITION`, `PURCHASE_ORDER`, `PURCHASE_RETURN` with the 4.11 Owner flag (S8, S9); the cap, re-approval and carry-over in AL-SHARED (decided by both leads, Accounts roadmap) |
 
 ## 14. Round 4 (cross-lead verdict, `docs/agents/purchase-scope/verdict-crosslead-newmac.md`; L-512, L-513, L-514)
 
@@ -1279,8 +1300,26 @@ verdict found them right.
 
 **For the lead (round 4):**
 1. Point `docs/agents/inventory/inv-0-plan.md` §4 at the Accounts roadmap section "Accounts prerequisites for
-   Purchasing and Inventory", including ACC-CONTROL-KINDS, which INV-0 §4 now files under ACC-STOCK-LINES. Do the
+   Purchasing and Inventory" (done by the new Mac in WS `3d3816e`). Do the
    same for its AL-SHARED reference.
 2. Decide AL-SHARED with the new Mac.
 3. Add a backlog row for the attest flow (LG8), with the `COST_CENTRE_OWNER` resolver as its trigger (verdict L6).
 4. Tell Jabran the two "confirm" lines (decisions 3 and 4) and ask decision 20.
+
+## 15. Round 5 (re-check of round 4 and AL-SHARED; L-523)
+
+Read 2026-12-17: `docs/agents/purchase-scope/recheck-round4-newmac.md` (READY with F1-F7) and
+`docs/agents/approval-limits/al-shared-read-newmac.md` (C1-C9).
+
+| Item | What changed | Where |
+|---|---|---|
+| F1 decision 20 | "Risk passes", not ownership (ICC); ERP-Q1 decides when goods on the way count as stock; the cost of yes is named (PUR-13 grows; Inventory's in-transit place and receipt, which the new Mac reserves in INV-0 if Jabran says yes) | §7.3 decision 20, GR12, §9.1 L9, §12 ICC1 |
+| F2 decision 3 | "Even when the Owner is the buyer"; "no one else" is read fresh and fails closed | §7.3 decision 3 |
+| F3 decision 4 | "Entered or last changed the bill"; no dead end (the bill waits for an approver; the Owner is the audited exception) | §7.3 decision 4 |
+| F4 decision 6 | Two sentences; the summary row says "that named the supplier"; cumulative carry-over (C7) | §7.3 |
+| F5 stale lines | RULES §10 is done (L-516); `PURCHASE_RETURN` in §13; both code pins named | §5.2, §13 |
+| F6 sizes | Every Accounts prerequisite row has a size, a risk and an owner; the stale INV-0 sentence is removed | Accounts roadmap |
+| F7 PK importer gate | Cited as INV-G3 (new Mac, BE) | §6.1, §14 lead list |
+| C1-C9 | Folded into AL-SHARED exactly as the new Mac wrote them, with the five automatic checks; the section is marked decided by both leads | Accounts roadmap "AL-SHARED" |
+
+The three Jabran lines (decisions 3, 4 and 20) are rewritten in plain words, with the recommended option first.

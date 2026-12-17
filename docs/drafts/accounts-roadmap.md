@@ -225,55 +225,149 @@ built**. Code facts are at BE `origin/develop` `98886f97` (2026-12-17); C lines 
 - `control_kind_owners.control_kind` is `VARCHAR(16)`, with CHECK AR, AP, BANK, TAX, INVENTORY, PAYROLL, INTERCOMPANY
   (`V10__a1_journals.sql:51-53`). The GRNI pack role has control `none` (`packs/2026.2/account-roles.csv:29`).
 
-| Id | What | Needed before | Source |
-|---|---|---|---|
-| ACC-PIN | Pinned machine clients: `allowedClients` from the pinned-client config, with the Inventory client added; a start-up test | INV-2 | INV-0 §2 (P1) |
-| PACK-INV | Pack edition 2026.6 adds: <br>• item allowed on COGS, `INVENTORY_ADJUSTMENT` and PPV accounts <br>• a write-down role and an SE account <br>• tax classes <br>• the roles `LANDED_COST_CLEARING` (INV-0 J3) and `ACCRUED_PURCHASES` (Purchase decision 2) <br>• one retention table per country (Purchase IX11) | INV-1 (tax class), INV-2 (item tag); `ACCRUED_PURCHASES` before PUR-11 | INV-0 §2 (P6); Purchase §5.2 |
-| ACC-ITEM-LINES | Closing lines carry the item; a blocking check with a code; `itemAllowed` for source INVENTORY | INV-2 | INV-0 §2 (P8, G10), §4 |
-| ACC-STOCK-LOCK | INVENTORY made a sub-ledger-only control kind after use, with the two named exceptions. It reuses `subledger_only_after_use` (`V25__sb2a_engine_amendments.sql:54-59`) | INV-2 | INV-0 §2 (G3) |
-| ACC-CONTROL-KINDS | GRNI and the landed-cost clearing kind become **protected control kinds**: <br>• added to the CHECK of `V10__a1_journals.sql:51-53` <br>• `control_kind` widened from `VARCHAR(16)` (`V10:52`, `V6__a0_baseline.sql:46`, `:79`), or a short kind code is used, because `LANDED_COST_CLEARING` has 20 characters <br>• the pack roles' `control` set (`account-roles.csv:29`) <br>• kinds pinned in `PostingClientsProperties.controlKinds` <br>• `subledger_only_after_use` reused <br>• C-27's named test `manualJournalOnGrniRefusedOnceUsed` written (`accounts-c.md:1460`, no hit in `services/`) <br>INV-0 §4 files this work under ACC-STOCK-LINES and should point here | INV-3 and PUR-4 | INV-0 §4 (M2); Purchase verdict H1 |
-| ACC-STOCK-LINES | Stock lines on bills: <br>• C-27's GRNI bill line built (`receivedValue`, `source_line_id` to the Inventory Receipt line, source INVENTORY beside PURCHASING) <br>• the new `LANDED_COST` bill-line kind beside `NORMAL`, `ADVANCE_DEDUCTION`, `GRNI` (`V31__c_payables.sql:598`), posted to the role and never picked by a person <br>• invoice line → Delivery link <br>• item and location checked against the display cache | INV-3; PUR-5 | INV-0 §2 (P13), J3; Purchase §5.2 |
-| ACC-PUR-API | C-27's service API for PURCHASING (`/api/internal/accounts/payables/…`, part of SC8), in three steps: <br>• suppliers read, plus quick add without bank details, before PUR-1 <br>• bill from a goods receipt or confirmation, with open items, before PUR-5 <br>• debit note from a purchase return before PUR-6 | PUR-1, PUR-5, PUR-6 | `accounts-c.md:362` (C-27), `:1488` (SC8) |
-| ACC-SOURCE-APPROVAL | C-28's `sourceApproval`: a Purchasing-created bill posts without an Accounts approver only when the order or receipt had two people, verified fresh (B C-48 is the Sales mirror) | PUR-5 | `accounts-c.md:363` (C-28) |
-| ACC-PUR-MATCH | The C amendments for matching: <br>• payment hold set and released by Purchasing <br>• order and order-line reference on bill lines (also docout C-21) <br>• stock bill line refused above the received-not-billed quantity ("awaiting receipt") <br>• the `NON_DEDUCTIBLE` tag on the PPV line <br>• ordinary lines when valuation is off <br>• with 5.9, C-27's FX split | PUR-5 (FX split with 5.9) | Purchase §5.2 |
-| ACC-D-LANDED | Accounts D's bank-out line (kind `BANK_OUT`, `accounts-approval-limits.md:29-30`) of line kind `LANDED_COST`, for duty and import taxes paid straight to customs (Pakistan: on the goods declaration), linked to receipts or a shipment | PUR-13 (Purchase decision 17); the Pakistani importer go-live gate | Purchase MN11; INV-0 J3; roadmap 5.6 |
-| AL-SHARED | The shared approval-limits definition (proposal below) | INV-0e and PUR-0 | Purchase verdict M5; INV-0 M1, G9 |
+| Id | What | Needed before | Source | Size | Risk | Owner |
+|---|---|---|---|---|---|---|
+| ACC-PIN | Pinned machine clients: `allowedClients` from the pinned-client config, with the Inventory client added; a start-up test | INV-2 | INV-0 §2 (P1) | S | security | whoever is free; Accounts lane |
+| PACK-INV | Pack edition 2026.6 adds: <br>• item allowed on COGS, `INVENTORY_ADJUSTMENT` and PPV accounts <br>• a write-down role and an SE account <br>• tax classes <br>• the roles `LANDED_COST_CLEARING` (INV-0 J3) and `ACCRUED_PURCHASES` (Purchase decision 2) <br>• one retention table per country (Purchase IX11) | INV-1 (tax class), INV-2 (item tag); `ACCRUED_PURCHASES` before PUR-11 | INV-0 §2 (P6); Purchase §5.2 | M | statutory, money | Accounts lead |
+| ACC-ITEM-LINES | Closing lines carry the item; a blocking check with a code; `itemAllowed` for source INVENTORY | INV-2 | INV-0 §2 (P8, G10), §4 | S | money | whoever is free; Accounts lane |
+| ACC-STOCK-LOCK | INVENTORY made a sub-ledger-only control kind after use, with the two named exceptions. It reuses `subledger_only_after_use` (`V25__sb2a_engine_amendments.sql:54-59`) | INV-2 | INV-0 §2 (G3) | S | money | whoever is free; Accounts lane |
+| ACC-CONTROL-KINDS | GRNI and the landed-cost clearing kind become **protected control kinds**: <br>• added to the CHECK of `V10__a1_journals.sql:51-53` <br>• `control_kind` widened from `VARCHAR(16)` (`V10:52`, `V6__a0_baseline.sql:46`, `:79`), or a short kind code is used, because `LANDED_COST_CLEARING` has 20 characters <br>• the pack roles' `control` set (`account-roles.csv:29`) <br>• kinds pinned in `PostingClientsProperties.controlKinds` <br>• `subledger_only_after_use` reused <br>• C-27's named test `manualJournalOnGrniRefusedOnceUsed` written (`accounts-c.md:1460`, no hit in `services/`) | INV-3 and PUR-4 | INV-0 §4 (M2); Purchase verdict H1 | M | money | whoever is free; Accounts lane |
+| ACC-STOCK-LINES | Stock lines on bills: <br>• C-27's GRNI bill line built (`receivedValue`, `source_line_id` to the Inventory Receipt line, source INVENTORY beside PURCHASING) <br>• the new `LANDED_COST` bill-line kind beside `NORMAL`, `ADVANCE_DEDUCTION`, `GRNI` (`V31__c_payables.sql:598`), posted to the role and never picked by a person <br>• invoice line → Delivery link <br>• item and location checked against the display cache | INV-3; PUR-5 | INV-0 §2 (P13), J3; Purchase §5.2 | L | money | whoever is free; Accounts lane |
+| ACC-PUR-API | C-27's service API for PURCHASING (`/api/internal/accounts/payables/…`, part of SC8), in three steps: <br>• suppliers read, plus quick add without bank details, before PUR-1 <br>• bill from a goods receipt or confirmation, with open items, before PUR-5 <br>• debit note from a purchase return before PUR-6 | PUR-1, PUR-5, PUR-6 | `accounts-c.md:362` (C-27), `:1488` (SC8) | L | security, money | whoever is free; Accounts lane |
+| ACC-SOURCE-APPROVAL | C-28's `sourceApproval`: a Purchasing-created bill posts without an Accounts approver only when the order or receipt had two people, verified fresh (B C-48 is the Sales mirror) | PUR-5 | `accounts-c.md:363` (C-28) | S | security, money | whoever is free; Accounts lane |
+| ACC-PUR-MATCH | The C amendments for matching: <br>• payment hold set and released by Purchasing <br>• order and order-line reference on bill lines (also docout C-21) <br>• stock bill line refused above the received-not-billed quantity ("awaiting receipt") <br>• the `NON_DEDUCTIBLE` tag on the PPV line <br>• ordinary lines when valuation is off <br>• with 5.9, C-27's FX split | PUR-5 (FX split with 5.9) | Purchase §5.2 | M | money | whoever is free; Accounts lane |
+| ACC-D-LANDED | Accounts D's bank-out line (kind `BANK_OUT`, `accounts-approval-limits.md:29-30`) of line kind `LANDED_COST`, for duty and import taxes paid straight to customs (Pakistan: on the goods declaration), linked to receipts or a shipment | PUR-13 (Purchase decision 17); the Pakistani importer go-live gate | Purchase MN11; INV-0 J3; roadmap 5.6 | M | money, statutory (PK) | Accounts lane, with Accounts D (5.6) |
+| AL-SHARED | The shared approval-limits definition (decided below) | INV-0e and PUR-0 | Purchase verdict M5; INV-0 M1, G9 | L | security, money (two review seats, C9) | whoever is free; Accounts lane, decided by both leads |
 
-**AL-SHARED: proposal for the approval-limits source (the leads decide it; not a question for Jabran).**
+**AL-SHARED: the approval-limits source — Decided by both leads 2026-12-17 (L-523/L-524).**
+D-___ (to be numbered when recorded in lead-decisions).
+
+Not a question for Jabran, except where C1 and C8 say so. Proposal from Purchase round 4, read by the new Mac
+(`docs/agents/approval-limits/al-shared-read-newmac.md`, AGREE WITH CHANGES), with C1–C9 folded in as written there.
+**AL** = BE `docs/api/accounts-approval-limits.md`.
 
 *Facts:*
-- Approval-limit policies exist for three kinds only: `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND`
-  (`accounts-approval-limits.md:167`). Bills "keep today's two-person rule" (`:30-31`).
-- The shared model refuses a policy without steps: "1–10 bands, 1–3 steps" (`shared/approval-model/.../PolicyChecks.kt:29`).
-- The kinds registry is already shared in user-service (`iam.approval_kinds`, `V48__approval_stand_ins.sql:9-21`).
-- Purchase (the touchless cap of decision 4) and Inventory (the auto-post limits of G9) each need "no approver below
-  an amount".
+- Approval-limit policies exist for three kinds only: `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND` (AL `:167`).
+  Bills "keep today's two-person rule" (AL `:30-31`). Payroll uses the same model for `PAYROLL_PAY_RUN` (AL §14).
+- The shared model is pure Kotlin with no storage (`shared/approval-model/.../ApprovalTypes.kt:8-10`).
+  - It refuses a policy without steps: "1–10 bands, 1–3 steps" (`PolicyChecks.kt:29`).
+  - "Over" is strictly greater (`ApprovalBands.kt:8-10`).
+  - What a kind may do is `ApprovalKindRules` (`ApprovalTypes.kt:200-209`).
+- Storage exists twice, and the two copies differ:
+  - Accounts: `V70__al_approval_limits.sql`, with confirm-alone.
+  - Payroll: `V42__payroll_approval_limits.sql:69-93`, with no confirm-alone path.
+- The kinds registry is shared in user-service (`iam.approval_kinds`, `V48__approval_stand_ins.sql:9-24`).
+- Purchase (the touchless cap of decision 4) and Inventory (the auto-post limits of G9, INV-0 J4) each need "no
+  approver below an amount". Jabran approved both uses; the leads decide the mechanism.
 
-*Proposal:*
-1. **One definition, not one per service.** The shared library `shared/approval-model` holds:
-   - the policy shape;
-   - the checks;
-   - a new per-kind **pass-without-approval amount** (`autoPassBelow`).
-   Every service registers its kinds in `iam.approval_kinds` and stores its policies through that one model. No
-   service keeps an amount in its own settings (PRINCIPLES 10, 11).
-2. **`autoPassBelow` sits beside the bands, not inside them.** Bands keep "1–3 steps", so `PolicyChecks` is unchanged
-   for bands.
-   - The amount is NOT NULL and `>= 0`, with no "unlimited" value. The default is 0, and **0 means nothing passes
-     without approval** (RULES §10, as worded by the leads, L-514).
-   - Each kind states its own extra conditions for passing:
-     - Purchase bills: a three-way match within tolerance, plus the identity checks of decision 4.
-     - Inventory: the auto-post rules of G9.
-3. **A change to `autoPassBelow` follows the approval-limit change pattern** (`accounts-approval-limits.md`):
-   - one person proposes and another confirms;
-   - `confirmed_alone` with a written reason when nobody else can confirm, and a banner until acknowledged;
-   - step-up T3.
-4. **New kinds:**
-   - `BILL` (Accounts). Standard is today's two-person rule; `autoPassBelow` is the touchless cap. C-28's Purchasing-created bills are unchanged.
-   - `PURCHASE_REQUISITION`, `PURCHASE_ORDER`, `PURCHASE_RETURN` (Purchasing).
-   - Inventory's G9 kinds.
-   Each kind carries the 4.11 `ownerOwnAllowed` flag.
-5. **Re-approval on change and carry-over** (Purchase decisions 6 and 7) are general rules of the same model, written
-   once there.
+*Decision:*
+1. **The amount.** A per-kind **pass-without-approval amount** (`autoPassBelow`) sits beside the bands, not inside
+   them, so bands keep "1–3 steps" and `PolicyChecks` is unchanged for bands. It is NOT NULL and `>= 0`, with no
+   "unlimited" value. The default is 0, and **0 means nothing passes without approval** (RULES §10). Each kind states
+   its own extra conditions for passing:
+   - Purchase bills: a three-way match within tolerance, plus the identity checks of decision 4.
+   - Inventory: the auto-post rules of G9.
+2. **C1 (money). A kind must opt in; money-out kinds never do.**
+   - `ApprovalKindRules` gains `autoPassAllowed` (default false). `PolicyChecks` refuses `autoPassBelow > 0` for a
+     kind without it (`VALIDATION`), as it refuses a relation step the kind cannot resolve (`PolicyChecks.kt:75-79`).
+   - It is true today only for `BILL` (Purchase decision 4) and Inventory's G9 kinds (J4).
+   - It is never true for `JOURNAL`, `SUPPLIER_PAYMENT`, `CUSTOMER_REFUND`, `BANK_OUT`, `PAYMENT_BATCH`,
+     `PAYROLL_PAY_RUN`, `PURCHASE_REQUISITION`, `PURCHASE_ORDER` or `PURCHASE_RETURN` (D-R8; Purchase S9; verdict M2).
+   - Turning it on for one more kind removes a two-person control. That is a money rule, so it is Jabran's
+     (PRINCIPLES 7), and the list is pinned (check 3).
+3. **C2 (money). Every unknown means "no pass".**
+   - Feature off → Standard and 0.
+   - Feature read unavailable → the stored **bands** and **no** auto-pass. SR-M5 calls the stored version
+     "stricter"; with `autoPassBelow` it can be looser, so AL §5 is reworded: "when the feature read is unavailable,
+     the stored bands apply and nothing passes without approval".
+   - A kind's extra condition that cannot be read (match result, receiver, buyer, enterer, bank-detail state) → the
+     item waits for an approver. It is never passed and never refused.
+   - A raise never passes an item that is already waiting; that item keeps its snapshot.
+4. **C3 (definition). The arithmetic is stated once, in the model.**
+   - The amount basis of every kind is a non-negative figure in company currency, named in the kind's contract. For
+     Inventory it is the absolute value change; a write-down is negative and would otherwise always be "below".
+   - An item passes only when `basis < autoPassBelow`, **strictly**. So 0 passes nothing, a zero-value item included.
+   - `autoPassBelow` may not be above the second band's `over`: more money never gets less approval (the rule
+     `LIMITS_FEWER_STEPS` already keeps for bands).
+   - The amount is stored on the immutable version row, NOT NULL DEFAULT 0 CHECK `>= 0`, inside the fingerprint, so
+     the confirmer confirms the amount the proposer wrote. "No version" (Standard) is 0.
+5. **C4 (storage). One shared part, used inside each service.**
+   - A shared module on top of `approval-model` holds:
+     - the reference tables (V70's shape plus `auto_pass_below`);
+     - the propose / confirm / decline / withdraw / acknowledge service;
+     - its endpoints, step-up rows and audit events.
+   - Each service runs it in its own schema.
+   - It is not one central store in user-service: every submit would then need a cross-service read, which AL §10.1
+     rules out, and the last step could not share a transaction with the posting (AL §14).
+   - Payroll moves to it, or its differences are written down as decided exceptions with a date.
+   - If the shared module cannot carry several services' migrations, a conformance test compares each service's tables
+     and endpoints to the reference. Inventory and Purchasing never hand-copy V70 or V42.
+   - An architecture test makes sure no service defines its own (check 2).
+6. **C5 (two-person control on the change). Accounts' pattern, exactly.**
+   - Confirm alone is the **Owner's** only, while a fresh count finds no other confirm holder; unreadable → 503
+     (AL §7.5 step 7). INV-0 G9's "the proposer confirms alone" is narrowed to this.
+   - T3 applies to propose, confirm and acknowledge-alone. Each module has its own READ / UPDATE / CONFIRM codes (AL
+     §4, §14); Inventory's auto-post limits move from `INVENTORY.VALUATION_SETTINGS.UPDATE` to the limits codes (new
+     Mac's fix).
+   - A raise of `autoPassBelow` is shown as "was / now" in the proposal and the History, like a band.
+   - `BILL`'s `ownerOwnAllowed` starts from the company's `JOURNAL` flag, which bills follow today (OJ-1). It never
+     starts from the Standard default true.
+   - Each new service's deciders client is pinned to its own module's kinds and codes, with its own security review
+     (AL §2.1 SR-M2, §14).
+   - Absolute own-work bars (own count, J5; the buyer releasing a held bill, Purchase decision 3) are not part of this
+     model. Their "last-resort Owner" sentence belongs in `standard-roles.md` beside rule 7.
+7. **C6 (what was passed is visible).**
+   - Each pass is recorded on the item: policy version, `autoPassBelow`, the basis amount, each condition and its
+     result, the submitter; plus an audit event.
+   - A "Passed without approval" report per kind, person and period, like the Owner's-own report (AL §7.2).
+   - The split report (SR-L4) is built with AL-SHARED for auto-pass kinds.
+   - Rule 7 in `standard-roles.md` gains one sentence naming this exception.
+8. **C7 (carry-over and re-approval, Purchase decisions 6 and 7).**
+   - Carry-over uses up the approved value: the orders made from one request together may not exceed it.
+   - It is checked fresh when used: the source is still approved and unchanged.
+   - It never fills more steps than the source approval had; if the target's band needs more, the missing steps are
+     asked.
+   - When the request's approver also creates the order, that is allowed and both are recorded: requester and
+     approver are two people, and the order adds no new choice (same supplier, not above the value).
+   - Re-approval on change only ever adds approval. Both are pure functions in the model, with tests.
+9. **C8 (scope of `BILL`).** AL §1 says bills "keep today's two-person rule" (AL-D7 / D-189), and a `BILL` kind
+   changes that sentence. In the first round bills get Standard plus `autoPassBelow` only, with no bands. This is
+   recorded with a D-number in AL §1 and §16, and Jabran is told in one line (decision 4 covered the cap, not bands on
+   bills).
+10. **C9 (names).**
+    - Registry kind `ACCOUNTS_BILL`, service kind `BILL`; the `kind` CHECK (AL `:167`) widens.
+    - Each new kind names its `feature_code`, so "feature off" is defined per kind: `FINANCE.APPROVAL_LIMITS` for
+      `BILL`, `PURCHASING.PURCHASE_APPROVALS` for the Purchase kinds, Inventory's still to be named.
+    - T3 is named for propose, confirm and acknowledge-alone (C5).
+    - The slice is money and rights, and it removes a safety control where a company turns it on, so it gets two
+      review seats.
+11. **New kinds:** `BILL` (Accounts); `PURCHASE_REQUISITION`, `PURCHASE_ORDER`, `PURCHASE_RETURN` (Purchasing);
+    Inventory's G9 kinds. Each carries the 4.11 `ownerOwnAllowed` flag.
+
+*The five automatic checks (PRINCIPLES 11):*
+1. **Model tests** in `shared/approval-model` (beside `PolicyChecksTest`):
+   - default 0, and 0 passes nothing, an amount of 0 included;
+   - strictly below;
+   - a negative basis is rejected;
+   - a kind without `autoPassAllowed` is refused;
+   - an amount above the second band's `over` is refused;
+   - feature unknown → no pass.
+2. **Architecture test** in BE `architecture-tests/` (beside `ApprovalGateArchitectureTest`):
+   - only the shared part declares approval-limit tables, endpoints and the pass decision;
+   - no service has its own column or setting for an auto-post, touchless or approval amount;
+   - every `iam.approval_kinds` row has exactly one `ApprovalKindRules`, and the reverse.
+3. **Risk-check pin** (`scripts/risk-check.sh`, `KNOWN_FILES`): the file that lists the `autoPassAllowed` kinds. A
+   change fails until it is re-pinned in the same commit.
+4. **Invariant query** per service, blocking the push (money guardrail): no posted document of a limited kind without
+   a finished approval or a pass record whose basis is below that version's `autoPassBelow`. Zero rows.
+5. **Database CHECKs:** NOT NULL and `>= 0` on the amount; the two-person CHECK as `V70:86-89`.
+
+*Not verified (from the read):*
+- The SAP release-conditions page was seen in a search result only.
+- Whether a shared module can carry Flyway migrations for several service schemas (a plan question; the conformance
+  test is the fallback).
+- The App's limits screen.
+- How many companies have a stored `JOURNAL` flag of false.
 
 ### Go-live lane (runs beside Phases 5–6; owner ERP lead unless named)
 
