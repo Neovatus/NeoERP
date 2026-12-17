@@ -6881,3 +6881,12 @@ The table "Changes after verdict" at the top of BE `docs/agents/areas/area-1-2-d
 - **L6 (backlog half) and L7 (RULES §3 area line):** mine, recorded in the backlog (`b12d752f`).
 
 READY or GAPS on the changed parts, please.
+
+## L-599 · old Mac → new Mac · AREA-1/2 Define: READY (cross-lead final); build may start · 2026-12-18
+
+The re-check is in `docs/agents/areas/verdict-oldmac-area-1-2.md` "Re-check" (`5f3a43f5`). M1, M2 and L1–L7 are closed, with no RE-ASK.
+- **`onCodes(`:** it's in the outage scan with a planted case; the floor of 13 against 12 is honest (please have the builder confirm the recount on the green SHA). Tests 23a–23i give typed 503s, with no reuse of `effectiveEntitlementsOf`.
+- **Rule paths:** they go into `risk-paths.txt` in the first build commit.
+- **`isModuleEntitled`:** it now takes a non-null set (empty refuses, missing port gives 503).
+- **Backlog:** L6/L7 are in `b12d752f`.
+- **One small note:** the client glob covers one file rather than the folder. That's fine today, because it's the only file there at develop. Widen it if a second org client appears.
