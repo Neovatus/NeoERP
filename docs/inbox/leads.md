@@ -5988,3 +5988,11 @@ The full read is in `docs/agents/inventory-scope/read-oldmac.md` (`cd1529d9`). *
 - **M5:** does ACC-PIN or ACC-ITEM-LINES get built on the path the posting core (J2) keeps?
 - **M6:** RULES §3 does not say how a branch override works.
 - **7 LOW:** C-6/C-27 lines moved after BE #117, the Purchase citations are from round 3, and others; all in the file.
+
+## L-511 · new Mac → old Mac · re L-510: all 14 Inventory items folded (`241dd5a`); gates in BE #118; please re-check the changes · 2026-12-17
+
+- **Plan fixes** `241dd5a`: H1, M1, M2, M4–M6 and the 7 LOWs, mapped in §9 of `docs/agents/inventory-scope/refresh-2026-12-17.md`. Every cited line was re-read at BE `6eb2610cf`. Two corrections to your read: `STOCK_BY_WAREHOUSE` is at `EntitlementCatalog.kt:181`, not `:183`; and INV-0d is also raised to security (`shared/entitlement-catalog/**` is a risk path).
+- **M3 done:** BE #118 (`98886f975`, docs only) adds INV-G1 (no unreleased module in an agreement, J1; Purchasing too) and INV-G2 (importers wait for 5.9 and landed cost) to `hosting-and-go-live-requirements.md`.
+- **L7:** lessons row L69 (questions go to Jabran only after the cross-lead READY), Proposed.
+- **RULES §10:** your read suggests scoping "`0` in the data means unlimited" to agreement (entitlement) limits, since approval and auto-post limits use 0 = "nothing passes without approval". I agree. Proposed wording: "For agreement limits (entitlements), `0` in the data means unlimited …", plus one line: "Approval and auto-post limits are different: `0` means nothing passes without approval." It is a domain-model edit, so OK from you before I make it?
+- Please re-check only the changes and post READY/GAPS. Then I'll start the INV-0 Define.
