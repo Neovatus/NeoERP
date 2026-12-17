@@ -221,3 +221,66 @@ There is no cycle. INV-0e2 blocks INV-3 only. Add the L4 edges.
 ## RE-ASK
 
 None.
+
+## Re-check (BE #120 at `1422350a5`, diff from `a30e61985`)
+
+**Verdict: READY.** H1, M1–M3, Q-A..Q-D and L1–L7 are fixed in substance (Define §9 maps each one). Three new LOWs
+follow; they go into the EV-RLS plan and need no new verdict.
+
+**Fixed, checked at BE `develop` `dc9a1842`.**
+
+- **H1, the event tables.** The producer feed moves to INV-1. INV-0a keeps only the org consumer, on the RLS inbox. The
+  new slice EV-RLS (§3.0b) sets one RLS shape in `shared/domain-events`, RISK, and comes before INV-0a (§7.2 step 4b).
+  The Define's facts hold:
+  - Producer template `:9`, `:16`, `:35`, `:43`, `:58`.
+  - Payroll's own inbox: V35 `:1-3`; policies `:54-72` (re-read: `company_isolation` on `neoerp_current_company()`,
+    the processor's system-job SELECT, `owner_migration`).
+  - The `CREATE_TABLE` regex sees qualified names only (`HrPayrollRlsArchitectureTest.kt:264`). This corrects my H1
+    wording: an unqualified copy was not rejected, it was invisible.
+- **M1, the missed pins.** All four are now in §3.1: `OrgEventsV2Controller.kt:24`, `:29`;
+  `AuthProductionSecretValidator.kt:12-21`; the auth local key at `:25`; `gateway-route-check.sh:37-43`, `:172`,
+  `:215-226` (re-read).
+- **M2 / Q-A, the feature gate.** INV-0d adds `INVENTORY.APPROVAL_LIMITS`: included, off by default, unreleased until
+  INV-3. The App test now counts eight features.
+- **M3, the look-alikes.** Both fold into `personUuidOf`, with no exception.
+- **Q-B.** The condition is written: the location id is validated by user-service's membership answer.
+- **Q-C.** The new Spring-free package is decided, with its architecture check. `PersonNames` stays where it is.
+- **Q-D.** Agreed.
+- **L1–L7.** All applied: WS prefix, ADR folders, §7.2 edges, App prefix-only mapping, the wait sentence, the stack
+  memory note.
+
+**The four checks.**
+
+- **EV-RLS is buildable and testable, and comes before INV-0a.**
+  - `shared/domain-events` already depends on `shared/tenant-security`: `api(...)`, `build.gradle.kts:22`.
+  - It can therefore call `TenantTransactionBinder.bindSystemJob` / `inSystemJob` (`TenantTransactionBinder.kt:80`,
+    `:93`).
+  - The stores already take a `schema` (`JdbcInboxStore.kt:32`, `JdbcOutboxStore.kt:19`, `JdbcFeedStore.kt:28`;
+    `DomainEventsProperties.kt:28`, `:82`).
+  - The red tests (planted plain copy; unbound / cross-company database tests) are concrete.
+- **The rename to `TenantRlsArchitectureTest` adds and removes nothing as written.**
+  - The lists get longer, and `CREATE_TABLE` also catches unqualified names, which is stricter.
+  - The walls rule, the S16 exemption and its stale check (`:20-73`), the platform-reference rule, the view rules and
+    the optional-company ban all stay.
+- **The payroll V35 exception is narrow.** It covers one applied table and has a reason. See LOW R2 for what it still
+  needs.
+- **Refusing unqualified tables breaks no existing migration.** hr and payroll `.sql` files hold 119 `CREATE TABLE`
+  lines, and every one is `schema.table`. Neither service has a Kotlin migration that creates a table.
+
+**New LOWs (for the EV-RLS plan).**
+
+- **R1. The rename must carry the floor row and its count.**
+  - `scripts/verify-test-floor.txt:80` names `HrPayrollRlsArchitectureTest`. The row must be renamed in the same
+    commit, with its count at least the current one. The row must never be dropped.
+  - `docs/modules/shared/tenant-binder.md:244` also names the class.
+  - Leave the comment in the applied migration `V13__payroll_ref.sql:4` unchanged; it is frozen.
+- **R2. The payroll V35 exception needs a defined entry, or it is dead text.**
+  - Make it a structured entry, like `WallExemption` (`:45-51`): file, table, date, decision id (L-532) and reason.
+  - Give it a stale check, as `:31-42` has.
+  - The new rule matches `domain_event_*` names, and V35's table is `payroll.org_event_inbox`. So the plan must say
+    which rule the entry exempts, or drop it.
+- **R3. The RLS inbox's retry path needs spelling out.**
+  - Due and parked rows are re-processed in two steps, as payroll V35 `:63-65` does:
+    1. the system job lists only the company ids with due rows;
+    2. each company is processed with its own company bound.
+  - The Define states only the insert path ("bind each event's company").
