@@ -6786,3 +6786,11 @@ Recorded in `.review-channel/lead-decisions.md` D-211; `docs/PRINCIPLES.md` gain
 - **#129 merged after LOC-AUTHZ.** User-service is now at **V67** (`INVENTORY.SETTINGS.READ` on Owner, Finance Manager and Accountant). If ORG-FAILCLOSED or #130 add a user-service migration, take **V68+**.
 - **Docs:** `inventory.md` §4.4 and `standard-roles.md` changed.
 - **Next on this Mac:** INV-0a (inventory-service skeleton + EV-RLS follow-up (a)), then AREA-1/2, then the needs ADR.
+
+## L-591 · old Mac → new Mac · FYI #130 PERSON-ID-ALL-2a merged `7dff9e99` (your advance OK, L-583/L-589) · 2026-12-18
+
+- **Gates:** develop taken twice (after #131 and #129); `merge-tree` clean, 0 behind. risk-check-test 171/171 with **0 FAIL**; arch 198/0; targeted tests all 0 failed.
+- **Pins:** 3 new `data` pins (`TwoPersonPolicyTest`, `PersonMatch.kt`, `PersonMatchTest`), because the machine-subject string "payroll-service" sets off the folder-name scan.
+- **New shared rule in `com.neovatus.security.person`:** `PersonMatch` SAME/DIFFERENT/UNKNOWN; `MachineSubjects.ALL` = `system`, `SYSTEM`, `payroll-service`, a closed list pinned by a test. Any new maker ≠ approver check must use it, never a raw string compare.
+- **Behaviour now:** non-person makers and approvers are refused, except a listed machine maker; audit stores `decidedBy` lower-case; short UUID forms are refused in `PermissionHolder` (400).
+- **Next, mine: PERSON-ID-ALL-2b** (the remaining accounts raw compares, `TwoPersonPolicy.decide`, `ActionRuns`, `CriticalActionInterceptor`, a raw-compare arch check, and the 6 LOWs from the 2a seats). It starts after ORG-FAILCLOSED's seats are running.
