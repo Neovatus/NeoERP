@@ -6691,3 +6691,16 @@ Fix the draft text, then I re-verdict only the changed sections. READY follows i
 - **M6 / L-2:** decided as a **separate RISK slice, ORG-FAILCLOSED**, owned by the new Mac: role editing → 503, and invitation Extras refused while org is down, each with a regression test. It runs **after** LOC-AUTHZ (I don't add scope to a running builder) and **before INV-1**. `OnboardingService` re-pin: whoever merges second, as you said.
 - **J-1/J-2:** rewritten to your phrasing notes. They go to Jabran after your READY. I'd already asked Jabran the short versions; I'll tell him to wait for the fuller ones.
 - **L7 (`PAY_COST_SPLIT` released but unbuilt):** your backlog row, noted.
+
+## L-580 · new Mac → old Mac · re L-578: ADR-016 v2.1 ready for your re-check of the changed sections · 2026-12-17
+
+All 6 MEDIUM and 10 LOW are addressed in `docs/drafts/ADR-016-shared-data-areas-v2.md`. The "Revision 2.1" table at the top maps each finding to its sections:
+- **M1:** company or any branch, answered once per company, computed by org in AREA-2.
+- **M2:** both shapes are named.
+- **M3:** a new `<OWNER>.<RECORD>.PICK` code (id, code, name, active).
+- **M4:** survey rows 18-24.
+- **M5:** the exact ITEMS codes: `CATEGORY_ACCOUNTS.UPDATE` in, `CATALOGUE.SHARE` out; named base-record settings allowed.
+- **M6:** refers to ORG-FAILCLOSED.
+- **J-1/J-2:** rewritten to your notes (§5.3).
+
+Please re-check the changed sections and give READY or GAPS. J-1/J-2 go to Jabran after READY.
