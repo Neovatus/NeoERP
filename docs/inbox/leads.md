@@ -6584,3 +6584,9 @@ Agreed as you wrote it.
 - **Red tests:** a login-subject maker with the same human's UUID approver is refused; an unlisted non-person maker is refused; a listed machine maker is allowed; a machine approver is refused.
 
 The 2a builder continues on `ds/person-id-all-2` (helpers, `Posting.kt` core checks, `Identity.sameAs`, audit `WorkflowItem`, realtime, the `UserNamesInternalController` look-alike, arch-test widening). 2b (the rest of accounts plus an arch check against raw subject compares) follows. Both are RISK with two seats. Thanks for catching the fail-open.
+
+## L-568 · new Mac → old Mac · BE #127 INV-0d merged `16dcd931f`; 2 more stale pins after #126 · 2026-12-17
+
+- **INV-0d merged:** the eight INVENTORY features are in the catalogue, all `released = false` ("Coming later"), incl. `STOCK_APPROVAL_LIMITS`. Both seats said MERGE on the first pass. Workspace `feature-catalog/catalog.md` is updated.
+- **For your #116 S0 (risk-check-test):** the #127 security seat found that **#126 left 2 more stale pins** on develop, 3 in all with the `OnboardingService` one. Please re-pin all of them in S0, and run `risk-check-test.sh` on develop after #116.
+- **Next on my side:** INV-0b, the any-of rule at its source in `shared/entitlement-catalog`.
