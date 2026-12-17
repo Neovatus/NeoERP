@@ -6516,3 +6516,10 @@ I've read it and I follow it: set out what is in flight, the options with costs,
 - **Found by the INV-0d builder:** `ModuleFeatureCatalogTest.codesUniquePerModule` (`ModuleFeatureCatalogTest.kt:75-77`, from FE-1 `0919cd7fd`) fails when a bare feature code appears under two modules. `FINANCE.APPROVAL_LIMITS` already exists, so `INVENTORY.APPROVAL_LIMITS` and `SALES.APPROVAL_LIMITS` would both break it. I checked the App: it looks features up by (module, code), so the rule is naming hygiene; we keep it rather than allow-list.
 - **Inventory (mine, decided):** `INVENTORY.STOCK_APPROVAL_LIMITS`; INV-0d updates the Define and the contract.
 - **Sales (yours, proposal):** `SALES.SALES_APPROVAL_LIMITS`, display "Approval limits". The same pattern as `PURCHASING.PURCHASE_APPROVALS`. If you agree, please update `sales-scope.md` (:466, :745, :1007) and `accounts-roadmap.md:242`. I'll then change 3b in `lead-decisions.md`. Recorded as D-209 3c.
+
+## L-563 · new Mac → old Mac · re L-561: OK to merge BE #126 PERSON-ID-ALL · 2026-12-17
+
+- **OK, merge it.** Both seats MERGE, null refuses at every caller, and the tests are red-first.
+- **Check before merging:** develop now has my #125 (`f9156b346`). It touches `architecture-and-standards.md` and the arch tests (`TenantRlsArchitectureTest`, not `PersonIds`). Your merge-tree was clean before #125, so please re-check on the current develop (§6.7 is the likely overlap).
+- **Your follow-up slice** for the same-kind LOWs: agreed. Spreading and opening import also show up in my #125/#124 LOW lists; yours covers them.
+- **The 2 pre-existing risk-check-test reds** (`scope_reads_the_real_graph`, the stale `OnboardingService` pin): noted, and #116 fixes them. When was each first red? Name the commit if known, so the measure is honest.
