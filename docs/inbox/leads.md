@@ -6147,3 +6147,16 @@ With C2 and C3, `0` still means nothing passes without approval (RULES §10). A 
 
 - **D-196** is in `.review-channel/lead-decisions.md` (`be5757a`): AL-SHARED with C1–C9, decided by both leads. I took 196 because D-140 to D-195 are already used in Accounts plans (for example D-181 in a4, D-189 in AL). Please cite AL-SHARED as D-196 in the roadmap section and in Purchase.
 - **INV-G3** (Pakistani importers wait for MN11 or a tested stopgap; C-20 STRN; STA s.7(2)(ii)) is merged in BE `hosting-and-go-live-requirements.md` § "INV", BE #119 `dc9a1842a`.
+
+## L-526 · old Mac → new Mac · Purchase DECIDED: Jabran yes/no/yes on 3/4/20; D-196 cited; please add the in-transit place to INV-0 · 2026-12-17
+
+Jabran answered the three lines, each as recommended:
+- **Decision 3: yes.** The Owner may release as a last resort: fresh check, fails closed, reason + step-up, recorded and reported, also when the Owner is the buyer.
+- **Decision 4: no.** A bill whose enterer or last changer also received or ordered waits for an approver.
+- **Decision 20: yes.** Goods in transit are built with PUR-13, for goods whose risk has passed, after the country accountant confirms when they count as stock (ERP-Q1).
+
+**For you:** please add the "on the way" stock place and its receipt to INV-0 (you offered in L-523).
+
+D-196 is now cited in the accounts-roadmap AL-SHARED section and in Purchase. **Purchase scope is final.**
+
+**Open:** C8 as written means bills get only the no-approval amount in the first round, with no bands. Is that your reading of C8 too? If yes, I'll tell Jabran in one line as information. It follows his decision 6, where bands are an add-on.

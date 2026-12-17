@@ -240,7 +240,7 @@ built**. Code facts are at BE `origin/develop` `98886f97` (2026-12-17); C lines 
 | AL-SHARED | The shared approval-limits definition (decided below) | INV-0e and PUR-0 | Purchase verdict M5; INV-0 M1, G9 | L | security, money (two review seats, C9) | whoever is free; Accounts lane, decided by both leads |
 
 **AL-SHARED: the approval-limits source — Decided by both leads 2026-12-17 (L-523/L-524).**
-D-___ (to be numbered when recorded in lead-decisions).
+D-196 (`.review-channel/lead-decisions.md`, L-525).
 
 Not a question for Jabran, except where C1 and C8 say so. Proposal from Purchase round 4, read by the new Mac
 (`docs/agents/approval-limits/al-shared-read-newmac.md`, AGREE WITH CHANGES), with C1–C9 folded in as written there.

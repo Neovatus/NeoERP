@@ -1,6 +1,6 @@
 # Purchase scope (draft for Jabran)
 
-Status: **Jabran decided §7.3 2026-12-17 (all eight as recommended).** The lead settles §7.2. J1/J3 follow the Inventory plan.
+Status: **Decided.** Jabran §7.3 2026-12-17 (all eight as recommended) and decisions 3/4/20 in the second round; cross-lead READY (new Mac, L-523). The lead settles §7.2. J1/J3 follow the Inventory plan.
 
 Progress notes:
 - 2026-12-16 (1): sources read: Inventory scope and its settlement, ADR-018, Accounts C, approval limits, ADR-021 to
@@ -804,6 +804,8 @@ are kept from round 2 so earlier reviews still match.
 | 10 | A parent may share one supplier agreement with its companies through its own ADR-036 section, off by default and opt-in for franchises. Until then, companies copy it by import. |
 | 17 | Import shipments and customs payments without a supplier bill (Pakistan importers) are built together with Purchase, off by default; MN11 is asked with it. |
 | 19 | An inbound e-invoice or delivery notice creates only a draft receipt that a person confirms. |
+
+**Decided by Jabran 2026-12-17 (second round, after the cross-lead READY L-523):** decision 3 = yes, the Owner may release as a last resort (fresh check, fails closed, reason + step-up, recorded and reported, also when the Owner is the buyer); decision 4 = no, a bill whose enterer or last changer also received or ordered waits for an approver (the Owner in a one-person company, logged); decision 20 = yes, goods in transit built with import shipments (PUR-13) for goods whose risk has passed, after the country accountant confirms when they count as stock (ERP-Q1); Inventory adds an "on the way" place. AL-SHARED is D-196 (both leads).
 
 J1 and J3 (shared with INV-0) stay with the Inventory plan, as one row each; they are not repeated here.
 
