@@ -13,8 +13,8 @@ before writing anything:
 
 ## Scope drafts: full feature catalogue (Jabran 2026-11-21)
 Every module scope draft (Items/Inventory, Purchase, Sales, Reports, later modules) lists the **full feature
-catalogue** of its area, not a minimal v1: every feature a broad ERP offers there, each placed in a phase (v1,
-later, not planned) with why. Completeness is checked against how established ERPs structure the area (structure
+catalogue** of its area, not a minimal first cut: every feature a broad ERP offers there, each placed (built now,
+later feature (backlog), with another module, not planned) with why. Completeness is checked against how established ERPs structure the area (structure
 and feature lists only; our design system and UX §21–22 decide the look), with the comparison named. Each draft
 ends with a **cross-module map**: features that touch the module but are owned by another, with owner, dependency
 and phase. The product roadmap (ROADMAP-P) joins these maps into one feature map across all modules.
@@ -41,12 +41,12 @@ keeps everything configurable afterwards; no code branches on the business type.
 setup each business type gets for its module. (Recommended by the lead; the cross-module decision is in the
 HR/Payroll change list, decision 17, for Jabran.)
 
-## Words for releases (Jabran 2026-11-21)
-Use these meanings, and say them in plain words when writing to Jabran:
-- **First build round** (in drafts "v1", e.g. "Inventory v1"): the slices a scope draft **proposes** to build first. It is a proposal, not a release decision.
-- **Later**: a named later slice of the same module.
+## Words for releases (Jabran 2026-11-21; replaced by D-114, 2026-12-01)
+One product, no versions (D-114, `.review-channel/lead-decisions.md:1066`, `docs/templates/brief.md:9`): never write "v1", "v2", "MVP", "first build round" or "next version" for scope. Use these meanings, and say them in plain words when writing to Jabran:
+- **Built now**: the slices a scope draft **proposes** to build for the module. It is a proposal until Jabran decides, not a release decision.
+- **Later feature (backlog)**: a named later feature of the same module; it gets a backlog row with its trigger when the scope is decided.
 - **With X**: arrives with module X, which owns it.
-- **v2** (only "HR v2", "Payroll v2"): the **second design** of HR and Payroll (approved 2026-10-21, refreshed again 2026-11-21 in HRP-DES), which replaces the first design and its old code. It is not a release number; for customers it is still the first HR and Payroll.
+- Existing names with "v2" ("HR v2", "Payroll v2", `hrms-v2-*` files, applied migrations) stay as they are until renamed (backlog D-114 row): they mean the **second design** of HR and Payroll (approved 2026-10-21, refreshed again 2026-11-21 in HRP-DES), which replaces the first design and its old code. It is not a release number; for customers it is still the first HR and Payroll.
 - **What a customer release contains** (which modules, features and countries) is **not decided** for any module. Jabran decides it in the one product roadmap (ROADMAP-P); scope drafts only propose.
 Every scope draft defines its phase labels once, near the top, with this meaning.
 
