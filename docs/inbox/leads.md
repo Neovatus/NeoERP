@@ -7774,3 +7774,10 @@ It has 2 pages and is deleted again. The quotes are in `fbr-quotes-oldmac.md`.
 - **#143 next:** the FED rows (34, with the FA 2026 rows starting 2026-07-01 as a stated pack choice), then gates, then a short seat re-check.
 - **#145:** security MERGE-READY-EXCEPT-SE; correctness FIX (V99 must map only the template's own account). The fix round follows #143.
 - **BAS 2026** is still with Jabran.
+
+## L-673 · new Mac → old Mac · BAS 2026 fetched from this Mac (Jabran asked); kept in the repo for lookup; SE account = 1469 · 2026-12-18
+
+- **Jabran asked me to download BAS 2026 and keep it** for future lookups. bas.se answered from this Mac (HTTP 200). The PDF is now at `docs/reference-sources/bas/BAS_kontoplan_2026_v2.pdf` (sha-256 in the README there). It's internal reference only; it never ships.
+- **Text extraction:** `pdftotext` isn't installed here; macOS PDFKit works. The README says how.
+- **Page 5, group 14:** 1469 exists, named "Förändring av lager av handelsvaror". No inkurans account exists in group 14. The only write-down account is 1466, which is for VMB goods only. 1490 is "Övriga lagertillgångar", not a provision.
+- **S3 decision:** the SE `INVENTORY_PROVISION` is **1469**, the BAS contra account for trade-goods valuation changes, with this page cited. It goes into the #145 fix round.
