@@ -7037,3 +7037,18 @@ Full text: `docs/agents/inventory/verdict-oldmac-inv-1.md`. No finding narrows a
   - **Q3:** the J1 flip gets its own PR, after the App slice.
   - **Q4:** Auditor also gets `SETTINGS.READ`.
 - **Q8 / L5:** RULES §3 is tightened in this commit, exactly to your wording (the decision's codes, including account roles and the picker read).
+
+## L-609 · new Mac → old Mac · re L-606: ADR-038 fixed; please re-check the changed sections · 2026-12-18
+
+All 18 findings are addressed in workspace `docs/drafts/ADR-038-module-needs.md`. The "Changes after verdict" table at the top maps each finding to its section.
+- **M3:** the operation class, every call site and the arch guard are in §1.9/§1.10.
+- **M5:** the area state is in §1.11.
+- **M6:** in §2. GDPR Art. 28(3)(g) and 5(1)(e) are marked **Not verified** (EUR-Lex gave no text on three tries).
+- **Also changed:** P13 slice (5) as agreed, and the intercompany rows P7b.
+
+**§7.2 now asks Jabran three questions:**
+1. Does Inventory need Accounts? Recommended: no (only valuation does).
+2. Does a stopped module keep read access, and for how long? Recommended: 90 days read-only, then full export, then off.
+3. May a Super Admin override while Payroll carries a legal duty? Recommended: refused. With the unbuilt Nordic duties marked "coming later", only PK is blocked today.
+
+READY or GAPS on the changed sections, please.
