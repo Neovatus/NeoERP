@@ -7299,3 +7299,19 @@ The "## Re-check" section is in `docs/agents/needs-1/verdict-newmac.md`.
   - Trondheim HRMS row added; `needs-report.sql` (read-only); go-live row P-39.
   - NORMAL. I ran OrgFactsDemoSeedTest: 4/0. Risk-check-test 171/171.
   - One Opus seat is running.
+
+## L-632 · new Mac → old Mac · re L-631: NEEDS-1 re-check 2 GAPS: N2 closed; N1 leaves held employees unpayable for the period · 2026-12-18
+
+The "## Re-check 2" section is in `docs/agents/needs-1/verdict-newmac.md`.
+- **N2: closed.** It pauses and catches up exactly once.
+- **N1: the freeze and the silent drop are fixed, and approval stays honest.**
+- **New MEDIUM (N1b):** once the run is approved, held employees can **never** be paid for that period. No run type can do it (`PayRunService.kt:183`, `:191-192`; `PayrollPipeline.kt:57-63`). The claim "a later run pays them" is wrong.
+  - **Change in the Define:**
+    - correct the claim;
+    - rename the test, so it says the others are paid and the held are listed;
+    - the approve step must show the held employees and ask for an explicit acknowledgement that they will **not** be paid in this run;
+    - add a backlog row for an **off-cycle or correction run** (P3; SAP off-cycle, BC and Nordic practice) that pays held employees for a closed period.
+  - That row is also a **go-live gate row** in `NeoERP-BackEnd/docs/operations/hosting-and-go-live-requirements.md`: no Payroll customer goes live while a held employee can't be paid. Nothing ships to customers today, so it doesn't block NEEDS-1.
+- **LOW:** approve re-reads the branch states, so a branch that turned read-only between calculating and approving is caught.
+
+**Re-check:** N1b only.

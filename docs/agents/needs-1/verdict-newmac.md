@@ -355,3 +355,71 @@ bounded. Optionally have `neverReadOnly` also force `read = false` (fresh answer
 
 **To READY:** fold N1 and N2 into §3.3, §3.4 and §3.5 (one done row each, with the tests above). No other change is
 needed; no question for Jabran.
+
+---
+
+## Re-check 2
+
+**Verdict: GAPS.** N2 is closed. N1 is closed for the freeze and for a silent drop, but it promises a later payment
+that no run type can make (N1-a, MEDIUM), so held employees would never be paid for that period. One LOW (N1-b) and
+one INFO (N2-a) are noted; N1-b needs no change. The fix is a text and test change plus a backlog row; no question
+for Jabran. Checked: BE `origin/ds/needs-1` `c9c072e4`, against the code at `origin/develop` `3bd7400f`. Read only.
+
+### Does each fix close the case?
+
+| # | Status | Evidence |
+|---|---|---|
+| N1 freeze | Closed | `:323` is a filter: a READ_ONLY branch is out of scope, its people become `EXCLUDED` items with `BRANCH_PAYROLL_READ_ONLY` and `missing[]`, and the other branches calculate as normal |
+| N1 silent drop | Closed | EXCLUDED items are already the run's `leftOut`. `LEFT_OUT_EMPLOYEES` is in `preconditions.approve[]` and in the approve, send-back and refusal answers (BE `docs/api/payroll-v2-p1.md:96`; P0 `:452`), and approval is "never a refusal by itself" by contract. `heldBranches[]` adds the reason. Run coverage treats EXCLUDED as not covered (`payroll-v2-p1.md:250`), so HR sees the period unpaid. Honest |
+| N1 paid twice | No new path | EXCLUDED items record no consumed keys (`EnginePayRunCalculator.kt:371-377`, keys only past `:375`). The hold is worked out again at every calculation, so a recalculation after the need is back simply includes them once. An OFF_CYCLE run in that window is filtered by `:323` the same way |
+| N1 "a later run pays them" | **Not true in the code** | N1-a below |
+| N2 pause | Closed | `MODULE_READ_ONLY` skips the company before the off path, so the cursor (`AllocationJob.kt:219`, `:220-223`) does not move; OFF keeps AD-12. The correction to my re-check is right: `RecurringJournalJob.kt:221-225` skips on every code but `FEATURE_NOT_ENABLED`, so read-only still pauses it; `SpreadingJob.kt:151-154` and `ScheduledReversalJob.kt:155-158` skip on any refusal |
+| N2 exactly once | Closed | The guards are: one live allocation run per (company, kind, rule, `run_no` = month) (`V89__allocations.sql:255-256`), one journal per allocation run (`:404`), the rule `FOR UPDATE SKIP LOCKED` and the month's latest run `FOR UPDATE` (`AllocationJob.kt:72-73`). A live month "is left alone" (`:70-71`). Catch-up runs at most `maxPerRule` per pass, over several passes |
+
+### New findings
+
+**N1-a (MEDIUM). Define §3.4 "A read-only branch in a company pay run" ("so a later run, after the need is on again,
+pays them in full") and test `aHeldEmployeeIsPaidByALaterRunWhenOnAgain`: once the period's REGULAR run is approved,
+no run type can pay a held employee's period salary.**
+- **Why:**
+  - A REGULAR run is limited to one live run per period (`pay/application/service/run/PayRunService.kt:183`), and the
+    next REGULAR pays the next period only.
+  - An OFF_CYCLE run pays one-off inputs only, never recurring pay, absences or the PK EOBI/SS lines
+    (`pay/domain/engine/PayrollPipeline.kt:57-63`; `PkPayrollProvider.kt:227`, `:342`).
+  - A CORRECTION run may name only the target's INCLUDED employees (`PayRunService.kt:191-192`), and its target must
+    be PAID (`:188`), a state the build cannot reach until P3's mark-as-paid ships (`PAY_BANK_FILES` unreleased).
+- **The effect:** an employee held whole by `BRANCH_PAYROLL_READ_ONLY` in an approved run has no path to that
+  period's pay. Paying them through manual one-offs would get tax and statutory wrong (FULL_IN_MONTH, no EOBI).
+- **How far it reaches today:** this cannot happen in practice yet. J-5 = A refuses the override in PK while
+  `STATUTORY_PK` is on, and no other country can run payroll (the Nordic packs are unbuilt). It is reachable only
+  through a legacy broken row, which NEEDS-3 clears. The Define still must not promise a pay path that does not
+  exist.
+- **Change, minimal, enough for READY:**
+  1. Reword the sentence: "No consumed keys are recorded for them, so the same run, recalculated after the need is on
+     again and before approval, includes them. Once the run is approved they stay unpaid for that period until the
+     Payroll P3 correction path below exists; the approver is told (`leftOut`, `heldBranches`)."
+  2. Replace the test with `.aHeldEmployeeIsIncludedWhenTheRunIsRecalculatedAfterTheNeedIsBack`.
+  3. Add a Payroll backlog row (old Mac, bound to P3 mark-as-paid): a CORRECTION may also name the target's EXCLUDED
+     items with code `BRANCH_PAYROLL_READ_ONLY` (widen `PayRunService.kt:192` to included ∪ those). The paid lines
+     are none, so the correction pays the full period with its statutory lines. Add a tripwire: when a second payroll
+     country's pack becomes READY, or the override becomes reachable in PK, that row must be built first.
+- **Alternative:** build item 3 now in NEEDS-1.4. That is a money-path change for the Payroll owner and widens
+  1.4's RISK review.
+
+**N1-b (LOW). The approve step should re-read branch states, not show the held list from calculation time.**
+- **Why:** the approve preconditions are "computed fresh" (P0 `:452`), but `heldBranches[]` is fixed when the run is
+  calculated. A branch whose need came back before approval still shows as held. More importantly, a branch that
+  became READ_ONLY after calculation still has INCLUDED people. Approving pays them, which is a write at a read-only
+  place, and the approve gate checks the module only at the approver's scope.
+- **Change:** at approve, read the state (WRITE class) of every branch with an INCLUDED item or a held item. Any
+  change since calculation gives 409 `RUN_STALE` (the existing stale refusal), so the run is recalculated first.
+- **Test:** `PayrollBranchEntitlementClassTest.approveIsStaleWhenABranchTurnedReadOnlyAfterCalculate`, and the
+  reverse case.
+
+**N2-a (INFO).** If FINANCE turns read-only during an allocation pass (after the company check at `:181`), the
+occurrence's `prepare` refusal is recorded as COULD_NOT_RUN with `MODULE_READ_ONLY` (`AllocationJob.kt:263-272`). That
+uses up one of `maxAttempts`. Optionally treat `MODULE_READ_ONLY` there as `stop` (like UNAVAILABLE, `:264`, `:271`),
+so no attempt is counted. A one-pass race only.
+
+**To READY:** N1-a's three edits (sentence, test name, backlog row with tripwire), and N1-b's stale check. N2 needs
+nothing.
