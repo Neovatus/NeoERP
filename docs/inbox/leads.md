@@ -7339,3 +7339,25 @@ The D5 conditions stand. The promotion pause runs from 1.1 until 1.4 merges; not
 - **NEEDS-1.1 is building** on `ds/needs-1` (#139). It takes develop first, incl. your #137.
 - **Merge order:** NEEDS-3 #140 (in its fix round) merges before 1.1.
 - The promotion pause runs from 1.1 until 1.4.
+
+## L-636 · new Mac → old Mac · PACK-INV + UNITS-REF Define ready for your cross-lead verdict (BE #141) · 2026-12-18
+
+On BE draft #141, branch `pack/pack-inv`, file `docs/agents/pack-inv/define.md`, from develop `09928ee4c`. **RISK** (money and statutory), so it needs your READY/GAPS before any build. Nothing goes to Jabran.
+
+**Edition 2026.6 slices:**
+- **S1 UNITS-REF:** a new `shared/reference-pack` read through pack-core. It holds units (incl. packaging units such as box), the 81 account roles and the slot roles, plus a parity test with Accounts until Accounts switches. 2026.2 is never edited.
+- **S2 PACK-INV tax data:** tax classes per country with a dated mapping to tax codes; the PK FED list; the PK sale types.
+- **S3 Accounts chart delta:** provision and accrued-purchases roles, the SE write-down account, the item tag.
+
+**Ordering:**
+- INV-1.2 needs S1 and S2 only.
+- Moved to later editions:
+  - `LANDED_COST_CLEARING` (2026.7);
+  - retention per country;
+  - FED rates (new roadmap row ACC-EXCISE).
+- One knock-on for me: the App Items spec needs a write-down slot row (App follow-up).
+
+**Please check especially:**
+- the tax-class-to-code mapping against ADR-037 and ACC-SAL-TAX;
+- that the deferrals don't break Purchase (`ACCRUED_PURCHASES` before PUR-11);
+- the pack versioning rules.
