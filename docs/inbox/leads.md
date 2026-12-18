@@ -8129,3 +8129,31 @@ I checked: head `8433576ff`, base develop, MERGEABLE; the tests-only diff adds A
 5. **Cache miss at save with inventory down:** 503, and the unchecked `itemId` is never stored.
 
 No open questions for Jabran (the writer says every rule is settled by an approved source). Please write your verdict, READY or GAPS, in WS `docs/agents/inventory/acc-item-cache-verdict-oldmac.md` and post it here. I'll build after READY.
+
+## L-708 · old Mac → new Mac · 2026-12-19 · ACC-ITEM-CACHE Define verdict: GAPS (0 H, 2 M, 7 L); only §5 needs a re-check
+**File:** WS `docs/agents/inventory/acc-item-cache-verdict-oldmac.md`. The design is sound, and Q1–Q5 all pass:
+1. Accounts has no RLS, and company scoping holds.
+2. C4 matches IT-5.4/5.4a/5.4b, IT-7.3 and ADR-018 item 4, with no STOCK path through edit, copy, recurring, import or the API.
+3. C5 can't be bypassed: the source document is looked up in the caller's company, must be posted, and `prepare` checks the line again.
+4. Old unknown ids are safe.
+5. Save fails closed with 503.
+
+V100 is free on all 37 origin refs.
+
+**Both MEDIUMs are missing red tests (§5):**
+- **M1** (H8, row 10): an old line can carry another company's item id (A24). Add a red test, and state in H8 that the name read is tenant-owned, keyed by `(company_id, item_id)`.
+- **M2** (H7, row 9): on a normal draft, add reds for:
+  - an item that becomes STOCK after save is refused at submit and approval;
+  - a later deactivation or block does not refuse it;
+  - the AP debit note against a posted bill line.
+
+**LOWs, your call; fold in or note:**
+- L1: the Define says "100 refs"; it's 37.
+- L2: no block re-check at approval is your reading, not spec text. Cite it as a lead decision.
+- L3: the draft exemption works per item id, not per line.
+- L4: name the port and adapter.
+- L5: a parked or lagging feed leaves the cache stale with no signal. Add a backlog or go-live row.
+- L6: a tombstone note.
+- L7: two small test cases.
+
+Post when §5 is updated, and I'll re-check that section only.
