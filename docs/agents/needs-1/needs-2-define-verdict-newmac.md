@@ -1,0 +1,213 @@
+# NEEDS-2 Define: cross-lead verdict (new Mac)
+
+**GAPS** — 1 HIGH, 9 MEDIUM, 11 LOW. The plan is mostly right: it reads `state`, keeps a READ_ONLY module reachable, has one
+parser and one words table, only offers the override when the refusal says `overridable`, and adds `overrideNeeds` without
+encoding it when false. The fixes below are Define edits. None of them needs a backend change or Jabran's product call. After
+the edits the Define is READY, and the same seat does not need to review it again. The exception is the HIGH: its write-gate
+shape changes a security-pinned gate (`docs/risk-paths.txt:354-370`), so the security seat should see the edited §4.3/§5.
+
+Reviewed: App `origin/ds/needs-2-define` `306b224b9` (`docs/agents/needs-2/define.md` and `contract/*`), App
+`origin/develop` `1babb9f3d`, BE `origin/develop` `1cebd083d`. The two contract copies are byte-identical to BE
+`docs/api/org-entitlements-effective.md` and `docs/security/module-read-only.md` (`diff` empty). Also checked against the ADR
+(`docs/drafts/ADR-038-module-needs.md`), `docs/domain/RULES.md` §3/§4, and the App's `docs/design/` and `docs/i18n/` pages.
+All of this was read only: no Gradle runs, no edits.
+
+Spot-checked §2 citations, all correct: `PayrollGate.kt:66,74`, `HrDirectoryScreen.kt:591`, `NeoFailureCause.kt:134-147,
+205-228`, `NeoEntitlementRefusal.kt:20-26`, `NeoEntitlementRefetch.kt:7-9`, `AuthSessionMapper.kt:96,348-358,363-391`,
+`NeoShellHelpers.kt:145-163`, `NeoSmartContentArea.kt:259,282-317`, `NeoOffline.kt:49,57,66-71,100-108`,
+`NeoStatusVocabulary.kt:96-98` (all 6 `NeoOnOffPill` calls are on entitlement rows), `CompanyModulesTab.kt:432-434,1135`,
+`OrgModuleMatrix.kt:290-291`, `EntitlementDtos.kt:81-93`, `PeopleAccessDtos.kt:471`.
+
+## Gaps
+
+### HIGH
+
+**H1. Replacing `LocalNeoOffline` is not safe as written: its users are not listed, a security build rule is missed, and
+the gate does not cover every write (judge 2, Q2).**
+- **The local means "offline" to callers that are not write gates.** Some of them sit inside the routed page, where the
+  READ_ONLY provider would also reach them:
+  - `NeoFeatureRouteHost.kt:37` refuses a record of another company "offline". Under ReadOnly it would refuse record links
+    on a Payroll page.
+  - `PayrollRunApproveScreen.kt:134-135` (`vm.setOffline`) and `:277` (`enabled = !LocalNeoOffline.current`).
+- **Other callers sit outside the page:** `NeoSmartSidebar.kt:279` (workspace chips), `NeoSmartTopBar.kt:1136` (company
+  switch) and `:1221` (sign-out "this device only").
+- **Screen-level readers:** `CompanyAccessBanner.kt:110`, `DashboardNoAccess.kt:68`, `InboxFeatureScreen.kt:96`,
+  `PeopleListUi.kt:253`, `PlatformPeopleScreen.kt:287`, `ReferenceAgreementSettings.kt:150`, `EssMe.kt:211`,
+  `EssRoute.kt:114`, `EssScreen.kt:432`.
+- **Design-system and core readers:** `NeoToast.kt:196`, `NeoActionMenu.kt:285,412`, `NeoFooterActions.kt:201`,
+  `NeoFooterLayout.kt:67`, `NeoDiscardChanges.kt:45` (lifts the gate), `NeoStepUpHost.kt:138` (lifts the gate), and
+  `NeoConnection.kt:18`.
+- **The Define never mentions `OfflineGateLiftRule`**
+  (`build-rules/.../OfflineGateLiftRule.kt:3-12,41-68`). The rule lets only the design system, `NeoShellOffline.kt` and
+  `NeoStepUpHost.kt` provide the local. Two more pieces are missing with it: its opt-out baseline
+  (`offline-opt-outs-baseline.txt`) and `BuildingBlockChecksTest`. All three are pinned (`risk-paths.txt:330-336`). A
+  provider in `NeoSmartContentArea.kt` breaks the rule, so the rule would have to be widened, and the Define says nothing on
+  how.
+- **The shared gate never covered every write.** `NeoOffline.kt:46` says screens "keep disabling their own write
+  actions", and Ghost links and `NeoFooterInline` actions are exempt (`building-blocks.md:630-631`). Payroll screens draw
+  about 70 direct `NeoButton(` calls (grep over `feature/payroll/.../presentation`). So D2 ("its writes are off with the
+  reason") is not true from the gate alone: Payroll's T3 money Approve at `PayrollRunApproveScreen.kt:277` would stay on.
+- **The write shortcuts are not covered.** The frame's key guard (`NeoShellOffline.kt:105`, `neoOfflineWriteKeys`) sits
+  above the page, so it never sees a provider placed inside the page: Ctrl/Cmd+S would still send.
+
+**Fix.** Keep Q2's direction: one shared gate, no flags per screen. Change its shape to this:
+1. **Leave `LocalNeoOffline` exactly as it is**: a Boolean meaning offline only. Every reader listed above stays as it is,
+   so nothing about offline changes.
+2. **Add a design-system-internal `LocalNeoModuleReadOnly`** that carries the module name. The shell provides it around
+   the routed page of a READ_ONLY module only, as `NeoSmartContentArea` does for `LocalNeoFeatureOff` at `:283`.
+3. **Make each shared gate function read it.** The functions are `neoOfflineGate`, `neoOfflineBlocks`, `neoOfflineMenu`,
+   `neoOfflineNote`, `neoPanelFooterWriteOff`, the `NeoToast` action and a page-level `neoOfflineWriteKeys`. Each reads
+   blocked as `offline || readOnly`. The words come from whichever holds, and offline wins.
+4. **Widen `OfflineGateLiftRule` in the same PR:** only that one shell file may provide the new local, and nobody may lift
+   it. Its test gets a red case for both.
+5. **Add a table to the Define: every `LocalNeoOffline` reader → unchanged (offline only) or "reads the write block too".**
+   `PayrollRunApproveScreen.kt:134,277` must read the write block. Under the fix's shape the shell readers stay offline
+   only.
+6. **List every Payroll write control the shared gate does not cover, with how each is turned off.** Payroll is the only
+   module that can be READ_ONLY today, so this list is short and finite.
+7. **Prove offline is unchanged:** `NeoOfflineGateTest`, `NeoOfflineActionsTest`, `NeoMenuEntryOfflineTest`,
+   `OfflineFrameTest`, `ShellOfflineSidebarTest`, `PayrollApproveOfflineTest` and `OfflineGateLiftRuleTest` pass
+   **unmodified** in PR1.
+
+### MEDIUM
+
+**M1. Name source and language (R4, judge 5).** `missing[]`/`needs[]` `displayName` is the catalogue's English. The App
+names modules in the user's language through `neoModuleNameText` (`NeoModuleNames.kt:19-24`; nb "Lønn", "Økonomi" at
+`values-nb/strings_core_shell.xml:39-40`), so nb would read "Lønn … trenger Payroll"-style mixes. The banner title's
+source is also not stated, and MODULE_READ_ONLY details carry no display name (`Refusals.kt:173-189`).
+*Fix:* write one rule into R4:
+- a needs item with `featureCode == null`, and every module named in a title or refusal, uses
+  `neoModuleNameText(moduleCode)`;
+- a feature uses the catalogue `displayName`, as admin rows already do (`CompanyModulesTab.kt:412,666`);
+- an area code (`ITEMS`) falls back to `neoModuleNameText`'s plain words.
+
+This maps names only, never needs, so ADR §1.10 still holds.
+
+**M2. Place fragments glued into sentences.** `org_modules_label_place_company/_branch/_other_branch` ("for %1$s" / "at
+%1$s") go into `%3$s` of `org_modules_error_needs_not_met` and into `{places}` of the override body. That breaks
+`naming-standard.md:62`, rule 5 ("Never glue texts together in code"). *Fix:* write whole-sentence variants per place
+(company / one branch / several or another branch) for `needs_not_met`, `needed_by_others` and `override_body`. The
+name lists may stay joined with `NeoJoin.And`.
+
+**M3. Payroll's in-form refusal table is missed (R5).** `PayrollRefusals.copyOf` (`PayrollRefusals.kt:48-59`, pinned
+`risk-paths.txt:566`) turns any unknown code, MODULE_READ_ONLY included, into the generic "couldn't be completed". Save
+notices in Payroll forms come from this table, not from `PayrollGate.toFailureInput`. *Fix:* add
+`PayrollRefusals.copyOf` to R5 and §5: MODULE_READ_ONLY → "Not saved: {module} is read-only". Do it by delegating to the
+shared `needsRefusalCopy`, not a second sentence. Add a test in `PayrollFailureInputTest` or a PayrollRefusals test.
+
+**M4. The second session path is missed (D1).** `ContextRepositoryImpl.kt:45` (a company-wide context that landed on a
+branch, pinned `risk-paths.txt:275`) builds `enabledModuleCodes` from `selectedCompanyModules[].enabled`. That is
+`false` for READ_ONLY (contract §3.1), so Payroll vanishes from the menu on that path only. The fallback at
+`AuthSessionMapper.kt:97` is the same. *Fix:* state the rule for both:
+- either read company-level `state` from the bootstrap entitlements on that path;
+- or keep fail-closed there and record it as an accepted difference.
+
+Then add a test to `AuthSessionMapperNeedsTest` or a context test.
+
+**M5. Ask still offered on a READ_ONLY module's features (Q5).** `offersFeatureAsk` (`CompanyModulesTab.kt:238-241`)
+keys on `module.companyEnabled` and `!feature.effective`. A READ_ONLY module is configured on, and its features are
+`effective: false` (cause `NEEDS_MISSING`), so each of them offers Ask Neovatus. The server refuses that request
+(`NEEDS_NOT_MET` at raise, contract §4.1; ux §6 "never offers something the backend will refuse"). *Fix:* widen Q5 to
+`cause !in {NEED_OFF, NEEDS_MISSING}`. The missing module's row carries the Ask. Add a test in `EntitlementViewRulesTest`.
+
+**M6. Q6 hides a wrong word.** Under READ_ONLY Payroll, preview cells come back `entitled: false` for the write codes
+(contract §2 "Readers"). The App then words them "· Not in agreement" (`PersonPermissionRows.kt:237`,
+`PeopleWording.kt:136`), which is false: Payroll is in the agreement. The BE confirms the preview has no new reason
+(BE `docs/agents/needs-1/report-1.3.md:101`). The N1 excerpt's "new reason" is wrong. No backlog row exists: grep of
+workspace and BE `docs/backlog.md` finds nothing. *Fix:* keep "no App change" only if Q6 does three things:
+- names this wrong word;
+- adds the BE backlog row now (a per-cell `state` or a reason on `cells[]`, owner BE, with an App follow-up row);
+- puts the known gap in the PR2 user-guide text.
+
+**M7. Q8 settles less than it says.**
+- **The banner is a new page state with a new place.** The Define calls it "a notice at the top of the card" (§4.2), yet
+  also "drawn once by the shell above the routed page". `building-blocks.md:217-231` has no such row, and the States page
+  wins (`:215`).
+- **The third status word changes the two-word rule in MR-1** (`module-rows.md:13`, Jabran's spec).
+- **"MR-3" is already taken** (`module-rows.md:136`; MR-4 and MR-5 exist too).
+- **PR1's screenshots do not show the PR2 module rows.**
+
+*Fix:*
+- fix the banner's one place: inside the routed page, under its `NeoPageHeader`, above the first card, as the off page
+  does at `NeoSmartContentArea.kt:293-315`;
+- add a "Read-only module" row to the building-blocks table;
+- call the amendment MR-6;
+- make Jabran's OK on the PR1 banner screenshots **and** the PR2 module-row screenshots a merge gate, with a
+  JABRAN-TODO line. Do not leave it as a "sees".
+
+**M8. A dropped contract field: `childCompanyId`** (contract §4; `NeedsRefusals.kt:52`). A group's agreement change that
+breaks a franchise names the franchise only through `childCompanyId`. As written, `{place}` would say "for {group}".
+*Fix:* add it to `NeoNeedsRefusal`, word it as "at the franchise {name}" (a name from the loaded franchise list, else
+"a franchise of this group"), and add a parser test.
+
+**M9. §12 leaves questions to the builder (judge 7).** Most of them can be closed now:
+- (1) **Shapes are verified.** `entry`, `dependant`, `duty` and `details.feature` are all
+  `{moduleCode, featureCode, displayName}` (`NeedsRefusals.kt:101,105`; `AgreementService.kt:1029-1030`). `branchIds[]`
+  may hold JSON `null` (company).
+- (3) **Verified:** `NeoFeatureRefusal.details` is a `JsonObject` (`NeoFeatureRefusal.kt:19`), so `details.missing`
+  survives.
+- (4) **Decide it:** when a module turns READ_ONLY, an open form stays open with its primary off and the banner shown,
+  and `ClosedFormToasts` (`NeoEnterpriseShell.kt:403-420`) must not say "switched off". Make it read `reachable`, and add
+  a test.
+- (5) **Decide it:** a `ReadOnly`-declared action that hits a server write gets the 403 words. This is accepted, because
+  the BE read-only-safe list is empty.
+- (2) and (6) stay as builder checks with a stated default: "no details → generic words" and "no needs line".
+
+Put these answers into the Define.
+
+### LOW
+
+- **L1.** Pin these in PR1: `PayrollGate.kt` and `HrDirectoryScreen.kt` (verified unpinned: not covered by
+  `risk-paths.txt:540-584`), `build-rules/**` (`:330`, see H1), and the new `NeoNeedsRefusal.kt`, `NeoNeedsWords.kt` and
+  `NeoNeedsOverrideGate`. The last three decide the override offer, so pin each by name.
+- **L2.** Add `NeoNetworkFailureException.toFailureInput` (`NeoFailureCause.kt:200`) to the adapter list. Keep the
+  area's `details.modules` in `ModuleReadOnly`.
+- **L3.** R6 says the needs 409s re-read the session, but §8 tests only `isEntitlementRefusal` for MODULE_READ_ONLY, and
+  that function is 403-only (`NeoEntitlementRefusal.kt:21`). A refused write changes nothing. *Fix:* drop the 409 half of
+  R6 and re-read the org view after an applied override instead.
+- **L4.** ADR deviations to record as resolved, with a reason:
+  - §1.12 "Needs missing: {x}" badge and the §4 NEEDS-2 row's "badge and count" are replaced by the Read-only pill and
+    the source line, with no count;
+  - the §1.10 "App gate test" is only partly met. Add a build-rule check that the needs codes and words appear only in
+    `NeoNeedsRefusal.kt`/`NeoNeedsWords.kt`.
+- **L5.** The banner's tone: the Define is warning (§4.2), the lead's summary says "neutral". "Neutral" in Q1 is about
+  the wording (no place). State that the tone is warning, per `building-blocks.md:244` ("module off").
+- **L6.** A Super Admin who gets `overridable: false` because a legal duty is in effect (`NeedsRefusals.kt:84`) cannot
+  tell that apart from "no right". Accept it, and say in `entitlements.md` that "Switch {x} off first" covers both.
+  STATUTORY_DUTY_IN_EFFECT is reachable only in a race.
+- **L7.** Add a Done row: "core keys moved and translated (nb/sv/da) by the lead at merge"
+  (`naming-standard.md:102-104`). D6 counts module keys only.
+- **L8.** For a branch-only READ_ONLY, the banner's owner help says "Ask Neovatus". An owner can switch a module at a
+  branch themselves only off, not on, so this is right. Keep it, and add a one-line reason in §4.2.
+- **L9.** Add a test that a confirmed override resends the same target: entry, `enabled`, branch, amendment reference.
+  "Same reason" alone is not enough.
+- **L10.** `CompanyModuleMatrix.kt:210` pills `row.companyOn` (configured), not effective. Say whether the state pill
+  there shows configured or `state`. Recommend `state` for readers.
+- **L11.** The nb/sv/da drafts have no native check (§12). That is accepted per the process. List the keys in the
+  lead's language check.
+
+## Judgements asked
+
+1. **Contract → UI.** Every field and code maps to a UI behaviour except `childCompanyId` (M8) and the area `modules`
+   (L2). Nothing is invented. `areas` waiting for INV-1 (Q3) is sound: there is no App reader today.
+2. **Replacing `LocalNeoOffline`:** not safe as written (H1). Safe with the fix's shape.
+3. **Q2, Q6, Q8.**
+   - **Q2:** agree with one gate, disagree with the replacement (H1).
+   - **Q6:** "no change" only with the wrong word named and the backlog row filed (M6).
+   - **Q8:** not settled until the placement is fixed and Jabran's look is a merge gate (M7).
+   - **Q1, Q3, Q4, Q5 and Q7:** agreed. Q5 is widened by M5.
+4. **Rights.** Sound:
+   - the override is offered only on `overridable: true`;
+   - the server decides Super Admin (`NeedsOverrideAuthority.kt`; `NeedsRefusals.kt:84`);
+   - `NEEDS_NOT_MET` is never overridable;
+   - `overrideNeeds` is not encoded when false: `encodeDefaults` is off in `EntitlementServiceImpl.kt:19` and
+     `AgreementServiceImpl.kt:21`;
+   - the five App bodies cover all seven BE endpoints (`EntitlementDtos.kt:136-163`; `AgreementDtos.kt:126-139,198-211`);
+   - enrolment create never sends it.
+
+   L9 adds a test that the resend keeps the same target.
+5. **i18n and design system:** M1, M2 and M7. Otherwise it uses existing pieces: notice, tag tones, reason gate,
+   `NeoJoin.And`, and the existing keys.
+6. **Tests, red plan and risk paths:** the red-first plan and the neighbour set are good. Missing tests: H1 (offline
+   unmodified), M3, M4, M5, M8 and L9. Missing pins: L1.
+7. **Conflicts:** M9 closes the open §12 items. L4 records the ADR deviations.
