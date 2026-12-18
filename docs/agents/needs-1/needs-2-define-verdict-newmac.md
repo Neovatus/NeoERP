@@ -211,3 +211,108 @@ Put these answers into the Define.
 6. **Tests, red plan and risk paths:** the red-first plan and the neighbour set are good. Missing tests: H1 (offline
    unmodified), M3, M4, M5, M8 and L9. Missing pins: L1.
 7. **Conflicts:** M9 closes the open §12 items. L4 records the ADR deviations.
+
+## Re-check 1
+
+**GAPS**: 1 new HIGH, 2 MEDIUM, 2 LOW. All 21 first-round findings are closed or acceptably answered. The new gaps were
+found while checking the three builder defaults and the revised R2 and §4.2. All are Define edits: no BE change, no product
+call for Jabran.
+
+Read only: App `origin/ds/needs-2-define` `92936e009` (`define.md`, verdict-response table at the top), App `origin/develop`
+`1babb9f3d`, BE `origin/develop` `1cebd083d`.
+
+### H1 closure (verified)
+
+| Check | Result |
+|---|---|
+| `LocalNeoOffline` and `OfflineGateLiftRule` untouched | Yes. §4.3: `LocalNeoOffline` stays a Boolean, offline only; the rule and its baseline are unchanged. |
+| Offline wins in the combined read | Yes. `neoWriteBlock()` returns `Offline` first, then `ReadOnly`, else null (§4.3 item 2). |
+| The table lists which readers move | Yes. Every reader I listed is there. The table is correct: `NeoFooterLayout.kt:67` and `NeoConnection.kt:18` are comments only. `NeoFooterActions.kt:201` reads the local and correctly moves to the combined read. `NeoStepUpHost` is composed at shell level (`NeoEnterpriseShell.kt:355`), outside the scope, so the step-up sheet is never blocked by read-only. |
+| The dialog roots see the scope | Yes. Dialog roots read the combined block (`NeoModalFocus.kt:396`, `NeoPhoneSheet.kt:309`), and the scope draws its own key guard inside the page. |
+| New pinned rule | Specified with a red test: `ModuleReadOnlyScopeRule`. It is pinned by name and under `build-rules/**` (`risk-paths.txt:330`). Only `NeoSmartContentArea.kt` may provide the local; only `NeoDiscardChangesDialog` may lift it. |
+| 7 offline tests unmodified | Yes. §8 "Offline unchanged" and D11 name all 7, and all 7 exist on develop. |
+| Payroll writes outside the gate | Covered. `PayrollAccess.writesOn` ANDs into every flag at `PayrollAccess.kt:65-82`, and `offered(actions)` covers the `actions[]` paths. The builder lists each `NeoButton(` with its gate. |
+
+### Other closures
+
+All closed: M1, M2, M3, M5, M6, M8, M9 and L1 to L11.
+
+- **L8 differs from my fix, and I accept it.** The workspace spec `NeoERP-App/docs/design/specs/org.md:207-209` gives an Owner
+  or Company Admin the branch cells within the agreement (`ORG.BRANCH.MODULES.UPDATE`). The code already has that flag
+  (`CompanyDetailAccess.kt:98`). The banner uses the right to pick a navigation label only. The server still decides.
+- **M7 differs from my fix.** Placing the banner first in the page body is accepted: Payroll pages draw no `NeoPageHeader`
+  (grep: none in `feature/payroll`). MR-6 is named. Jabran's screenshot OK is a merge gate (§9). Its second branch is
+  wrong: see RC-M2.
+
+### New gaps
+
+**RC-H1. The Entitlement and Agreement services drop the 409 body.** The needs refusals cannot reach the gate, and a refused
+agreement change reads as saved.
+- **How the transport returns errors.** `putJson` and `postJson` return an HTTP error's body as the call's result; they
+  do not throw (`NeoErpNetworkRuntime.jvm.kt:236-237`; `NeoNetworkFailure.kt:20-23,45`).
+- **Entitlement path** (`EntitlementServiceImpl.kt:43-95`). It decodes that body as `ResolvedEntitlementsDto`
+  (`:103-107`), and `companyId` is a required field (`EntitlementDtos.kt:46`). So a 409 fails to decode and becomes
+  `NeoError.UnknownError`, with no status, code or body (`NeoResult.kt:176-225`, fallback at `:225`). The consequences:
+  - `parseNeedsRefusal` never sees `details`;
+  - `refusedInGate` is false;
+  - the override is never offered;
+  - D6 and D7 cannot be met for any switch.
+
+  The Define treats this path as already fine (§12 lists only Agreement and Requests).
+- **Agreement path** (`AgreementServiceImpl.kt:49-81`). Create, renew and the amendments ignore the returned body and
+  return `Unit`. A 409 refusal (`NEEDS_NOT_MET`, `NEEDED_BY_OTHERS`, `FEATURE_NOT_RELEASED`, also the existing
+  `AGREEMENT_ALREADY_ACTIVE`) is reported to the view model as success.
+- **Requests path: verified fine.** `raiseRequest` and `approveRequest` go through `decodeSingle`, which calls
+  `throwIfApiError` and keeps the body (`OrganizationServiceImpl.kt:123-166,480-486,496-507`). BE bodies carry `status`
+  (`GlobalExceptionHandler.kt:151-158`).
+
+These findings come from reading the code, not from a run.
+
+*Fix:* settle this now, not as a builder check.
+1. **In PR1, add an API-error check to both services**, the same as `OrganizationServiceImpl.kt:491-507`: an object with
+   `status >= 400` throws `NeoApiException(status, message, fieldErrors, body = payload)`.
+   - `EntitlementServiceImpl`: before `decodeResolved`.
+   - `AgreementServiceImpl`: on every write's returned payload.
+2. **Write red tests** with a fake runtime that returns the 409 body. They prove three things:
+   - the entitlement switch yields `ServerError(409)` with `details`, and `parseNeedsRefusal` reads it;
+   - a refused amendment is a `Failure`, not a `Success`;
+   - an empty 2xx stays a success.
+3. **Pin both service files by name** (beside the `features/entitlement/**` `:292` and agreement `:614` globs).
+4. **Delete §12 bullet 1.**
+
+**RC-M1. R2 as written changes today's main path and widens it.** It says a company-level effective answer (`branchId`
+null) counts ON + READ_ONLY, "otherwise `selectedCompanyModules[].enabled`". On a branch-level bootstrap (the normal case
+for a branch member) that would do two wrong things:
+- hide a READ_ONLY Payroll, which fails D1;
+- show a module switched **off at the branch** but on for the company. That widens today's rule: `AuthSessionMapper.kt:96`
+  uses the effective set whatever its level.
+
+*Fix:* reword R2 as follows.
+1. Wherever an effective answer exists, the set is its ON + READ_ONLY entries, at any level.
+2. `selectedCompanyModules[].enabled` is used only where there is no effective answer (`:97`) and on the context path at
+   `ContextRepositoryImpl.kt:45`, which stays fail-closed.
+
+Add a test for a branch-level bootstrap with a branch-off module. Also add a branch-level READ_ONLY case to
+`AuthSessionMapperNeedsTest`.
+
+**RC-M2. §4.2's notes-line branch contradicts page anatomy.** PA-1.4 (`page-anatomy.md:89-92`) allows the head's notes line
+"only for demo figures or a past-period notice", and a warning notice is not a notes line. *Fix:* use one rule for every
+page. The notice is the first item of the page body, under the head when the page has one. Drop the notes-line sentence.
+No page with a head can be READ_ONLY today, so nothing else changes.
+
+**RC-L1.** `org_modules_error_needs_not_met_*` says "Switch it on first", but `%2$s` can be several names ("Payroll and
+HRMS"). *Fix:* write "Switch %2$s on first, or both in one change."
+
+**RC-L2.** The Q6 BE backlog row is written into §11 "for the lead" but is not filed yet. *Fix:* the lead adds it to BE
+`docs/backlog.md` at the PR2 merge, with the App follow-up row. Make it a done row.
+
+### The three builder checks
+
+| Check | Default safe? | Settle now? |
+|---|---|---|
+| 409 details on the Agreement and Requests paths | **Requests:** verified, keeps the body. **Agreement:** not safe. The default "no details → generic words" never happens, because the refusal is reported as success. The Entitlement path has the same root cause. | **Yes: RC-H1.** |
+| Franchise name loaded for `childCompanyId` | Yes. It affects words only; "A franchise of this group" is true and does not touch rights. | No. |
+| BE strips payroll `actions[]` writes when READ_ONLY | Yes. The App drops them anyway (`offered`), and the server refuses with `MODULE_READ_ONLY`. | No. |
+
+After RC-H1, RC-M1 and RC-M2 are edited in, the Define is READY. The same seat does not need to review it again. The
+security seat should see RC-H1's error check in the PR1 diff.
