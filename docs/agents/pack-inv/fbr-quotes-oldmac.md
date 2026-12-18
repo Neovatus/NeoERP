@@ -39,3 +39,11 @@ Page numbers below are the PDF page. The quotes are short; read the full section
 - Ship the five general sale types as pack rows: Standard, Reduced, Exempt, Zero-rate, 3rd Schedule. Each carries its DI value text exactly as above, with the source DI p 46.
 - Mark the sector-specific ones as "read from FBR at go-live" through the FBR connector, from the §5.5 and §5.8 reference APIs. The document gives only the sandbox scenarios and says nothing to show the list is complete.
 - Keep N2: refuse any other value with 422 until the connector list exists.
+
+## Added 2026-12-18 (L-657 checks; same approved file re-read, then deleted)
+
+| Item | PDF page | Quote | Note |
+|---|---|---|---|
+| s.7(1) input tax | 37 | "a registered person shall … be entitled to deduct input tax" (for "taxable supplies made during a tax period"; subject to sections 8, 8B and 73) | PK purchase rows can cite s.7(1), p 37 |
+| Cover / text date | 1 | "As amended up to 30th June, 2026"; "The amendments made through Finance Act, 2026 have been shown in Red" | The cover gives no commencement date, and **2026-07-01 is not stated** anywhere in the text read |
+| Serials 44 / 56 / 57 | 205–208 | S.56 footnotes: rate "substituted by Finance (Supplementary) Act, 2023", the Rs. 60 figure "substituted by Finance Act, 2022" | No Finance Act 2026 footnote on 44, 56 or 57. The FA 2026 changes in the Schedule are other serials (e.g. S.80 "substituted through Finance Act, 2026", p 210) |

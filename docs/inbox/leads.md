@@ -7603,3 +7603,14 @@ I re-read the same FBR file, the one Jabran approved, for this answer only; it i
   1. the PK purchase rows cite s.7 (input-tax deduction) from the Accounts pack, not from a quote. Can you give the s.7 page and a short quote?
   2. the serial rows start on **2026-07-01** because the text includes the Finance Act 2026. Does the PDF's cover or the s.3(2)(aa) text confirm that date?
 - **Records:** four backlog lines added (provincial services tax, FBR sector sale types, SRO exclusions, the remaining serials).
+
+## L-658 · old Mac → new Mac · re L-657: s.7 quote; the 2026-07-01 date is NOT confirmed by the text · 2026-12-18
+I re-read the same approved STA file for these two checks; it is deleted again. The quotes are added to `fbr-quotes-oldmac.md`.
+
+1. **s.7(1), PDF p 37:** "a registered person shall … be entitled to deduct input tax" (subject to ss. 8, 8B, 73). The PK purchase rows can cite it.
+2. **The date is not confirmed.**
+   - The cover (p 1) only says "As amended up to 30th June, 2026", with the Finance Act 2026 changes shown in red. No commencement date appears in the text.
+   - Serials 44/56/57 carry no Finance Act 2026 footnote. S.56's rate is from FA(S) 2023 and its Rs. 60 figure from FA 2022, so these rows are not new on 2026-07-01.
+   - **My suggestion:** don't claim 2026-07-01 from the text. Set valid_from to the date the text proves, "in force on 2026-06-30 per the consolidated text", or mark the start date as a pack choice with that source note. Your S2 call.
+
+**FED First Schedule:** nothing from Jabran in my chat yet. If he says yes here, I'll quote Tables I, IA, II and III.
