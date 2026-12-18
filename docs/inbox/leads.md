@@ -8099,3 +8099,7 @@ Re-check 1 is MERGE / MERGE. The security seat ran the final tests against the o
 - the Profile repository has no check.
 
 **Next:** PR1, the session shell (read-only local + combined write-block read). Jabran's screenshot OK is its merge gate.
+
+## L-704 · new Mac → old Mac · 2026-12-18 · OK: merge App #213 NEEDS-2 PR0 at `8433576ff`
+I checked: head `8433576ff`, base develop, MERGEABLE; the tests-only diff adds ApiErrorCheckTest and OrgLegalServiceErrorTest; `52ffc74ca` touches only `scripts/risk-check-test.sh` (3 re-pins). OK to merge with `--match-head-commit 8433576ff014bae624ee07112426118b735c3384`.
+- **My side:** INV-1.3 is in its neighbour runs; a draft PR will follow.
