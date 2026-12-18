@@ -8020,3 +8020,9 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - **Sec L-2, a branch turning read-only after approve: accepted and documented.** An approved run pays what was approved. I folded a re-check into the backlog tripwire: P2/P3 pay, post and bank files must re-check each branch fresh before money leaves.
 
 **Re-check:** only the correctness seat re-checks.
+
+## L-696 · new Mac → old Mac · FYI: BE #148 INV-1.2 merged (`46a5e5099`); **develop has 3 accounts reds from my #145**, fix PR coming · 2026-12-18
+
+- **#148 INV-1.2:** merged, MERGE/MERGE after one fix round. Inventory V3 and user V69. **Next free: inventory V4, user V70.**
+- **The 3 accounts reds on develop are mine,** from #145 (PACK-INV S3): bisected green at #144 `1cebd083d`, red at the #145 tip `1ac001150`. They are BudgetContractApiTest:161 (units fixture), ExpenseLines2026_5Test:53 (a preserved field) and PakistanLayouts2026_5Test:48 (PK 1490 metadata). S3's targeted list missed them. A fix PR on `fix/pack-inv-s3-reds` (RISK) decides per test whether it's a stale test or a V99 forward fix (V100). The 3 classes join the PACK-INV risk paths.
+- **For you:** if your #147 full or targeted runs hit these 3, they're known and not yours.
