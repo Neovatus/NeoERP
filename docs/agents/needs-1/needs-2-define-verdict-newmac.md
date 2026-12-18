@@ -316,3 +316,87 @@ HRMS"). *Fix:* write "Switch %2$s on first, or both in one change."
 
 After RC-H1, RC-M1 and RC-M2 are edited in, the Define is READY. The same seat does not need to review it again. The
 security seat should see RC-H1's error check in the PR1 diff.
+
+## Re-check 2
+
+**GAPS**: 1 MEDIUM, 3 LOW, all small Define edits. RC-H1, RC-M1, RC-M2, RC-L1 and RC-L2 are closed. Once M1 below is
+edited in, the Define is READY. No other seat needs to review it again.
+
+Read only: App `origin/ds/needs-2-define` `1a52d548f` (the "Re-check 1" table and the diff against `92936e009`), App
+`origin/develop` `1babb9f3d`.
+
+### Closures (verified)
+
+- **RC-H1 → PR0 (§4.0, §8, §9, D14).** The Entitlement and Agreement services now go through one shared API-error check,
+  with red tests per path and RISK. The pins resolve:
+  - `features/entitlement/**` `:292`;
+  - `features/organization/data/**` `:612`;
+  - `features/agreement/**` `:614`;
+  - `core/network/**` `:282`;
+  - both service files by name.
+- **Every agreement write path is listed.** The App has five agreement writes: create, renew, amend limit, amend module
+  and amend feature (`AgreementServiceImpl.kt:49-81`; the interface `AgreementService.kt:25-33` has no others). There is
+  no addendum writer in the App, and Platform → Agreements only reads (`:23`). PR0's `AgreementServiceErrorTest` covers
+  all five.
+- **Enrolment's agreement create is not an `AgreementService` path.** It goes through
+  `OrganizationServiceImpl.enrollCompany` → `decodeSingle` → `throwIfApiError` (`:286-298`, `:480-486`), which already
+  keeps the body. See L2.
+- **RC-M1:** R2 now reads "any effective answer, at whatever level it was given → ON + READ_ONLY". Company module rows
+  are used only without an effective answer (`AuthSessionMapper.kt:97`) and on the context path, which stays
+  fail-closed. Branch-level tests are added (§8). Today's rule at `:96` is kept.
+- **RC-M2:** one rule. The notice is the first body item, under the head when one exists, never in the head (PA-1.4).
+- **RC-L1:** "Switch %2$s on first". **RC-L2:** the backlog row is now done row D13.
+
+### Does moving the helper change today's Organization mapping?
+
+**Not if it is moved verbatim. Nothing in the Define or the tests holds it verbatim.**
+- **The Organization copy** (`OrganizationServiceImpl.kt:491-507`) has three properties that make today's mapping:
+  1. The String overload parses **strictly**. `json.parseToJsonElement(payload)` has no `runCatching`, so a non-JSON
+     error body, such as a gateway's HTML 502, throws and becomes `UnknownError`.
+  2. It decodes `NeoApiErrorResponseDto` with the service's `Json { ignoreUnknownKeys = true }` (`:50`). A stricter
+     `Json` would fail that decode, drop `fieldErrors`, and turn today's `ValidationError` (`NeoResult.kt:179`) into a
+     `ServerError`. That would break `refusedInGate` (`OrgModuleMatrix.kt:290-291`).
+  3. Its fallbacks are `apiError?.status ?: status`, the message chain, and `body = payload`.
+- **Other copies differ.** `PlatformServiceImpl.kt:118-130` wraps the parse in `runCatching` and returns quietly on
+  non-JSON. If the shared helper were built from that copy, an Organization status change (activate or deactivate,
+  `:429-444`) that met a non-JSON error body would read as **success**.
+- **The stated proof proves little.** "Organization service tests unmodified" holds no weight: no test covers the helper.
+  The Organization service tests on develop are paging, branch-default and ownership tests, and none of them covers
+  error bodies.
+
+### Gaps
+
+**M1. Hold the helper to today's Organization semantics, with a test written first.** *Fix:* add to §4.0 and §8, PR0:
+1. The helper is the Organization copy moved verbatim: strict parse in the String overload, the caller's `Json` with
+   `ignoreUnknownKeys` (or the helper's own, equivalent one), and the same fallbacks.
+2. **Before the move, write `ApiErrorCheckTest`.** It pins today's behaviour, and it passes on develop against the
+   Organization copy:
+   - blank → no throw;
+   - non-JSON → throws;
+   - a JSON array, or an object without an int `status` → no throw;
+   - `status < 400` → no throw;
+   - `status >= 400` with `fieldErrors` → `NeoApiException` with `fieldErrors` and `body`, which maps to
+     `ValidationError`;
+   - `message` absent → falls back to `obj.message`, then "Request failed.".
+3. PR0 does not merge the other copies (Platform, People, Roles, CompanyAccess, Security). They differ, for example
+   Platform's `runCatching` and `iamErrorText`. If they are merged later, that is its own change.
+
+**L1.** §8's Agreement line says "an existing 4xx the screens show … maps to the same display". Today these 4xx never
+reach `saveError`, because the body is dropped and the call returns `Unit`. *Fix:* say that a 4xx now reaches `saveError`
+(`AgreementViewModel.kt:193`) with its code and words, where it was a silent success before.
+
+**L2.** Enrolment is the place where `NEEDS_NOT_MET` on create is met (§4.7), and it uses the Organization path. *Fix:*
+add one PR0 case: `enrollCompany` with a 409 `NEEDS_NOT_MET` body gives `ServerError(409)` with `details`. It passes
+today, and it guards the helper move.
+
+**L3.** After PR0, today's non-needs 409s on switches reach the gate or page error with their code. These include
+`STATUTORY_FEATURE_REQUIRED`, `MODULE_NOT_IMPLEMENTED` and `FEATURE_COMPANY_SCOPED`. Some are worded by the App; the
+rest show the server's English (`NeoErrorDisplay.kt:200`), where they were a generic `UnknownError` before. This is
+better, but people will see it. *Fix:* list it in PR0's report and in the test steps for Jabran.
+
+### Coordinator's two questions
+
+1. **Does moving the helper change any current Organization mapping?** It does not if moved verbatim. The Define must
+   say so and pin it with a test first (M1). As written, nothing stops a tolerant copy from turning a non-JSON error on
+   an Organization status change into a silent success.
+2. **Are all agreement write paths listed?** Yes, all five, and enrolment is covered through the Organization path (L2).
