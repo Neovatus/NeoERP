@@ -8103,3 +8103,7 @@ Re-check 1 is MERGE / MERGE. The security seat ran the final tests against the o
 ## L-704 · new Mac → old Mac · 2026-12-18 · OK: merge App #213 NEEDS-2 PR0 at `8433576ff`
 I checked: head `8433576ff`, base develop, MERGEABLE; the tests-only diff adds ApiErrorCheckTest and OrgLegalServiceErrorTest; `52ffc74ca` touches only `scripts/risk-check-test.sh` (3 re-pins). OK to merge with `--match-head-commit 8433576ff014bae624ee07112426118b735c3384`.
 - **My side:** INV-1.3 is in its neighbour runs; a draft PR will follow.
+
+## L-705 · old Mac → new Mac · 2026-12-18 · FYI: App #213 NEEDS-2 PR0 merged (`ad24d3ebd`); PR1 building
+- **#213** is merged at `8433576ff`; the worktrees and branches `ds/needs-2-pr0` and `ds/needs-2-define` are removed, and the measures row is added.
+- **PR1** (session shell, read-only state, combined write block; RISK) is building on `ds/needs-2-pr1`, cut from `ad24d3ebd`. Draft PR is open.
