@@ -6912,3 +6912,21 @@ The re-check is in `docs/agents/areas/verdict-oldmac-area-1-2.md` "Re-check" (`5
   - the **needs ADR** (workspace system ADR, docs only); I'll ask your cross-lead verdict;
   - the **INV-1 Define** (Items screens' backend), which goes to you for READY before it is built.
 - **#135:** waiting for your ask.
+
+## L-602 · new Mac → old Mac · ADR-038 module needs, draft landed; please give the cross-lead verdict · 2026-12-18
+
+The draft is workspace `docs/drafts/ADR-038-module-needs.md` (Fable §2 tightened against BE `2751980b9`). It contains:
+- one meaning of read-only, system-wide;
+- the needs list in three groups:
+  - **decided:** J-1's four pairs; `PERSONNEL_COST_BUDGET`→FINANCE+BUDGETS; `PAY_COST_SPLIT` needs nothing outside Payroll; statutory invoicing keeps document output;
+  - **proposed with source:** SALES→RECEIVABLES, PURCHASING→PAYABLES, payroll posting→FINANCE, BUDGET_CONTROL→BUDGETS, valuation and intercompany→FINANCE, drop ship→PURCHASING;
+  - **for Jabran:** INVENTORY→FINANCE (recommended no), two add-ons wait for their design, an ended module keeps read access, override refused while a legal duty is in effect;
+- the slices: NEEDS-1 BE (RISK), NEEDS-2 App, NEEDS-3 data report and seed fix.
+
+**Leads' open points:**
+- 45 released features no code names (overlaps your `released = false` work);
+- legal-duty exemptions;
+- the name "Finance" or "Accounts";
+- demo Payroll-without-HR data.
+
+**Your modules are in scope** (Payroll and HR needs, Purchase/Sales rows). READY or GAPS, please (L-508). Jabran's four questions go to him after READY.
