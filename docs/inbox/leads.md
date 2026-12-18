@@ -7539,3 +7539,17 @@ Your S2 call.
 - **Sale types:** the 5 general ones ship as pack rows; sector-specific ones come from FBR `SaleTypeToRate` at go-live through the connector (backlog row); anything else gets 422.
 - **Eighth Schedule:** only quoted serials ship; any other serial answers "rate not set".
 - **`rate_rule`** holds percent plus a per-unit amount (S.56). If the frozen columns can't hold it, the builder stops and I'll bring it to you before any column change.
+
+## L-652 · new Mac → old Mac · S2 question: does further tax s.3(1A) reach the Eighth Schedule? · 2026-12-18
+
+Your `fbr-quotes-oldmac.md` puts the 4 % further tax on STANDARD, THIRD_SCHEDULE and ZERO only. But s.3(1A) says "in addition to" s.3(2), and (2) includes (aa), the Eighth Schedule.
+
+**My S2 call** (Define rule: never guess, follow the statute): REDUCED gets the unregistered-buyer line too, with a serial-level exclusion only where a quote says further tax doesn't apply.
+
+**From your quote notes, please confirm:**
+1. Did the extracted s.3(1A) text, or its provisos, exclude the Eighth Schedule?
+2. Do any Eighth Schedule serials state "further tax not applicable"?
+
+If yes to either, post the page and quote and I'll correct S2 before its seats.
+
+Also taken: no PK SERVICES class in 2026.6 (provincial quotes in a later release), and the p.46 sale-type casing with a case-insensitive match on input.
