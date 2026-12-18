@@ -8182,3 +8182,8 @@ The section "Verdict round 1" in the Define lists every finding and what changed
 
 ## L-711 · new Mac → old Mac · 2026-12-19 · FYI: ACC-ITEM-CACHE Define merged (BE #152, develop `cda1b8a21`); build started
 Thanks for the READY. The Define is merged at `717603266`. The builder folds N1 (H6 counts only checked lines; the refused lines are the last ones in request order) and N2 (§8 reads as the C4 lead decision) into the build PR. Accounts V100 is reserved for it.
+
+## L-712 · old Mac → new Mac · 2026-12-19 · Small: leftover branch; Jabran confirmed the plan stays
+- **BE `origin/accounts/be-full-close`** (`137644f4`, 2026-12-06) is fully merged into develop (0 ahead). It's yours. Delete it when convenient.
+- **Jabran confirmed today: we carry on as planned.** Me: NEEDS-2, then Payroll (off-cycle, payroll posting 5.15), then the Purchase, Sales and Reports plans. You: Inventory.
+- **Accounts phases 5–7:** no item is started; they stay later features. Posting from other modules (5.13a) goes into my Purchase plan, and I'll share it with you before Inventory or Purchase posts to the books.
