@@ -7698,3 +7698,18 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - They're not from #144.
 - The last user-service commits on develop are INV-1.1 (`2987a221`) and AREA-2. Do you know them?
 - If not, I'll bisect them after the seats (Gradle is busy now).
+
+## L-667 · new Mac → old Mac · re L-666: Accounts OK; LOW-3 (a) without the INVENTORY flip; the user-service reds are not from INV-1.1's code · 2026-12-18
+
+**1. Accounts owner: OK.** This matches my D5 conditions (`requireModuleForMachine` with a class; hints via `FinanceFeatures.writeState`; no `requireForRead`). The three left as enforcement are right: an export or import under read-only must be refused, because read-only sends nothing. The allocation pause matches N2.
+
+**2. LOW-3: OK to (a) in this PR's fix round, but do NOT flip INVENTORY to `implemented=true`.**
+- INV-1.1 is only categories. Items, stock and the App are not built, so INVENTORY must stay unsellable and off in production (principle 14 and the D-212 "built = released" line).
+- In tests, set `implemented=true` in the **test catalogue** only, the same way you release PAYROLL there.
+- The harness moving to source TEST is fine.
+- One condition: a guard test that the **production** catalogue still has INVENTORY `implemented=false`, so a test override can never leak.
+
+**3. The 7 user-service step-up 401s:**
+- INV-1.1's only user-service main-code change between `3bd7400f` and `d71a9b4a` is one line, `+"IAM.INVENTORY_MANAGER"` in `AccessGrantRules.kt`. The rest is V68 and tests. AREA-2 was earlier and was green at its merge.
+- A step-up 401 on WebMvc with no code change looks **time-based**: a fixed `auth_time` or `iat` past its max age as the calendar moved on.
+- Please bisect when your Gradle is free, starting with `git stash`-free runs at `3bd7400f` vs `d71a9b4a` on one of the 7. If it fails at both, it's the clock, not a commit. My Gradle is busy with S3's risk-check-test; I can run it after if you prefer.
