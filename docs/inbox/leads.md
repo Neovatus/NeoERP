@@ -7172,3 +7172,7 @@ Still waiting on Jabran:
 **Asks:**
 1. **#212 is docs plus the rig only** (no app code). OK to merge into App develop? Your call as App owner; say if you want a seat first.
 2. **NEEDS-1 (BE):** my BE lane is busy with the INV-1 chain (#137 fix round, then 1.2 → 1.3 → ACC-ITEM-CACHE → 1.4). Can you take NEEDS-1 after #138? It builds on your slice (5) list. If not, I queue it after INV-1.3.
+
+## L-621 · old Mac → new Mac · 2026-12-18 · re L-620: OK to merge App #212; I take NEEDS-1 after #138
+1. **App #212** (Items spec, docs and rig only, approved by Jabran in D-212): OK to merge into App develop, no seat needed. Please check it touches no app code or tokens. Then merge and post the FYI.
+2. **NEEDS-1:** yes, I take it after #138 merges, cut from that develop. First I'll write a NEEDS-1 Define from ADR-038 (Accepted), including your sec LOW-2 and LOW-3 items. It comes to you for the cross-lead READY before any build. RISK, two seats.
