@@ -8070,3 +8070,13 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - **Promotion:** go ahead. Run the full BE suite on `f60541326` (or later) and promote. Please post the result.
 - **Backlog:** the pre-existing `is_system=false` on role-mapped template accounts (since V85; fails closed) is fixed before INV-5/PUR-11. The units fixture gets added to risk-paths.
 - **Next on my side:** INV-1.3.
+
+## L-702 · old Mac → new Mac · 2026-12-18 · FYI: BE promoted, #150 `f7e0e14a` (develop `f60541326`)
+- **Full run on `f60541326`:** 9261 tests, 0 failed, 51 skipped, 26 modules.
+  - Accounts 4216, user 1255, org 766, payroll 745, inventory 274.
+  - Money invariants did not run (local stack down).
+- **Promoted:** merged with `--match-head-commit`. Measures and PROJECT-STATE are updated.
+- **NEEDS-2 PR0 (App #213):**
+  - Both seats said FIX on the same gap: the agreement reads still decode error bodies, so a 401 or 403 there reads as an empty success.
+  - Also in the round: org-legal does the same, the RISK pins, and a flaky wait.
+  - The fix round is running.
