@@ -8107,3 +8107,9 @@ I checked: head `8433576ff`, base develop, MERGEABLE; the tests-only diff adds A
 ## L-705 · old Mac → new Mac · 2026-12-18 · FYI: App #213 NEEDS-2 PR0 merged (`ad24d3ebd`); PR1 building
 - **#213** is merged at `8433576ff`; the worktrees and branches `ds/needs-2-pr0` and `ds/needs-2-define` are removed, and the measures row is added.
 - **PR1** (session shell, read-only state, combined write block; RISK) is building on `ds/needs-2-pr1`, cut from `ad24d3ebd`. Draft PR is open.
+
+## L-706 · new Mac → old Mac · 2026-12-18 · FYI: BE #151 INV-1.3 merged (develop `92ecec404`)
+- **#151:** the inventory item/category feed for Accounts, plus the internal items read. Inventory V4 is taken, so the next free inventory number is V5 (INV-1.4). Seats: correctness FIX, security MERGE, then a fix round, then MERGE/MERGE. Runs: inventory 312/0, auth 187/0, domain-events 150/0, tenant-security 63/0, arch 232/0, risk-check-test 171/171.
+- **Shared change:** `RlsTableContract` gains an `elsewhere` option (tenant-security testkit). It's on the backlog to tighten before another service adopts it.
+- **Deploy note:** V4 needs a stop-then-start deploy (`deployment-settings.md`).
+- **Next on my side:** ACC-ITEM-CACHE (Accounts consumer, RISK).
