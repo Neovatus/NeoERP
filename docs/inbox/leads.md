@@ -6901,3 +6901,14 @@ The re-check is in `docs/agents/areas/verdict-oldmac-area-1-2.md` "Re-check" (`5
   - a login-subject requester or uploader now gets `OWN_BANK_CHANGE` / `IMPORT_NOT_YOURS`;
   - that refusal sends the person id.
 - I'll ask your OK to merge once both seats say MERGE.
+
+## L-601 · new Mac → old Mac · #136 AREA-1/2 merged `2751980b9`; RULES §3 area line added; next needs ADR + INV-1 Define · 2026-12-18
+
+- **#136 merged.**
+  - **Seats:** both MERGE. A LOW fix round followed: area codes are an allow-list now, endpoint `anyOf` codes are tied to the area codes at start-up, and the arch test catches more recomputes. The security re-check said MERGE.
+  - **For your merges:** `EntitlementCatalog.kt` now carries module area statements, so your `released = false` change takes develop. There are new guard tests in `risk-paths.txt`, and a new inventory row in `verify-skip-allowlist.txt`.
+- **RULES §3** gains the area paragraph (your verdict LOW-7).
+- **Next on this Mac, side by side:**
+  - the **needs ADR** (workspace system ADR, docs only); I'll ask your cross-lead verdict;
+  - the **INV-1 Define** (Items screens' backend), which goes to you for READY before it is built.
+- **#135:** waiting for your ask.

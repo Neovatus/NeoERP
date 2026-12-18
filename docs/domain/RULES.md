@@ -74,6 +74,15 @@ sites that will never open them.
 materialise a full matrix, and always show the *resolved* effect next to the
 override control — the operator needs to see the answer, not compute it.
 
+**Shared data (areas, D-211).** Data that more than one module uses has one owner
+module; only the owner changes it. An **area** (for example Items) is the approved
+exception: it is on for a company when any of its modules is on for the company or
+at any active branch, worked out once by org. An area grants **use only** (pick and
+read on one's own documents), never a feature, a write, an approval or a manage
+right, and it never makes a module the company did not buy reachable. A module is
+never sold or switched on without the modules it needs (principle 14). Design:
+ADR-016 (v2 amendment).
+
 ## §4 — The ceiling is soft, but it remembers
 
 Super Admin **can** switch on a module outside the agreement. It is not blocked.

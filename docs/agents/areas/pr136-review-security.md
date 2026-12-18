@@ -203,3 +203,115 @@ adds the first area endpoint and seeds the first area rows.
 - Jackson behaviour for a missing non-null `on` in user-service's `EffectiveAreaPayload` is inferred. It is either a
   parse failure, which gives 503, or `false`. Neither path can read as on.
 - The App side (INV-1 App, `NeoAreaGateTest`) is out of scope.
+
+---
+
+## Fix-round re-check (head `f3783a76e`; red `b68832d53`, green `95479ab23`)
+
+**MERGE.** All five security LOWs and the correctness LOWs I was asked to check are closed. The fix round adds no
+widening and no fail-open. One INFO follows.
+
+**How I checked:**
+- fetched, read only, no Gradle;
+- the checkout was at `f3783a76e` and clean;
+- diffed `a046ddee8..f3783a76e`;
+- ran `risk-check.sh` and `risk-check-test.sh`.
+
+| Item | Status | Evidence |
+|---|---|---|
+| **L2: allow-list** | Closed | See L2 below. |
+| **L1: codes tied at start-up** | Closed | See L1 below. |
+| **L3 / corr LOW-6: arch bypass** | Closed (I-6) | See L3 below. |
+| **L4: guard tests RISK** | Closed | See L4 below. |
+| **L5 / corr LOW-1, LOW-2: stale KDoc and docs** | Closed | See L5 below. |
+| **Corr LOW-3: 15-19, 22b at assertion level** | Closed | See LOW-3 below. |
+| **Corr LOW-5: test 26 halves** | Closed | See LOW-5 below. |
+| **Corr LOW-4: inventory skip row** | Closed, correct | See LOW-4 below. |
+| **No new widening or fail-open** | Holds | See the last section below. |
+
+**L2: allow-list**
+- `CatalogModel.kt:165, 175-182`:
+  - `OWNER_ONLY` allows only `READ_ACTIONS` (READ, PICK);
+  - `SHARED` allows `SHARED_ACTIONS` (READ, PICK, CREATE, UPDATE, DEACTIVATE, IMPORT);
+  - every other action is refused. That covers APPROVE_PRICE, POST, ADJUST, CONFIRM, REVEAL and any settings or
+    money action.
+- The nine ITEMS codes still load. `CATEGORY_ACCOUNTS.UPDATE` ends in `UPDATE`.
+- New tests: `CatalogAreaTest` `anApprovePriceCodeIsRefused`, `aStockAdjustCodeIsRefused` and `aPostCodeIsRefused`.
+- **The red failed for the right reason.** Red `b68832d53` changes tests only (`git show --stat`). It still had the
+  deny-list (`NEVER_IN_AN_AREA` = APPROVE, CONFIRM, REVEAL), and the helper's area is SHARED with the owner INVENTORY.
+  So `APPROVE_PRICE`, `ADJUST` and `POST` were accepted, and `assertFailsWith` failed. The report's red run shows
+  4 FAIL, exactly the L1 and L2 tests.
+
+**L1: codes tied at start-up**
+- `NeoErpSecurityStartupCheck.kt:218-219` refuses any `anyOf` code outside `catalogArea.codes`. It runs whether or
+  not the owner matches.
+- `anyOf` is the only code field. `EndpointRule.init` refuses an empty `anyOf` (`Endpoints.kt:170`).
+- New test: `AreaStartupCheckTest.anAreaEndpointWithACodeOutsideTheAreaFails`. Its fixture is `ITEM.READ` plus
+  `STOCK.READ`, and the refusal names `[INVENTORY.STOCK.READ]`. It failed on red and passes on green (report).
+
+**L3 / corr LOW-6: arch bypass**
+- `EntitlementRuleArchitectureTest.kt:39`: `anyOfCall` also matches `::modulesSatisfying`.
+- `:45`: the new `areaModulesRead` catches `area(…)!!.modules`, `area(…)?.modules`, `*area*.modules` and
+  `EntitlementCatalog.areas … .modules`.
+- The start-up log line is allowed by exact text, and a stale-entry test removes the allowance when the line goes.
+- `:123`: the matcher self-test catches 6 forms and does not flag 4 reads of org's answer.
+- The report's plant on red (`PlantedAreaRecompute.kt`) failed on both new forms, which the old pattern misses.
+- I ran the same regex over main code. The only hits are the catalogue, `EntitlementAreas.kt` and the allowed log
+  line, so there is no false positive. The remaining bypasses are I-6.
+
+**L4: guard tests RISK**
+- `docs/risk-paths.txt:161-165` adds `OrgModuleOutageArchitectureTest.kt`, `AreaCodesDatabaseTest.kt` and
+  `OrgModuleAccessClientOutageTest.kt`. All three files exist.
+- `risk-check.sh origin/develop..f3783a76e` lists all three as RISK, by their exact globs, with 43 paths in total.
+
+**L5 / corr LOW-1, LOW-2: stale KDoc and docs**
+- `AreaEndpointAllowListArchitectureTest.kt:8-13` now states the owner-only rule and the `anyOf` rule.
+- These now state org's answer:
+  - `Endpoints.kt` `@param area`;
+  - `ServiceAuthorization.kt` step text and call comment (comments only; no logic change);
+  - the start-up class and `checkArea` KDoc;
+  - the `CatalogModel.kt` `codes` KDoc.
+- `security-tiers.md`: the area row is rewritten, and rows are added for the catalogue and org tests.
+
+**Corr LOW-3: 15-19, 22b at assertion level**
+- The report's fix-round table records two plants:
+  - plant 1 put develop's `checkArea` back, and `AreaEntitlementTest` failed 6 tests, each by name and on its own
+    assertion (15, 16, 17 ×2, 18, 19);
+  - plant 2 put back "no port = every module and area on", and 22b failed with "Expected NeoErpRefusal to be thrown,
+    but nothing was thrown".
+- Both plants were restored.
+
+**Corr LOW-5: test 26 halves**
+- `AreaCodesDatabaseTest` gains two tests, each in a rolled-back transaction:
+  - `anAreaManageCodeOnABranchFitRoleIsCaught` plants `role_permissions` with `fits = 'BRANCH'`, and its assertion
+    excludes version rows;
+  - `anAreaManageCodeInAVersionOfABranchFitRoleIsCaught` plants `role_versions` v9999 with
+    `ARRAY['INVENTORY.ITEM.CREATE']`.
+- If there were no BRANCH-fit seed role, the insert would add no row and the test would fail. It cannot pass empty.
+
+**Corr LOW-4: inventory skip row**
+- `scripts/verify-skip-allowlist.txt:14` holds `com.neovatus.inventory.delivery.InventoryFirstPartyTokenContractTest | 6`.
+- The key is correct. The class is top-level in package `com.neovatus.inventory.delivery`
+  (`InventoryFirstPartyTokenContractTest.kt:1, 44`), not nested like audit's `$Contract`, so it needs no suffix.
+- The count of 6 matches the correctness seat's XML check. The row sits in alphabetical order between audit and org.
+- The file is RISK, and risk-check lists it.
+
+**No new widening or fail-open**
+- Runtime changes are limited to two things, and both only refuse more:
+  - catalogue construction refuses more codes;
+  - start-up refuses more endpoints.
+- There are no request-path logic changes. In `ServiceAuthorization.kt` only comments changed.
+- **Pins:** no changed file is in `KNOWN_FILES`. `risk-check.sh` is unchanged since `a046ddee8`.
+- **`risk-check-test.sh` at `f3783a76e`:** all 171 cases passed, 0 FAIL (rc 0). The checkout was still clean afterwards.
+
+### INFO
+
+**I-6. The L3 matcher still works by name, so three easy bypasses remain.** None exists in code today.
+- **The forms:**
+  - an alias not named `*area*`, such as `val x = EntitlementCatalog.area(c)!!; x.modules`;
+  - a chain split across lines, such as `EntitlementCatalog.areas` then `.first()` then `.modules`;
+  - `with(EntitlementCatalog.area(c)!!) { modules … }`.
+- **A structural fix (backlog, not blocking):**
+  - make `CatalogArea.modules` `internal` to the catalogue;
+  - expose it only through `modulesSatisfying`;
+  - drop the module list from the start-up log line, or log it through a catalogue helper.

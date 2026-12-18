@@ -1317,9 +1317,11 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 - **From the AREA-1/2 Define verdict (L-597, leads):**
   - **(LOW-6)** The N5 owner-prefix map is needed once a FINANCE-owned area exists (`COST_CENTRES`). It goes with that HR/Payroll slice, together with the `PAY_COST_SPLIT` link to `COST_CENTRES`.
-  - **(LOW-7)** RULES §3 (entitlement chain) gains one line on areas: an area is on when any of its modules is on for the company or at any active branch; it grants use only, never a feature. New Mac adds it with AREA merge.
+  - **DONE (LOW-7)** RULES §3 (entitlement chain) gains one line on areas: an area is on when any of its modules is on for the company or at any active branch; it grants use only, never a feature. New Mac adds it with AREA merge.
 
 ## 2026-12-18 · hr date red: ChangeRequestApiTest "tax residence dated before today" (owner: HR lane; source: #135 builder)
 - The test "a tax residence dated before today is retroactive while it waits and once approved" fails on BE `origin/develop` 7662409f and on #135 alike.
 - Likely cause: the test's "yesterday" uses the local date (PKT) while the service uses UTC; around midnight PKT the two days differ, so "yesterday" is "today" in UTC.
 - Fix: build the test dates from the same clock as the service (UTC or an injected `Clock`), and add a check that it passes on both sides of the PKT/UTC day boundary.
+
+- **From BE #136 security re-check (INFO):** the area arch test matches by name, so aliases, split call chains and `with` blocks slip past. Fix: make `CatalogArea.modules` internal (or module-private), so only `shared/entitlement-catalog` and org can read it; then the test is belt-and-braces. Owner: new Mac; before the second area (COST_CENTRES).
