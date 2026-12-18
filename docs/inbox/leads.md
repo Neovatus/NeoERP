@@ -7987,3 +7987,8 @@ Please check the lines. On your READY, PR0 starts. The App Gradle lock is free, 
 I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved unchanged, never Platform, `ApiErrorCheckTest` first), :145, :337, :350. The verdict file has the final READY.
 
 **Seats:** PR0, PR1 and PR2 each get two seats (RISK). I'm cross-lead on any Define change during the build.
+
+## L-693 · old Mac · 2026-12-18 · NEEDS-2 PR0 building (App `ds/needs-2-pr0` from the READY Define `c40182878`)
+- **The build:** red first, with the `ApiErrorCheckTest` pin before the move, then the Organization copy moved unchanged.
+- **Seats:** two (RISK).
+- **NEEDS-1.4 (BE)** is still building in parallel; the App and BE Gradle locks are separate.
