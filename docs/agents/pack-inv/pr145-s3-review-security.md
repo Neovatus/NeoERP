@@ -121,3 +121,75 @@ The added lines contain no product name in shipped text. The builder's report na
 ### INFO-6: what "untouched" covers
 
 The guard checks the number, ACTIVE status, an allowed type, control kind `NONE` and that nothing is mapped. It does not compare the account name, so a renamed account of the same type still gets the mapping. This matches Define §4.4 item 3 and V85, and is noted only for the money reviewers. Companies are also matched by template **code** (any version), where V85 matched the exact `chart_template_id`. The guards above bound this.
+
+## Re-check 1
+
+**MERGE**, with one merge step: `docs/risk-paths.txt` conflicts with develop (see below).
+
+- **Scope:** the fix round `7f2d9c816..1ac001150` (7 commits, 17 files). Read only, no Gradle.
+- **Merge check:** `git merge-tree` against develop `88c6db292`, which includes #143.
+
+### Earlier findings
+
+| Finding | Status | Evidence |
+|---|---|---|
+| LOW-1: whole-chart dimension check after V99 | **Closed** | `DimensionRulesMigrationTest` checks V80 at V98 as before, then migrates to the head. It asserts that V99 changed at least one column, that a column changes only on an account mapped to `COGS`, `INVENTORY_ADJUSTMENT` or `PURCHASE_PRICE_VARIANCE`, and only by adding `item`. It then re-runs `assertResolvedEqualsColumn` over every account of every company. Accounts the tag should have reached but missed are still caught by test 8 in `Pack2026_6MigrationTest`. |
+| LOW-2: account that already holds a role | **Closed** | The `NO_MAPPED` world moves `DEFERRED_INCOME` onto 2960 before V99. `anAccountTheCompanyAddedOrMappedElsewhereGetsNoRole` asserts there is no `ACCRUED_PURCHASES` mapping and that 2960 keeps `DEFERRED_INCOME`. It also covers a company-added 2960 (`template_ref` NULL) through `NO_ADDED`. |
+| LOW-3: companies left alone are listed | **Closed** | `Pack2026_6Inventory.leftAlone` gives two kinds of line: `<role> <chart> <company>` for each setup on a mapped chart with no current mapping of the role, and `item <company> <account>` where the company's own rule kept the tag off. V99 logs a count, then one line per entry (`V99…kt:21-26`). Only ids are logged, no personal data. `v99ListsTheCompaniesItLeftAlone` pins the exact set, so its logic is in a risk-path test. The query only reads and runs inside V99's transaction. |
+| INFO-5: wording | Closed | Now "No new account on live books" (`notes.md`, `Pack2026_6Inventory.kt` KDoc). |
+| INFO-1 to INFO-4, INFO-6 | Open, as before | Optional. None of them blocks the merge. |
+
+### New in the fix round
+
+**Wider lock: no new risk.**
+- The lock now adds `accounts_setups`, `accounts` and `coa_template_accounts` in `SHARE ROW EXCLUSIVE` mode. Reads still run; only writes wait.
+- All tables are locked in one statement, at the start of the transaction.
+- It matches the 2026.4 and 2026.5 migrations. It closes the gap between the checks and the writes for the new template-ref and subtype guard and for the 1469 insert.
+- At deploy, the worst case is that V99 waits on a long write transaction, or deadlocks and aborts. Either way the transaction rolls back whole and Flyway retries on the next start.
+
+**Role-country check: no new risk.**
+- `roleCountries` only reads `account_role_countries` and checks it equals the release. On any drift, V99 stops (fail closed).
+- `PackLoaderDatabaseTest` now compares role countries too, which makes the drift guard stronger.
+
+**Stricter mapping guard.**
+- `companyRoles` now requires `a.template_ref = <the company's own chart code@version>:<number>` and `a.subtype` = the published row's subtype.
+- Company-added, imported or reshaped accounts can no longer get the role; they are listed instead.
+- Company scope is unchanged (`a.company_id = s.company_id`).
+
+**SE 1469 goes through the template only.**
+- `templateAccounts` inserts only into `accounts.coa_template_accounts`, on the **PUBLISHED SE** template. The row is copied from the PUBLISHED BASE 1490: role NULL, standard account NULL, empty SRU, its own SIE type and source, `UNCHECKED`.
+- The insert requires the parent header to exist in SE and the number to be free, and stops V99 unless exactly one row is inserted.
+- No migration and no code path puts a template insert into company charts: the only trigger is V80's `AFTER INSERT ON accounts.accounts`.
+- Existing SE books get no new account. They appear on the left-alone list and get the mapping once they add 1469.
+- New SE books get 1469 mapped and no 1490 (`aNewSeCompanyGetsTheProvisionOn1469AndNo1490`). This follows V85's NO 1749 precedent.
+- `template-accounts.csv` is a fifth file in the delta, so the delta's checksum, and with it V99's Flyway checksum, covers it. `theDeltaManifestIsHashLocked` covers it as well.
+
+**Item tripwire.** `PreparedLine` (`PostingValidator.kt:121`) was added to the list of types that must have no item field. That makes the tripwire stronger.
+
+### Gates in the fix round
+
+Nothing was weakened:
+- `docs/risk-paths.txt` and `scripts/verify-test-floor.txt` are unchanged in the fix round.
+- `risk-check.sh`: one re-pin. `PlatformChartTemplatesTest` stays `data`, and its blob `d1a0fe48` equals the head blob. Its only change is SE 274 → 275 plus a comment.
+- `CreateBooksTest`: exact counts raised (274 → 275, 207 → 208), since V99 adds SE 1469.
+- The failing placeholder `seProvisionAccountAwaitsBas2026Quote` is replaced by a real assertion that includes SE.
+- Product name, secrets and personal data: none in shipped text. The new row P-41 in `hosting-and-go-live-requirements.md` is internal ops text.
+
+### Merge step (required): resolve `docs/risk-paths.txt` against develop
+
+`git merge-tree` against develop `88c6db292` shows a conflict in `docs/risk-paths.txt` only. `verify-test-floor.txt`, `risk-check.sh`, `README.md` and `ReferencePack.kt` merge cleanly, and the merged floor keeps all S2 and S3 class lines (`:141-150`).
+
+The merged `ReferencePack.load` reads BASE first. `loadBaseRelease` still loads BASE alone, and `baseRelease` stays 2026.6, so the lockstep holds.
+
+The resolution must:
+1. **drop** the `SharedReferenceParityDatabaseTest` line, since the file is gone (otherwise `risk-check.sh --unmatched-globs` exits 1);
+2. **keep** S2's `services/accounts-service/src/test/kotlin/com/neovatus/accounts/infrastructure/persistence/reference/TaxClassCodesDatabaseTest.kt`;
+3. **keep** S3's `.../pack/PackLoaderDatabaseTest.kt`, `.../pack/ReferencePackLockstepTest.kt` and `.../pack/Pack2026_6MigrationTest.kt`.
+
+Then, on the merged head:
+- run `risk-check.sh` (rc 0), `--unmatched-globs` (rc 0) and `risk-check-test.sh`;
+- run the targeted Accounts `*Pack*`, `*TaxClassCodes*` and `*DimensionRule*` tests and the `:shared:reference-pack` tests. Both #143 and S3 change `ReferencePack.kt`, and S2's `TaxClassCodesDatabaseTest` now runs on a database with V99.
+
+### Re-check INFO
+
+The new head-level checks for LOW-1 live in `DimensionRulesMigrationTest`, which is neither a risk path nor a floor class. The left-alone and guard tests do sit in the gated `Pack2026_6MigrationTest`. Optional: add `DimensionRulesMigrationTest` to `docs/risk-paths.txt`, with a floor class line if it must always run (a floor class must be a risk path), or move the head assertion into the gated test.
