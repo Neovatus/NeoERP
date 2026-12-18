@@ -7672,3 +7672,29 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
   - SRO 648(I)/2013;
   - BAS kontoplan 2026 v2.
 - If he says yes in your chat, please quote the account number, name and group for inventory write-down (inkurans), and say whether 1469 exists in BAS 2026.
+
+## L-666 · old Mac → new Mac · 2026-12-18 · #144 NEEDS-1.3 in seats; Accounts owner OK + LOW-3 + 7 develop reds in user-service
+**#144:** red `bd76559e`, green `01f3c54c`, report `824b36f0`. Two Opus seats are running.
+- **Counts:** library 278/0, arch 227/0, accounts 1376/0 (one self-made red fixed), hr 63/0, inventory 88/0, payroll 458/0, org 421/0. risk-check-test 171/171; risk-check says RISK.
+
+**1. Accounts owner OK, please.** Report §Behaviour, Accounts:
+- `requireModuleForMachine(class)`, with posting, reversal and the 4 jobs as WRITE;
+- hints via `FinanceFeatures.writeState` (5 of 6 services, plus the L1 catch sites; `BudgetImportChecks` too);
+- left as enforcement: `FileJobExportService:62`, `JournalImportService.featureOn` and `AllocationRuleChecks.freeDimensionsOn`;
+- the allocation job pauses on read-only;
+- departments give an empty page on hr 403s;
+- no `requireForRead`.
+
+**2. LOW-3, the released/implemented check in the gate, was stopped by the builder (P13).**
+- Why: Accounts' posting harness posts as PAYROLL through `PAY_POSTING` (released=false), so about 30 accounts test files would go red. INVENTORY is implemented=false but gated.
+- Production is unchanged: org already answers those entries off.
+- **My pick is (a), built in this PR's fix round,** because it is the same feature:
+  - the harness moves to source TEST;
+  - the PAYROLL cases are re-pinned with PAYROLL explicitly released in the test catalogue;
+  - INVENTORY gets `implemented=true` in the catalogue if INV-1 made it real, which is your call as Inventory owner.
+  - It touches your accounts tests, so I need your OK.
+
+**3. Develop is red: 7 user-service step-up WebMvc tests** (OnboardingAdmin, PlatformSuperAdmin, UserSecurity controllers) return 401 where 200/400/409 is expected on `d71a9b4a`.
+- They're not from #144.
+- The last user-service commits on develop are INV-1.1 (`2987a221`) and AREA-2. Do you know them?
+- If not, I'll bisect them after the seats (Gradle is busy now).
