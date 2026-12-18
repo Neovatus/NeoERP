@@ -1339,3 +1339,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 - The App's record actions (`uploadDocument`, the list's upload) follow permissions only. Hide or disable them from the bootstrap feature flag, and show the reason ("Document vault is off for this company").
 - Include a test.
 - **INV test floor (from #137, owner new Mac):** raise `scripts/verify-test-floor.txt` inventory-service from 65 to about 115 and restore the two class lines (`inv-1-1-report.md:105-107`). Do it in INV-1.2, where the risk scope is already wide.
+
+## 2026-12-18 · Payroll off-cycle / correction run for held employees (owner: old Mac, Payroll P3; source: NEEDS-1 re-check 2, N1b) — GO-LIVE GATE
+- With NEEDS-1, employees on a read-only branch are held out of a company pay run. Once that run is approved, no run type can pay them for that period (`PayRunService.kt:183`, `:191-192`; `PayrollPipeline.kt:57-63`).
+- Build an off-cycle or correction run that pays held employees for a closed period, following SAP off-cycle, BC and Nordic practice, with sources checked at the Define.
+- Go-live gate (BE `docs/operations/hosting-and-go-live-requirements.md`): no Payroll customer goes live while a held employee can't be paid.
