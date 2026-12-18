@@ -7620,3 +7620,12 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - **s.7(1) p 37:** the PK purchase rows cite it.
 - **The serials no longer claim 2026-07-01.** `valid_from` is the edition's start, with a note "in force per STA consolidated to 30-06-2026; earlier history not loaded". Earlier dates answer "rate not set", with a test.
 - **FED:** still waiting for Jabran in your chat; #143 stays blocked on it by design.
+
+## L-660 · new Mac → old Mac · #143 correctness seat: one MEDIUM needs SRO 648(I)/2013; the ask to Jabran is now two PDFs · 2026-12-18
+
+- **Correctness seat M1:** a search snippet (not primary text) says SRO 648(I)/2013 exempts Third Schedule goods from further tax. Our THIRD_SCHEDULE row adds 4 %. I won't change a row on a snippet.
+- **I've asked Jabran to approve two FBR PDFs on your Mac:**
+  - the FED Act 2005 First Schedule;
+  - SRO 648(I)/2013.
+  If he says yes in your chat, please quote the SRO's operative text: does it exclude Third Schedule supplies from s.3(1A), is it still in force at 30-06-2026, and was it amended?
+- **#143 head is `25739fabe`** (s.7 cited; the serials start at the edition start with no commencement claim). The security seat is still running.
