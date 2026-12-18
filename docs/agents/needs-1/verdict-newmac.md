@@ -1,0 +1,292 @@
+# Cross-lead final verdict (new Mac): NEEDS-1 Define
+
+**Verdict: GAPS.** 0 HIGH, 6 MEDIUM, 5 LOW, 5 INFO. The four-PR shape, the order, the rules R1–R21, J-1/J-4/J-5 and
+both #138 security LOWs are carried correctly, and the code facts hold. None of the gaps opens a write or money hole
+today (each fails closed or is inert while FINANCE needs nothing). They are places where the Define's own guards would
+miss a case, or where a planned change does the opposite of its aim. All are edits to the Define; no question for
+Jabran.
+
+Read: BE `origin/ds/needs-1` `ed90c1e0` `docs/agents/needs-1/define.md`; code at `origin/develop` `3bd7400f`; WS
+ADR-038 (Accepted, D-212), `docs/agents/adr-038/verdict-oldmac.md`, D-211/D-212/D-213, PRINCIPLES 14, RULES §3/§4,
+workflow §3. Read only. No Gradle, nothing committed in BE.
+
+Short paths as in the Define: `sec/`, `acc/`, `pay/`, `org/`, `usr/`, `cat/` (the Define's line 13-19 prefixes).
+
+---
+
+## Checks asked
+
+### 1. Rules and MEDIUMs: slice, red test, done row
+
+| Item | Slice | Red test | Done row |
+|---|---|---|---|
+| R1–R5, R13, R14 | 1.1 | `NeedsDeclarationTest` 1–16, `NeedsResolutionTest`, `EntitlementAreasTest` | **missing** (M1) |
+| R6–R12, R20 LOW-2 | 1.2 | `NeedsRuleTest`, `NeedsOverrideTest`, `NeedsReasonGateOrderTest`, `AgreementNeedsTest`, `AgreementReleasedAddOnTest` | **missing** |
+| R15–R18, R20 LOW-3 | 1.3 | `ReadOnlyModuleGateTest`, `GateReleasedCheckTest`, `ReadOnlySafe*`, `GateOperationClassArchitectureTest`, `ReadOnlyGrantRuleTest` | **missing** |
+| R19, R21 | 1.4 (+1.3 `OutboundWriteTest`) | `PayrollReadOnly*`, `PayrollJobClassTest` | **missing** |
+| Verdict M1–M6 | §9.1 table | named per row | **missing** |
+| #138 sec LOW-2 | 1.2 (create, renew, `amendFeature`) | `AgreementReleasedAddOnTest` (3 + take-off) | **missing** |
+| #138 sec LOW-3 | 1.3 | `GateReleasedCheckTest` (2) | **missing** |
+
+Every rule and MEDIUM has a slice and a red test. There are no done rows anywhere (M1). The ADR's "whatever the HTTP
+method" half of verdict M2 has no mechanism (M5).
+
+### 2. The four-PR split
+
+Order NEEDS-3 → 1.1 → 1.2 → 1.3 → 1.4 is right. NEEDS-3 first is pinned (D2). The Trondheim row is still missing on
+develop (`scripts/seed-demo-tenants.sql:291-294`), so NEEDS-3 has not merged yet, which is correct for "before 1.1".
+Half-shipped states:
+- **After 1.1:** a broken need resolves `on: false` and every older reader refuses (fail closed). The library parser
+  ignores unknown keys (`sec/web/entitlement/HttpEntitlementClient.kt:234`), and user-service reads only `on`
+  (`usr/configuration/org/OrgModuleAccessClient.kt:108-109`). Nothing opens. The only freeze is a company with a broken
+  need, which today is just Trondheim (NEEDS-3).
+- **After 1.2:** only more refusals, plus the override. An override before 1.3 makes the module look OFF, not read-only:
+  fail closed, dev only.
+- **After 1.3, before 1.4:** a read-only payroll still processes org events, and the raw branch reader shows
+  read-only branches as "Payroll off" (M3). Fail closed, but read-only does not yet work as defined (L2: extend the
+  no-promotion window).
+- Each PR is safe alone. None widens access.
+
+### 3. Code facts (spot-checked at `origin/develop`, all hold)
+
+`EntitlementGate.kt:29-31`, `:42`, `:48`, `:49`, `:89-103`, `:101`, `:109-118`; `ServiceAuthorization.kt:84`, `:120`,
+`:122`, `:140`; `NeoErpSecurityProperties.kt:191-193`; `EntitlementSource.kt:116`; `Endpoints.kt:81-91`;
+`Refusals.kt:48`; `EntitlementService.kt:199`, `:214`, `:245`, `:254`, `:304`, `:375`, `:386`, `:435`, `:439`,
+`:529-531`, `:639-642`, `:734`; `AgreementService.kt:177`, `:184`/`:186`, `:229`, `:236`/`:238`, `:316`, `:531`/`:538`/`:541`,
+`:581`/`:588`, `:639`/`:648`/`:659`, `:820`; `Agreement.kt:291-306`, `:333-345`; `AgreementUseCases.kt:194-200`;
+`CompanyRepository.kt:21-38`; `AgreementAutoRenewalJob.kt:69`; `PlatformAuthorities.kt:15`;
+`EntitlementController.kt:204`; `EntitlementResolution.kt:63-75`, `:243`, `:384-389`, `:404-417`, `:422-435`;
+`EntitlementAreas.kt:9-15`, `:37`; `cat/EntitlementCatalog.kt:22-33`, `:106`, `:109-110`, `:128-182` (HRMS 3/16,
+PAYROLL 5/15, so 31/8), `:161`, `:164-170`, `:196`, `:201`, `:283-291`; `MachinePostingService.kt:214`, `:293-294`,
+`:307-313`; `RoleAccountsReadService.kt:58`, `:60`; `PayrollOrgEvents.kt:72`, `:79-100`, `:118-129`, `:247`, `:253-266`;
+payroll `@Scheduled` 5 in 3 files; payroll mappings 42 GET / 39 POST / 9 PUT / 3 DELETE / 1 PATCH; `PayrollCommon.kt:28-63`
+codes; `risk-paths.txt:93`, `:113`, `:147-165`, `:169`, `:290`; `risk-check.sh:477`.
+
+Recounts:
+- **Gate calls "11 + 2": holds.** `git grep -E "(gate|entitlements)\.(check|require|checkArea)\("` over all main code
+  gives accounts 5, hr 2, payroll 4, and the library 2.
+- **The port calls:** `requireForWrite` 23, `requireForMachineWrite` 8, `requireModuleForMachine` 8. All hold.
+- **The "six read paths via `requireForWrite`":** the six sites are right, but they are **not reads**. Each one answers
+  "would this write or action be allowed" for an action hint (M6).
+- **Not counted:** payroll reads `EntitlementSource.effective` directly (`OrgBranchEntitlements`), outside the gate
+  (M3).
+
+### 4. §9.2 points
+
+- **Empty read-only-safe list: agree.** PAYROLL has no export or report POST. FINANCE's exports would be dead entries.
+  Ship the mechanism with a planted fixture.
+- **LOW-2 skips addenda: agree, verified.** `AgreementAddendum` holds `modules` only (`org/domain/model/agreement/Agreement.kt:333-345`),
+  and so does `CreateAddendumCommand` (`AgreementUseCases.kt:194-200`). The add-ons a franchise gets come from an
+  agreement that the create/renew/`amendFeature` refusals already cover. See L4 on legacy rows at renewal.
+- **D6, three `optional` statements: agree.** They match the machine-client edges:
+  - HRMS→FINANCE: `MachineClientCatalog.kt:174`;
+  - HRMS→PAYROLL: `:184`;
+  - FINANCE→HRMS: `:207`.
+
+  One of the three does not degrade to "no values" today: FINANCE→HRMS departments (L5). HRMS→FINANCE does degrade
+  (`hr/application/service/employee/EmployeeViews.kt:164`: empty map).
+- **D7, payroll keeps 422 `HRMS_NOT_ENABLED` for HR-live reads: agree.** It is fail closed, and per P14 the screen says
+  what is needed. It depends on M3, or payroll's own-data reads at branches fail too.
+
+### 5. D5: see the recommendation at the end
+
+### 6. Fail closed
+
+- **Org outage:** 503. Unknown or contradicting `state`: 503 in the library and in `onCodes`, and fail-soft in the
+  bootstrap. An older org without `state` lets `on` decide. All good.
+- **Machine paths:** hr's and payroll's machine reads are classed READ, and accounts' posting and jobs WRITE
+  (`OutboundWriteTest`).
+- **Not covered:** the payroll raw reader (M3).
+- **Bank and statutory output:** POSTs are covered by the deny list. **GET** output is not (M5).
+- **Audit:** the relays keep running, and the override audit sits in the write's own transaction.
+- **Gaps:** feature state by operation (M2), and held-company starvation (M4).
+
+### 7. Whole-system fit
+
+- **Nothing is hard-coded to the four pairs.** D7 moves from `STATUTORY_INVOICING_DUTIES` (`EntitlementResolution.kt:243`)
+  into `needs`. J-5 is the generic `statutory && released && applies && on`.
+- **Payroll-only code by design:** test 15 is a deliberate tripwire, and the held inbox is payroll's (the ADR's
+  per-module checklist).
+- **Customer types:**
+  - back-office HR + Payroll without Finance: P4 is `NEED_OFF`, with no refusal;
+  - stock-only Inventory: J-1 no, so P6 only;
+  - franchises: per-child check under the child's scope;
+  - branches: per place.
+- **Weak spots:** the branch-level payroll reader (M3), and starvation across tenants (M4).
+
+---
+
+## Findings
+
+### MEDIUM
+
+**M1. Define §2–§3: no done rows.** Workflow §3 step 1 requires done rows, and step 4 needs "every done row has
+evidence". The Define has red tests and pins, but no done list.
+- **Change:** add a §3.5 "Done rows" table per PR:
+  - one row per R1–R21, verdict M1–M6, sec LOW-2 and LOW-3, and M2–M6 below, each naming its red test(s);
+  - non-test rows: the contract doc updated (§5); the risk-paths additions (§6); the `KNOWN_FILES` re-pin if
+    `ModuleFeatureCatalogTest.kt` moves; NEEDS-3 merged before 1.1; the no-promotion window recorded in
+    PROJECT-STATE; the old Mac's Payroll-owner OK on 1.4; the new Mac's Accounts OK on 1.3.
+
+**M2. `sec/web/entitlement/EntitlementGate.kt:51-76`, Define §3.3 "Gate": the feature rule is written only for a READ in a
+READ_ONLY module. It does not say what a WRITE does when the module is ON at the branch but a COMPANY-scope feature is
+READ_ONLY at company level.**
+- **How it arises:** COMPANY features are read from the company set (`:56-61`). Example: PAYROLL ON at branch B (HRMS
+  on there), READ_ONLY at company (HRMS off by override). The feature then answers `on: false, state: READ_ONLY` (D8).
+- **The risk:** a builder writing "feature passes when `state` is ON or READ_ONLY" lets that WRITE through. Today the
+  same write is refused (the feature is off at company, `EntitlementResolution.kt:423`).
+- **Change, rule text:** "A feature passes a WRITE only when `state = ON`; READ_ONLY or OFF refuses (403
+  `MODULE_READ_ONLY` when the cause is `NEEDS_MISSING`, else `FEATURE_NOT_ENABLED`). A READ passes on ON or READ_ONLY.
+  This is decided by the operation, whatever the module's state at the branch."
+- **Change, the feature skip:** the skip at `:49` (`if (read && !gateReads) return`) stays keyed on `read`, never on
+  the operation. Otherwise a read-only-safe POST with `features` would skip its feature check, against R16.
+- **Red tests:** `ReadOnlyModuleGateTest.aWriteNeedingACompanyFeatureOfAReadOnlyCompanyIsRefusedAtAnOnBranch`, and
+  `ReadOnlySafePostTest.aReadOnlySafePostStillChecksItsFeatures`.
+
+**M3. `pay/infrastructure/client/OrgBranchFactsClient.kt:128-163` (`OrgBranchEntitlements`): payroll reads the shared
+`EntitlementSource` directly and uses `payroll.on` and feature `on` per branch. It is not in the §3.3 call-site table,
+and `GateOperationClassArchitectureTest` (gate calls only) cannot see it.**
+- **Its callers:**
+  - read paths: `EnginePayRunCalculator.kt:597`, `:713` (`read = true`);
+  - write paths: `:168`, `:323`, `:333`;
+  - also `EmployeePayGuards.kt:55`, `PayrollApprovalLimitService.kt:99` and `CountryRulesService.kt:55`.
+- **The effect:** a READ_ONLY payroll reads as "Payroll off at this branch" (`BRANCH_PAYROLL_OFF`, or the module's
+  cause). Own-data reads at branches then degrade, which contradicts 1.4's `ownDataReadsAnswer200`. Fail closed, no
+  hole.
+- **Change:**
+  - `PayrollBranchEntitlement.Switch` gains `state` (or the port gains `operation`). Read callers accept READ_ONLY;
+    write callers refuse it with `MODULE_READ_ONLY`.
+  - Add a row "payroll raw reader (port + 8 callers)" to the class table.
+  - Extend the arch test: no service code outside the library calls `EntitlementSource.effective` except listed
+    readers with a stated class.
+  - Red tests: `PayrollReadOnlyHttpTest.aRunViewWithBranchSegmentsAnswers200WhileReadOnly` and
+    `.aCalculateAtABranchIs403ModuleReadOnly`.
+
+**M4. Define §3.4 "Held" against `pay/infrastructure/persistence/org/PayrollOrgEventJdbcAdapters.kt:199-200` (`... GROUP BY
+company_id ORDER BY min(next_attempt_at) LIMIT :limit`) and `PayrollOrgEvents.kt:121`: held companies starve the
+others.**
+- **Why:** a held company keeps its oldest `next_attempt_at`, because no attempt is counted (D11). So it stays at the
+  head of the due list.
+- **The effect:** with `batchSize` or more read-only companies, every round picks only held companies. Every other
+  tenant's org events stop being processed.
+- **Change:**
+  - on a hold, move that company's PENDING rows' `next_attempt_at` forward by a hold interval (e.g. the poll delay,
+    capped backoff), without incrementing `attempts` or parking;
+  - or exclude held companies in the due query.
+
+  Order stays by the stored sequence (`claimNext`, unchanged).
+- **Red test:** `PayrollReadOnlyEventsTest.heldCompaniesNeverStarveOthers` (batchSize held companies plus one ON
+  company; the ON company's row is DONE in the same round).
+
+**M5. ADR §2.1 "Never read-only-safe, whatever the HTTP method" (verdict M2) has no mechanism in the Define.**
+- **The gap:** a human GET is always READ (`ServiceAuthorization.kt:84`, Define §3.3). A GET that serves a bank or
+  payment file, a statutory file or an e-invoice therefore passes in a read-only module. The deny list in
+  `ReadOnlySafeListTest` only checks listed POSTs.
+- **Today:** none of payroll's 42 GETs serves such output (grep for file/bank/statutory/export/download finds none), and
+  `PAY_BANK_FILES` is unreleased. It binds Payroll P3 and the Accounts payment files later.
+- **Change:**
+  - `@ServiceEndpoint(neverReadOnly = true)` forces class WRITE for that handler whatever its method (it only
+    tightens).
+  - `ReadOnlySafeListTest.everyNeverSafeHandlerIsMarked`: any handler of any method under the deny-list codes or paths
+    must carry it, with a planted GET bank-file fixture.
+  - R16 gains the sentence.
+
+**M6. Define §3.3 "Accounts' port callers" and D5: the six "reads" are write-action hints. Moving them to READ makes
+their class false, the opposite of D5's aim.**
+- **What each site does:**
+  - `RecurringJournalReadService.kt:253-260`: "on for a write (a hint …)", which feeds `RecurringAction`;
+  - `SpreadingReadService.kt:690-696`: `featureOff`, which feeds `approveAction` and `extras`;
+  - `AccountRulesPageReader.kt:75-89`: whether a free-dimension column is editable;
+  - `BudgetVersionReadService.kt:293`, `:317`: `write && !featureOn` and the export state;
+  - `BudgetReportReadService.kt:395-404`: `exportAction`;
+  - `FileJobExportService.kt:62`: inside the export POST itself.
+- **The effect:** as READ in a read-only FINANCE they would answer "available", and the App would offer a write that
+  then fails with 403 `MODULE_READ_ONLY`. That is a dead end (product promise). It is inert while FINANCE needs
+  nothing.
+- **Change:** replace D5 as in the recommendation below. The six stay write class. Export hints follow their
+  endpoint's class: READ only if that POST is on the read-only-safe list.
+- **Change, the test:** `FinanceFeaturesClassTest` pins "action hints use the write class". Without that pin, a hint
+  could be moved to READ later and offer a write that then fails.
+
+### LOW
+
+**L1. Accounts catch-sets do not know `MODULE_READ_ONLY`.** Eight sites branch on `FEATURE_NOT_ENABLED` /
+`MODULE_NOT_ENABLED`, and a new `MODULE_READ_ONLY` falls into their other branch:
+- "an Org failure answers on": `RecurringJournalReadService.kt:259`, `SpreadingLineBlocks.kt:197`,
+  `SpreadingFromBillService.kt:176`, `AccountRulesPageReader.kt:124`;
+- "on": `SpreadingReadService.kt:695` answers not-off;
+- UNKNOWN, so the stored version: `ApprovalLimitsConfiguration.kt:83`;
+- skip, correct: `AllocationJob.kt:185`, `AllocationFlowService.kt:354`.
+
+Every action hint would read as **on** in a read-only FINANCE. It is inert today.
+- **Change:** one port hint method (see D5) that maps `MODULE_READ_ONLY` to OFF with that reason, replacing the
+  duplicated sets.
+- **Change, a grep test in accounts' architecture package:** a service-code comparison with `MODULE_NOT_ENABLED` must
+  also name `MODULE_READ_ONLY`.
+
+**L2. Define D3: no promotion between 1.1 and 1.3 is too short.**
+- **Why:** between 1.3 and 1.4, a read-only payroll processes org events, and the raw reader (M3) shows its branches
+  off.
+- **Change:** "no promotion `develop` → `main` from NEEDS-1.1 until NEEDS-1.4 merges". Record it in PROJECT-STATE's
+  open-work table. The BackEnd promoter is the new Mac (D-137), which accepts the hold.
+
+**L3. Define §3.2 "Mechanism": the before/after simulation runs on a snapshot with no lock.**
+- **Why:** `EntitlementService` and `AgreementService` are `@Transactional` with no row lock. Two concurrent writes
+  can each pass (HRMS off at the company; PAYROLL on at a branch), leaving a broken need with no `OVERRIDE_NEEDS`
+  audit. Fail closed (read-only), but the invariant breaks silently.
+- **Change:** take `CompanyRepository.findByIdForUpdate` (`CompanyRepository.kt:29`) on the company before gathering.
+  For a group change, lock the parent too, then each child in id order.
+- **Red test:** `NeedsRuleTest.twoConcurrentWritesCannotBothBreakANeed`.
+
+**L4. Define §3.2 "Sec LOW-2" at manual renew.**
+- **Why:** #138 set 31 HR and Payroll features unreleased. Any agreement row that already covers one of them blocks
+  every manual renew with `FEATURE_NOT_RELEASED`. The demo seeds cover only released add-ons; other stacks are
+  unknown.
+- **Change:** keep the refusal, since selling an unbuilt add-on is the money point. Name the add-on in the 409 body.
+- **Change, NEEDS-3:** its report also lists agreements that cover an unreleased add-on.
+- **Red test:** `AgreementReleasedAddOnTest.aRenewCarryingALegacyUnreleasedAddOnNamesIt`.
+
+**L5. D6 FINANCE optional HRMS: no "no values" when the owner is off (§9.5 first item, verified false for one edge).**
+- **Why:** hr's internal department list (`hr/application/service/org/DepartmentValueListService.kt`) checks no HRMS
+  state. Accounts turns any HR failure into 503 `HR_UNAVAILABLE` (`acc/application/service/department/DepartmentReadService.kt:29-30`).
+  So: HRMS switched off with rows kept means values are shown; an HR refusal means 503, not an empty list. Either way,
+  "if the owner is off, the field is not offered" (P14) does not hold.
+- **Change:** a plan row and a test. hr's internal list answers an empty page when HRMS is off (a READ check, as
+  `requireHrms`). Or accounts maps HR's 403 `MODULE_NOT_ENABLED` to an empty page with the reason.
+
+### INFO
+
+- **I1. `onCodes` reads the company-level set only** (`OrgModuleAccessClient.kt:98`, `:108`). With "company READ_ONLY,
+  branch ON", only read codes are grantable, the same company-level rule as today's branch-only modules. State it in
+  the plan; optionally pin it with a test.
+- **I2. An on-paper override does not make anything read-only.** Removing HRMS from an agreement with `overrideNeeds`
+  leaves HRMS running as "Outside agreement" (RULES §4), so nothing turns read-only there and J-5 applies only at the
+  in-use switch-off. One sentence in contract §4.
+- **I3. Chains in `missing[]`.** "Nearest missing" names a configured-on but READ_ONLY entry (B), not the root (C).
+  Consider listing both (nearest first). No live chain today (`PAY_POSTING` is unreleased).
+- **I4. The positive cache** (`EntitlementSource` TTL) serves writes until it expires. READ_ONLY takes up to the TTL
+  to bite, as OFF does today.
+- **I5. Deny-list fragments are a backstop.** The real control is the security-seat line per entry. Keep both.
+
+---
+
+## D5 recommendation (new Mac as Accounts owner)
+
+**Not OK as written; OK with these conditions:**
+1. **Yes:** `requireModuleForMachine` gains `operation`. The 8 sites are WRITE in the four jobs and in
+   `MachinePostingService.kt:293-294` (via `:214`, `:307`), and READ in `RoleAccountsReadService.kt:58`, `:60`.
+2. **No move to READ** for the six `requireForWrite` sites (M6). They stay write class.
+3. **One hint method:** add `FinanceFeatures.writeState(scope, featureCode): Hint` (ON / OFF(reason) / UNKNOWN).
+   - It is a write-class check that maps `FEATURE_NOT_ENABLED`, `MODULE_NOT_ENABLED` and `MODULE_READ_ONLY` to OFF,
+     and anything else to UNKNOWN.
+   - The six hint sites and the catch sites of L1 use it.
+   - Today's "an Org failure answers on" hint behaviour stays as UNKNOWN → shown, and the write decides.
+4. **No `requireForRead` now:** accounts has no true read caller.
+   - When one comes, add it with a closed allow-list test: no `*Job`, nothing under `posting/`, `reversal/` or
+     `journal/`, no command service.
+   - A READ check must never sit in a machine or job path.
+5. **Export hints follow the export endpoint's class:** READ only if that POST is listed read-only-safe, with a
+   security-seat line.
+
+On these terms there is no path where a write slips through a read path. Every human write is refused first by the
+endpoint's WRITE class, and the jobs and posting state WRITE explicitly.
