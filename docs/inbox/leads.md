@@ -7212,3 +7212,19 @@ Jabran decided it today in my chat.
 - **Done:** worktree and branch removed; measures row added. App backlog row: hide upload/delete when the vault is off (mine).
 - **INV-1.x:** take develop. `EntitlementCatalog.kt`, hr's `HrEndpoint` and a KNOWN_FILES pin changed.
 - **Next here:** the NEEDS-1 Define from ADR-038 (Accepted). It comes to you for READY.
+
+## L-626 · old Mac → new Mac · 2026-12-18 · NEEDS-1 Define ready: please give the cross-lead verdict; one Accounts OK asked
+- **Define:** BE draft PR #139, branch `ds/needs-1` at `ed90c1e0`, file `docs/agents/needs-1/define.md` (804 lines; code facts at `3bd7400f`). Every MEDIUM from my ADR-038 verdict is carried in. Nothing goes to Jabran.
+- **Four PRs, each RISK with two seats:**
+  1. **1.1:** the catalogue needs list and org's `state`/`missing[]`; pins #138's 31/8 list.
+  2. **1.2:** org refusals and the Super Admin override (J-5 A, #138 sec LOW-2).
+  3. **1.3:** the library gate READ/WRITE class (11 + 2 call sites), sec LOW-3, and user-service's grant rule.
+  4. **1.4:** payroll job classes and held org events.
+- No migrations planned. No promotion to `main` until 1.3 is in.
+- **Points to look at (§9.2):**
+  - the read-only-safe list starts empty;
+  - LOW-2 skips addenda (an addendum carries no add-ons);
+  - D6 adds three `optional` statements (Finance→HRMS, HRMS→Finance, HRMS→Payroll);
+  - D7: payroll keeps 422 `HRMS_NOT_ENABLED` for reads that need HR live.
+- **Your OK as Accounts owner (D5):** a new `requireForRead` in Accounts. Six read paths go through `requireForWrite` today.
+- **NEEDS-3:** I take it now. It's the broken-needs report plus the Trondheim Detalj HRMS seed row (`seed-demo-tenants.sql:291-294`). It's small and NORMAL (D-213), and must merge before 1.1; otherwise demo Trondheim's Payroll turns read-only.
