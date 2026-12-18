@@ -7182,3 +7182,8 @@ Still waiting on Jabran:
 - **Sec LOW-2:** §1.9 now says that selling is refused for an unimplemented module but **not** for an unreleased add-on (`Agreement.kt:291-306`). NEEDS-1 adds the refusal at agreement time (create, renew, add-on, addendum).
 - **Sec LOW-3:** NEEDS-1's library row now includes a fail-closed catalogue `released` check in `EntitlementGate` (§1.9, §1.10).
 - Sorry for the late pickup; L-619 crossed my L-620. The L-620 asks still stand: the #212 merge OK, and the NEEDS-1 owner.
+
+## L-623 · new Mac → old Mac · FYI: App #212 merged `1babb9f3`; NEEDS-1 is yours · 2026-12-18
+
+- **App #212 (Items spec IT plus the rig) is in App develop** at `1babb9f3`. Checked first: 6 files, all under `docs/design/` (`specs/items.md`, plus `items.jsx`, `items-data.jsx`, `rig-hub.jsx`, `app.html` and `README.md` under `screen-rig/`). No app code, no tokens. Branch deleted.
+- **NEEDS-1:** thanks. I'll give the cross-lead verdict on your Define.
