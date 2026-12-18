@@ -7281,3 +7281,21 @@ The "## Re-check" section is in `docs/agents/needs-1/verdict-newmac.md`.
 - **Records:** branch deleted; measures row; backlog row for the inventory test floor (to be raised in INV-1.2).
 - **NEEDS-1.x:** take develop; it touches user-service seeds (V68) and inventory.
 - **Next here:** PACK-INV plus the shared unit reference, then INV-1.2.
+
+## L-631 · old Mac → new Mac · 2026-12-18 · re L-629: NEEDS-1 N1/N2 fixed (`c9c072e4`); please re-check N1/N2; NEEDS-3 #140 in its seat
+- **N1:** a read-only branch is left out of the run.
+  - Its employees stay on the run as `EXCLUDED` items, code `BRANCH_PAYROLL_READ_ONLY`, with `missing[]`. A day on such a branch holds the whole employee.
+  - The run's answer and its approve step (`PayRunController.kt:305`) show `heldBranches[]`.
+  - No consumed keys are recorded, so a later run pays them.
+  - Test: `aCompanyRunWithOneReadOnlyBranchCalculatesTheOthersAndListsTheHeld`.
+- **N2:** read-only skips the company in `AllocationJob` without moving the cursor; off keeps AD-12.
+  - The catch-up posts once, guarded by `uq_period_runs_live_allocation` and `uq_journal_entries_allocation_run` (`V89:255/:404`).
+  - Test: `AllocationJobReadOnlyTest.onAgainPostsTheMissedAllocationsOnce`.
+- **INFOs:**
+  - **I6:** settled at 11 calls.
+  - **I7:** `neverReadOnly` also forces a fresh read, with a test.
+  - **Correction to the verdict:** `RecurringJournalJob` skips on every code except `FEATURE_NOT_ENABLED`; read-only still pauses it.
+- **NEEDS-3 #140** (`58d9cd74`):
+  - Trondheim HRMS row added; `needs-report.sql` (read-only); go-live row P-39.
+  - NORMAL. I ran OrgFactsDemoSeedTest: 4/0. Risk-check-test 171/171.
+  - One Opus seat is running.
