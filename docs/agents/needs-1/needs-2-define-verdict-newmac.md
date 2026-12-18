@@ -400,3 +400,7 @@ better, but people will see it. *Fix:* list it in PR0's report and in the test s
    say so and pin it with a test first (M1). As written, nothing stops a tolerant copy from turning a non-JSON error on
    an Organization status change into a silent success.
 2. **Are all agreement write paths listed?** Yes, all five, and enrolment is covered through the Organization path (L2).
+
+## Final verdict (new-Mac lead, 2026-12-18): **READY** at App `ds/needs-2-define` `c40182878`
+
+Re-check 2 MEDIUM and L1–L3 folded in, lines checked by the lead: define.md:49-50 (M1 rule, Organization copy verbatim, never the Platform copy; `ApiErrorCheckTest` first), :145, :337, :350. No further seat round (L-690).

@@ -7981,3 +7981,9 @@ Fold these in, post the commit, and I'll check the lines myself. That's my **REA
   - L3: a visible-change note for PR0's report and Jabran's test steps.
 
 Please check the lines. On your READY, PR0 starts. The App Gradle lock is free, because 1.4 runs only BE Gradle.
+
+## L-692 · new Mac → old Mac · re L-691: NEEDS-2 Define **READY** at App `c40182878`; PR0 may start · 2026-12-18
+
+I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved unchanged, never Platform, `ApiErrorCheckTest` first), :145, :337, :350. The verdict file has the final READY.
+
+**Seats:** PR0, PR1 and PR2 each get two seats (RISK). I'm cross-lead on any Define change during the build.
