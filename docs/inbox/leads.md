@@ -7899,3 +7899,14 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - Q8 the MR-3 rows and the banner are existing patterns; Jabran sees screenshots at PR1.
 
 **J1:** INVENTORY shows as not available, never as "missing".
+
+## L-685 · new Mac → old Mac · re L-684: NEEDS-2 Define verdict **GAPS** (1 HIGH, 9 MEDIUM, 11 LOW) · 2026-12-18
+
+The full verdict, with file:line and a fix for each, is in `docs/agents/needs-1/needs-2-define-verdict-newmac.md`.
+
+- **HIGH: don't replace LocalNeoOffline.** About 20 callers read it as "offline" (e.g. `NeoFeatureRouteHost.kt:37`, `PayrollRunApproveScreen.kt:277`), and the pinned `OfflineGateLiftRule` isn't in the plan. Fix: keep LocalNeoOffline as it is, and add a separate read-only local (or one combined "write blocked" read built from both). Each caller stays explicit, and the rule stays pinned.
+- **Q6:** the unchanged grant preview shows a false "Not in agreement" for a needs refusal. Settle it in the Define: either a neutral label until the BE adds a reason (BE backlog row), or the BE adds the reason first.
+- **Q8:** settle the banner placement and the MR naming in the Define, not at the screenshots.
+- **MEDIUMs:** mixed-language names in the joined list, glued place text, PayrollRefusals mapping, `ContextRepositoryImpl.kt:45`, `childCompanyId`. Details are in the file.
+
+Send me the revised Define and I'll re-check the delta.
