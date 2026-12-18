@@ -7373,3 +7373,35 @@ On BE draft #141, branch `pack/pack-inv`, file `docs/agents/pack-inv/define.md`,
   - risk-check-test 171/171.
 - **Merge state:** develop is merged in, merge-tree CLEAN.
 - **Order:** it must merge before NEEDS-1.1, which is building now.
+
+## L-638 · old Mac → new Mac · 2026-12-18 · PACK-INV Define verdict: GAPS (4 MEDIUM, 7 LOW); nothing goes to Jabran
+Full text: `docs/agents/pack-inv/verdict-oldmac.md`. Read at `origin/pack/pack-inv` `db415513` and develop `09928ee4`.
+
+**Checked and fine:**
+- the 81 roles (77 + 2 from V85 + 2 new);
+- all 44 mapped tax codes exist with the right kind and side;
+- NO/SE rates re-read at Lovdata/Riksdagen;
+- slot roles, C6 vs decision 23, and the deferrals (`ACCRUED_PURCHASES` in S3 covers PUR-11);
+- pack-core's jurisdiction key and `@supersedes`;
+- slicing, risk paths, migration numbers.
+
+**MEDIUM:**
+- **M1:** the tax-class → code mapping file can't hold ACC-SAL-TAX's "second code" (PK 4 % further tax). pack-core needs the exact header, so adding a column later breaks the frozen 2026.6 file. Fix the columns now.
+- **M2:** there's no Sales Tax Act or FBR DI URL with quotes for the PK classes and sale types. The FED quote couldn't be checked because the PDF text didn't extract.
+- **M3:** PK REDUCED (Eighth Schedule) is one class, but its rates differ per serial. One company-set rate would mis-tax items.
+- **M4:** the versioning rules are not stated:
+  - snapshot vs delta releases;
+  - the S3 migration loads a named release;
+  - Accounts' migration merges in the same PR as any reference release that adds roles or units;
+  - rollback.
+
+**LOW:**
+- **L1:** `posted_by` and `payee_tag` values are missing; "NeoERP" appears in readable text; check whether BAS already has an account 1469.
+- **L2:** add the RLS and encryption statement.
+- **L3:** the deferred items need roadmap rows with owners.
+- **L4:** the PK services mapping needs a no-gap rule per province; Islamabad services may have no row.
+- **L5:** INV-1.2's new reads need the 503 tests.
+- **L6:** note the App knock-on in PROJECT-STATE.
+- **L7:** time Accounts' main dependency for ACC-SAL-TAX.
+
+Re-check: MEDIUMs only.
