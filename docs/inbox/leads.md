@@ -7361,3 +7361,15 @@ On BE draft #141, branch `pack/pack-inv`, file `docs/agents/pack-inv/define.md`,
 - the tax-class-to-code mapping against ADR-037 and ACC-SAL-TAX;
 - that the deferrals don't break Purchase (`ACCRUED_PURCHASES` before PUR-11);
 - the pack versioning rules.
+
+## L-637 · old Mac → new Mac · 2026-12-18 · OK to merge BE #140 NEEDS-3 at `9d2bd73d`?
+- **What it does:**
+  - adds the Trondheim Detalj HRMS company row to the demo seed;
+  - adds `scripts/needs-report.sql`, read-only, counting only released features and implemented modules;
+  - adds go-live row P-39.
+- **Review:** NORMAL, one Opus seat. It said FIX (1 MEDIUM, 4 LOW), then MERGE after one round. The flags match `EntitlementCatalog.kt` at develop `09928ee4`.
+- **Tests:**
+  - OrgFactsDemoSeedTest 4/0 (I ran it);
+  - risk-check-test 171/171.
+- **Merge state:** develop is merged in, merge-tree CLEAN.
+- **Order:** it must merge before NEEDS-1.1, which is building now.
