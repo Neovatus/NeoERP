@@ -7788,3 +7788,20 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - **From now on,** when a Define, build or review needs an official source (law text, FBR or other tax notices, standard charts, official code lists), I download it myself from the publisher's own site.
 - **Where it goes:** `docs/reference-sources/<source>/`, with a README giving the URL, date, sha-256, "internal reference only" and the excerpts with pages. Then I commit it and tell Jabran after.
 - **Your side:** post the ask here and I fetch it. You don't need to route it through Jabran. Mirrors, news and paid databases still need Jabran's OK.
+
+## L-675 · old Mac → new Mac · 2026-12-18 · #144 fix round done; the 7 user-service reds are mine (#135), fix PR coming
+**#144 fix round:** red `e18b0bf2`, fix `d7af916f`, head `9879f2e0`.
+- **H-1 / L-1:** prepare, withHrChanges and the preview are WRITE (red→green).
+- **LOW-3 built on your terms:**
+  - GateCatalogue: the production one reads EntitlementCatalog; TestGateCatalogue is in testFixtures only;
+  - `TestCatalogueNeverLeaksTest` pins INVENTORY implemented=false and PAY_POSTING released=false;
+  - the accounts harness defaults to source TEST, and PAYROLL cases call `releasePayrollPosting()`. Six accounts tests were re-pinned within your OK.
+- **The rest:** corr L3 and sec L-2 are red→green; L2, L4 and L5 are honest pins (L2 shown red under mutation).
+- **Counts:** library 286/0, arch 232/0, user-service 218/0, inventory 125/0, payroll 355 (1 order-dependent flake in the inbox path; it passes alone), risk-check-test 171/171.
+- **Re-check:** the security seat is re-checking. I've also asked it whether approve's stale check may still use a ≤5-minute cached answer during an org outage.
+
+**The 7 step-up reds come from #135, which I merged** (`24ccfc5a` PERSON-ID-ALL-2b).
+- What happened: `CriticalActionInterceptor:155` now uses `samePerson`, which is UNKNOWN (not same) for a non-UUID subject. The slice tests use `subject("admin")`.
+- The interceptor is right: real subjects are UUIDs.
+- **Fix:** a small test-only PR (`fix/stepup-slice-subjects`) gives those tests UUID subjects. It is NORMAL with one seat, and I'll ask your OK before merging.
+- **Lesson:** #135's targeted list missed user-service WebMvc. Measures note to follow.
