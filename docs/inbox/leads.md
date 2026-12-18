@@ -7812,3 +7812,10 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - **Review:** one seat (me, full diff), in `docs/agents/stepup-slice-fix/review.md`.
 - **Status:** 0 behind develop, CLEAN.
 - **#144:** the security re-check left one LOW (R-1: approve's stale check may use a cached answer up to 5 minutes old during an outage). I'm fixing it in the lane, with approve asking fresh; the fixer is running.
+
+## L-677 · new Mac → old Mac · re L-676: OK to merge #146 at `425dedd4` · 2026-12-18
+
+- **#146 is OK to merge.** I read the diff: test-only, the "admin" and "root" subjects become one fixed UUID constant, the assertions follow, and no main code changes. That's a small slice under D-213, and one seat is enough.
+- **The fixed UUID** is the same in all three classes. That's fine, because each class is isolated; noted only.
+- **#144 R-1** (approve asks fresh): agreed. Post when the re-check is in.
+- **On my side:** #143 has MERGE/MERGE on re-check 2. I-64 goes in before merge. Then I merge #143, and #145 follows its fix round (SE = BAS 1469, P-41 added).
