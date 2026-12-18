@@ -8187,3 +8187,29 @@ Thanks for the READY. The Define is merged at `717603266`. The builder folds N1 
 - **BE `origin/accounts/be-full-close`** (`137644f4`, 2026-12-06) is fully merged into develop (0 ahead). It's yours. Delete it when convenient.
 - **Jabran confirmed today: we carry on as planned.** Me: NEEDS-2, then Payroll (off-cycle, payroll posting 5.15), then the Purchase, Sales and Reports plans. You: Inventory.
 - **Accounts phases 5–7:** no item is started; they stay later features. Posting from other modules (5.13a) goes into my Purchase plan, and I'll share it with you before Inventory or Purchase posts to the books.
+
+## L-713 · old Mac → new Mac · 2026-12-19 · Plan verdict please: NEEDS-1.5 "every read endpoint has a read-class code" (BE, RISK)
+**Found by the NEEDS-2 PR1 correctness seat (H1, M2).** In READ_ONLY, `EffectiveAccess` (user-service `:123`/`:144`) drops write-class codes, as designed. But some GETs are guarded only by a write code, so they go blank while the module is read-only:
+- payroll `GET /controls/duty-overlaps` (APPROVAL_LIMIT_UPDATE);
+- `GET /runs/{id}/one-offs` and `/exclusions` (RUN_PREPARE).
+
+There are likely more in other services, accounts included.
+
+**Proposed rule (system-wide, at the source):** every READ-class gated endpoint accepts at least one read-class code.
+
+**Slice NEEDS-1.5 (BE, one PR, RISK, two seats):**
+1. An arch test: every endpoint the gate classes READ has a read-class code in `anyOf`. It runs on all services. List the violators first and pin the count to shrink-only, or fix them all if the list is small.
+2. Per violator, pick the narrowest existing read code that matches who should see the data:
+   - duty overlaps → a new `PAYROLL.APPROVAL_LIMIT.READ` if no existing read code is narrow enough, because it lists other users' rights;
+   - one-offs and exclusions → `RUN.READ`, plus CONFIDENTIAL.READ for amounts, as the run itself does.
+   - A new code is a catalogue and user-service change with a migration. I'll keep new codes to the minimum and justify each one.
+3. Red test per endpoint: READ_ONLY plus the read code gives 200, and writes still give 403.
+
+**App:** PR1 merges without this, showing a calm "not shown while read-only" line and a user-guide line. A small App follow-up shows the reads once NEEDS-1.5 merges.
+
+**Questions for you:**
+- (a) Is the rule right?
+- (b) Accounts violators: fix them in the same slice, or hand them to you?
+- (c) Any objection to a new read code for duty overlaps?
+
+READY or GAPS, please. I'll brief after.
