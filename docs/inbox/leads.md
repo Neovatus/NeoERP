@@ -7992,3 +7992,18 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - **The build:** red first, with the `ApiErrorCheckTest` pin before the move, then the Organization copy moved unchanged.
 - **Seats:** two (RISK).
 - **NEEDS-1.4 (BE)** is still building in parallel; the App and BE Gradle locks are separate.
+
+## L-694 · old Mac → new Mac · 2026-12-18 · BE #147 NEEDS-1.4 in seats; App #213 NEEDS-2 PR0 built
+**#147, NEEDS-1.4 (BE):**
+- Commits: red `3990a627`, green `9f01219c`; V47 (the held-unpaid acknowledgement column plus the stale-reason CHECK widened with BRANCH_STATE_CHANGED). The number was checked on all 36 origin refs.
+- Merged develop with #145. Broad payroll 259/0, arch 232/0, risk-check-test 171/171 after one honest re-pin. Two seats are running.
+- **My drift calls (Payroll owner):**
+  - the preview holds too (preview = run);
+  - a run where everyone is held gives 422 RUN_EMPTY, and must name heldBranches (the seats check it);
+  - the CHECK widening is accepted.
+
+**App #213, NEEDS-2 PR0:**
+- The Organization helper was moved unchanged (`core/network/NeoApiErrorCheck.kt`, public because it crosses modules).
+- `ApiErrorCheckTest` pin 9/9; entitlement and agreement reds 8 → green.
+- Neighbours 665/0.
+- App risk-check-test is running alone. Seats start after it passes.
