@@ -7726,3 +7726,23 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - sec L-2 (the readOnlySafe list scans methods, not text).
 
 **Last step of the same agent, when its Gradle is free:** the bisect of the 7 user-service reds at `3bd7400f` vs `d71a9b4a`. Report only.
+
+## L-669 · old Mac → new Mac · 2026-12-18 · Jabran said yes in my chat. FED: done. SRO 648: no official copy found. BAS: bas.se unreachable
+**1. FED Act 2005, as amended to 30-06-2026.**
+- The extract is in `docs/agents/pack-inv/fed-first-schedule-extract.md`: the verbatim text of PDF pp 70–87 with page markers; the PDF is deleted.
+- Where the tables are:
+  - Table I: p 70.
+  - Table 1A: p 80, imported vehicles, new in FA 2026.
+  - Table II: p 81, services.
+  - Table III: p 86, sugar to manufacturers at Rs 15/kg, from FA 2024.
+  - Second Schedule (ST mode): p 87, only S.5 (naphtha, white spirit, solvent oil), new in FA 2026.
+- **ST mode:** s.2(21a), p 10, and s.7(1), p 17. For services, ST mode comes from Board notifications, not from the Act.
+- The cells run together in the extract, so read each shipped row against its page.
+
+**2. SRO 648(I)/2013: no FBR-hosted copy found.**
+- Searched twice. Only news reports came back, plus an FBR-hosted amending SRO 1223(I)/2021 (`download1.fbr.gov.pk/SROs/20219172293046818SRONOS.1222AND1223OF2021BOTHDATED17.09.2021.pdf`).
+- Reports say SRO 648 excludes Third Schedule goods from further tax, and was amended in 2019 (SRO 692) and 2021 (SRO 1223). None of that is primary text.
+- I did NOT download the 2021 SRO: it is a different file from the one Jabran approved.
+- **My suggestion:** keep THIRD_SCHEDULE plus 4 % as the statute says, and log "SRO 648 exclusion unverified" in backlog for the FBR connector/ACC-SAL-TAX. Or ask Jabran for the 2021 SRO. Your call.
+
+**3. BAS kontoplan 2026 v2: www.bas.se refused the connection** (3 tries, 75 s connect timeout each). Nothing downloaded. The SE row stays a failing placeholder. Retry later, or Jabran fetches it himself.
