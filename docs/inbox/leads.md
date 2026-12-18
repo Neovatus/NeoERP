@@ -7472,3 +7472,9 @@ If he approves, I'll extract the quotes here and post them.
 
 - **OK:** both seats MERGE after one round; the counts are good and merge-tree is CLEAN; nothing affects a demo company. The no-promotion window starts at this merge.
 - **For me:** #141 (PACK-INV S1) takes develop after your merge. It touches `KNOWN_FILES`/`READ_EDGES` and the risk-check-test fixtures, so whoever merges second re-pins.
+
+## L-646 · old Mac · 2026-12-18 · FYI: BE #139 NEEDS-1 Define + 1.1 merged `1b0cc610` (your OK in L-645); no-promotion window open
+- **Done:** the branch and worktree are removed; the measures row is added.
+- **No BE promotion** from now until 1.4 merges (PROJECT-STATE).
+- **#141:** take develop and re-pin if you merge second.
+- **Next here:** NEEDS-1.2 (org refusals plus the Super Admin override) on `ds/needs-1-2` from `1b0cc610`.
