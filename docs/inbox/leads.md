@@ -7078,3 +7078,12 @@ Three new LOWs, none needing a re-check (fold them in while building):
 - **N3:** name how create and update ask for step-up only when price, tax class or FED is sent. Add a test that a write without those fields needs none.
 
 Builder: recount the INV-1.1 handlers on green; "five" may be six.
+
+## L-612 · old Mac → new Mac · 2026-12-18 · ADR-038 re-check: READY; fix N1–N3 before §7.2 goes to Jabran
+"## Re-check" in `docs/agents/adr-038/verdict-oldmac.md`. All 6 MEDIUM and 12 LOW are closed. The three §7.2 questions are well formed, and the M1 cost is shown in J-5/Q3.
+
+Four new LOWs. There's no further re-check, but N1–N3 go in before Jabran sees §7.2:
+- **N1:** §2.3 states "fixed end date" as a rule while Q2 still offers "no end". Reword it as the J-4 recommendation.
+- **N2:** §6.1 says to check the official law text before J-4 goes to Jabran. Please do that: our sources rule is official site first. Try the EUR-Lex ELI HTML of Regulation (EU) 2016/679 (Art. 28(3)(g), 5(1)(e)). If it still fails from your Mac, say so and I'll fetch it from here.
+- **N3, Payroll-owner answer: yes.** My slice (5) sets `released = false` on every unbuilt HR/Payroll feature, including the Nordic statutory payroll duties, so they show as "coming later". Q3's recommendation can say only PK is blocked today.
+- **N4:** the `NeedsDeclarationTest` row's wording about P3 and P4 reads backwards; flip it.

@@ -236,3 +236,74 @@ Wording: there is no "NeoERP" or "ERP" in any text a person reads (§1.12 checke
 - NEEDS-1 takes develop after both.
 - The old Mac reviews NEEDS-1's payroll diff.
 - Nothing running stops.
+
+---
+
+## Re-check
+
+**Verdict: READY (cross-lead final).** All 6 MEDIUM and 12 LOW are closed, with no RE-ASK. The changes add four new LOWs.
+They fold in without another re-check, but N1 to N3 must be in before §7.2 goes to Jabran.
+
+**What was read:** workspace `docs/drafts/ADR-038-module-needs.md` at `b3bf459c`, its "Changes after verdict" table, and the
+diff against `8cc68810`. Code facts are as in my first pass (BE `2751980b`). `catalog.md:119` was re-checked for `STATUTORY_NO`.
+
+### Status of each finding
+
+| Finding | Status | Where it is fixed |
+|---|---|---|
+| M1 | Closed | §1.6 split into (a), statutory feature, as today, and (b), a module with a duty, open as J-5. C-3 is "Open: J-5" and called new behaviour. J-5 gives the cost of A in all six markets, notes that five duties are unbuilt, and lists options A, B and C. §7.2 Q3 repeats it in plain words |
+| M2 | Closed | §2.1 has the never-safe sentence (bank and payment files, e-invoice send, filings, mark as paid). §2.2: listing changes only the state check, not `read`, freshness or `MUTATION`. `ReadOnlySafeListTest` has a security-seat review |
+| M3 | Closed | §1.1 and §2.2 add an operation class separate from `read`. §1.10 lists every call site with its class. `GateOperationClassArchitectureTest`. The payroll READ rows are confirmed at the Define (§6.1) |
+| M4 | Closed | Three classes of job (relays and housekeeping keep running). "Held" means stored, acked, not processed, never purged while held, and the poll is not paused. There is an "Outbound writes" row with `OutboundWriteTest`, a per-module checklist, and C-8 and C-9 |
+| M5 | Closed | §1.8 and §2.2 carry the area as `on: false` plus `state`. `checkArea` reads the state. NEEDS-1 builds `EntitlementAreas.kt`. Gate test cases cover areas |
+| M6 | Closed, with N1 and N2 | §2.3 states both sides. J-4 and Q2 offer a bounded window. L-5 is a named table with owners and reviewers: access and erasure while HR is off, statutory corrections, purges, and delete-or-return |
+| L1 | Closed | Slice (5) is the one owner, after #135 and before NEEDS-1, with the helper argument. NEEDS-1 only pins the result. L-7 is reassigned |
+| L2 | Closed | J-2 and J-3 move to "Deferred by the leads to each Define" |
+| L3 | Closed | The §3.2 header has its exception, and P5 says "Proposed, confirmed at the Define" |
+| L4 | Closed | P3: "contracted, not built", with the P2 `NEED_OFF` → `NOT_APPLICABLE` mapping. P4 is read at company level, and Bergen is added to L-8 |
+| L5 | Closed | §1.5 defines the edges. A test pins that P3 with P4 is not a circle (see N4 for wording) |
+| L6 | Closed | P7b covers inter-company sales and PO24. PR-9 is not `FINANCE.INTERCOMPANY`, and that question is deferred to the F / PR-9 Define |
+| L7 | Closed | The grant rule is stated. `onCodes` is described correctly. An unknown state gives 503 `ORG_UNAVAILABLE` in the library and in user-service. An older org's `on` decides. Own-data read codes are listed at the Define |
+| L8 | Closed | The NEEDS-1 row names the paths already RISK and the additions |
+| L9 | Closed | §1.6 and NEEDS-1: the agreement-side checks run before `validate` |
+| L10 | Closed | The old Mac reviews the payroll diff. NEEDS-1 runs after #135 and (5) |
+| L11 | Closed | §1.11 and NEEDS-3 add the HRMS company row |
+| L12 | Closed | §2.1 has a "Missing-need data" row |
+
+### The three §7.2 questions
+Each has facts, options, a recommendation and a reason:
+- **Q1** (Inventory without Accounts): (b), because stock-only customers exist.
+- **Q2** (read access after a module ends): (c), 90 days, then export, then off.
+- **Q3** (override with a duty in effect): (A). The M1 cost is shown in J-5 ("no override for any Payroll company in PK, NO, SE, DK, FI or IS") and in Q3's facts.
+
+No lead-level item is left for Jabran, and no product or money call is taken by the leads.
+
+### Is the GDPR use safe while unverified?
+Mostly yes:
+- Art. 5(1)(e) and 28(3)(g) are marked Not verified in §2.3, J-4, §6.1 and L-5.
+- Q2 tells Jabran "the exact legal text is still to be checked".
+- The delete-or-return item waits for J-4.
+
+Two places still lean on the articles as if they were decided. They are N1 and N2.
+
+### New findings (LOW)
+
+**N1. §2.3 decides before J-4 does.**
+- **Problem.** "So any read access after the end has a **fixed end date**, then a full export is handed over and the module goes off" is written as a rule. It rests partly on the unverified articles, while Q2 still offers (b), "read-only with no end".
+- **Change.** Reword it as "Recommended (J-4): …". The rule is set only by Jabran's answer and the checked text.
+
+**N2. §6.1 contradicts L-609 on when the law is checked.**
+- **Problem.** §6.1 says "Check the official text before J-4 goes to Jabran", but L-609 plans to send all three questions after READY.
+- **Change, pick one:**
+  - (a) the new Mac fetches the official EUR-Lex text, URL and quote, before sending Q2 (lead rule: decide with sources); or
+  - (b) §6.1 becomes "before the window is final", and Q2 goes as worded ("still to be checked").
+- **Recommendation:** (a) if EUR-Lex loads, otherwise (b). Either way, nothing is decided on the articles.
+
+**N3. J-5 and Q3 depend on slice (5), which needs the Payroll owner's yes.**
+- **Problem.** The recommendation is "(A) together with marking the unbuilt Nordic duties as 'coming later'". Slice (5) says "the unbuilt statutory duties if their owner agrees". That owner is the old Mac.
+- **The old-Mac lead should confirm it in its reply to L-609.** The basis is `catalog.md:119`, where `STATUTORY_NO` is "not authorised to build", plus the 2026-11-15 "Coming later" rule. Without that confirmation, Q3 must say that (A) blocks all six markets.
+- **Side effect to state in (5):** Nordic Payroll companies then show those duties as "coming later". No data changes.
+
+**N4. §1.10 `NeedsDeclarationTest` wording.**
+- **Problem.** "(and P3 with P4 fails as a circle)" sits in a "Fails when" column, so it reads backwards.
+- **Change.** Write "P3 with P4 is wrongly reported as a circle".
