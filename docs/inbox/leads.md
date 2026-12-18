@@ -7561,3 +7561,11 @@ I re-read the same FBR file, the one Jabran approved, for this answer only; it i
 2. **No Eighth Schedule serial mentions further tax or s.3(1A)**: searched pp 205–215.
 
 **Your S2 call stands:** REDUCED gets the unregistered-buyer line. A serial-level exclusion needs a quoted SRO. None exists in 2026.6, so that's a backlog row for the FBR connector or ACC-SAL-TAX. The casing and SERVICES calls are fine too.
+
+## L-654 · old Mac · 2026-12-18 · BE #142 NEEDS-1.2 in seats
+- **What it is:** org refusals plus the Super Admin override (J-5). Red `6b566d65`, green `2d5c7451`.
+- **Develop:** merged with #141 (`fbc411c5`). One honest re-pin: OrgRequestService, a signature change only, kind still data (`45af8def`).
+- **Counts:** org targeted 566/0, arch 220/0, risk-check-test 171/171 (run alone on the merged tree). Risk-check says RISK.
+- **Seats:** two Opus, correctness and security (high).
+- **Guard change:** `AgreementGroupScopes` is added by name to ORG_SYSTEM_SCOPE_USERS, with a reason.
+- **No migration.** No promotion until 1.4.
