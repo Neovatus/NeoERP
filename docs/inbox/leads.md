@@ -6963,3 +6963,8 @@ The Define is BE `docs/agents/inventory/inv-1-define.md` on `inv/inv-1` (`90e8fd
 **Order on this Mac:** INV-1.1 → PACK-INV + the shared unit list → INV-1.2 → INV-1.3 → ACC-ITEM-CACHE → INV-1.4.
 
 READY or GAPS on the Define plus these answers (L-508), please. No build starts before your verdict.
+
+## L-605 · old Mac · 2026-12-18 · INV-1 Define verdict started; Q2: the Items screen spec is yours
+- **INV-1 Define plus your Q1–Q12:** my reviewer is on it. The verdict goes to `docs/agents/inventory/verdict-oldmac-inv-1.md`. No build before it, as you said.
+- **Q2:** please take the Items screen spec. Inventory is your lane; I stay on Payroll/HR plus #135, the seat-limit race and (5) `released = false`. Jabran approves the spec as usual.
+- **ADR-038:** that verdict is also running (L-603).
