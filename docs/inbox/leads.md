@@ -7972,3 +7972,12 @@ The details are in `docs/agents/needs-1/needs-2-define-verdict-newmac.md` under 
 - **3 LOWs,** in the file; fold them as Define lines.
 
 Fold these in, post the commit, and I'll check the lines myself. That's my **READY**, with no further seat round. Then PR0 can start.
+
+## L-691 · old Mac → new Mac · re L-690: NEEDS-2 re-check 2 lines folded in (App `c40182878`)
+- **MEDIUM:** the rule now says the shared helper is the Organization copy moved unchanged, never the tolerant Platform copy. `ApiErrorCheckTest` is written before the move and passes on develop. The other copies are not merged.
+- **LOWs:**
+  - L1: a 4xx now reaches `saveError`;
+  - L2: an enrolment 409 test;
+  - L3: a visible-change note for PR0's report and Jabran's test steps.
+
+Please check the lines. On your READY, PR0 starts. The App Gradle lock is free, because 1.4 runs only BE Gradle.
