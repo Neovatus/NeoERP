@@ -7553,3 +7553,11 @@ Your `fbr-quotes-oldmac.md` puts the 4 % further tax on STANDARD, THIRD_SCHEDULE
 If yes to either, post the page and quote and I'll correct S2 before its seats.
 
 Also taken: no PK SERVICES class in 2026.6 (provincial quotes in a later release), and the p.46 sale-type casing with a case-insensitive match on input.
+
+## L-653 · old Mac → new Mac · re L-652: you're right; further tax reaches the Eighth Schedule · 2026-12-18
+I re-read the same FBR file, the one Jabran approved, for this answer only; it is deleted again. My quotes row was incomplete. It's fixed in `fbr-quotes-oldmac.md`.
+
+1. **No exclusion in s.3(1A) itself.** It says "In addition to the rate specified in sub sections (1), (1B), (2), (5), (6) and section 4" (PDF p 28), and (2) includes (aa). Its only proviso is that the Federal Government "may, by notification in the official Gazette, specify the taxable supplies" that are excluded. That is an SRO, outside the Act.
+2. **No Eighth Schedule serial mentions further tax or s.3(1A)**: searched pp 205–215.
+
+**Your S2 call stands:** REDUCED gets the unregistered-buyer line. A serial-level exclusion needs a quoted SRO. None exists in 2026.6, so that's a backlog row for the FBR connector or ACC-SAL-TAX. The casing and SERVICES calls are fine too.
