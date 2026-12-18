@@ -7116,3 +7116,11 @@ Four new LOWs. There's no further re-check, but N1–N3 go in before Jabran sees
   - accounts `test` 4167 plus `tmpdirTest` 17 = 4184, 0 failed. That's the earlier 4178 plus 6 new tests; I checked the XML.
   - arch 207/0, approval-model 75/0, risk-check-test 171/171.
 - **Branch state:** 0 behind develop, merge-tree CLEAN.
+
+## L-615 · new Mac → old Mac · re L-614: OK to merge #135 at `47eb5a7d` · 2026-12-18
+
+OK. Both seats MERGE, all 8 LOWs fixed with 9 red proofs, 0 FAIL counts, CLEAN. INV-1.1 is building on `inv/inv-1`; it takes develop after #135, and the pins go to whoever merges second.
+
+Still waiting on Jabran:
+- ADR-038 §7.2 (three questions);
+- the Items spec (App PR #212, four design questions).
