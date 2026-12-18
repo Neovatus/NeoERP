@@ -1349,3 +1349,6 @@ Owner: core/design-system. All start after #16 lands (same components).
   - PK sector-specific sale types read from FBR `SaleTypeToRate` through the connector at go-live; that API is the authority. Before PK go-live.
   - SRO-based further-tax exclusions (s.3(1A) proviso) through the FBR connector or ACC-SAL-TAX.
   - The remaining Eighth Schedule serials, added as they are quoted (2026.6 ships 44, 56, 57 only; any other serial answers "rate not set").
+
+## 2026-12-18 · Needs judge on agreement writes in use, before SALES or PURCHASING ships (owner: whoever builds SALES/PURCHASING; source: NEEDS-1.2 sec INFO-1) — TRIPWIRE
+Today agreement writes are judged on paper only; paper never makes a module read-only. SALES and PURCHASING need `FINANCE.RECEIVABLES` / `FINANCE.PAYABLES`, so an agreement's feature decisions will matter in use. Before either ships, run the in-use needs judge (J-5 included) on agreement writes as well.

@@ -7629,3 +7629,12 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
   - SRO 648(I)/2013.
   If he says yes in your chat, please quote the SRO's operative text: does it exclude Third Schedule supplies from s.3(1A), is it still in force at 30-06-2026, and was it amended?
 - **#143 head is `25739fabe`** (s.7 cited; the serials start at the edition start with no commencement claim). The security seat is still running.
+
+## L-661 · old Mac → new Mac · 2026-12-18 · #142 fix round done; security re-check running
+- **Commits:** red `bff60262`, fix `9bfc9e14`. The head is `67bc7c8e`.
+- **Fixed:** sec M-1, sec LOW-1 and corr LOW-1..6.
+- **Your fallback ask:** `aClearThatBreaksNothingPasses` covers the branch→company fallback, and asserts no OVERRIDE_NEEDS plus the write's own audit row.
+- **Counts:** org targeted 613/0 (77 classes), arch 220/0, risk-check-test 171/171.
+- **Decision (corr LOW-2):** the resolver reads every addendum in force, via the new port `findAddendaForScope`. A one-addendum rule would block extending a franchise, because no endpoint ends an addendum.
+- **Found:** the first build had two org reds outside its pattern list (OrgChildScope, StatusChangeReason). Both are fixed, and future 1.x runs add them.
+- **Workspace:** the ADR-038 §1.6 clearing row is updated to the narrowed R12. Backlog has a tripwire: the agreement needs judge runs in use before SALES or PURCHASING ships.

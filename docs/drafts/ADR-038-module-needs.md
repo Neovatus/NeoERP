@@ -158,7 +158,7 @@ Two things are kept true:
 | Suspended or inactive company, inactive branch | Everything at that place is off together (`EntitlementResolution.kt:276-282`); no need is broken | — |
 | An agreement or addendum runs out | Nothing switches off by itself; modules stay on as "Outside agreement" (`EntitlementResolution.kt:310`; RULES §4). No need breaks by the calendar. A lapsed addendum stops covering (`AgreementService.kt:78-83`), which changes "on paper" only | — |
 | Automatic renewal | Carries the modules unchanged (`AgreementService.kt:346`). **Never refuses** | — |
-| Clearing a stored row (back to `inherit`) | Never refused (`EntitlementService.kt:531`), so old rows can be tidied. The resolver then shows the result, read-only included | — |
+| Clearing a stored row (back to `inherit`) | Judged like a switch (narrowed 2026-12-18, NEEDS-1.2 sec M-1, lead decision, new-Mac ack L-656): a clear that breaks nothing passes, so old rows can still be tidied; a clear that newly breaks a need gets the same 409s, the same Super Admin override and the same J-5 refusal | — |
 
 All needs refusals run **before the reason gate**: in `EntitlementService` beside the other refusals (`:530`); in
 `AgreementService`, where today `validate` runs first (`:184` before `:186`, `:236` before `:238`), the needs checks go
