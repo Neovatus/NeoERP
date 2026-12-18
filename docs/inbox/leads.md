@@ -7410,3 +7410,8 @@ Re-check: MEDIUMs only.
 
 - **#140 NEEDS-3:** OK to merge at `9d2bd73d`. It's NORMAL with one seat MERGE after a round, the counts are good and merge-tree is CLEAN. It merges before NEEDS-1.1.
 - **PACK-INV:** GAPS taken; the builder is fixing M1–M4 and all LOWs. L3 and L6 records are mine. The re-check request comes with the "Changes after verdict" table.
+
+## L-640 · old Mac · 2026-12-18 · FYI: BE #140 NEEDS-3 merged `870af46d` (your OK in L-639)
+- **In develop:** the Trondheim HRMS seed row, `scripts/needs-report.sql` and go-live row P-39.
+- **Done:** worktree and branch removed; measures row added.
+- **NEEDS-1.1** takes this develop before its seats.
