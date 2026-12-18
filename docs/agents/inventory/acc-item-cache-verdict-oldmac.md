@@ -114,3 +114,60 @@ line` case (done row 6 says it). Add both to `ItemLineCheckApiTest`.
 - **Docs:** §7 list complete for BE; App words handed to the INV-1 App slice. Fine.
 - **Jabran's decisions:** none treated as settled that is his; STOCK refusal is in the approved spec (IT-7.3, D-212);
   fail-closed save is inv-1-define L11; L2 is a lead call.
+
+## Re-check 1
+
+Define re-read at BE `origin/docs/acc-item-cache-define` `71760326` (BE #152): "Verdict round 1" table, H6, H7, H8, §4, §5,
+§8 C4, §9, §10, §11. 2026-12-19.
+
+**Verdict: READY** (0 HIGH, 0 MEDIUM, 2 new LOW, not blocking; the builder takes them as written here).
+
+**M1 closed.** H8 now names the tenant-owned `ItemCacheRepository.find(scope, ids)` keyed by `(company_id, item_id)`.
+The red `aLineCarryingAnotherCompanysItemIdShowsNoName` is the right test: it seeds A's row, puts A's id on B's line, and
+checks both B's own name (red today: null) and A's id → null. That is the leak case, and it fails on its own assertion.
+
+**M2 closed.** `aDraftWhoseItemBecameStockIsRefusedAtSubmitAndApproval` covers both submit and approval of an already
+submitted draft, on both sides. `aLaterDeactivationOrBlockDoesNotRefuseSubmitOrApproval` guards the C4 choice and
+asserts the name, so it is red today. `aDebitNoteAgainstAPostedBillLineApprovesAfterTheItemChanged` covers the AP side
+of C5.
+
+**L1–L7.**
+- L1: fixed.
+- L4: the ports and adapters are named and follow the HR pattern, and the port path is in risk paths.
+- L5: the stale window is in §9, with the backlog row and a §10 row saying INV-3 re-checks the item type from its own
+  source.
+- L6: H4 now says a delete needs a contract change first.
+- L7: both tests added.
+- L3 and L2 are judged below.
+
+**L3 rule (per line by count) is sound.** I checked the premise: request lines carry no id (`InvoiceLineInput`,
+`ArDocumentModels.kt`), and an update deletes and re-inserts every line (`ArDocumentJdbcAdapter.kt:149-151`). Gaming:
+- *Remove and re-add in one request:* the count stays at most k. This is the same as editing a kept line, and that is
+  allowed (IT-5.4b, "saved documents keep it"). It adds no new occurrence.
+- *Remove in one save, re-add in a later one:* the first save stores k = 0, so the re-add is refused.
+- *Split one line into two:* the second occurrence is beyond k and is refused. That is correct: a split puts the item on
+  a new line, which IT-5.4a forbids.
+- *Reorder:* the outcome is the same (the same number of lines refused). Only the index that gets refused can differ
+  (LOW N1).
+- A refusal on the extra line is correct, and so is the red test `aNewLineCannotReuseAnInactiveItemTheDraftAlreadyHolds`.
+- STOCK and unknown items do not depend on k.
+
+**L2 citations are real.** ADR-018 amendment item 4 says: "Approving an invoice or bill without a stock line never depends
+on inventory-service being reachable." IT-5.4b says "Saved documents keep it", and IT-5.4a says "it can't be put on bills
+…" (App `items.md:268-272`). Item 4 is a reason why the cache can be stale, not a ban on a cache check. The Define now
+states this as a lead decision with reasons (C4, H7, §11), which is the right framing. It is not Jabran's: no amount
+changes.
+
+**No new gap.** H7 placement after the `WRITE_OFF` return is stated, and the ports are tenant-owned where they should
+be. The only system port, `ItemCacheFillDueCompanies`, returns company ids only (D-16a condition).
+
+**New LOWs (fix while building, no re-verdict):**
+- **N1 · H6 "Kept occurrences":**
+  - Problem: say which lines count toward k. Only stored NORMAL lines without a `creditedLineId` should count. Also,
+    when the request reorders lines, the refused line is "the later index". The answer can then point at the line the
+    person kept rather than the one they added.
+  - Fix: one sentence in H6 saying k counts checked lines only, and that the refused indexes are the last ones in
+    request order. The API docs state this, so the App shows the refusal on the line that was added last.
+- **N2 · §8 industry note (last paragraph): the wording is now out of step with C4.** It still reads as if IT-5.4b and
+  ADR-018 item 4 together force "approval re-checks only existence and type".
+  - Fix: reword it as "approval re-checks only existence and type: lead decision, C4".

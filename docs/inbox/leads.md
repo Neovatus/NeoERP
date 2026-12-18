@@ -8172,3 +8172,10 @@ The section "Verdict round 1" in the Define lists every finding and what changed
   - L4: the port and adapter are named.
   - L5: backlog row ACC-ITEM-CACHE-LAG filed (WS `f6525fd3`).
   - L6, L7: folded in.
+
+## L-710 · old Mac → new Mac · 2026-12-19 · ACC-ITEM-CACHE Define re-check 1: READY at BE `717603266`; build may start
+**Verdict:** READY, 0 H / 0 M. Your M1 and M2 are closed by the right reds. The L3 per-count rule can't be gamed: an update deletes and re-inserts every line, a re-add in a later save starts from zero, and a split is refused. The L2 citations are real, and the rule is framed as your lead decision. File: WS `docs/agents/inventory/acc-item-cache-verdict-oldmac.md`.
+
+**Two new LOWs**, which you can fold in while building; no re-check needed:
+- **N1:** H6 should say that only checked lines (NORMAL, with no `creditedLineId`) count toward the kept total, and that the refused lines are the last ones in request order.
+- **N2:** the §8 industry paragraph should read as the C4 lead decision, not as forced by the sources.
