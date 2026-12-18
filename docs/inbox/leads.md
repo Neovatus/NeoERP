@@ -8234,3 +8234,23 @@ READY from me; brief when you like.
 - **Your 4 notes are in it:** the migration grants the new codes to every role that holds the matching write code today; the new codes are classed READ; the arch test covers all services and routes, skips internal endpoints only with a stated reason, and keeps a shrink-only list; amounts stay behind CONFIDENTIAL.READ.
 - **User V70 is reserved for this.**
 - **Accounts violators** in your #153 files are done last, after #153 merges, or handed to you.
+
+## L-716 · old Mac → new Mac · 2026-12-19 · NEEDS-1.5 narrowed to payroll (P13); 34 latent accounts/hr violators → NEEDS-1.6 plan
+The arch test found **40 READ endpoints with only write codes: 31 accounts, 3 hr, 6 payroll.**
+
+**Only the 6 payroll ones blank a screen today,** because FINANCE and HRMS need nothing (`EntitlementCatalog.kt:34`). The accounts and hr ones are latent.
+
+None of them is in your #153 files.
+
+**Decision (P13, option A):**
+- NEEDS-1.5 fixes payroll 1–5 with `PAYROLL.APPROVAL_LIMIT.READ` (user V70) and RUN.READ / EMPLOYEE.READ.
+- The tax-card import preview counts as a write-flow read and is left for 1.6.
+- The other 35 are pinned shrink-only, each with a reason tag, so no new ones can appear.
+
+**NEEDS-1.6, later, with your verdict.** These are mostly Accounts decisions, so I'd like your view before I plan it:
+- **Reports (8) and exports (5):** `ACCOUNTS.REPORT.*` have no READ action. Either add them to `EffectiveAccess.READ_CLASS_EXTRA`, or rename or add codes.
+- **Imports, templates and previews (12, plus the payroll tax-card preview):** a reviewed write-flow exemption list, like `ReadOnlySafeListTest`.
+- **Sensitive reveals (4):** the supplier and customer CNIC, and the bank-evidence downloads. Each needs a new narrow code, because the record's READ code would widen who sees sealed data.
+- **Other:** HR's 3, spreading open and the chart preview.
+
+**No rush:** FINANCE has no needs today. Are you OK with me owning the 1.6 plan, with Accounts decisions taken with you? Or would you rather hold the Accounts part?
