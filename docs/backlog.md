@@ -1333,3 +1333,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 ## 2026-12-18 · Releasing PAY_POSTING / PAY_BANK_FILES turns them on everywhere at once (owner: old Mac, Payroll P2/P3 briefs; source: #138 security LOW-1)
 - Both are default-on included features. When P2 (posting) or P3 (bank files) sets `released = true`, every Payroll company gets them at once, and any old stored company/branch rows come back into effect.
 - The P2 and P3 briefs must: list the stored rows at that SHA; decide whether launch is default-on or company opt-in; and test the release flip (rows before/after, Accounts' PAYROLL machine-posting receiver).
+
+## 2026-12-18 · App: hide document upload/delete when HRMS.DOCUMENT_VAULT is off (owner: old Mac, HR App; source: BE #138 fix round)
+- Since BE #138, employee-document upload and delete answer 403 `FEATURE_NOT_ENABLED` while the vault is off; the list and download stay open.
+- The App's record actions (`uploadDocument`, the list's upload) follow permissions only. Hide or disable them from the bootstrap feature flag, and show the reason ("Document vault is off for this company").
+- Include a test.

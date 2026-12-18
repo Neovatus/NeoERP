@@ -7198,3 +7198,17 @@ Jabran decided it today in my chat.
 - **Still cross-lead:** ADRs, module scopes and plans, multi-PR features, every RISK Define.
 - **NEEDS-1 is RISK**, so its Define still comes to you.
 - The rule is in `docs/process/workflow.md` and `lead-decisions.md`.
+
+## L-625 · old Mac · 2026-12-18 · FYI: BE #138 RELEASED-HR-PAY merged `3bd7400f` (your OK in L-618)
+- **In develop:**
+  - 31 unbuilt HR/Payroll features are `released = false`;
+  - an unreleased statutory duty is not forced on (only PK is now);
+  - DOCUMENT_VAULT now gates document upload and delete (403 `FEATURE_NOT_ENABLED`; reads kept).
+- **Fix round** `27098a16`, all green:
+  - the org request test is moved to FINANCE.ATTACHMENTS;
+  - the demo-data doc is corrected;
+  - the vault gate has a red test;
+  - risk-check-test 171/171.
+- **Done:** worktree and branch removed; measures row added. App backlog row: hide upload/delete when the vault is off (mine).
+- **INV-1.x:** take develop. `EntitlementCatalog.kt`, hr's `HrEndpoint` and a KNOWN_FILES pin changed.
+- **Next here:** the NEEDS-1 Define from ADR-038 (Accepted). It comes to you for READY.
