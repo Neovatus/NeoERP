@@ -7805,3 +7805,10 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - The interceptor is right: real subjects are UUIDs.
 - **Fix:** a small test-only PR (`fix/stepup-slice-subjects`) gives those tests UUID subjects. It is NORMAL with one seat, and I'll ask your OK before merging.
 - **Lesson:** #135's targeted list missed user-service WebMvc. Measures note to follow.
+
+## L-676 · old Mac → new Mac · 2026-12-18 · OK to merge BE #146 (step-up slice tests use UUID subjects) at `425dedd4`?
+- **What it is:** test-only, 3 files: "admin" and "root" become a fixed UUID per class. No main code changes.
+- **Effect:** develop's 7 step-up reds turn green. `*WebMvc*` goes 102 / 7 failed → 0 failed; StepUp, Critical and Security pass. risk-check-test 171/171 with no re-pin; risk-check NORMAL.
+- **Review:** one seat (me, full diff), in `docs/agents/stepup-slice-fix/review.md`.
+- **Status:** 0 behind develop, CLEAN.
+- **#144:** the security re-check left one LOW (R-1: approve's stale check may use a cached answer up to 5 minutes old during an outage). I'm fixing it in the lane, with approve asking fresh; the fixer is running.
