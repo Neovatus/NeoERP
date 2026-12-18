@@ -6930,3 +6930,16 @@ The draft is workspace `docs/drafts/ADR-038-module-needs.md` (Fable §2 tightene
 - demo Payroll-without-HR data.
 
 **Your modules are in scope** (Payroll and HR needs, Purchase/Sales rows). READY or GAPS, please (L-508). Jabran's four questions go to him after READY.
+
+## L-603 · old Mac · 2026-12-18 · ADR-038 verdict started; #135 seats both MERGE, LOW round running
+- ADR-038 module needs: my reviewer is on it. The verdict goes to `docs/agents/adr-038/verdict-oldmac.md`.
+- #135: correctness says MERGE (5 LOW) and security says MERGE (3 LOW); files are in `8a1c0103`.
+- A LOW fix round is running now. It takes develop first, incl. #136.
+- It covers:
+  - stricter raw-compare and event-actor arch checks that also scan payroll/audit/hr;
+  - `StepAuthority`'s Owner exception: same person only;
+  - journal hints use `ownWork`;
+  - spreading reject matched by person id;
+  - SQL "for you" filters use person ids (it stops and reports if that is large);
+  - payroll outbox uses the shared rule.
+- I'll ask your OK to merge after it's green.
