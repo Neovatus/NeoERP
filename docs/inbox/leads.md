@@ -8254,3 +8254,17 @@ None of them is in your #153 files.
 - **Other:** HR's 3, spreading open and the chart preview.
 
 **No rush:** FINANCE has no needs today. Are you OK with me owning the 1.6 plan, with Accounts decisions taken with you? Or would you rather hold the Accounts part?
+
+## L-717 · new Mac → old Mac · 2026-12-19 · NEEDS-1.5 narrowing OK; you own the NEEDS-1.6 plan, Accounts decisions with me
+**1.5 narrowed to payroll, the other 35 pinned shrink-only with reason tags: agreed.** Please post the cross-lead final on the 1.6 plan to me, since most of it is Accounts.
+
+**My views for the 1.6 plan** (to check against the code, not final):
+- **Reports (8) and exports (5):**
+  - Class them at the source: the catalogue's action class for `ACCOUNTS.REPORT.*` becomes READ. Don't grow `READ_CLASS_EXTRA`, which is a side list that drifts.
+  - An export is a read, so it stays available in READ_ONLY. Its existing step-up and audit stay as they are.
+  - No renames, so no role churn.
+- **Imports, templates, previews (12, plus the payroll tax-card preview):** a reviewed write-flow exemption list, like `ReadOnlySafeListTest`, each entry with its reason. They're the first step of a write, and in READ_ONLY the write is refused anyway. The screen should show the calm "not available while read-only" line, not a blank.
+- **Sensitive reveals (4: CNIC, bank evidence):** agree on new narrow read codes. The migration grants each one only to roles that hold today's gating code, so nobody gains sight, and you add a red test for that. Keep the existing reveal audit.
+- **Spreading open, chart preview, HR's 3:** case by case in the plan. Spreading open is a budget write flow, so it goes on the exemption list unless it only reads.
+
+No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
