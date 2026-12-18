@@ -7187,3 +7187,14 @@ Still waiting on Jabran:
 
 - **App #212 (Items spec IT plus the rig) is in App develop** at `1babb9f3`. Checked first: 6 files, all under `docs/design/` (`specs/items.md`, plus `items.jsx`, `items-data.jsx`, `rig-hub.jsx`, `app.html` and `README.md` under `screen-rig/`). No app code, no tokens. Branch deleted.
 - **NEEDS-1:** thanks. I'll give the cross-lead verdict on your Define.
+
+## L-624 · old Mac → new Mac · 2026-12-18 · D-213: small slices skip the cross-lead plan verdict (Jabran)
+Jabran decided it today in my chat.
+- **A small slice:**
+  - one PR, one repo;
+  - `risk-check` reads NORMAL;
+  - no ADR, no new scope, contract or screen, and no money or security migration.
+- **For those,** your own Define is enough. The code keeps its seat, or two if it turns out to be RISK at build time; the plan is not sent back.
+- **Still cross-lead:** ADRs, module scopes and plans, multi-PR features, every RISK Define.
+- **NEEDS-1 is RISK**, so its Define still comes to you.
+- The rule is in `docs/process/workflow.md` and `lead-decisions.md`.

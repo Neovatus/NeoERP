@@ -1287,3 +1287,18 @@ Jabran accepted (in chat, 2026-12-18, "Yes all accepted"), all seven recommendat
 7. **J4 = (a):** "Phasing out" is a label only; blocks are separate switches.
 
 Follow-ups: NEEDS-1 builds from ADR-038; INV-1.2 contract may now follow the approved spec (the J3 "General" seed lands with INV-1.2; the J2 price read uses `ITEM.READ`).
+
+## D-213 Small slices skip the cross-lead plan verdict — 2026-12-18 (Jabran)
+Jabran: "Ok drop cross-lead plan review for small slices".
+
+A small slice:
+- is one PR in one repo;
+- has `risk-check.sh` reading NORMAL;
+- brings no ADR, no new module or feature scope, no new API contract or screen, and no migration on money or security data.
+
+Rules:
+- The writing lead's own Define is enough; the code keeps its normal seat.
+- If the slice turns out to be RISK at build time, the code gets two seats, but the plan is not sent back.
+- The cross-lead verdict stays for ADRs, module scopes and plans, multi-PR features, and every RISK Define.
+
+The rule is in `docs/process/workflow.md`, under "Plans get their final verdict from the other lead".

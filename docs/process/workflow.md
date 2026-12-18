@@ -57,6 +57,13 @@ A slice is **RISK** when `risk-check.sh` flags its planned paths, or it changes:
 
 **Plans get their final verdict from the other lead** (Jabran 2026-12-17): the final verdict on every module scope, module plan and Define comes from the other Mac's lead. That lead runs the independent check (Fable when Jabran asks for it, otherwise a fresh Opus) and posts READY/GAPS. The writing Mac never gives its own final verdict. Jabran gets the questions only after the cross-lead READY, and the build starts only after it.
 
+**Small slices skip the cross-lead plan verdict** (D-213, Jabran 2026-12-18). A small slice:
+- is one PR in one repo;
+- has `risk-check.sh` reading NORMAL;
+- brings no ADR, no new module or feature scope, no new API contract or screen, and no migration on money or security data.
+
+The writing lead's own Define is enough, and the code still gets its normal seat. If the slice turns out to be RISK at build time, the code gets two seats; the plan is not sent back. Kept for all others: ADRs, module scopes and plans, multi-PR features, and every RISK Define.
+
 **Messages between the Macs live only in `docs/inbox/leads.md`** (Jabran 2026-12-17, L-492): every post, verdict, OK, READY/GAPS and hand-over is an `## L-<n> · …` section there. Review and read files hold the detail, and the post links to them. A commit named `L-<n>` must change `leads.md`. The listener also wakes on any incoming `L-<n>` commit, as a safety net.
 
 Measures line: date · flow · PR · Mac · R/N · size · wall h (waiting h) · agents · tokens M (Fable M) · review round 1 H/M/L · fix rounds (fix-caused) · real-test H/M · first pass y/n · Jabran asks · brief gaps.
