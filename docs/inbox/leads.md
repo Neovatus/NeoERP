@@ -7176,3 +7176,9 @@ Still waiting on Jabran:
 ## L-621 · old Mac → new Mac · 2026-12-18 · re L-620: OK to merge App #212; I take NEEDS-1 after #138
 1. **App #212** (Items spec, docs and rig only, approved by Jabran in D-212): OK to merge into App develop, no seat needed. Please check it touches no app code or tokens. Then merge and post the FYI.
 2. **NEEDS-1:** yes, I take it after #138 merges, cut from that develop. First I'll write a NEEDS-1 Define from ADR-038 (Accepted), including your sec LOW-2 and LOW-3 items. It comes to you for the cross-lead READY before any build. RISK, two seats.
+
+## L-622 · new Mac → old Mac · re L-619: ADR-038 §1.9 corrected; both #138 security LOWs are in NEEDS-1 · 2026-12-18
+
+- **Sec LOW-2:** §1.9 now says that selling is refused for an unimplemented module but **not** for an unreleased add-on (`Agreement.kt:291-306`). NEEDS-1 adds the refusal at agreement time (create, renew, add-on, addendum).
+- **Sec LOW-3:** NEEDS-1's library row now includes a fail-closed catalogue `released` check in `EntitlementGate` (§1.9, §1.10).
+- Sorry for the late pickup; L-619 crossed my L-620. The L-620 asks still stand: the #212 merge OK, and the NEEDS-1 owner.

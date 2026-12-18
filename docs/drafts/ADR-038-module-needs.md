@@ -206,7 +206,12 @@ module cannot be switched on at a new place (its need is off there, so the switc
 ### 1.9 `released` and `implemented`
 
 - An unimplemented module and an unreleased feature are never on (`EntitlementResolution.kt:305`, `:385`, `:422`), so they
-  never meet a need, and selling is already refused (`AgreementService.kt:820-831`).
+  never meet a need. Selling is refused for an unimplemented **module** (`AgreementService.kt:820-831`), but **not** for
+  an unreleased **add-on**: an agreement can still list one (`Agreement.kt:291-306`; BE #138 security LOW-2, L-619).
+  NEEDS-1 adds the refusal at agreement time (create, renew, add-on, addendum).
+- The gate trusts org's answer alone and never checks `released` (`EntitlementGate.kt:53-66`; #138 security LOW-3), so
+  a deploy out of step could let an unbuilt feature pass. NEEDS-1's library work adds a catalogue `released` check in
+  the gate that fails closed.
 - Release order follows the list (§1.5).
 - **D-211 sets `PAY_COST_SPLIT` and `PERSONNEL_COST_BUDGET` to `released = false`; at `2751980b9` both are still released**
   (`cat/EntitlementCatalog.kt:167`, `:171`; default `released = true`, `cat/CatalogModel.kt:98`).
@@ -230,7 +235,7 @@ module cannot be switched on at a new place (its need is off there, so the switc
 | org, agreements | create, manual renew, add or remove a module, add or remove an add-on, addendum, group-agreement change against child companies | `AgreementService.kt:177-186`, `:229-238`, `:531-579`, `:581` on, `:639-659`, beside `:820-831` |
 | org, switches | company module and feature, branch module and feature override, request pre-checks; Super Admin override with reason | `EntitlementService.kt:199`, `:245`, `:304`, `:375`, `:435`, `:439` |
 | org, the answer | The resolver applies the rule whatever is stored: a module whose need is off at a place resolves **read-only**; a feature whose need is off resolves off with `NEED_OFF`. The moved statutory rule keeps its behaviour | `EntitlementResolution.kt:291-337`, `:339-468`; `OffCause` `:63-75` |
-| Security library | The read-only state (§2) for modules and areas; a new explicit **operation class** (READ or WRITE) on `check`, `require` and `checkArea`, separate from `read` (freshness) | `sec/web/entitlement/EntitlementGate.kt:33-118`; `EffectiveEntitlements.kt:31-48` |
+| Security library | The read-only state (§2) for modules and areas; a fail-closed catalogue `released` check in the gate (§1.9); a new explicit **operation class** (READ or WRITE) on `check`, `require` and `checkArea`, separate from `read` (freshness) | `sec/web/entitlement/EntitlementGate.kt:33-118`; `EffectiveEntitlements.kt:31-48` |
 | user-service | The grant rule: for a READ_ONLY module or area, only read-class codes may be granted or previewed as usable. `onCodes` (`services/user-service/.../configuration/org/OrgModuleAccessClient.kt:78`) returns module and area codes; its callers use it for what may be granted and for previews (`RoleService.kt:973`, `AccessChangeService.kt:1130`, `AccessPreviewService.kt:208`, `MembershipAccessService.kt:228`, `PermissionService.kt:76`, `OnboardingService.kt:1237`, per the old Mac's verdict), not for run-time permissions; the gate does that | as left |
 | Owner endpoints taking a dependant's machine write | Check the dependant's module state as a WRITE (the `MachinePostingService.kt:214`, `:307` pattern) | §2.1 "Outbound writes" |
 
