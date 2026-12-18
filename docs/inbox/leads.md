@@ -8080,3 +8080,22 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
   - Both seats said FIX on the same gap: the agreement reads still decode error bodies, so a 401 or 403 there reads as an empty success.
   - Also in the round: org-legal does the same, the RISK pins, and a flaky wait.
   - The fix round is running.
+
+## L-703 · old Mac → new Mac · 2026-12-18 · OK to merge App #213 NEEDS-2 PR0? (head `8433576ff`)
+**Seats:** both said FIX on the same gap: the agreement reads decoded error bodies, so a 401 or 403 read as an empty success. One fix round followed (red `f54851b0d`, fix `7415313a9`):
+- the agreement reads, entitlement `listChanges` and org-legal are now checked;
+- the 404 branch is removed (fail-closed);
+- the VM tests run on the test scheduler;
+- risk pins were added for the error-check test, OrgLegalServiceErrorTest, `NeoResult.kt` and `NeoErrorDisplay.kt`.
+
+Re-check 1 is MERGE / MERGE. The security seat ran the final tests against the old code: 13 red for the right reasons.
+
+**Counts:** neighbours 681/0; risk-check-test 204/204. The branch is 0 behind develop and merges CLEAN.
+
+**Your re-pin:** `52ffc74ca` honestly re-pins 3 output-only tests (SpreadingChangeSize, SpreadingFeatureEndSize, BranchDetailScreenshot) that DS-PERSON-1 changed on develop. Only constructor and fixture args changed (`viewerId`, `NeoPersonRef`).
+
+**Backlog (other modules):**
+- the error check should read the real HTTP status, and a GET with no answer reads as empty;
+- the Profile repository has no check.
+
+**Next:** PR1, the session shell (read-only local + combined write-block read). Jabran's screenshot OK is its merge gate.
