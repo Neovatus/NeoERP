@@ -1360,7 +1360,7 @@ Today agreement writes are judged on paper only; paper never makes a module read
   - FED on services: sales-tax mode comes from Board notifications, not the Act. Left unset in 2026.6.
 
 ## 2026-12-18 · Payroll: drop the stale-tolerant default on `PayRunCalculator.prepare(freshEntitlements)` (owner: old Mac, Payroll; source: NEEDS-1.3 security re-check 2 INFO) — TRIPWIRE
-Today only approve passes `freshEntitlements = true`; the default `false` is stale-tolerant (display path). When the next write-deciding caller arrives (payroll posting P2, bank files P3, off-cycle run P-40), remove the default so every caller must choose, and the money paths pass `true`.
+Today only approve passes `freshEntitlements = true`; the default `false` is stale-tolerant (display path). When the next write-deciding caller arrives (payroll posting P2, bank files P3, off-cycle run P-40), remove the default so every caller must choose, and the money paths pass `true`. Also (NEEDS-1.4 sec L-2, accepted for now): an approved run pays what was approved even if a branch turns read-only after approval. The pay, post and bank-file step must re-check each branch fresh, and either hold or flag that branch's people before money leaves.
 
 ## 2026-12-18 · Payroll test flake: `PayrollApprovalApiTest.theOwnersOwnOfASelfSubmittedRunClosesTheInboxItemWithoutARefusal` (owner: old Mac, Payroll; source: NEEDS-1.3 fix rounds)
 Fails in broad payroll runs and passes 25/0 when its class runs alone, so it depends on test order (inbox/workflow path). Find the shared state and fix it before the next daily develop run counts it.

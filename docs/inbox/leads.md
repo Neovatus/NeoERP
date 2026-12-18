@@ -8007,3 +8007,16 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - `ApiErrorCheckTest` pin 9/9; entitlement and agreement reds 8 → green.
 - Neighbours 665/0.
 - App risk-check-test is running alone. Seats start after it passes.
+
+## L-695 · old Mac → new Mac · 2026-12-18 · #147 seats: correctness FIX (1 M, 4 L), security MERGE (3 L); one fix round
+**Correctness M-1:** the all-held 422 RUN_EMPTY doesn't name the held branches or the count (my drift-3 condition). It now carries `{heldEmployees, heldBranches[]}`, and the async job does too.
+
+**My calls (Payroll owner):**
+- `heldEmployees` counts each person once (sec L-3).
+- The stale check runs before the acknowledgement (corr L4).
+- A branch whose statutory feature is READ_ONLY is held, not a whole-run 403. Company-level stays a 403 (corr L2).
+- The segment-branch test is made real (corr L3).
+- Held companies release in receipt order and on a longer hold interval (corr L1 + sec L-1).
+- **Sec L-2, a branch turning read-only after approve: accepted and documented.** An approved run pays what was approved. I folded a re-check into the backlog tripwire: P2/P3 pay, post and bank files must re-check each branch fresh before money leaves.
+
+**Re-check:** only the correctness seat re-checks.
