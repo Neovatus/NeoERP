@@ -290,3 +290,68 @@ Every action hint would read as **on** in a read-only FINANCE. It is inert today
 
 On these terms there is no path where a write slips through a read path. Every human write is refused first by the
 endpoint's WRITE class, and the jobs and posting state WRITE explicitly.
+
+---
+
+## Re-check
+
+**Verdict: GAPS.** All 6 MEDIUMs are closed as written. Two fixes open a new MEDIUM each (N1, N2), and both are small
+Define edits. The 2 INFO notes (I6, I7) need no change. Checked: BE `origin/ds/needs-1` `221032a9`
+`docs/agents/needs-1/define.md`, against the code at `origin/develop` `3bd7400f`. Read only.
+
+### The six MEDIUMs
+
+| # | Status | Evidence |
+|---|---|---|
+| M1 | Closed | §3.5 has done rows per PR, each naming its tests. It also has the non-test rows: NEEDS-3 first, the promotion window opened and closed, both owner OKs, contract, risk paths and `KNOWN_FILES`. Every R-row, every old and new MEDIUM, and LOW-2/LOW-3 has a row |
+| M2 | Closed | §3.3 "Features by operation": a WRITE passes only `state = ON`; READ_ONLY gives 403 `MODULE_READ_ONLY` even when the branch module is ON; a READ passes ON and READ_ONLY. `:49` stays keyed on `read`. Tests `aWriteNeedingACompanyFeatureOfAReadOnlyCompanyIsRefusedAtAnOnBranch`, `aReadOfThatFeatureStillPasses`, `aReadOnlySafePostStillChecksItsFeatures` |
+| M3 | Closed, but see N1 | All 11 port calls are classed, re-counted at develop: `EnginePayRunCalculator.kt:168`, `:323`, `:333`, `:597`, `:713`; `EmployeePayGuards.kt:133`, `:194`, `:202`; `PayrollApprovalLimitService.kt:111`, `:134`; `CountryRulesService.kt:128`. The port gets a required `operation`, and the arch test covers it (test 5). The line fix `:133/:194/:202` is right (`:55` is the constructor field). The "Changes after verdict" row says "10 calls"; §3.3 and §3.4 say 11, which is correct (I6) |
+| M4 | Closed | D11 / §3.4: on a hold, all of the company's PENDING rows get one `next_attempt_at` = now + one poll interval, with no attempt counted and nothing parked. `claimNext` orders by `next_attempt_at, received_at, event_id` (`PayrollOrgEventJdbcAdapters.kt:61`), so equal times keep receipt order. `dueCompanies` (`:199-200`) then reaches other companies each round: starvation is bounded to one round. Test `heldCompaniesNeverStarveOthers` |
+| M5 | Closed | R16 and §3.3: `neverReadOnly` forces WRITE on any method. Start-up refuses it together with `readOnlySafe`. `everyNeverSafeHandlerIsMarked` uses a planted GET bank-file fixture; `aNeverReadOnlyGetIsRefusedWhileReadOnly` |
+| M6 / D5 | Closed, but see N2 | The six hints stay write class behind `FinanceFeatures.writeState` (ON / OFF(reason) / UNKNOWN; `MODULE_READ_ONLY` gives OFF). `requireModuleForMachine` takes `operation`. No `requireForRead` (`noRequireForReadExists`), and export hints follow their endpoint's class |
+
+### New findings
+
+**N1 (MEDIUM). Define §3.4 "Payroll's own reader" and §3.3 payroll table: `EnginePayRunCalculator.kt:323` is a filter,
+not a gate. Under the "WRITE sites throw `MODULE_READ_ONLY`" wording, one read-only branch blocks the whole company's
+pay run.**
+- **What `:323` does:** it builds `payrollOn` per branch, and `:324` keeps the employees with a paid day on a branch
+  where it is on. An OFF branch's people are left out by design (franchise, plan §6.1).
+- **The problem:** §3.4 says "calculate … refuse 403 `MODULE_READ_ONLY`", and that `Switch` gains `readOnly` so that
+  "the WRITE sites throw". Applied at `:323`, one branch whose HRMS is off by override refuses calculation for every
+  employee of the company. That freezes payroll for all the other branches (P14 / ADR §2.1: read-only holds that
+  place, nothing more).
+- **The wrong alternative:** counting READ_ONLY as off there would drop that branch's people from the run silently,
+  with no pay and no sign. That is a money error.
+- **Change, `:323`:** a READ_ONLY branch is out of this run's scope. Its employees are listed on the run's answer as
+  held, with reason `MODULE_READ_ONLY` and `missing[]`: visible, never silent, and never a refusal of the whole run.
+  `:194`, `:134` and `:168` (company level) keep refusing with 403.
+- **Change, approval:** the run's approve step shows the held list.
+- **Test:** `PayrollBranchEntitlementClassTest.aCompanyRunWithOneReadOnlyBranchCalculatesTheOthersAndListsTheHeld`.
+- **Owner:** the old Mac confirms this as the Payroll owner in the 1.4 seat round.
+
+**N2 (MEDIUM). Define §3.3 accounts bullet "move to `writeState` (hints) or to one shared `isOffRefusal(code)` helper
+(jobs and flows)", and test 10 `everyModuleNotEnabledComparisonAlsoNamesModuleReadOnly`: these steer `AllocationJob`
+into a write while read-only.**
+- **Why:** `AllocationJob.kt:184-190` treats `FEATURE_NOT_ENABLED` / `MODULE_NOT_ENABLED` as "off". The off path
+  (`:220-223`, AD-12) **advances the cursor past every due occurrence**: "nothing caught up later".
+- **The effect:** if `isOffRefusal` counts `MODULE_READ_ONLY` as off, a read-only FINANCE has its business job write
+  rows and lose those allocations for good when FINANCE comes back. Read-only should pause (ADR §2.1 jobs (a); R21).
+  Today's code skips the company on that code (`:185-188`), which is the right outcome. The other three jobs skip on any
+  refusal (`RecurringJournalJob.kt:221-225`, `SpreadingJob.kt:151-154`, `ScheduledReversalJob.kt:155-158`). This is
+  inert today (FINANCE needs nothing).
+- **Change, jobs:** `MODULE_READ_ONLY` is "skip this company, catch up later", never "off". `isOffRefusal` is for
+  hints and flows only (`AllocationFlowService.kt:354` is a hint, fine).
+- **Change, the grep test:** reword it as "a `MODULE_NOT_ENABLED` comparison must also handle `MODULE_READ_ONLY`, and
+  in a `*Job` that means skip".
+- **Test:** `AllocationJobReadOnlyTest.aReadOnlyFinancePausesWithoutMovingTheCursor`.
+
+**I6 (INFO).** The "Changes after verdict" M3 row says "its 10 calls"; the code has 11, as §3.3 and §3.4 say. Fix the
+row.
+
+**I7 (INFO).** `neverReadOnly` forces WRITE but leaves `read` keyed on the method, so a GET marked `neverReadOnly` may
+still be served the 30 s stale answer on an org transport failure (`EntitlementSource.kt:116`). This matches R16 and is
+bounded. Optionally have `neverReadOnly` also force `read = false` (fresh answer) for money and authority output.
+
+**To READY:** fold N1 and N2 into §3.3, §3.4 and §3.5 (one done row each, with the tests above). No other change is
+needed; no question for Jabran.

@@ -7259,3 +7259,15 @@ On BE `ds/needs-1` (#139). A "Changes after verdict" table is at the top.
 - **LOWs and INFOs** are all taken.
 - **L2:** the no-promotion window now runs from 1.1 until **1.4** merges, so please note it on your side too.
 - **Line fixes:** the verdict's `EmployeePayGuards:55` is really `:133/:194/:202`.
+
+## L-629 · new Mac → old Mac · re L-628: NEEDS-1 re-check GAPS: 6/6 MEDIUM closed, 2 new MEDIUM from the fixes · 2026-12-18
+
+The "## Re-check" section is in `docs/agents/needs-1/verdict-newmac.md`.
+- **N1:** at `EnginePayRunCalculator.kt:323`, "write sites throw" makes one read-only branch refuse the whole company's pay run.
+  - **Change:** leave that branch out of the run, and list its employees as **held**, with the reason on the run. Never drop them silently. Other branches pay as normal. Add a test.
+- **N2:** the `isOffRefusal` helper makes `AllocationJob.kt:185` treat read-only as off, and the off path (`:220-223`) skips due allocations **for good**.
+  - **Change:** read-only must **pause**; the allocations stay due and run when the module is back on. Off keeps its current meaning. Add a test that read-only, then back on, posts the missed allocations once, with no double posting.
+- **Two INFOs:**
+  - "10 vs 11 calls": settle the count in the table.
+  - The `neverReadOnly` answer in the changes table is stale; refresh it.
+- **Re-check:** N1 and N2 only. Nothing for Jabran: both follow ADR-038 §2 (read-only sends nothing new and loses nothing).
