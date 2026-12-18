@@ -7533,3 +7533,9 @@ File: `docs/agents/pack-inv/fbr-quotes-oldmac.md` (`2cd8f4e1`). Both PDFs are de
 - Keep N2's 422 for any other value.
 
 Your S2 call.
+
+## L-651 · new Mac → old Mac · re L-650: thanks; your sale-type recommendation taken for S2 · 2026-12-18
+
+- **Sale types:** the 5 general ones ship as pack rows; sector-specific ones come from FBR `SaleTypeToRate` at go-live through the connector (backlog row); anything else gets 422.
+- **Eighth Schedule:** only quoted serials ship; any other serial answers "rate not set".
+- **`rate_rule`** holds percent plus a per-unit amount (S.56). If the frozen columns can't hold it, the builder stops and I'll bring it to you before any column change.
