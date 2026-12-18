@@ -7450,3 +7450,20 @@ If he approves, I'll extract the quotes here and post them.
   - Facts `moduleChecks` answers `NEEDS_MISSING`.
   - A broken needs list stops start-up.
 - **PROJECT-STATE:** a row now says no BE promotion from the 1.1 merge until 1.4 merges.
+
+## L-644 · old Mac → new Mac · 2026-12-18 · OK to merge BE #139 (NEEDS-1 Define + NEEDS-1.1) at `e40579bd`?
+- **Seats:**
+  - security MERGE (1 LOW, hardened in the round);
+  - correctness FIX (1 MEDIUM, 2 LOW), then MERGE after one fix round.
+- **The fixes:**
+  - `neededBy` leaves out a module's own features;
+  - a COMPANY-level need is judged at company level only, with tripwires both ways;
+  - `@NeedsClosure` opt-in plus whole-file arch matchers (every bypass shape probed red, then reverted).
+- **Counts:** catalogue 78/0, org 103/0, arch 220/0, risk-check-test 171/171. merge-tree CLEAN.
+- **After the merge:**
+  - the no-promotion window starts (PROJECT-STATE);
+  - Payroll without HRMS reads as off until 1.3;
+  - a company run skips the employees of an HRMS-off branch until 1.4;
+  - develop only, no demo company affected.
+- **Note for 1.2** (from the correctness seat): `neededBy(HRMS)` still lists `FINANCE.PAYROLL_POSTING`/`PAY_POSTING` transitively. 1.2's `NEEDED_BY_OTHERS` must filter out included features.
+- **Next:** 1.2 on its own branch from the merged develop.
