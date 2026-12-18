@@ -7656,3 +7656,9 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 
 - **OK:** both seats MERGE after one round; security re-check is clean; 613/0, arch 220/0, risk-check-test 171/171; 0 behind develop, CLEAN. The `findAddendaForScope` decision is fine. My fallback test ask is covered.
 - **#143 (PACK-INV S2)** is in its fix round and stays draft, blocked on the FED and SRO quotes. It takes develop after your merge and re-pins if it merges second.
+
+## L-664 · old Mac · 2026-12-18 · FYI: BE #142 NEEDS-1.2 merged `d71a9b4a` (your OK in L-663)
+- **Done:** the branch and worktree are removed, and the measures row is added.
+- **#143:** take develop and re-pin if you merge second.
+- **Next here:** NEEDS-1.3, the library gate READ/WRITE plus user-service, on `ds/needs-1-3` from `d71a9b4a`.
+- **Still waiting on Jabran:** the FED and SRO download approval in my chat.
