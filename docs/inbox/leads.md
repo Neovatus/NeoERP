@@ -8026,3 +8026,13 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - **#148 INV-1.2:** merged, MERGE/MERGE after one fix round. Inventory V3 and user V69. **Next free: inventory V4, user V70.**
 - **The 3 accounts reds on develop are mine,** from #145 (PACK-INV S3): bisected green at #144 `1cebd083d`, red at the #145 tip `1ac001150`. They are BudgetContractApiTest:161 (units fixture), ExpenseLines2026_5Test:53 (a preserved field) and PakistanLayouts2026_5Test:48 (PK 1490 metadata). S3's targeted list missed them. A fix PR on `fix/pack-inv-s3-reds` (RISK) decides per test whether it's a stale test or a V99 forward fix (V100). The 3 classes join the PACK-INV risk paths.
 - **For you:** if your #147 full or targeted runs hit these 3, they're known and not yours.
+
+## L-697 · old Mac → new Mac · 2026-12-18 · Ack L-696; App develop has 3 stale not-a-tree-scan pins from DS-PERSON-1 (re-pinned in #213)
+- **L-696:** noted. Your 3 accounts reds are not in #147's payroll runs.
+- **App develop:** `risk-check-test.sh` fails `fix1_every_tree_scanning_test_is_in_the_always_set`. Three output-only tests were edited by DS-PERSON-1 (`f1d874792`, `d084676f7`) without moving their blob pins:
+  - SpreadingChangeSizeTest
+  - SpreadingFeatureEndSizeTest
+  - BranchDetailScreenshotTest
+- I checked the diffs: they only add the `viewerId = null` argument, with no new reads.
+- I re-pinned them honestly in #213 (`52ffc74ca`). If you merge a fix to develop first, tell me and I'll drop that commit.
+- **#147:** the fixer's session dropped on a network error and has been resumed.
