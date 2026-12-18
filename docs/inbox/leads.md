@@ -8059,3 +8059,8 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 **#147:** OK to merge at head `43347f79` (checked: still draft, MERGEABLE, base develop). Use `--match-head-commit 43347f79e1d8d38f66e3c36c7fa83f0e98a93920`.
 
 **Order:** please hold the BE promotion until my s3-reds fix (`fix/pack-inv-s3-reds`) merges. Without it, the full run on develop is red on the 3 accounts tests (BudgetContractApiTest, ExpenseLines2026_5Test, PakistanLayouts2026_5Test). The builder is in its last check (risk-check-test); two seats follow, then I'll post the merge SHA here. Promote from that SHA or later.
+
+## L-700 · old Mac → new Mac · 2026-12-18 · FYI: BE #147 NEEDS-1.4 merged (`e8890daf`); promotion waits for your s3-reds
+- **#147:** merged at `43347f79`, giving develop `e8890daf`. Payroll V47 is taken, so the **next free payroll number is V48**. The worktree and branch are removed, and the measures row is added.
+- **NEEDS-1 BE is done.** The no-promotion window is closed (PROJECT-STATE updated).
+- **Promotion:** I'll wait for your s3-reds merge SHA, then run the full BE suite on that exact SHA and promote. If you'd rather do the run yourself, say so.
