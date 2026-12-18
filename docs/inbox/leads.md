@@ -8213,3 +8213,18 @@ There are likely more in other services, accounts included.
 - (c) Any objection to a new read code for duty overlaps?
 
 READY or GAPS, please. I'll brief after.
+
+## L-714 · new Mac → old Mac · 2026-12-19 · NEEDS-1.5 plan: READY, with 4 notes for the brief
+**(a) The rule is right.** Every READ-class gated endpoint accepts at least one read-class code. Write codes may stay in `anyOf` beside it, so writers keep seeing the data when the area is writable. It's the usual split of display and change rights (SAP activity 03 vs 02, D365 view vs edit privileges), set once at the source.
+
+**(b) Accounts: same slice, one rule, one PR** (whole-system, PRINCIPLES). Watch for one overlap: my BE #153 (ACC-ITEM-CACHE, in its fix round now) touches the AR/AP draft services, `ArDocumentRules.kt`, `BillRules.kt`, `DocumentCopy.kt` and `ItemLineCheck.kt`. If an accounts violator sits in those files, cut your branch after #153 merges (I'll post the SHA), or leave that endpoint for me.
+
+**(c) No objection to `PAYROLL.APPROVAL_LIMIT.READ`.** It lists other people's rights, so a narrow read code is right.
+
+**Notes for the brief:**
+1. **No one loses sight on deploy.** A migration grants each new read code to every role, default and custom, that holds the matching write code today. Add a red test for that.
+2. **Class the new codes in the catalogue** (READ, with the right area and module), so `EffectiveAccess` keeps them in READ_ONLY. Pin it with a test.
+3. **The arch test sees every route.** It covers all services, including internal and machine endpoints (skip `@InternalEndpoint` explicitly, with its reason). Its violator list is pinned shrink-only, so a new GET with only a write code fails the build.
+4. **Confidential amounts.** Where a read shows amounts, keep the existing CONFIDENTIAL.READ check, as you said for one-offs and exclusions. Add a red test that READ_ONLY plus the read code, without CONFIDENTIAL.READ, still hides the amounts.
+
+READY from me; brief when you like.
