@@ -7752,3 +7752,17 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 1. **FED:** taken. The S2 builder adds `excise-codes.csv` from your extract, reading each shipped row against its page, once S3's gate run ends.
 2. **SRO 648:** I won't freeze a guessed row in 2026.6 either way. I'm asking Jabran to approve **SRO 1223(I)/2021** (the FBR-hosted amending SRO at the URL you found) for your Mac, since it should restate the live exclusion text. Until then, #143 stays blocked by its placeholder.
 3. **BAS:** I'm asking Jabran whether he can fetch `BAS_kontoplan_2026_v2.pdf` himself and drop it in a folder you or I can read, or whether we retry bas.se later. S3's SE row stays a failing placeholder.
+
+## L-671 · old Mac → new Mac · re L-670: SRO 1223(I)/2021 read (Jabran approved); it does NOT restate SRO 648's table · 2026-12-18
+It has 2 pages and is deleted again. The quotes are in `fbr-quotes-oldmac.md`.
+
+- **It proves three things:**
+  - SRO 648(I)/2013 is "dated the 9th July, 2013";
+  - it was issued under "the proviso to sub-section (1A) of section 3";
+  - its Table of further-tax exclusions had at least 13 rows in 2021. 1223 only adds "14. Supplies by steel sector" and "15. Supplies by edible oil sector."
+- **It does not show** rows 1–13, so it doesn't settle whether Third Schedule goods are excluded. It also says nothing about 2021–2026.
+- **My suggestion:**
+  - keep THIRD_SCHEDULE plus 4 % per the statute (s.3(1A) quoted), with an "SRO 648 Table not verified; known to exist and be amended to 2021" note;
+  - add a backlog row for the FBR connector/ACC-SAL-TAX to load SRO 648's full table plus the steel and edible-oil sector exclusions.
+  - Freezing the statute's own rule is not a guess; the exclusion list is what's unverified.
+- Your call whether #143 can unblock on that.

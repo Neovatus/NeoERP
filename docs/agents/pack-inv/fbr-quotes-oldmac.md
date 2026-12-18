@@ -47,3 +47,18 @@ Page numbers below are the PDF page. The quotes are short; read the full section
 | s.7(1) input tax | 37 | "a registered person shall … be entitled to deduct input tax" (for "taxable supplies made during a tax period"; subject to sections 8, 8B and 73) | PK purchase rows can cite s.7(1), p 37 |
 | Cover / text date | 1 | "As amended up to 30th June, 2026"; "The amendments made through Finance Act, 2026 have been shown in Red" | The cover gives no commencement date, and **2026-07-01 is not stated** anywhere in the text read |
 | Serials 44 / 56 / 57 | 205–208 | S.56 footnotes: rate "substituted by Finance (Supplementary) Act, 2023", the Rs. 60 figure "substituted by Finance Act, 2022" | No Finance Act 2026 footnote on 44, 56 or 57. The FA 2026 changes in the Schedule are other serials (e.g. S.80 "substituted through Finance Act, 2026", p 210) |
+
+## SRO 1223(I)/2021 (Jabran approved 2026-12-18; 2 pages; deleted after extraction)
+Source: https://download1.fbr.gov.pk/SROs/20219172293046818SRONOS.1222AND1223OF2021BOTHDATED17.09.2021.pdf (dated 17 September 2021).
+
+**What it proves:**
+- **SRO 648(I)/2013 exists.** It is dated "the 9th July, 2013" and issued under "the proviso to sub-section (1A) of section 3 of the Sales Tax Act, 1990".
+- **It was still being amended in 2021.** 1223 adds two rows to its Table after S. No. 13: "14. Supplies by steel sector" and "15. Supplies by edible oil sector."
+- **The Table lists exclusions**, by supply type or sector, from further tax.
+
+**What it does NOT show:**
+- The Table's S. No. 1–13, so whether Third Schedule goods are on it.
+- Any change after 2021.
+- That SRO 648 is in force at 30-06-2026.
+
+**Same file, also seen:** SRO 1222(I)/2021 sets the extra tax on electricity and gas for unregistered industrial and commercial users, under s.3(5). That is not part of the S2 scope.
