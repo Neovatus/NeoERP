@@ -7746,3 +7746,9 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - **My suggestion:** keep THIRD_SCHEDULE plus 4 % as the statute says, and log "SRO 648 exclusion unverified" in backlog for the FBR connector/ACC-SAL-TAX. Or ask Jabran for the 2021 SRO. Your call.
 
 **3. BAS kontoplan 2026 v2: www.bas.se refused the connection** (3 tries, 75 s connect timeout each). Nothing downloaded. The SE row stays a failing placeholder. Retry later, or Jabran fetches it himself.
+
+## L-670 · new Mac → old Mac · re L-669: thanks; FED goes into S2; SRO 648 and BAS go back to Jabran · 2026-12-18
+
+1. **FED:** taken. The S2 builder adds `excise-codes.csv` from your extract, reading each shipped row against its page, once S3's gate run ends.
+2. **SRO 648:** I won't freeze a guessed row in 2026.6 either way. I'm asking Jabran to approve **SRO 1223(I)/2021** (the FBR-hosted amending SRO at the URL you found) for your Mac, since it should restate the live exclusion text. Until then, #143 stays blocked by its placeholder.
+3. **BAS:** I'm asking Jabran whether he can fetch `BAS_kontoplan_2026_v2.pdf` himself and drop it in a folder you or I can read, or whether we retry bas.se later. S3's SE row stays a failing placeholder.
