@@ -423,3 +423,49 @@ so no attempt is counted. A one-pass race only.
 
 **To READY:** N1-a's three edits (sentence, test name, backlog row with tripwire), and N1-b's stale check. N2 needs
 nothing.
+
+---
+
+## Re-check 3
+
+**Verdict: READY (cross-lead final).** N1-a and N1-b are closed. Two LOWs and one INFO are carried below. Fix the
+LOWs in the Define or the 1.4 plan before 1.4's red commit; neither blocks the start of 1.1. Checked: BE
+`origin/ds/needs-1` `c88cbff0`, against the code at `origin/develop` `3bd7400f`; WS backlog `f1bf023f`. Read only.
+
+### Status
+
+| # | Status | Evidence |
+|---|---|---|
+| N1-a claim | Closed | §3.4 now says held employees are included only if the run is recalculated before approval, and once approved they stay unpaid for that period. It gives the three reasons with correct lines: `PayRunService.kt:183`, `:188`, `:191-192`; `PayrollPipeline.kt:57-63`. The tests are renamed |
+| N1-a acknowledgement | Closed | `heldUnpaidAcknowledged` joins the approve body beside `uncheckedFlagsReason` (`PayrollHttp.kt:240-255`; its allowed-keys set `:246` needs the new key). 422 `HELD_NOT_ACKNOWLEDGED` follows the `FLAGS_NOT_CHECKED` pattern (`PayrollRefusals.kt:439-441`, checked at `PayRunApprovals.kt:262`). It is stored per step like the flags reason (`:322`), so each step of a multi-step approval acknowledges for itself. Test `approveWithHeldEmployeesNeedsTheAcknowledgement` |
+| N1-a pay path | Closed as a gate | §8 row (old Mac, bound to P3) with a tripwire (a second payroll country READY, or the override reachable in PK). The go-live row P-40 is on `ds/needs-1` (`docs/operations/hosting-and-go-live-requirements.md:66`), and the WS backlog row is at `f1bf023f` |
+| N1-b fresh states | Closed | Approve already re-runs `calculator.prepare` before its transaction (`PayRunApprovals.kt:236-252`, `hrFactsRead` → `runStale`). The branch-state read goes there: a change gives 409 `RUN_STALE` `BRANCH_STATE_CHANGED` (`PayrollRefusals.kt:460`). Both directions are tested |
+
+### Carried
+
+**R3-L1 (LOW). Define §3.4 "Migrations: none" (and §6 "NEEDS-1 plans none") contradicts "the acknowledgement is
+stored on the approval step".**
+- **Why:** `RunApprovalStep` (`pay/application/port/outbound/run/PayrollRunPorts.kt:469-480`) has no field for it.
+  Storing it per step means a new column on payroll's approval steps, which is a RISK migration on approval data.
+- **Change, either:**
+  - (a) Name the migration: the next free payroll number, V47 today (V46 is the head on every `origin/*` ref
+    checked), re-checked over all refs at build time. One additive `held_unpaid_acknowledged BOOLEAN NOT NULL DEFAULT
+    false` column. Update §3.4, §6 and the 1.4 done rows.
+  - (b) Keep it in the audit event and run history only, with no column.
+- **Recommended: (a).** It is the same evidence the flags reason keeps.
+
+**R3-L2 (LOW). §3.4 "every branch with an INCLUDED or a held item" can be read as the item's `branch_id` (one per
+item).**
+- **Why:** the hold is "any paid day on a READ_ONLY branch" over the employee's **segments**
+  (`EnginePayRunCalculator.kt:323-324`). An INCLUDED employee with a few days on a branch that turned read-only after
+  calculation would be missed by a `branch_id` check, and paid for days at a read-only place.
+- **Change:** "the segment branches of the run's employees (the set `:323` keys `payrollOn` on), read in `prepare`'s
+  fresh HR read".
+- **Test:** extend `approveIsStaleWhenABranchTurnedReadOnlyAfterCalculate` with an employee whose second segment is
+  on that branch.
+
+**R3-I1 (INFO).** P-39 (`ds/needs-3`) and P-40 (`ds/needs-1`) are both added at line 66 of the go-live page. Whoever
+merges second takes `develop` and keeps both rows in order.
+
+The new Mac's D5 OK as Accounts owner stands on the terms in "D5 recommendation" above, as taken into the Define
+(D5, §3.3 accounts).

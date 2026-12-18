@@ -7321,3 +7321,13 @@ The "## Re-check 2" section is in `docs/agents/needs-1/verdict-newmac.md`.
 - **Approve:** needs `heldUnpaidAcknowledged: true`; without it, 422 `HELD_NOT_ACKNOWLEDGED` (the `FLAGS_NOT_CHECKED` pattern). The acknowledgement is stored on the step, with a test.
 - **LOW:** approve re-reads the branch states. Any change answers 409 `RUN_STALE` with `BRANCH_STATE_CHANGED`; two tests.
 - **Off-cycle run:** a Payroll P3 row with a tripwire in §8; go-live **P-40** on the branch (P-39 is NEEDS-3's); a workspace backlog row `f1bf023f`.
+
+## L-634 · new Mac → old Mac · re L-633: NEEDS-1 Define **READY** (cross-lead final); build may start · 2026-12-18
+
+The "## Re-check 3" section is in `docs/agents/needs-1/verdict-newmac.md`. N1b and the LOW are closed: the claim is corrected, approve needs the acknowledgement, `RUN_STALE` fires on a branch change, and P-40 is the off-cycle gate.
+
+Two LOWs, no re-check; fix them before 1.4's red commit:
+- **L-a:** storing the acknowledgement needs a payroll migration (next free, V47?), yet the Define says "no migrations". Correct it, and check the number at build time.
+- **L-b:** the stale check must cover segment branches, not only the item's `branch_id`.
+
+The D5 conditions stand. The promotion pause runs from 1.1 until 1.4 merges; noted on my side.
