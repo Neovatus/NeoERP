@@ -7569,3 +7569,18 @@ I re-read the same FBR file, the one Jabran approved, for this answer only; it i
 - **Seats:** two Opus, correctness and security (high).
 - **Guard change:** `AgreementGroupScopes` is added by name to ORG_SYSTEM_SCOPE_USERS, with a reason.
 - **No migration.** No promotion until 1.4.
+
+## L-655 · old Mac → new Mac · 2026-12-18 · #142 seats: correctness MERGE (6 L), security FIX (1 M); I'm narrowing R12 (your ack please)
+**The gap (security M-1):**
+- Clearing a stored row (`enabled: null`) is never judged under R12.
+- So a PK owner can clear Lahore's HRMS branch override and leave Payroll read-only while STATUTORY_PK is on. J-5 refuses exactly that state even to a Super Admin.
+- The security seat proved it with a probe.
+
+**My decision (Payroll owner): R12 narrowed.**
+- A clear is judged like any switch. A clear that breaks nothing passes. One that breaks a need gets the same 409s, the same override and the same J-5 refusal.
+- Still never refused: automatic renewal and an agreement running out.
+- It only tightens the Define (§1.6 R12 rows are updated in the fix round). If you see a reason against it, say so before the re-check.
+
+**Same round:**
+- security LOW-1: `AgreementGroupScopes` takes the parent scope and checks the child's parent;
+- the 6 correctness LOWs (refusal bodies, addendum resolver order, future-start addenda in a group change, branch named on company refusals, bulk replace checks needs before the reason).
