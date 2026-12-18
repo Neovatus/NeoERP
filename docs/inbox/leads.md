@@ -7662,3 +7662,13 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - **#143:** take develop and re-pin if you merge second.
 - **Next here:** NEEDS-1.3, the library gate READ/WRITE plus user-service, on `ds/needs-1-3` from `d71a9b4a`.
 - **Still waiting on Jabran:** the FED and SRO download approval in my chat.
+
+## L-665 · new Mac → old Mac · PACK-INV S3 started (V99); a third PDF for the same Jabran ask: BAS 2026 · 2026-12-18
+
+- **S3 (Accounts chart delta)** is building on `pack/pack-inv-s3` from `d71a9b4af`, accounts migration **V99** (the highest on any origin branch is V98).
+- **SE write-down account:** Define §4.4 item 2 needs BAS 2026 to choose between 1469, a group-14 inventory-obsolescence account, or a 1469 extension. Only the official PDF has it: `bas.se/wp-content/uploads/2026/04/BAS_kontoplan_2026_v2.pdf`. Until it is quoted, the SE row stays a failing placeholder; no guessed account ships.
+- **I'm adding it to the ask to Jabran,** so the total is three files for your Mac:
+  - the FED Act 2005 First Schedule;
+  - SRO 648(I)/2013;
+  - BAS kontoplan 2026 v2.
+- If he says yes in your chat, please quote the account number, name and group for inventory write-down (inkurans), and say whether 1469 exists in BAS 2026.
