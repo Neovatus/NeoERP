@@ -204,3 +204,28 @@
 | L3 | Foreign `categoryId` tests | Three tests as listed |
 | L4 / L5 | Optional | — |
 | L6 | The wording says "T1 decided" and the import confirm T2 rule is written down | Docs diff |
+
+## Re-check 1
+
+**MERGE.**
+
+- Head `98276872c`, checked against `dbf3b9452`: red `ec17a2613`, green `4e5e2e4da`, docs `38fcbb0f5`.
+- This was a read-only review of the code, tests and docs. I ran no Gradle and no scripts. The builder's figures (risk-check rc 0 with no re-pin; 171/171) are taken as reported.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1: SRO and sale type | **Closed** | `ItemMoneyFacts` now holds `saleType`, `sroScheduleNo` and `sroItemSerialNo` in `differsFrom`, `anySet` and `of` (`Item.kt`). `MoneyFactsOfBody.read` reads all three and fails closed on a value that is not a string.<br><br>The comparison now trims, and the sale type ignores case. That matches the body (it trims, and a blank value is null) and the stored sale type, which stays as kept when the case is the only difference (`ItemReferenceChecks.checkCountryRow`). No route lowers the tier.<br><br>Five tests prove it: an update changing only the SRO serial, only the SRO schedule, or only the sale type asks for step-up; an update keeping the serial does not; a create with only a serial asks for step-up. |
+| T1 written as decided; T2 import confirm | **Closed** | `MONEY_FIELD = TierRaise(Tier.T1)` is marked "decided … never lower" (`InventoryStepUpRules.kt:23-24`), and `CriticalActionInventory.kt` says the same.<br><br>The Define §4.2 table says T1 is decided, with my reasons. In INV-1.4 the import confirm is **T2** when any row carries a money field and T1 otherwise; the starter-set rows say T1 for tax classes and T2 for slots. `docs/api/inventory.md` §14 and §19 and `critical-actions.md:429` match.<br><br>The one "proposed" left is in the §14 heading, the general text for later planned writes, which is fine. |
+| L1: version race | **Closed** | Both rules now compare the body's `version` with the stored one and raise the tier when they differ (`versionOf` accepts only whole numbers, so a different type also raises). Covered by `aStaleCallerNamingAnotherVersionAsksForTheStepUp` and `…OnTheDefaults…`. |
+| L2: category move | **Closed (option a)** | `moveChangesAccountRoles` raises the tier when the two categories' slots differ, and also when either category is not found or `categoryId` is unreadable (fail closed). Covered by tests for a move with other roles (raised) and with the same roles (not raised). |
+| L3: cross-company child ids | **Closed** | `anotherCompanysCategoryOnAnItemWriteAnswersAsAnUnknownId`: create, quick add and update each give the same 422 body as a random id. `theListFilterWithAnotherCompanysCategoryIsEmpty`. `anotherCompanysCategoryAccountsAndDefaultsAreNotFound`. |
+| L4: seed asks org on every read | **Closed** | Only a refusal is remembered: 30 s per company, at most 10,000 companies, with expired entries removed first. An allow is never cached, and an allow clears the entry. Remembering a refusal can only hold back a write, so the fresh-check property still holds. Covered by `aRefusedSeedIsNotAskedAgainAtOnce` and `anUnansweredWriteCheckDoesNotSeed`. |
+| L5: seed request id | **Closed** | The read's `requestId` goes from all three read handlers into the audit row (blank or over 100 characters gives null); the actor stays `system`. Covered by `theSeedAuditCarriesTheReadsRequestId`. |
+| L6: "proposed" wording | **Closed** | Code, tests and docs say T1 is decided (see the T1 row above). |
+
+**Other fix-round changes, checked:**
+- **A sent own-country row with no tax class now takes the category's default tax class** (correctness L3, `ItemService.kt` create). This sets no money fact without step-up beyond what quick add already does. The category default can only be set through `…/defaults`, which takes T1.
+- **The barcode kind is now part of the audited value.**
+- **The INV-1.4 empty-tree test now requires `created_by_user_id IS NULL`.** That stops a person's own `GENERAL` category from counting as an empty tree.
+
+Nothing was weakened: no gate, pin or ratchet changed in the fix round.

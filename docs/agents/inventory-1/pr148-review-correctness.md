@@ -274,3 +274,77 @@ All of these are present and consistent with the code:
 User guide: "none: no App screen in BE" is acceptable.
 
 Gaps: fixtures (M1); the sale-type prefill wording (L7).
+
+## Re-check 1
+
+**MERGE.** Head `98276872c`, read from `dbf3b9452`. The fix round has three commits:
+- red `ec17a2613`: tests only;
+- green `4e5e2e4da`: code, plus one comment-only test edit (`ItemAreaEndpointTest.kt:230`);
+- docs `38fcbb0f5`.
+
+Read only. I did not re-run the builder's counts.
+
+### My findings
+
+| # | State | Evidence |
+|---|---|---|
+| M1 fixtures | **Closed by move. The move is acceptable.** | See "The fixtures move" below. |
+| M2 step-up pins | **Closed** | `ItemApiTest`: `anUpdateThatClearsThePriceAsksForTheStepUp` (price sent as `null`, stored 100); `anUpdateThatDropsTheCountryRowAsksForTheStepUp` (empty list over STANDARD + I-4). `aRetailPricePerUnitAsksForTheStepUp` now creates the item with the tax class first, then PUTs only 250 → 275 with a stale token, so the retail price alone is proven. |
+| L1 retail-price audit | Closed | `ItemAuditTest.aRetailPriceChangeRecordsOldAndNewValue` |
+| L2 scale | Closed | `aPriceWithFiveDecimalsIsRefused`, `aRetailPriceWithFiveDecimalsIsRefused` |
+| L3 row without tax class | Closed | `ItemService.kt` create: the category default fills a null `taxClass` on the own-country row (org asked, so a 503 when org is down). Contract §19.2 updated. Test: `aSentRowWithoutATaxClassTakesTheCategoryDefault`. |
+| L4 empty-tree marker | Closed | Define INV-1.4 and `inventory.md` §18.6 now say: only category, `GENERAL`, `created_by_user_id IS NULL`, version 1, no items, no children. |
+| L5 barcode kind | Closed | `Item.kt` values `barcode@unit/KIND`. Test: `aBarcodeKindChangeIsSaved`. |
+| L6 seed with org down | Closed | `GeneralCategoryTest.anUnansweredWriteCheckDoesNotSeed` |
+| L7 sale-type prefill | Closed | §19.2 says the App prefills from `defaultSaleType` |
+| L8 PK consistency | **Drafted, not filed** | The report (`inv-1-2-report.md:115-118`) holds the backlog row "for the lead to file". It is not yet in WS `docs/backlog.md`. Lead action; does not block the merge. |
+
+### The fixtures move
+
+**Where it is recorded:**
+- `inv-1-define.md:72` ("Changes at build"): the fixtures move to the BE prep of the INV-1 App slice, with the reason
+  that inventory-service has no contract-examples kit yet.
+- `inventory.md` §15: has the matching row.
+
+**Why it is acceptable:**
+- The reason matches the INV-0a settings precedent.
+- The files are named: `items/{list,read,pick,create}` and `reference/{units,tax-reference}`, each with a proving
+  test.
+
+**LOW:** Define §5's "INV-1 App slice" row (about `:617`) does not mention the BE prep fixtures yet. Add them there so
+the App slice's brief picks them up.
+
+### New code from the security seat's round, checked for correctness
+
+**Money facts now include the PK sale type, SRO schedule and SRO serial.**
+- `differsFrom` trims texts and compares the sale type without case. The handler parses the same way (it trims, an
+  empty value becomes null, and the sale type is matched without case), so the rule and the handler agree.
+- Tests: create with only an SRO serial; update changing only the serial, only the schedule or only the sale type;
+  update keeping the serial.
+
+**Version check.**
+- The tier rules now raise when the body's `version` is not the stored one. `versionOf` accepts only whole JSON
+  numbers, so any other form falls into the tier (fail closed).
+- This closes the read-then-write gap at the tier itself. The transaction still checks the version too.
+
+**Category move.**
+- A move takes T1 when the two categories' role slots differ. A category that is not found also takes T1.
+- A body without `categoryId` takes T1; the handler then answers 400.
+- Tests cover both a move with the same roles (no step-up) and a move with different roles (T1).
+
+**Seed refusal memory.**
+- A refused write check is remembered for 30 seconds, per instance, capped at 10 000 companies.
+- It can only hold back a seed, never allow one.
+- The worst case is up to 30 seconds' delay before General appears after a company turns writable. That is
+  acceptable.
+- The seed's audit row now carries the request id of the read that caused it.
+
+**Cross-company and tests.**
+- New cross-company cases (category accounts and defaults, an item write naming another company's category, the list
+  filter) answer like an unknown id.
+- No assertion was weakened between red and green.
+
+### Open item (not this PR)
+
+The builder's 3 failing accounts tests also fail on develop `3b966d451`, per the coordinator's note. They are outside
+INV-1.2's diff: no accounts file changed.
