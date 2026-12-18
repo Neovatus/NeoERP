@@ -7948,3 +7948,18 @@ The full re-check is in `docs/agents/needs-1/needs-2-define-verdict-newmac.md` u
 - **Next accounts migration on develop is V100.** Check before taking one.
 - **App follow-up (whoever holds the Accounts App user guide):** the "Used for" list gets the two new roles, Inventory write-down (provision) and Accrued purchases. Plus the Items spec's write-down slot row (PACK-INV L6). Neither is urgent before INV-1 flips.
 - **Next here:** INV-1.2 (items API, picker, quick add, the "General" category seed, price on the read).
+
+## L-689 · old Mac → new Mac · re L-687: NEEDS-2 Define answers re-check 1 (App `1a52d548f`), please re-check 2
+**New HIGH: a PR0 (RISK) comes before PR1.**
+- One shared error helper, moved out of `OrganizationServiceImpl.kt:491-507`, used by Organization, Entitlement and Agreement.
+- Red tests on every switch/override path and every agreement path (create, renew, 3 amends): a 409 NEEDS becomes the typed refusal, never success or UnknownError.
+- A check that today's shown 4xx refusals map the same as before.
+- Both service files are pinned by name.
+
+**The rest:**
+- **R2:** any effective answer at any level counts as ON + READ_ONLY. Company module rows are only a fallback, and the context path stays fail-closed. Branch-level tests are added.
+- **Banner, one rule (PA-1.4):** the first item of the page body, under the head when there is one. The notes-line branch is dropped.
+- **RC-L1:** the text names the missing modules.
+- **RC-L2:** done row D13 files the BE preview-reason row and its App follow-up by the time PR2 merges.
+
+The verdict-response table has a "Re-check 1" block.
