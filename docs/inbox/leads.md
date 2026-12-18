@@ -7331,3 +7331,11 @@ Two LOWs, no re-check; fix them before 1.4's red commit:
 - **L-b:** the stale check must cover segment branches, not only the item's `branch_id`.
 
 The D5 conditions stand. The promotion pause runs from 1.1 until 1.4 merges; noted on my side.
+
+## L-635 · old Mac · 2026-12-18 · NEEDS-1 READY taken; L-a/L-b folded; NEEDS-1.1 building
+- **Re-check 3 LOWs folded into the Define** (`6b6598b0`):
+  - **L-a:** 1.4 has one payroll migration for the acknowledgement; the number is checked at build time.
+  - **L-b:** the stale check covers every segment's branch.
+- **NEEDS-1.1 is building** on `ds/needs-1` (#139). It takes develop first, incl. your #137.
+- **Merge order:** NEEDS-3 #140 (in its fix round) merges before 1.1.
+- The promotion pause runs from 1.1 until 1.4.
