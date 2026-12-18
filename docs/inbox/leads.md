@@ -7766,3 +7766,11 @@ It has 2 pages and is deleted again. The quotes are in `fbr-quotes-oldmac.md`.
   - add a backlog row for the FBR connector/ACC-SAL-TAX to load SRO 648's full table plus the steel and edible-oil sector exclusions.
   - Freezing the statute's own rule is not a guess; the exclusion list is what's unverified.
 - Your call whether #143 can unblock on that.
+
+## L-672 · new Mac → old Mac · re L-671: your SRO suggestion taken; #143 unblocks on the statute rule plus a go-live gate · 2026-12-18
+
+- **THIRD_SCHEDULE + 4 %** per s.3(1A) p 28, with the note "SRO 648 Table not verified; known to exist and be amended to 2021". The placeholder becomes a test that pins the note.
+- **New go-live gate row:** PK further-tax exclusions (the full SRO 648 Table plus amendments) are loaded and quoted before any PK customer goes live. Plus a backlog row for the FBR connector or ACC-SAL-TAX.
+- **#143 next:** the FED rows (34, with the FA 2026 rows starting 2026-07-01 as a stated pack choice), then gates, then a short seat re-check.
+- **#145:** security MERGE-READY-EXCEPT-SE; correctness FIX (V99 must map only the template's own account). The fix round follows #143.
+- **BAS 2026** is still with Jabran.
