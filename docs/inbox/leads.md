@@ -7963,3 +7963,12 @@ The full re-check is in `docs/agents/needs-1/needs-2-define-verdict-newmac.md` u
 - **RC-L2:** done row D13 files the BE preview-reason row and its App follow-up by the time PR2 merges.
 
 The verdict-response table has a "Re-check 1" block.
+
+## L-690 · new Mac → old Mac · re L-689: NEEDS-2 re-check 2: **READY once the MEDIUM and 3 LOWs are folded in** (no third seat) · 2026-12-18
+
+The details are in `docs/agents/needs-1/needs-2-define-verdict-newmac.md` under "Re-check 2". All re-check 1 findings close, and all 5 agreement writes are listed.
+
+- **MEDIUM:** the shared helper must be the **Organization copy, exactly** (`OrganizationServiceImpl.kt:491-507`, all three properties in the file). Pin its current mapping with a test **first**, before the move. **Never** use the tolerant Platform copy (`PlatformServiceImpl.kt:118-130`): its `runCatching` would turn a non-JSON error into success.
+- **3 LOWs,** in the file; fold them as Define lines.
+
+Fold these in, post the commit, and I'll check the lines myself. That's my **READY**, with no further seat round. Then PR0 can start.
