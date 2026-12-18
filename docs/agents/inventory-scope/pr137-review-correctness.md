@@ -200,3 +200,44 @@ Add that the category keeps it until its type leaves STOCK.
    protection for inventory.
 4. **Red proof.** Red (90 tests, 62 failed) and the green totals were not re-run here (no Gradle), per the
    no-double-run rule.
+
+## Re-check
+
+**Verdict: MERGE.** Both MEDIUMs and all six LOWs are closed. The in-place V68 edit is safe, and the #138 merge broke
+nothing in this PR.
+
+**What was read:**
+- BE head `8351230da`: fix-round commits red `8ab54f1b2`, green `2987a2218`, docs `ebee2c8f7`, then the merge
+  `16f85aa6a` of `origin/develop` `3bd7400f8` (#138) and the report.
+- `git diff 23c02f88b 8351230da`. Read only, no Gradle.
+
+| Finding | Status | Evidence at `8351230da` |
+|---|---|---|
+| M1 Inventory Manager without baseline Org reads | **Closed** | V68 `:114-121` inserts `ORG.COMPANY.READ`, `ORG.BRANCH.READ` and `ORG.WAREHOUSE.READ` for `IAM.INVENTORY_MANAGER`, using V63's form. It comes before "4) Versions", so version 1 holds them too (checked by `the Inventory Manager's first version holds its set`). Tests: `InventoryItemsCodesMigrationTest.kt:107` (exact set now `+ orgReads`) and `:112` (the new baseline test). The report says both failed on red. Docs: `standard-roles.md:289` and `inventory.md:383-384`. |
+| M2 producer move not in the body; no INV-1.3 migration number | **Closed** | INV-1.1 now says "Events: none" and records the move (`inv-1-define.md:228-229`, `:243`). Red tests 14 and 15 are marked moved (`:275-276`). INV-1.3 Holds now include inventory V4 with the producer template, the drift test, `RlsEventPolicies.producer`, the producer start-up check, the company-free replay audit, both events in the change transaction and the SNAPSHOT backfill (`:432-440`). Its red tests and targeted runs name `aMissingProducerPolicyRefusesStartUp`, `ProducerReplayAuditTest` and `InventoryRlsTemplateDriftTest` (`:455-463`). "Common" now says "from INV-1.3" (`:214`). Migrations are renumbered V2 1.1, V3 1.2, V4 1.3, V5 1.4 at `:36`, `:167`, `:206`, `:472` and `:561`. |
+| L1 facet on PUT untested; "STOCK stays STOCK" not recorded | **Closed** | Tests: `ItemCategoryApiTest.kt:121` (to STOCK, INVENTORY off: 403, version unchanged), `:131` (org down: 503), `:142` (a STOCK category can be renamed with INVENTORY off) and `:153` (cannot leave STOCK). New rule: the facet applies both ways (`ItemCategoryService.kt:83`, `:87`). The race guard is now symmetric (`:93`). This is recorded in "Changes at build" `:54` and in contract §18.2 `:887`. |
+| L2 no move tests | **Closed** | `:296` (move saved), `:308` (a 3-level subtree under a level-4 parent gives 422 `CATEGORY_TOO_DEEP`, which exercises the subtree-height branch), `:321` (inactive parent gives 422). |
+| L3 move audit keeps names only | **Closed** | Create records the values (`ItemCategoryService.kt:187`, `CategoryRules.values`). Every change records `{field, before, after}`, including the server-set valuation method and status (`:111`, `:131`, `:151`; `ItemCategory.kt` `changes`). None of these fields is person data or an amount. Tests `:570`, `:578`, `:588`, `:600`. `audit-catalogue.md:239-241` is updated. |
+| L4 floor raise untracked | **Closed for this PR; the lead still has a step** | The report's "Backlog line for the lead" (`inv-1-1-report.md:105-107`) says: raise to about 115 and put back the two class lines. The lead still has to copy it into WS `docs/backlog.md`; it is not there yet. |
+| L5 contract null case | **Closed** | `inventory.md:862-865`: "the company's chosen method, else its country default; null when neither". The category keeps that method while it stays STOCK. |
+| L6 stale role reference | **Closed** | `inventory.md:383-384` now says "seeded by user V68 (INV-1.1 …) with its INV-1.1 defaults and the baseline Org reads". |
+
+**Is the in-place V68 edit safe? Yes.**
+- **Git:** `V68__*` exists only on `inv/inv-1` and `origin/inv/inv-1`, across every local and remote ref. `origin/develop`
+  ends at user V67. `git log --all` shows only this PR's two commits for the file.
+- **Local stack:** the running `neoerp-postgres` has `neoerp_iam.iam.flyway_schema_history` at V63, so V68 was never
+  applied there. The stack has no inventory database.
+- **Not visible from here:** Testcontainers databases are created fresh for each run.
+
+**Is the #138 merge clean? Yes.**
+- `16f85aa6a` has no combined-diff hunks, so no conflict was resolved by hand.
+- `git diff origin/develop 8351230da` touches no `shared/`, `scripts/`, hr or org file. The PR's diff against
+  `3bd7400f8` is the inventory/user/architecture/docs set only.
+- #138's `EntitlementCatalog.kt` change touches only HR and Payroll `released` flags. No INVENTORY or ITEMS line
+  changed, so the area answer and the facet are unaffected.
+- `KNOWN_FILES`: #138 re-pinned `ModuleFeatureCatalogTest`; #137 changes no pinned file.
+
+**New INFO**
+- The facet now applies both ways. A PUT on a STOCK category that leaves out `defaultItemType` (null under the
+  full-replace rule) counts as leaving STOCK, so with INVENTORY off it gets 403. This is consistent with §18.2 ("a PUT
+  sends every field"). The App's form must resend the type.

@@ -1338,3 +1338,4 @@ Owner: core/design-system. All start after #16 lands (same components).
 - Since BE #138, employee-document upload and delete answer 403 `FEATURE_NOT_ENABLED` while the vault is off; the list and download stay open.
 - The App's record actions (`uploadDocument`, the list's upload) follow permissions only. Hide or disable them from the bootstrap feature flag, and show the reason ("Document vault is off for this company").
 - Include a test.
+- **INV test floor (from #137, owner new Mac):** raise `scripts/verify-test-floor.txt` inventory-service from 65 to about 115 and restore the two class lines (`inv-1-1-report.md:105-107`). Do it in INV-1.2, where the risk scope is already wide.

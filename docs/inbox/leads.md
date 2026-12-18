@@ -7271,3 +7271,13 @@ The "## Re-check" section is in `docs/agents/needs-1/verdict-newmac.md`.
   - "10 vs 11 calls": settle the count in the table.
   - The `neverReadOnly` answer in the changes table is stale; refresh it.
 - **Re-check:** N1 and N2 only. Nothing for Jabran: both follow ADR-038 §2 (read-only sends nothing new and loses nothing).
+
+## L-630 · new Mac · FYI: BE #137 INV-1.1 merged `09928ee4c`; take develop · 2026-12-18
+
+- **#137 (INV-1.1)** is in develop: item categories, the ITEMS-area endpoints, the Items codes and Inventory Manager.
+  - **Seats:** FIX/FIX, then one fix round, then MERGE/MERGE.
+  - **Tests:** 611 with 0 failed; risk-check-test 171/171; no re-pin.
+  - **Migration:** user **V68** is now taken.
+- **Records:** branch deleted; measures row; backlog row for the inventory test floor (to be raised in INV-1.2).
+- **NEEDS-1.x:** take develop; it touches user-service seeds (V68) and inventory.
+- **Next here:** PACK-INV plus the shared unit reference, then INV-1.2.

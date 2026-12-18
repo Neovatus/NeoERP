@@ -189,3 +189,84 @@ are at `23c02f88b`.
     - `scripts/risk-check.sh <merge-base>..23c02f88b` exits 0 and lists the changed paths as risk paths (FULL, two
       seats).
   - No rule is weakened.
+
+## Re-check
+
+**MERGE.** All five findings are closed at the head `8351230da`, which has develop `3bd7400f8` (#138) merged in. The
+fix commits are red `8ab54f1b2`, green `2987a2218` and docs `ebee2c8f7`.
+
+`inv/` is `services/inventory-service/src/main/kotlin/com/neovatus/inventory/`. `T` is
+`services/inventory-service/src/test/kotlin/com/neovatus/inventory/delivery/ItemCategoryApiTest.kt`. Line numbers are
+at `8351230da`. Read only, no Gradle.
+
+### Findings
+
+- **M1: closed.** The audit now stores values: the create stores the category's values, and every change stores each
+  changed field's value before and after.
+  - Code:
+    - `inv/domain/model/category/ItemCategory.kt:55` (`values`) and `:69` (`changes`, each changed field as
+      `{field, before, after}`, valuation method and status included);
+    - `inv/application/service/category/ItemCategoryService.kt:187` (CREATE), `:112` (UPDATE, with `code`,
+      `changedFields` and `changes`), `:131` (DEACTIVATE) and `:151` (REACTIVATE).
+  - Tests:
+    - `T:570` `aCreateAuditsTheCategorysValues`;
+    - `T:578` `anUpdateAuditsTheBeforeAndAfterValues`;
+    - `T:588` `aTypeChangeAuditsTheValuationMethodItClears` (FIFO → null);
+    - `T:600` `aDeactivateAuditsTheCodeAndTheStatusChange`.
+  - Docs: `audit-catalogue.md:239-241` updated. The values hold no person data and no amount, so the outbox key guard
+    is not affected.
+- **M2: closed.**
+  - Code:
+    - `ItemCategoryService.kt:86` checks INVENTORY when a category enters STOCK, and `:87` when it leaves STOCK. Both
+      run before the transaction.
+    - `:93` treats a STOCK flip since that read as a stale version.
+  - Tests (each checks that the version is unchanged):
+    - `T:121` `aChangeToStockWithInventoryOffIsRefused`: 403 `INVENTORY`;
+    - `T:131` `aChangeToStockWithOrgDownIsUnavailable`: 503.
+- **L1: closed.** The test fake records the `read` flag of each entitlement question
+  (`InventoryApiTestSupport.kt:119-127`). `T:111` `aStockCreateAsksOrgFreshForTheAreaAndTheFacet` asserts
+  `[false, false]`: the area check and the facet both ask org fresh.
+- **L2: closed.** The rule is now decided and written down: the facet applies "both ways".
+  - A category cannot enter or leave STOCK while INVENTORY is off. Its base fields stay editable then (SHARED keeping).
+  - Written in Define §4.1 (`inv-1-define.md:539`) and in the fix-round row (`:54`).
+  - Tests: `T:142` `aStockCategoryCanBeRenamedWithInventoryOff` and `T:153`
+    `aStockCategoryCannotLeaveStockWithInventoryOff`.
+  - Reactivating a STOCK category with INVENTORY off is allowed by this rule ("STOCK stays STOCK"). That gives no stock
+    right, so I accept it.
+- **L3: closed.** `T:164` `everyCategoryRouteIsUnavailableWhenTheAreaIsMissing` checks all six routes: each answers 503
+  `ORG_UNAVAILABLE`, and the row count and version stay the same.
+- **INFO.** Leaving STOCK with org down is not tested; only the INVENTORY-off case is. It calls the same
+  `requireInventoryForWrite` as `T:131`, so it is not a blocker. A one-line test can come in INV-1.2.
+
+### 403 vs 404: neither leaks existence (ruling)
+
+- **A `companyId` the caller is not a member of gets 403.**
+  - `ServiceAuthorization.kt:110-112` refuses with `permissionDenied(rule.anyOf)` when there is no membership.
+  - `:113` gives exactly the same refusal to a member who lacks the code.
+  - So the answer is the same whether the company exists or not, and the same as a plain missing right.
+  - The refusal comes before any lookup, so no category of that company is ever touched. `T:251`
+    `everyCategoryRouteRefusesAnotherCompanysId` shows this on all six routes, and `T:242` shows it for a company the
+    caller is not in.
+  - This matches the convention (§4.4, `inventory.md` §16, hr).
+- **Another company's category id under the caller's own `companyId` gets 404.**
+  - RLS on `neoerp_required_company()` hides the row.
+  - `T:223` `anotherCompanysCategoryIdAnswersAsAnUnknownId` compares the whole body (without requestId and timestamp)
+    with that for a random id: they are equal.
+  - A parent from another company gets the same 422 `not_found` as an unknown parent (`aParentOfAnotherCompanyIsRefusedAsUnknown`).
+  - Code uniqueness and depth checks also run under RLS.
+  - No answer separates "exists elsewhere" from "never existed".
+
+### The #138 merge weakened nothing
+
+- **`EntitlementCatalog.kt`.** The only change is that HRMS and PAYROLL features get `released = false`. That narrows
+  what can be turned on, never widens it. The ITEMS area, its modules, its codes and INVENTORY have no diff lines.
+- **`KNOWN_FILES`.** Two re-pins, both the same kind (`data`):
+  - `hr/delivery/DocumentApiTest.kt` → `163090ef…`;
+  - `ModuleFeatureCatalogTest.kt` → `ddcbefdf…`.
+
+  Both equal the head blobs. No entry was removed and no kind was changed. `risk-check-test.sh` and
+  `docs/risk-paths.txt` are not changed.
+- **Risk-check.** `scripts/risk-check.sh <merge-base>..8351230da` exits 0 (FULL, two seats).
+- **V68.** V68 was edited in place, which is allowed here: it has never merged and is on no other branch. The edit only
+  adds the baseline Org reads (`ORG.COMPANY/BRANCH/WAREHOUSE.READ`) to the Inventory Manager. No ITEMS or INVENTORY code
+  moved.
