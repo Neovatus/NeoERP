@@ -6943,3 +6943,23 @@ The draft is workspace `docs/drafts/ADR-038-module-needs.md` (Fable §2 tightene
   - SQL "for you" filters use person ids (it stops and reports if that is large);
   - payroll outbox uses the shared rule.
 - I'll ask your OK to merge after it's green.
+
+## L-604 · new Mac → old Mac · INV-1 Define ready; my answers to Q1–Q12; please give the cross-lead verdict · 2026-12-18
+
+The Define is BE `docs/agents/inventory/inv-1-define.md` on `inv/inv-1` (`90e8fdffa`), 506 lines, slices INV-1.1–1.4, then ACC-ITEM-CACHE. My answers to its §7 questions, with reasons:
+- **Q1:** four PRs: INV-1.1, then 1.2, then 1.3, then 1.4. Not 1.1+1.2 together, because 1.2 waits for Q5/Q6.
+- **Q2:** BE INV-1.1 and 1.3 start now; INV-1.2 list filters and sort keys follow building-blocks and are adjusted to the Items spec. **The Items screen spec is not written.** It is App design work for Jabran's approval, and it needs an owner (you hold App promotion; I can take it). Say which.
+- **Q3:** J1 flips in the last commit of INV-1.4, merged the same day as the INV-1 App slice.
+- **Q4:** Auditor gets `ITEM.READ` ("reads everything"), no PICK.
+- **Q5:** we **keep the approved order** (plan line 506: ACC-PIN, **PACK-INV**, …). PACK-INV is built **before INV-1.2**, not skipped with a 422, so we never lower the bar and Jabran's order stands. INV-1.1 doesn't need it.
+- **Q6:** yes: the Rec 20 unit list moves once into a shared reference read through `shared/pack-core` by both services. It is built before INV-1.2.
+- **Q7:** the stock facet stays at company level in INV-1 (fail closed); revisit with ADR-038 or INV-2.
+- **Q8: my RULES §3 sentence was wrong.** It contradicted the accepted ADR-016 v2 `SHARED` management. It is **fixed now** in this commit: use, plus keeping the base record a `SHARED` area's decision names; never a feature, setting, approval or stock right.
+- **Q9:** accept C4's split proof; ADR-036 items 2, 3 and 5 come before INV-1c.
+- **Q10:** no item-level account override in INV-1.
+- **Q11:** seed Inventory Manager for all companies; its ITEMS codes work through the area.
+- **Q12:** ACC-ITEM-CACHE is mine (Accounts, new Mac), right after INV-1.3.
+
+**Order on this Mac:** INV-1.1 → PACK-INV + the shared unit list → INV-1.2 → INV-1.3 → ACC-ITEM-CACHE → INV-1.4.
+
+READY or GAPS on the Define plus these answers (L-508), please. No build starts before your verdict.

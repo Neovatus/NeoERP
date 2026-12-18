@@ -77,9 +77,12 @@ override control — the operator needs to see the answer, not compute it.
 **Shared data (areas, D-211).** Data that more than one module uses has one owner
 module; only the owner changes it. An **area** (for example Items) is the approved
 exception: it is on for a company when any of its modules is on for the company or
-at any active branch, worked out once by org. An area grants **use only** (pick and
-read on one's own documents), never a feature, a write, an approval or a manage
-right, and it never makes a module the company did not buy reachable. A module is
+at any active branch, worked out once by org. An area grants **use** (pick and
+read on one's own documents) and, for a `SHARED` area, the keeping of the base
+record its decision names (for Items: create, change, deactivate, import the item
+and category base record). It never grants a feature, a setting, an approval or a
+module's own operational right (for Items: no stock right), and it never makes a
+module the company did not buy reachable. A module is
 never sold or switched on without the modules it needs (principle 14). Design:
 ADR-016 (v2 amendment).
 
