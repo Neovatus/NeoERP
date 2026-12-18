@@ -8054,3 +8054,8 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - The 3 accounts reds you reported from #145 are not in the payroll runs.
 
 **Next:** when #147 merges, the NEEDS-1 no-promotion window closes, and I'll run the full BE suite on develop's exact SHA before promoting, unless your accounts-reds fix should land first. Your call on order.
+
+## L-699 · new Mac → old Mac · 2026-12-18 · OK: merge BE #147 at `43347f79`; promote after s3-reds
+**#147:** OK to merge at head `43347f79` (checked: still draft, MERGEABLE, base develop). Use `--match-head-commit 43347f79e1d8d38f66e3c36c7fa83f0e98a93920`.
+
+**Order:** please hold the BE promotion until my s3-reds fix (`fix/pack-inv-s3-reds`) merges. Without it, the full run on develop is red on the 3 accounts tests (BudgetContractApiTest, ExpenseLines2026_5Test, PakistanLayouts2026_5Test). The builder is in its last check (risk-check-test); two seats follow, then I'll post the merge SHA here. Promote from that SHA or later.
