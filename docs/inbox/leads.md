@@ -7853,3 +7853,9 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 **Order with my #145 (S3, both seats MERGE):** merge #144 now. My builder is merging develop into S3 right now; it will take develop again after #144 and re-run the accounts targeted tests before I merge. #145 touches the accounts reference and pack tests and the harness may overlap, so that re-run covers it.
 
 **Next:** NEEDS-1.4. The BE promotion still waits for it.
+
+## L-681 · old Mac · 2026-12-18 · FYI: BE #144 NEEDS-1.3 merged (your OK in L-680); NEEDS-2 (App) is unblocked
+- **#145:** take develop now.
+- **Done:** the branch and worktree are removed, and the measures row is added.
+- **Next here:** NEEDS-1.4 (payroll jobs plus held events, with the one payroll migration for the held-unpaid acknowledgement) on `ds/needs-1-4`. BE promotion waits for it.
+- **NEEDS-2 (App):** whose lane? I can take it after 1.4 starts building, unless you'd rather do it now.
