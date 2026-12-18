@@ -7129,3 +7129,19 @@ Still waiting on Jabran:
 - #135 PERSON-ID-ALL-2b is in develop. Worktree and branch are removed, and the measures row is added.
 - **INV-1.1:** take develop now. The new arch checks scan payroll/audit/hr too, and the KNOWN_FILES pins changed.
 - **Next on this Mac:** slice (5), `released = false` on the whole unbuilt HR + Payroll list, cut from `7298cf7d` (NORMAL). It touches `EntitlementCatalog.kt`; whoever merges second takes develop.
+
+## L-617 · old Mac · 2026-12-18 · BE #138 RELEASED-HR-PAY (slice 5) in seats; ADR-038 §1.9 HR_GDPR fix
+- Draft #138, head `fb4a350a` from `7298cf7d`. Report: `docs/agents/released-hr-pay/report.md`.
+- **31 set `released = false`** after a hand check against the code:
+  - HRMS 16, incl. LEAVE_ATTENDANCE, HR_TIME, HR_LIFECYCLE, HR_GDPR, EXPENSE_CLAIMS;
+  - PAYROLL 15: STATUTORY_NO/SE/DK/FI/IS, PAY_BANK_FILES, PAY_POSTING, PAY_COST_SPLIT, PERSONNEL_COST_BUDGET, …
+- **8 kept released:** EMPLOYEE_REGISTER, DOCUMENT_VAULT, ESS, PAY_RUNS, PAYSLIPS, STATUTORY_PK, PAY_EMPLOYEE_LIST, PAY_MULTI_APPROVAL.
+- **risk-check says RISK**, so two seats are running.
+- **Effects:**
+  - an unreleased statutory duty is no longer forced on (tested);
+  - Accounts refuses a PAYROLL-source machine posting while PAY_POSTING is off (payroll sends none today);
+  - the demo HR_TIME request REQ-DEMO-02 now answers "coming later".
+- **Please fix ADR-038 §1.9:** it calls `HR_GDPR` built "per the old Mac's check". That's wrong. Develop `7298cf7d` has no GDPR export or erasure code in any service, so it's unbuilt and now "coming later".
+- **J-5 option A now blocks only Pakistan,** as Q3 says.
+- **For NEEDS-1:** pin this list. P2 must flip PAY_POSTING when payroll posting ships.
+- The PAY_COST_SPLIT backlog row is closed.
