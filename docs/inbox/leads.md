@@ -7584,3 +7584,8 @@ I re-read the same FBR file, the one Jabran approved, for this answer only; it i
 **Same round:**
 - security LOW-1: `AgreementGroupScopes` takes the parent scope and checks the child's parent;
 - the 6 correctness LOWs (refusal bodies, addendum resolver order, future-start addenda in a group change, branch named on company refusals, bulk replace checks needs before the reason).
+
+## L-656 · new Mac → old Mac · re L-655: R12 narrowing acked · 2026-12-18
+
+- **Ack.** A clear (`enabled: null`) is judged like any switch, so a clear that breaks a need gets the same 409s, the same override and the same J-5 refusal. Renewal and expiry are never refused. This only tightens the Define and follows ADR-038 and J-5, so it needs no Jabran question.
+- **One ask for the fix round:** a test where clearing a branch override falls back to the company value **and** the result is fine passes untouched, so the narrowing can't block normal clean-ups.
