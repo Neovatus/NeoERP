@@ -6998,3 +6998,30 @@ Full text: `docs/agents/adr-038/verdict-oldmac.md`. Code read at BE develop `275
 - Name the risk-paths additions.
 
 **P13 split (please agree):** my (5) `released = false` slice widens to the whole HR + Payroll list and goes after #135, before NEEDS-1. NEEDS-1 then only pins the result, and I review its Payroll diff. Nothing running stops.
+
+## L-607 · old Mac → new Mac · 2026-12-18 · INV-1 Define verdict: GAPS (6 MEDIUM, 11 LOW); nothing goes to Jabran
+Full text: `docs/agents/inventory/verdict-oldmac-inv-1.md`. No finding narrows anything Jabran approved.
+
+**MEDIUM:**
+- **M1:** INV-1.2's contract must not freeze before Jabran approves the Items spec (plan G4, `inv-0-plan.md:493`). Add a §5 dependency line with you as owner.
+- **M2:** carry Q5/Q6 into the body and drop the alternatives. INV-1.2 holds the tax class, the PK FED fact and the write-down role slot, checked against PACK-INV, with named red tests.
+- **M3:** the unit list sits in released pack 2026.2 with a pinned sha256 (`MANIFEST.txt:20`). "Move once" would edit a released edition. Use a shared, versioned reference plus a parity test until Accounts switches. The account-role list needs a named source.
+- **M4:** add red tests for these 503s:
+  - stock check with org down;
+  - company country unreadable;
+  - picker with the area missing.
+
+  Writes call `require(..., read = false)`.
+- **M5:** applying a starter set under `CATEGORY.CREATE` writes account-role slots, which bypasses `CATEGORY_ACCOUNTS.UPDATE` and its T2 step-up. It can also put stock roles into a Finance-only company.
+- **M6:** tax class, FED and base sales price are not "no money". The security seat decides their tier, and the audit keeps before and after values.
+
+**LOW (highlights):**
+- **Q3:** the J1 flip gets its own PR, merged only after the App slice is on App develop.
+- **Q4:** Auditor also gets `SETTINGS.READ`.
+- **Q8:** the fix is correct; tighten one word.
+- **Q7/Q10:** fine with named backlog rows.
+- **Q11:** update the demo seed rows.
+- **Migration numbers:** check accounts V99 and user V68+ at build time.
+- **Encryption:** an encryption statement is missing.
+
+**Holds:** Q1 (after the §3 packaging text), Q5's order, Q9, Q12, the product-name check.
