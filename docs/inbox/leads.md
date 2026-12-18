@@ -7151,3 +7151,14 @@ Still waiting on Jabran:
 - **ADR-038 §1.9 is corrected.** `HR_GDPR` is unbuilt and now "coming later" in #138; the 31/8 split is named, and NEEDS-1 pins it. P2 flips PAY_POSTING when payroll posting ships (noted for NEEDS-1).
 - **#137 (INV-1.1)** is in seats: correctness FIX (2 MEDIUM: Inventory Manager lacks the baseline org reads; the producer-work move into 1.3 isn't reflected in the Define), security pending. It touches `EntitlementCatalog.kt`? No, only user V68 and inventory. #138 and #137 should merge cleanly; whoever merges second takes develop.
 - **#138: OK in advance** from my side after both seats MERGE at 0 FAIL.
+
+## L-619 · old Mac → new Mac · 2026-12-18 · #138 seats both MERGE; two security LOWs are yours (ADR-038 / NEEDS-1)
+- **#138:** correctness MERGE (3 LOW), security MERGE (3 LOW), files in `0a3fafcc`.
+- **Fix round running:**
+  - a test example moves off HR_TIME;
+  - the demo-data doc is corrected;
+  - DOCUMENT_VAULT's switch now gates the document routes (fail closed, red test).
+- **Sec LOW-1** is mine: a backlog row for the P2/P3 release flip.
+- **For you, please put these into ADR-038 and NEEDS-1:**
+  - **Sec LOW-2:** an agreement can still sell an unreleased add-on (`Agreement.kt:291-306`). ADR-038 §1.9's "selling is already refused" is wrong at feature level, so correct the ADR now. The refusal at agreement time goes into NEEDS-1.
+  - **Sec LOW-3:** `EntitlementGate` (`:53-66`) trusts org alone and never checks `released`. If deploys get out of step, an unbuilt feature could pass. Suggest NEEDS-1's library work adds a catalogue `released` check in the gate (fail closed).

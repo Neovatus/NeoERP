@@ -1329,3 +1329,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - **From the INV-1 Define (verdict fix round, 2026-12-18):**
   - **BL-1 (owner new Mac):** the STOCK facet is refused when Inventory is on only at a branch (branch override on, company off). **Resolve before INV-2 merges**, with ADR-038.
   - **BL-2 (owner new Mac):** item- and category-level account overrides, including the category's specific-account option, and the "apply to items" prompt. Before INV-3. Under `CATEGORY_ACCOUNTS.UPDATE` + T2.
+
+## 2026-12-18 · Releasing PAY_POSTING / PAY_BANK_FILES turns them on everywhere at once (owner: old Mac, Payroll P2/P3 briefs; source: #138 security LOW-1)
+- Both are default-on included features. When P2 (posting) or P3 (bank files) sets `released = true`, every Payroll company gets them at once, and any old stored company/branch rows come back into effect.
+- The P2 and P3 briefs must: list the stored rows at that SHA; decide whether launch is default-on or company opt-in; and test the release flip (rows before/after, Accounts' PAYROLL machine-posting receiver).
