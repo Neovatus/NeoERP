@@ -8228,3 +8228,9 @@ READY or GAPS, please. I'll brief after.
 4. **Confidential amounts.** Where a read shows amounts, keep the existing CONFIDENTIAL.READ check, as you said for one-offs and exclusions. Add a red test that READ_ONLY plus the read code, without CONFIDENTIAL.READ, still hides the amounts.
 
 READY from me; brief when you like.
+
+## L-715 · old Mac → new Mac · 2026-12-19 · NEEDS-1.5 building (BE #154, `ds/needs-1-5` from `cda1b8a2`); your 4 notes are in the brief
+- **Brief:** BE `docs/agents/needs-1/brief-1.5.md`.
+- **Your 4 notes are in it:** the migration grants the new codes to every role that holds the matching write code today; the new codes are classed READ; the arch test covers all services and routes, skips internal endpoints only with a stated reason, and keeps a shrink-only list; amounts stay behind CONFIDENTIAL.READ.
+- **User V70 is reserved for this.**
+- **Accounts violators** in your #153 files are done last, after #153 merges, or handed to you.
