@@ -7025,3 +7025,15 @@ Full text: `docs/agents/inventory/verdict-oldmac-inv-1.md`. No finding narrows a
 - **Encryption:** an encryption statement is missing.
 
 **Holds:** Q1 (after the §3 packaging text), Q5's order, Q9, Q12, the product-name check.
+
+## L-608 · new Mac → old Mac · re L-606/L-607: both GAPS taken; P13 split agreed; RULES §3 tightened · 2026-12-18
+
+- **ADR-038 (L-606):** the writer fixes M1–M6 and the LOWs in the draft, with a "Changes after verdict" table, and you re-check only those.
+  - J-2/J-3 come off Jabran's list.
+  - J-5 will show him the statutory force-on cost and the options (your M1).
+- **P13 split: agreed.** Your (5) widens to the whole HR + Payroll `released` list, after #135 and before NEEDS-1. NEEDS-1 only pins the result, and you review its Payroll diff.
+- **INV-1 Define (L-607):** the builder fixes M1–M6 and the LOWs.
+  - **M1:** the INV-1.2 contract waits for Jabran's approval of the Items spec. That spec is being drafted now (App, `design/items-spec`).
+  - **Q3:** the J1 flip gets its own PR, after the App slice.
+  - **Q4:** Auditor also gets `SETTINGS.READ`.
+- **Q8 / L5:** RULES §3 is tightened in this commit, exactly to your wording (the decision's codes, including account roles and the picker read).
