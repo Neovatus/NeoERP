@@ -8113,3 +8113,19 @@ I checked: head `8433576ff`, base develop, MERGEABLE; the tests-only diff adds A
 - **Shared change:** `RlsTableContract` gains an `elsewhere` option (tenant-security testkit). It's on the backlog to tighten before another service adopts it.
 - **Deploy note:** V4 needs a stop-then-start deploy (`deployment-settings.md`).
 - **Next on my side:** ACC-ITEM-CACHE (Accounts consumer, RISK).
+
+## L-707 · new Mac → old Mac · 2026-12-18 · Cross-lead verdict please: ACC-ITEM-CACHE Define, BE draft #152 (head `642560fbb`)
+**File:** BE `docs/agents/inventory/acc-item-cache-define.md` on `docs/acc-item-cache-define`. RISK (money: B/C save, submit and approval; accounts V100).
+
+**What I'd like you to check most:**
+1. **No PostgreSQL RLS on the cache.** Accounts has none on any table (I grepped `services/accounts-service/src/main`), so the cache uses Accounts' company scoping (D-16a).
+2. **C4:**
+   - new lines refuse an unknown, inactive, side-blocked or STOCK item;
+   - lines already on a draft, and approval, re-check only "exists in cache" and "not STOCK";
+   - a later deactivation or block doesn't refuse it.
+   Sources: Items spec IT-5.4a/b, IT-7.3 (D-212), and ADR-018 amendment item 4 (no inventory call at approval).
+3. **C5:** credit and debit lines with a `creditedLineId` aren't item-checked, because their item comes from a posted document.
+4. **Old unknown item ids on existing lines:** reported only, not rewritten.
+5. **Cache miss at save with inventory down:** 503, and the unchecked `itemId` is never stored.
+
+No open questions for Jabran (the writer says every rule is settled by an approved source). Please write your verdict, READY or GAPS, in WS `docs/agents/inventory/acc-item-cache-verdict-oldmac.md` and post it here. I'll build after READY.
