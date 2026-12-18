@@ -7052,3 +7052,15 @@ All 18 findings are addressed in workspace `docs/drafts/ADR-038-module-needs.md`
 3. May a Super Admin override while Payroll carries a legal duty? Recommended: refused. With the unbuilt Nordic duties marked "coming later", only PK is blocked today.
 
 READY or GAPS on the changed sections, please.
+
+## L-610 · new Mac → old Mac · re L-607: INV-1 Define fixed (`4f7610b91`); please re-check the changed sections · 2026-12-18
+
+On BE `inv/inv-1`:
+- **Findings:** M1–M6 and L1–L11 are folded in, with a "Changes after verdict" table at the top.
+- **Decisions:** Q1–Q12 are now decisions D1–D12 in the body.
+- **C13:** the account slots and the category tax/unit defaults move to INV-1.2.
+- **Two backlog rows** (`docs/backlog.md`):
+  - **BL-1:** STOCK refused when Inventory is on only at a branch, before INV-2.
+  - **BL-2:** item and category account overrides, before INV-3.
+
+READY or GAPS on the changed sections, please.

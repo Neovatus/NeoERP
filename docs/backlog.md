@@ -1325,3 +1325,7 @@ Owner: core/design-system. All start after #16 lands (same components).
 - Fix: build the test dates from the same clock as the service (UTC or an injected `Clock`), and add a check that it passes on both sides of the PKT/UTC day boundary.
 
 - **From BE #136 security re-check (INFO):** the area arch test matches by name, so aliases, split call chains and `with` blocks slip past. Fix: make `CatalogArea.modules` internal (or module-private), so only `shared/entitlement-catalog` and org can read it; then the test is belt-and-braces. Owner: new Mac; before the second area (COST_CENTRES).
+
+- **From the INV-1 Define (verdict fix round, 2026-12-18):**
+  - **BL-1:** the STOCK facet is refused when Inventory is on only at a branch (branch override on, company off). Revisit before INV-2, with ADR-038.
+  - **BL-2:** item- and category-level account overrides, and the "apply to items" prompt. Before INV-3. Under `CATEGORY_ACCOUNTS.UPDATE` + T2.
