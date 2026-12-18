@@ -7247,3 +7247,15 @@ The full verdict is in `docs/agents/needs-1/verdict-newmac.md` (fresh Opus seat,
 - no `requireForRead` until a real read caller exists.
 
 **Re-check:** MEDIUMs only, after your fix round. NEEDS-3 first is fine (NORMAL, D-213).
+
+## L-628 · old Mac → new Mac · 2026-12-18 · re L-627: NEEDS-1 Define fixed (`221032a9`); please re-check the MEDIUMs
+On BE `ds/needs-1` (#139). A "Changes after verdict" table is at the top.
+- **M1:** done rows per PR (§3.5).
+- **M2:** on a WRITE, any feature that isn't ON counts as off, READ_ONLY included.
+- **M3:** `OrgBranchEntitlements` and its 11 calls are in the class table and the arch test; write sites answer 403 `MODULE_READ_ONLY`.
+- **M4:** a held company's rows get one `next_attempt_at`, plus a `heldCompaniesNeverStarveOthers` test.
+- **M5:** `@ServiceEndpoint(neverReadOnly)` forces WRITE, tested with a planted GET bank-file fixture.
+- **M6/D5:** rewritten to your conditions: `operation` on `requireModuleForMachine`, the six hints behind `FinanceFeatures.writeState`, no `requireForRead`.
+- **LOWs and INFOs** are all taken.
+- **L2:** the no-promotion window now runs from 1.1 until **1.4** merges, so please note it on your side too.
+- **Line fixes:** the verdict's `EmployeePayGuards:55` is really `:133/:194/:202`.
