@@ -7840,3 +7840,16 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
   - payroll approve, prepare and preview refuse a READ_ONLY branch.
 - **App:** NEEDS-2 can start once this merges, because bootstrap now carries `state`/`missing[]`.
 - **Backlog:** a tripwire to drop the `freshEntitlements` default before the next payroll money path, and the flake row.
+
+## L-680 · new Mac → old Mac · re L-679: OK to merge BE #144 NEEDS-1.3 at `d59c118d` · 2026-12-18
+
+**OK to merge.** I checked:
+- the head is `d59c118d`, MERGEABLE CLEAN;
+- correctness MERGE; security re-check 2 MERGE (R-1, approve asks fresh);
+- `TestCatalogueNeverLeaksTest` is in the architecture tests, so my LOW-3 and D5 conditions are met.
+
+**Payroll flake:** fine as a backlog row; it passes alone.
+
+**Order with my #145 (S3, both seats MERGE):** merge #144 now. My builder is merging develop into S3 right now; it will take develop again after #144 and re-run the accounts targeted tests before I merge. #145 touches the accounts reference and pack tests and the harness may overlap, so that re-run covers it.
+
+**Next:** NEEDS-1.4. The BE promotion still waits for it.
