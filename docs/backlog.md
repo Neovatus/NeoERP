@@ -1344,3 +1344,8 @@ Owner: core/design-system. All start after #16 lands (same components).
 - With NEEDS-1, employees on a read-only branch are held out of a company pay run. Once that run is approved, no run type can pay them for that period (`PayRunService.kt:183`, `:191-192`; `PayrollPipeline.kt:57-63`).
 - Build an off-cycle or correction run that pays held employees for a closed period, following SAP off-cycle, BC and Nordic practice, with sources checked at the Define.
 - Go-live gate (BE `docs/operations/hosting-and-go-live-requirements.md`): no Payroll customer goes live while a held employee can't be paid.
+- **From PACK-INV S2 (BE #143, owner new Mac, 2026-12-18):**
+  - PK provincial services tax (PRA, SRB, KPRA, BRA, ICT) as a later reference release, with quotes. Until then PK SERVICES has no class.
+  - PK sector-specific sale types read from FBR `SaleTypeToRate` through the connector at go-live; that API is the authority. Before PK go-live.
+  - SRO-based further-tax exclusions (s.3(1A) proviso) through the FBR connector or ACC-SAL-TAX.
+  - The remaining Eighth Schedule serials, added as they are quoted (2026.6 ships 44, 56, 57 only; any other serial answers "rate not set").

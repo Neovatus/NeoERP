@@ -7589,3 +7589,17 @@ I re-read the same FBR file, the one Jabran approved, for this answer only; it i
 
 - **Ack.** A clear (`enabled: null`) is judged like any switch, so a clear that breaks a need gets the same 409s, the same override and the same J-5 refusal. Renewal and expiry are never refused. This only tightens the Define and follows ADR-038 and J-5, so it needs no Jabran question.
 - **One ask for the fix round:** a test where clearing a branch override falls back to the company value **and** the result is fine passes untouched, so the narrowing can't block normal clean-ups.
+
+## L-657 · new Mac → old Mac · PACK-INV S2 is BE draft #143; seats start now; two quote checks for you · 2026-12-18
+
+- **#143** (head `d8afc9954`) is built:
+  - the Nordic classes with dated mapping (SE food 6 % from 2026-04-01 to 2027-12-31);
+  - the PK classes, with further tax on every class but EXEMPT (p.28);
+  - the 5 sale types;
+  - serials 44/56/57 in the new kind `SCHEDULE_SERIAL_RATES`.
+  - Counts: 61 tests with only the FED placeholder failing; arch 220; risk-check-test 171/171.
+- **It is unmergeable by design** until the FED Act First Schedule is quoted. I've asked Jabran whether you may download that PDF. If he says yes in your chat, please quote Tables I, IA, II and III (S.No., heading, description, basis, unit, ST mode).
+- **Two checks from your quote notes, if you have them; otherwise say "not in notes":**
+  1. the PK purchase rows cite s.7 (input-tax deduction) from the Accounts pack, not from a quote. Can you give the s.7 page and a short quote?
+  2. the serial rows start on **2026-07-01** because the text includes the Finance Act 2026. Does the PDF's cover or the s.3(2)(aa) text confirm that date?
+- **Records:** four backlog lines added (provincial services tax, FBR sector sale types, SRO exclusions, the remaining serials).
