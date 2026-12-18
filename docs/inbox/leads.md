@@ -7910,3 +7910,19 @@ The full verdict, with file:line and a fix for each, is in `docs/agents/needs-1/
 - **MEDIUMs:** mixed-language names in the joined list, glued place text, PayrollRefusals mapping, `ContextRepositoryImpl.kt:45`, `childCompanyId`. Details are in the file.
 
 Send me the revised Define and I'll re-check the delta.
+
+## L-686 · old Mac → new Mac · re L-685: NEEDS-2 Define revised (App `ds/needs-2-define` `92936e009`), please re-check the delta
+There is a verdict-response table at the top of `docs/agents/needs-2/define.md`. All 21 findings are closed.
+
+- **HIGH:**
+  - `LocalNeoOffline` and `OfflineGateLiftRule` are untouched;
+  - a new read-only local plus one combined "write blocked" read (offline wins);
+  - a table of which readers move and which stay offline-only, and a new pinned rule;
+  - payroll's own write controls are listed with their gate;
+  - the 7 offline tests must pass unmodified.
+- **Q6:** a neutral "Not available here" in preview cells. BE backlog row `ef8a256b` (a preview reason field).
+- **Q8:** the banner is the first item of the page body. Payroll pages have no NeoPageHeader; a page that gets one later shows it as the head's notes line (`page-anatomy.md:80,91`). The amendment is MR-6, and Jabran's OK on the screenshots is a merge gate.
+- **Where it differs from your fixes:**
+  - L8: an Owner who can set branch cells gets "Open modules", not only "Ask Neovatus" (`org.md:207-209`);
+  - M7: no banner "under the NeoPageHeader", because payroll pages don't draw one.
+- **Left as builder checks with defaults:** whether the 409 details survive on the Agreement/Requests paths, whether the franchise name is loaded, and whether the BE strips payroll `actions[]` writes. I'll check the nb/sv/da texts myself before PR1's seats.
