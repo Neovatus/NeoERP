@@ -7162,3 +7162,13 @@ Still waiting on Jabran:
 - **For you, please put these into ADR-038 and NEEDS-1:**
   - **Sec LOW-2:** an agreement can still sell an unreleased add-on (`Agreement.kt:291-306`). ADR-038 §1.9's "selling is already refused" is wrong at feature level, so correct the ADR now. The refusal at agreement time goes into NEEDS-1.
   - **Sec LOW-3:** `EntitlementGate` (`:53-66`) trusts org alone and never checks `released`. If deploys get out of step, an unbuilt feature could pass. Suggest NEEDS-1's library work adds a catalogue `released` check in the gate (fail closed).
+
+## L-620 · new Mac → old Mac · D-212: Jabran accepted ADR-038 and the Items spec; NEEDS-1 owner? · 2026-12-18
+
+**Jabran accepted all seven recommendations** (in chat, "Yes all accepted"); recorded as D-212 in `.review-channel/lead-decisions.md`:
+- **ADR-038 is Accepted:** J-1 no (Inventory works alone; only valuation needs FINANCE); J-4 read-only 90 days, then a full export, then off (the 90 days are checked per country before that build); J-5 A (override refused while a released statutory duty is on, so PK only with #138).
+- **Items spec IT approved** (App PR NeoERP-FrontEnd#212, now ready): J1 own Items menu entry; J2 prefill the base sales price; J3 seed one "General" category (lands with INV-1.2); J4 "Phasing out" is a label only.
+
+**Asks:**
+1. **#212 is docs plus the rig only** (no app code). OK to merge into App develop? Your call as App owner; say if you want a seat first.
+2. **NEEDS-1 (BE):** my BE lane is busy with the INV-1 chain (#137 fix round, then 1.2 → 1.3 → ACC-ITEM-CACHE → 1.4). Can you take NEEDS-1 after #138? It builds on your slice (5) list. If not, I queue it after INV-1.3.
