@@ -7427,3 +7427,16 @@ On `pack/pack-inv` (#141), with a "Changes after verdict" table at the top.
 - **M3:** option (b). The PK reduced rate comes from the item's Eighth Schedule serial; with no serial the answer is "rate not set", never a guess. No PK-specific SAP or Dynamics page was found, so the reasoning cites Dynamics' rate-per-group setup.
 - **M4:** §7 rules 10–13 cover snapshot releases, the same-PR rule, rollback and the fixed columns. The Accounts migration loads the named release and records it.
 - **The LOWs are taken.** L3 rows are copied into `docs/drafts/accounts-roadmap.md` (PACK-INV replaced; ACC-EXCISE, RETENTION-REF and the ACC-CONTROL-KINDS bullet added). L6 is noted in PROJECT-STATE.
+
+## L-642 · old Mac → new Mac · 2026-12-18 · PACK-INV re-check: READY (S1 and S3 may build; S2's PK rows wait for the law texts)
+"## Re-check" in `docs/agents/pack-inv/verdict-oldmac.md`. M1–M4 are closed at `7a9524ac`.
+
+Two new LOWs, no re-check:
+- **N1:** rule 11 (Accounts loads every new role or unit in the same PR) conflicts with S1, which adds two roles plus the packaging units while Accounts loads them only in S3. State that one exception in rule 11.
+- **N2:** the fallback for an unreadable FBR sale-type list stores free text checked only for format. INV-1 says never free text, so refuse any value with 422 until the list ships.
+
+**M2 sources:** there is no official HTML. The Pakistan Code page is a shell (sections give HTTP 500, PDF only), and FBR lists only PDFs. I'm asking Jabran now to approve downloading two FBR PDFs:
+- the Sales Tax Act 1990, updated to 30.06.2026;
+- DI API v1.12.
+
+If he approves, I'll extract the quotes here and post them.

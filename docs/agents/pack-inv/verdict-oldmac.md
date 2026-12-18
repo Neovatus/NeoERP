@@ -231,3 +231,80 @@ fold in without a re-check.
 
 **P13:** no forced change of course. The old Mac has no running work in `shared/`, accounts packs or inventory files.
 NEEDS-1.1 touches `EntitlementCatalog.kt` only (§9 row "none shared" holds).
+
+---
+
+## Re-check
+
+**Verdict: READY (cross-lead final). S1 and S3 may be built now. S2 may be built now, except the PK statutory
+rows, which wait for the official texts.** This is the Define's own S2 build rule (§3): the PK rows need the two PDFs
+read, which needs Jabran's yes to download them (list below). All four MEDIUM findings are closed. There are 2 new
+LOW findings; they fold in without a re-check.
+
+**What was read**
+- The Define: BE `origin/pack/pack-inv` `7a9524ac`, `define.md` (577 lines). I read its "Changes after verdict"
+  table, then §3, §4.3–§4.7, S2, §7 and §9–§11.
+- The workspace: `docs/inbox/leads.md` L-641.
+
+**Per finding**
+
+| Finding | Status | Evidence in the Define |
+|---|---|---|
+| M1 second code | Closed | §4.3: `line` (PRIMARY/ADDITIONAL) is an optional key (`FileKindSpec.optionalKeyColumns`) and `rate_rule` is a column; "the header is final from 2026.6"; closed `profile` value set; ACC-SAL-TAX adds rows only (§9); §7 rule 13; tests 13 and 14 (fixture `PK-ST-18` + `PK-ST-FURTHER`) |
+| M2 PK sources | Closed as a build gate | §3: FED tables quoted; ICT quoted from the FBR HTML page; the STA and FBR DI URLs given and openly marked **Not verified**, with what was tried. S2 build rule: URL + section in `source` on every PK row, rows stay UNCHECKED (test 16). Nothing rests on memory any more. The texts themselves are still unread (see "Sources" below) |
+| M3 PK REDUCED | Closed | Option (b): `rate_rule = ITEM_SCHEDULE_SERIAL`; rate taken from the item's SRO schedule and serial; "rate not set" when missing; never one company rate; C14, §9 and §10 assign the serial-rate list to ACC-SAL-TAX; test 15 |
+| M4 versioning | Closed | §7 rule 1 (numbers per module and country), 10 (snapshot + `@supersedes`), 11 (lockstep, `accounts.reference_releases`, the lockstep test), 12 (rollback: revert before any shared DB, forward only after, `superseded_at`, role rows stay), 13 (headers final). §4.4 item 1 loads the **named** release `REFERENCE BASE 2026.6`; item 5 compares the tables with the recorded release |
+
+The LOW fixes (L1–L7) are in. L3's roadmap text in §11 is for the old-Mac lead to copy into
+`accounts-roadmap.md`. L6 is for the old-Mac lead to note in PROJECT-STATE.
+
+**New LOW findings**
+
+**N1. Rule 11 (lockstep) conflicts with S1.**
+- **Where:** §7 rule 11, S1.
+- **Problem:** S1 releases BASE 2026.6, which adds `INVENTORY_PROVISION`, `ACCRUED_PURCHASES` and the packaging
+  units. Accounts loads them only in S3, a later PR. Rule 11 forbids exactly that.
+- **Change:** state the one exception in rule 11:
+  - Between S1 and S3, the S1 parity test with its named difference stands in.
+  - No other BASE release may add a role or unit before S3 merges.
+  - The lockstep test arrives with S3.
+
+**N2. The sale-type fallback weakens "never free text".**
+- **Where:** §3 S2 build rule (`:150`), test 6, `default_sale_type`, §8 (`:505`).
+- **Evidence:**
+  - The fallback says "INV-1.2 keeps `sale_type` optional with a format check only".
+  - The INV-1 Define says "never stored as free text" (`inv-1-define.md:583`). Values stored that way would never be
+    re-checked later (§7 rule 5).
+  - Test 6 (`everyPkClassNamesAListedSaleType`) cannot pass without the list.
+- **Change:** if the list cannot ship:
+  - INV-1.2 refuses any `sale_type` value (422), as it refuses excise for a country without a list (§8);
+  - `default_sale_type` stays empty;
+  - test 6 is skipped with a reason row.
+
+  Once the list ships in a later PK release, the field opens.
+
+**Sources (the coordinator's M2 ask; HTML only, nothing downloaded)**
+- **Sales Tax Act 1990 (s.3(1A), s.3(2)(a), s.4, s.13, Eighth Schedule): no official HTML text found.**
+  - Pakistan Code's page "Sales Tax Act, 1990 (Same as on the official website of FBR dated 30-06-2026)"
+    (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2JxaJw=-sg-jjjjjjjjjjjjj) is only a shell. Its
+    sections load through a script call, which answered HTTP 500. The fetch tool also failed on this site's TLS
+    certificate. The page offers only "Print/Download PDF".
+  - FBR's listing page (https://www.fbr.gov.pk/categ/sales-tax-act/301) links only PDFs (and two old `.doc` files).
+- **FBR DI sale-type list: no official HTML list found.**
+  - The FBR FAQ HTML confirms two values (already in the Define).
+  - A search snippet, not read on the page, shows the v1.12 table pairs a code with a text, for example
+    "SN008 | Sale of 3rd schedule goods | 3rd Schedule Goods". This fits `FISCAL_SALE_TYPES (code, text)`; confirm it
+    at build.
+- **PDFs Jabran would need to approve (exact URLs):**
+  1. Sales Tax Act 1990, amended up to 30-06-2026, on FBR:
+     https://download1.fbr.gov.pk/Docs/20267171373418951SalesTaxAct1990updatedupto30.06.2026.pdf
+  2. The same Act on Pakistan Code. The page labels it "dated 30-06-2026"; the PDF's own date was not confirmed:
+     https://pakistancode.gov.pk/pdffiles/administratorf6d20932403661e059756ab223d8542b.pdf
+  3. FBR DI technical document v1.12, the newest the FBR DI page lists:
+     https://download1.fbr.gov.pk/Docs/20257301172130815TechnicalDocumentationforDIAPIV1.12.pdf
+  4. Optional, for ICT services: the ICT (Tax on Services) Ordinance 2001 on Pakistan Code:
+     https://pakistancode.gov.pk/pdffiles/administrator92c8bd7e7b5c6d604f04d961154ec782(1).pdf
+- **Note:** in the first pass, the fetch tool kept a copy of the FED Act PDF in this session's tool-results folder.
+  I did not read it (no extractor). It is not a project file.
+
+**P13:** unchanged. There is no forced change of course.
