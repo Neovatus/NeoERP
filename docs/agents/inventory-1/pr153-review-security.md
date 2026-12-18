@@ -1,0 +1,48 @@
+# PR #153 review: security / gates seat (ACC-ITEM-CACHE)
+
+- PR: BackEnd #153 (draft), branch `acc/acc-item-cache`, head `6a8ff4549`, base `develop`
+- Seat: security and gates (read-only; no Gradle, no checkout)
+- Spec: `docs/agents/inventory/acc-item-cache-define.md`; builder report `docs/agents/inventory/acc-item-cache-report.md`
+- Date: 2026-12-18
+- All paths below are at the branch head; accounts main code is under `services/accounts-service/src/main/kotlin/com/neovatus/accounts/` (shortened to `acc/`).
+
+## Verdict: MERGE
+
+No HIGH or MEDIUM finding. Two LOWs and one INFO below can go to a fix-lane row. None blocks the merge.
+
+## Checks
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | Item read token | PASS | `acc/infrastructure/inventory/InventoryItemsHttpClient.kt:59` its own `ClientCredentialsMachineToken` with `SCOPE = "inventory.items.read"` pinned in code (`:134`). The audience comes from auth-service per scope: `MachineClientCatalog.kt:274-275` maps both inventory scopes to `neoerp-inventory-internal`. The accounts client holds only those two inventory scopes (`:207-220`, unchanged by this PR). Inventory pins the endpoint to that scope and to `neoerp-accounts-service` (`InventoryInternalControllers.kt:75`). Test: `ItemCacheClientTest.kt:57-58` (the token call asks only `inventory.items.read`). |
+| 1b | Feed and ack token | PASS | `acc/configuration/events/AccountsItemCacheConfiguration.kt:30-48` is a separate token for `inventory.events.read` only (`:52`). Its `FeedTokenSource` refuses any producer except `inventory` (`:54`). Inventory's feed and ack both need `EVENTS_READ` and the accounts client (`InventoryInternalControllers.kt:35,42`). |
+| 1c | Secret handling | PASS | The client id and secret follow the same pattern as the org, audit, iam and hr clients (`application.properties:73-74`, compare `:51-66`). `AccountsMachineClientSecretConfiguration.kt:13-15` still refuses the development secret outside local/test. Logs name only the exception class or status, never a token (`InventoryItemsHttpClient.kt:90,104,107`). A 401 drops the cached token (`:103`). |
+| 1d | Company id is server-side | PASS | The save path calls `directory.byIds(scope.companyId, …)` (`acc/application/service/item/ItemLineCheck.kt:63`). The scope is `caller.scope` (`BillDraftService.kt:71,153`; `ArDocumentDraftService.kt` likewise). The fill path uses ids from `accounts_setups` (`ItemCacheJdbcAdapter.kt:136-144`) and turns each into a system scope (`ItemCacheFillJob.kt:59`). No request field reaches the path. As a second guard, an answer that names an id nobody asked for is refused (`InventoryItemsHttpClient.kt:57`). |
+| 2a | Tenancy, no RLS (D-16a) | PASS | `V100__item_cache.sql`: PK `(company_id, item_id)` and FK to `accounts_setups` on both tables. Every statement in `ItemCacheJdbcAdapter.kt` is keyed by `scope.companyId` (`:35-37, :70, :78-79, :100, :115`). The port is `@TenantOwnedRepository` (`ItemCacheRepository.kt:14`). `TenantRepositoryArchitectureTest` counts it (165→166). The scope-less `ItemCacheFillDueCompanies` is held by `MACHINE_ONLY_USE_CASES` to `sync.item` and the JDBC adapters only. The architecture tests passed at `46849a32b` (232/232), and no main code changed after that commit. |
+| 2b | Grants | PASS | The runtime role can SELECT and INSERT cache rows and can UPDATE only the display columns. It cannot UPDATE `company_id` or `item_id`, and it cannot DELETE or TRUNCATE (`V100` grant block; repeated in `infra/postgres/initdb/accounts-runtime-role.psql:164-178`). `DatabaseRoleTest` asserts these grants and adds `DELETE FROM accounts.item_cache` and `UPDATE … SET company_id` to its list of refused statements. |
+| 2c | No cross-company read via a line's item id (A24) | PASS | Save and approval read only the scope company's cache rows. A row for another company's id is absent, so the line is refused as `UNKNOWN` (`ItemLineCheck.kt:79-89,91-100,103-108`). `DimensionNames` gets item names only from the scope's cache and keeps them in a separate map, so an item id cannot name a value of another kind. Tests: `ItemLineCheckApiTest.anotherCompanysItemIdIsRefusedLikeAnUnknownOne`, `.aLineCarryingAnotherCompanysItemIdShowsNoName`. Credit and debit lines copy the item from the source line (`ArDocumentRules.kt:286`, `BillRules.kt:351`), so a client cannot put an item it chose on them unchecked. |
+| 3a | Inventory down at save | PASS | The read runs before the save transaction. All chunks are read before anything is written. `InventoryUnavailable` returns 503 `INVENTORY_UNAVAILABLE` and nothing is stored (`ItemLineCheck.kt:60-68`). A missing answer, a 5xx, a timeout or an unreadable body all count as unavailable (`InventoryItemsHttpClient.kt:84-110`). Bounded waits are pinned (`AccountsHttpClientTimeoutTest` adds "inventory items"). Test: `ItemLineCheckApiTest.aCacheMissWithInventoryDownIs503AndStoresNothing`. |
+| 3b | Consumer never defaults | PASS | `ItemCacheEventHandlers.kt:288-310`: every field is required, with no default. An unknown status or type fails `valueOf`. The booleans are hard casts. A non-item subject, a payload id that differs from the subject, or an unknown `change` returns null. All of these lead to `NonRetryableEventException("ITEM_EVENT_INVALID")`, so the event is parked (`:40`). The upsert only moves to a higher version (`ItemCacheJdbcAdapter.kt` `WHERE version < EXCLUDED.version`). Category events are SKIPPED, not applied. Unknown types and versions park as NO_HANDLER (library). |
+| 3c | Approval reads the cache only | PASS | `requireAtApproval` makes no inventory call. An uncached item is refused, so the check fails closed (`BillRules.kt:482`, `ArDocumentRules.kt:378`). |
+| 4a | KNOWN_FILES re-pins | PASS (honest) | I checked every `full|`/`data|` pin in `scripts/risk-check.sh` against `git rev-parse <head>:<path>`: none differs. There are 5 re-pins, and each is a test file this PR changes (`AccountsServiceContextTest`, `AccountsHttpClientTimeoutTest`, `PayablesApiHarness`, `ReceivablesApiHarness`, `DatabaseRoleTest`). There is 1 new pin, `ItemCacheMigrationTest`, as `full`, because it reads `../../infra/postgres/initdb/accounts-runtime-role.psql`, the same as `DatabaseRoleTest`. No pin was removed. |
+| 4b | Floor and min_tests | PASS | `verify-test-floor.txt`: accounts `min_tests` goes 2100→4200 (the whole run had 4247 tests, 0 failed, at `b6436355e`; only docs and scripts changed after it). The three new floor classes are `ItemLineCheckApiTest`, `ItemApprovalCheckApiTest` and `ItemCacheConsumerTest`. No line was removed. |
+| 4c | Risk paths | PASS | `docs/risk-paths.txt` adds `**/item/**` (the check, the handlers, `sync/item`, `domain/item`), `infrastructure/inventory/**`, `port/outbound/inventory/**`, `jdbc/ItemCache*` and `configuration/events/**`, plus the three floor test classes. `BillRules`, `ArDocumentRules` and the draft services were already covered (`payables/bill/**`, `receivables/document/**`). Nothing was removed. |
+| 5 | Approval and posting controls | PASS | The change to `BillRules` and `ArDocumentRules` only adds a refusal (save and submit/approve). It sits after the existing incomplete-line check, and no existing check was moved or loosened. The harness changes wire the production `ItemLineCheck` (`ItemCacheFixtures.lineCheck`) and do not stub it. No change to posting, step-approval, rights or SoD code. |
+
+## Findings
+
+### LOW-1: the item read runs before the books check, so a company without books gets a 500
+
+- Where: `acc/application/service/payables/bill/BillDraftService.kt:82` (before `requireLive` at `:84`), `:155`/`:157`; `acc/application/service/receivables/document/ArDocumentDraftService.kt:102`/`:104`, `:171`/`:174`, `:288`; `DebitNoteDraftService.kt:99,131`.
+- Failure scenario: a company with org facts but no `accounts_setups` row saves an invoice or bill with an `itemId` that inventory knows. `prepareForSave` writes the row in its own transaction (`ItemLineCheck.kt:68`). The FK `item_cache.company_id → accounts_setups` refuses it, and the caller gets a 500 instead of the usual books-not-live refusal. Nothing is stored and no data leaks, so this is fail-closed with the wrong code. The same save also makes an outbound inventory call before the books check.
+- Fix: in `prepareForSave`, return early when `setups.find(scope) == null`, so `requireLive` refuses inside the transaction as it does today. Add one API test: no books plus an item id gives the books refusal and no inventory call.
+
+### LOW-2: only one kind of malformed event is tested
+
+- Where: `ItemCacheConsumerTest.kt:120` (`anEventWithoutSubjectVersionIsParkedWithItsCode`) is the only parking test. The code at `ItemCacheEventHandlers.kt:288-310` is correct.
+- Failure scenario: a later edit could add a default to the parser, for example `status ?: ACTIVE`, `itemType ?: SERVICE` or `salesBlocked ?: false`. No floor test would fail, and the consumer could then mark an item active or non-STOCK by default.
+- Fix: add one parameterized test with these cases: unknown `status`, unknown `itemType`, unknown `change`, payload `itemId` ≠ subject, missing `salesBlocked`, and subject type ≠ `item`. Each must be PARKED with `ITEM_EVENT_INVALID` and leave no cache row.
+
+### INFO-1: older drafts are refused at submit until the first fill has run
+
+`requireAtApproval` reads the cache only. A draft saved before V100 whose item has not yet been filled gets `UNKNOWN` at submit until `ItemCacheFillJob` reaches that company. This is fail-closed and matches the Define (A24: today's ids are test values). Mention it in the release note for the item picker.
