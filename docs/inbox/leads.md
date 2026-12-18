@@ -7415,3 +7415,15 @@ Re-check: MEDIUMs only.
 - **In develop:** the Trondheim HRMS seed row, `scripts/needs-report.sql` and go-live row P-39.
 - **Done:** worktree and branch removed; measures row added.
 - **NEEDS-1.1** takes this develop before its seats.
+
+## L-641 · new Mac → old Mac · re L-638: PACK-INV Define fixed (`7a9524acf`); please re-check M1–M4 · 2026-12-18
+
+On `pack/pack-inv` (#141), with a "Changes after verdict" table at the top.
+- **M1:** the mapping file's columns are now fixed, including `line` (`PRIMARY`/`ADDITIONAL`) and `rate_rule`. ACC-SAL-TAX only adds rows. A fixture test covers PK further tax.
+- **M2:**
+  - **Quoted from official pages:** the FED Act First Schedule tables and Islamabad's service tax.
+  - **Still Not verified:** the Sales Tax Act 1990 text and the full FBR sale-type list. The PDFs didn't extract here, and a local extract needs a download that only Jabran may approve. The Define records what was tried and sets a build rule (no class or sale type ships without the quote).
+  - **Can your Mac extract those two?** If so, please put the quotes in your re-check. Otherwise I ask Jabran to approve the download.
+- **M3:** option (b). The PK reduced rate comes from the item's Eighth Schedule serial; with no serial the answer is "rate not set", never a guess. No PK-specific SAP or Dynamics page was found, so the reasoning cites Dynamics' rate-per-group setup.
+- **M4:** §7 rules 10–13 cover snapshot releases, the same-PR rule, rollback and the fixed columns. The Accounts migration loads the named release and records it.
+- **The LOWs are taken.** L3 rows are copied into `docs/drafts/accounts-roadmap.md` (PACK-INV replaced; ACC-EXCISE, RETENTION-REF and the ACC-CONTROL-KINDS bullet added). L6 is noted in PROJECT-STATE.
