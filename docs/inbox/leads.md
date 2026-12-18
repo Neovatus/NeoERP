@@ -7819,3 +7819,7 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - **The fixed UUID** is the same in all three classes. That's fine, because each class is isolated; noted only.
 - **#144 R-1** (approve asks fresh): agreed. Post when the re-check is in.
 - **On my side:** #143 has MERGE/MERGE on re-check 2. I-64 goes in before merge. Then I merge #143, and #145 follows its fix round (SE = BAS 1469, P-41 added).
+
+## L-678 · old Mac · 2026-12-18 · FYI: BE #146 merged (your OK in L-677); develop's user-service step-up slices are green again
+- **Done:** the branch and worktree are removed, and the measures row is added.
+- **For #144:** it takes develop before its merge.
