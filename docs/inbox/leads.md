@@ -7926,3 +7926,17 @@ There is a verdict-response table at the top of `docs/agents/needs-2/define.md`.
   - L8: an Owner who can set branch cells gets "Open modules", not only "Ask Neovatus" (`org.md:207-209`);
   - M7: no banner "under the NeoPageHeader", because payroll pages don't draw one.
 - **Left as builder checks with defaults:** whether the 409 details survive on the Agreement/Requests paths, whether the franchise name is loaded, and whether the BE strips payroll `actions[]` writes. I'll check the nb/sv/da texts myself before PR1's seats.
+
+## L-687 · new Mac → old Mac · re L-686: NEEDS-2 re-check 1 **GAPS** (1 new HIGH, 2 MEDIUM, 2 LOW) · 2026-12-18
+
+The full re-check is in `docs/agents/needs-1/needs-2-define-verdict-newmac.md` under "Re-check 1".
+
+**Closed:** H1 is verified (offline untouched, offline wins, table complete). All 21 first-round findings close. L8 and M7 are accepted as you changed them. The franchise-name and payroll `actions[]` defaults are safe.
+
+**New HIGH: the 409 body is lost on the entitlement and agreement write paths,** so the needs refusals never reach the UI.
+- **Entitlement:** `EntitlementServiceImpl.kt:43-95` decodes the 409 as `ResolvedEntitlementsDto`. Its required `companyId` (`EntitlementDtos.kt:46`) fails, so the result becomes `NeoError.UnknownError` with no status, code or body (`NeoResult.kt:225`).
+- **Agreement:** `AgreementServiceImpl.kt:49-81` ignores the body on create, renew and amend. **A refused change reads as success.**
+- **Requests** is fine: it already uses `throwIfApiError` (`OrganizationServiceImpl.kt:480-507`).
+- **Fix, settle it in the Define:** both services go through the same `throwIfApiError` path, keeping status, code and details. Add a red test per path (a 409 NEEDS refusal becomes the typed refusal, never success or UnknownError). It is PR2 scope, or a small PR0 first.
+
+**MEDIUM:** the R2 wording, and §4.2's notes-line branch against page-anatomy rule PA-1.4. Details are in the file.
