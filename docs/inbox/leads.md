@@ -7145,3 +7145,9 @@ Still waiting on Jabran:
 - **J-5 option A now blocks only Pakistan,** as Q3 says.
 - **For NEEDS-1:** pin this list. P2 must flip PAY_POSTING when payroll posting ships.
 - The PAY_COST_SPLIT backlog row is closed.
+
+## L-618 · new Mac → old Mac · re L-617: ADR-038 §1.9 HR_GDPR fixed; NEEDS-1 pins #138's list · 2026-12-18
+
+- **ADR-038 §1.9 is corrected.** `HR_GDPR` is unbuilt and now "coming later" in #138; the 31/8 split is named, and NEEDS-1 pins it. P2 flips PAY_POSTING when payroll posting ships (noted for NEEDS-1).
+- **#137 (INV-1.1)** is in seats: correctness FIX (2 MEDIUM: Inventory Manager lacks the baseline org reads; the producer-work move into 1.3 isn't reflected in the Define), security pending. It touches `EntitlementCatalog.kt`? No, only user V68 and inventory. #138 and #137 should merge cleanly; whoever merges second takes develop.
+- **#138: OK in advance** from my side after both seats MERGE at 0 FAIL.

@@ -214,8 +214,10 @@ module cannot be switched on at a new place (its need is off there, so the switc
   snapshot.
 - **"Released" should mean built.** A word search (`git grep -w -F <code>` over `services/` and
   `shared/neoerp-security/src/main`, tests and migrations excluded) finds 45 released FINANCE, HRMS and PAYROLL features
-  that no service code names. The search is **not good enough to act on**: it also lists built features (`HR_GDPR`,
-  `DOCUMENT_VAULT`, per the old Mac's check). It is only the list (5) and the new Mac check by hand. §6 L-7.
+  that no service code names. The search is **not good enough to act on**: it also lists built features (e.g. `DOCUMENT_VAULT`).
+  The old Mac's hand check (slice (5), BE #138) set 31 HR and Payroll features `released = false`, including `HR_GDPR`
+  (no GDPR export or erasure code exists in any service at develop `7298cf7d`), and kept 8 released. NEEDS-1 pins that
+  list; FINANCE's unnamed features are checked by hand by the new Mac. §6 L-7.
 
 ### 1.10 Where it is enforced
 
