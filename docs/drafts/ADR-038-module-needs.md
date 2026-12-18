@@ -14,7 +14,7 @@ full needs list" and (d) "the needs ADR". Decisions already taken are restated, 
 | M3 the gate's `read` means fresh or stale | Separate READ/WRITE operation class; every call site listed with its class; arch guard | §1.1, §1.10, §2.2 |
 | M4 jobs, relays, held events, writes going out | Three job classes; "held" defined; new "Outbound writes" row; tests | §2.1, §2.4, §1.10 tests |
 | M5 read-only area not carried fail-closed | Area carried as `on: false` plus `state`; NEEDS-1 builds it | §1.8, §2.2, §2.4, §4 |
-| M6 data protection | J-4 names both sides and a bounded window; Art. 28(3)(g) marked Not verified (EUR-Lex did not load); access and erasure while HR is off; L-5 as a named list with owners | §2.1, §2.3, §3.3, §6.1, §6.3 L-5 |
+| M6 data protection | J-4 names both sides and a bounded window; Art. 28(3)(g) and 5(1)(e) verified at EUR-Lex (re-check N2); access and erasure while HR is off; L-5 as a named list with owners | §2.1, §2.3, §3.3, §6.1, §6.3 L-5 |
 | L1 `released = false` claimed twice | One owner: the old Mac's (5) slice, widened to the HR and Payroll list, before NEEDS-1; NEEDS-1 only pins the result | §1.9, §4, §6.3 L-7 |
 | L2 J-2, J-3 are deferrals | Moved to the leads' "decided at its Define" row | §3.3 |
 | L3 P5 source is Proposed | Header and P5 worded accordingly | §3.2 |
@@ -250,7 +250,7 @@ An architecture test fails any new call site that does not state its class.
 
 | Test | Fails when |
 |---|---|
-| `NeedsDeclarationTest` (catalogue) | a module has no statement; unknown target; self-need or circle (and P3 with P4 fails as a circle); need on a platform module or area; feature plus its own module named; released or implemented order broken; countries or levels do not fit; a statutory feature needs an add-on; the list differs from the pinned snapshot |
+| `NeedsDeclarationTest` (catalogue) | a module has no statement; unknown target; self-need or circle; P3 with P4 is wrongly reported as a circle; need on a platform module or area; feature plus its own module named; released or implemented order broken; countries or levels do not fit; a statutory feature needs an add-on; the list differs from the pinned snapshot |
 | `NeedsRuleTest` (org) | each row of the §1.6 table, for the company and for a branch; a company change that breaks one branch; group, addendum and own-agreement cases; a group change that breaks a child; automatic renewal never refuses; clearing is never refused |
 | `NeedsResolutionTest` (org) | stored rows that break a need do not resolve read-only (module) or `NEED_OFF` (feature); document output behaves exactly as before (existing tests stay green, unchanged) |
 | `ReadOnlyModuleGateTest` (library) | a WRITE passes in a read-only module or area; a READ, a pick or a listed read-only-safe POST is refused; a machine WRITE passes; an unknown state is answered with anything but 503 `ORG_UNAVAILABLE`; an area write passes on `state: READ_ONLY` |
@@ -355,12 +355,15 @@ Two sides pull against each other (§3.3 J-4):
 - **Keep:** the customer's own bookkeeping and payroll records must stay reachable for years under bookkeeping law (not
   verified per country); "nothing is lost".
 - **Let go:** HR and Payroll hold personal data. Storage limitation and the processor's duty to delete or return
-  personal data at the end of the service (GDPR Art. 5(1)(e) and Art. 28(3)(g): **Not verified**; the official EUR-Lex
-  text did not load for this seat on 2026-12-18) argue against open-ended access. Every member who still holds read codes
+  personal data at the end of the service argue against open-ended access. **Verified 2026-12-18** at the official
+  EUR-Lex text (`eur-lex.europa.eu/eli/reg/2016/679/oj/eng`): Art. 5(1)(e) keeps personal data identifiable "for no
+  longer than is necessary"; Art. 28(3)(g) has the processor, at the controller's choice, delete or return all personal
+  data after the end of the services, unless Union or Member State law requires storage. Every member who still holds read codes
   would keep reading.
 
-So any read access after the end has a **fixed end date**, then a full export is handed over and the module goes off;
-what then happens to personal data follows the processor terms.
+So the **J-4 recommendation** is read access after the end with a **fixed end date**, then a full export handed over
+and the module off; what then happens to personal data follows the processor terms (delete or return, Art. 28(3)(g)).
+Q2 still offers Jabran the other options.
 
 ### 2.4 Built in NEEDS-1, and later
 
@@ -486,8 +489,7 @@ verified: that no vendor has an "or" prerequisite; any law on how long records m
 
 ### 6.1 Not verified (ours)
 
-- GDPR Art. 5(1)(e) and Art. 28(3)(g): the EUR-Lex text did not load for this seat (three URLs tried, 2026-12-18). Check
-  the official text before J-4 goes to Jabran.
+- ~~GDPR Art. 5(1)(e) and Art. 28(3)(g)~~: **verified** 2026-12-18 at EUR-Lex (ELI HTML), see §2.3.
 - Bookkeeping retention periods per country (matters for J-4).
 - The 45 "released but unnamed" features (§1.9): a word search only, and known to over-report.
 - hr's `@Scheduled` jobs and every event inbox other than payroll's org feed: their class (a), (b) or (c).
@@ -525,7 +527,7 @@ verified: that no vendor has an "or" prerequisite; any law on how long records m
   | Statutory corrections inside their legal windows: A-melding corrections, EOBI and PESSI corrections | Old Mac (Payroll) | Security seat; country check per PRINCIPLES 12 |
   | Statutory corrections: FBR credit or debit notes within 180 days and e-invoice changes within 72 hours (`sales-scope.md:309`, `:311`) | New Mac (Accounts, Sales) | Security seat |
   | Retention purges (`services/hr-service/.../document/purge/DocumentPurgeJob.kt:35`): run or hold in a read-only module | Old Mac (HR) | Security seat |
-  | Delete-or-return at the end of the service (Art. 28(3)(g), Not verified) and the J-4 window | Both leads, after J-4 | Security seat |
+  | Delete-or-return at the end of the service (Art. 28(3)(g), verified) and the J-4 window | Both leads, after J-4 | Security seat |
 
 - L-6 One name, "Finance" or "Accounts", in every text.
 - L-7 `released` for unbuilt features: slice (5), the old Mac's for HR and Payroll; FINANCE's the new Mac's (§1.9, §4).

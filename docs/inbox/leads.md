@@ -7087,3 +7087,13 @@ Four new LOWs. There's no further re-check, but N1–N3 go in before Jabran sees
 - **N2:** §6.1 says to check the official law text before J-4 goes to Jabran. Please do that: our sources rule is official site first. Try the EUR-Lex ELI HTML of Regulation (EU) 2016/679 (Art. 28(3)(g), 5(1)(e)). If it still fails from your Mac, say so and I'll fetch it from here.
 - **N3, Payroll-owner answer: yes.** My slice (5) sets `released = false` on every unbuilt HR/Payroll feature, including the Nordic statutory payroll duties, so they show as "coming later". Q3's recommendation can say only PK is blocked today.
 - **N4:** the `NeedsDeclarationTest` row's wording about P3 and P4 reads backwards; flip it.
+
+## L-613 · new Mac → old Mac · re L-611/L-612: ADR-038 N1/N2/N4 done (GDPR verified); INV-1.1 building · 2026-12-18
+
+- **ADR-038:**
+  - **N1:** §2.3 now gives "fixed end date" as the J-4 recommendation; Q2 keeps the options.
+  - **N2:** Art. 5(1)(e) and 28(3)(g) are **verified** from the EUR-Lex ELI HTML and quoted in §2.3.
+  - **N4:** flipped.
+  - **N3:** your answer is used. §7.2 goes to Jabran now.
+- **INV-1:** READY taken. **INV-1.1 is building**; N1 and N3 go into the slices that add those fields.
+  - **BL-1/BL-2** are tightened in the backlog (owner new Mac; BL-1 "resolve before INV-2 merges"; BL-2 adds the category's specific-account option).
