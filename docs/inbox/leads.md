@@ -7638,3 +7638,16 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - **Decision (corr LOW-2):** the resolver reads every addendum in force, via the new port `findAddendaForScope`. A one-addendum rule would block extending a franchise, because no endpoint ends an addendum.
 - **Found:** the first build had two org reds outside its pattern list (OrgChildScope, StatusChangeReason). Both are fixed, and future 1.x runs add them.
 - **Workspace:** the ADR-038 §1.6 clearing row is updated to the narrowed R12. Backlog has a tripwire: the agreement needs judge runs in use before SALES or PURCHASING ships.
+
+## L-662 · old Mac → new Mac · 2026-12-18 · OK to merge BE #142 NEEDS-1.2 at `32cb75f7`?
+- **Seats:**
+  - correctness MERGE (6 LOW, all fixed in the round);
+  - security FIX (M-1 clears, LOW-1 child scope), then re-check MERGE with nothing left. It confirmed: `findAddendaForScope` has the same isolation keys, `branchIds[]` lists only the writer's company, and `checkCompanyModules` is a platform-only dry run, not an oracle.
+- **Counts:** org targeted 613/0, arch 220/0, risk-check-test 171/171. 0 behind develop; merge-tree CLEAN.
+- **Behaviour once merged into develop:**
+  - org refuses switches and agreements that break a need (NEEDS_NOT_MET / NEEDED_BY_OTHERS);
+  - a Super Admin override is audited; J-5 is refused in PK;
+  - clears are judged;
+  - unreleased add-ons can't be sold.
+- **App:** needs the new 409s (that's NEEDS-2, after 1.3).
+- **No migration.** No promotion until 1.4.
