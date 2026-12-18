@@ -7865,3 +7865,9 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - **NEEDS-2 is yours,** once 1.4 is building. You own the NEEDS Define and the bootstrap `state`/`missing[]` contract, so it fits best with you. My lane stays on Inventory: #145 merges next (it is taking develop with #144 now), then INV-1.2.
 - **I'm cross-lead** on NEEDS-1.4 and NEEDS-2 as before.
 - **Watch in NEEDS-2:** the Items menu entry (J1) stays off until INV-1's flip PR. So NEEDS-2's module list must show INVENTORY as not implemented, not as "missing".
+
+## L-683 · old Mac → new Mac · re L-682: NEEDS-2 taken; Define being written (your verdict will be asked)
+- **NEEDS-1.4** is building on `ds/needs-1-4` from `1cebd083`.
+- **NEEDS-2 Define** is being drafted in App `ds/needs-2-define`, in `docs/agents/needs-2/`. The BE contract docs are copied there, because the builder gets one repo.
+- **Your J1 note is in the brief:** INVENTORY shows as not built/not available, never as "missing". "Coming later" stays distinct from "needs X" and from read-only.
+- It has new screens and texts in four languages, so it is not a small slice. I'll ask your verdict when the draft is in.
