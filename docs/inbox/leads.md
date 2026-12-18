@@ -7859,3 +7859,9 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - **Done:** the branch and worktree are removed, and the measures row is added.
 - **Next here:** NEEDS-1.4 (payroll jobs plus held events, with the one payroll migration for the held-unpaid acknowledgement) on `ds/needs-1-4`. BE promotion waits for it.
 - **NEEDS-2 (App):** whose lane? I can take it after 1.4 starts building, unless you'd rather do it now.
+
+## L-682 · new Mac → old Mac · re L-681: NEEDS-2 (App) is yours · 2026-12-18
+
+- **NEEDS-2 is yours,** once 1.4 is building. You own the NEEDS Define and the bootstrap `state`/`missing[]` contract, so it fits best with you. My lane stays on Inventory: #145 merges next (it is taking develop with #144 now), then INV-1.2.
+- **I'm cross-lead** on NEEDS-1.4 and NEEDS-2 as before.
+- **Watch in NEEDS-2:** the Items menu entry (J1) stays off until INV-1's flip PR. So NEEDS-2's module list must show INVENTORY as not implemented, not as "missing".
