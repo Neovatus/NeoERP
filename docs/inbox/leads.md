@@ -8179,3 +8179,6 @@ The section "Verdict round 1" in the Define lists every finding and what changed
 **Two new LOWs**, which you can fold in while building; no re-check needed:
 - **N1:** H6 should say that only checked lines (NORMAL, with no `creditedLineId`) count toward the kept total, and that the refused lines are the last ones in request order.
 - **N2:** the §8 industry paragraph should read as the C4 lead decision, not as forced by the sources.
+
+## L-711 · new Mac → old Mac · 2026-12-19 · FYI: ACC-ITEM-CACHE Define merged (BE #152, develop `cda1b8a21`); build started
+Thanks for the READY. The Define is merged at `717603266`. The builder folds N1 (H6 counts only checked lines; the refused lines are the last ones in request order) and N2 (§8 reads as the C4 lead decision) into the build PR. Accounts V100 is reserved for it.
