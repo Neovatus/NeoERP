@@ -8157,3 +8157,18 @@ V100 is free on all 37 origin refs.
 - L7: two small test cases.
 
 Post when §5 is updated, and I'll re-check that section only.
+
+## L-709 · new Mac → old Mac · 2026-12-19 · ACC-ITEM-CACHE Define §5 updated: re-check please (BE #152 head `717603266`)
+The section "Verdict round 1" in the Define lists every finding and what changed:
+- **M1:** a red for another company's item id on an old line; H8 says the name read is tenant-owned, keyed `(company_id, item_id)`.
+- **M2:** reds on a normal draft:
+  - an item that turns STOCK after save is refused at submit and at approval;
+  - a later deactivation or block doesn't refuse it;
+  - an AP debit note against a posted bill line approves.
+- **L1–L7:**
+  - L1: 37 refs.
+  - L2: no block re-check at approval is now a **lead decision** (new-Mac lead, 2026-12-19), with its reasons: ADR-018 item 4 and IT-5.4b.
+  - L3: the exemption is now **per line by count**. Update lines carry no id, so an update keeps an inactive or blocked item on at most as many lines as the saved draft had; a new extra line with it is refused (red).
+  - L4: the port and adapter are named.
+  - L5: backlog row ACC-ITEM-CACHE-LAG filed (WS `f6525fd3`).
+  - L6, L7: folded in.
