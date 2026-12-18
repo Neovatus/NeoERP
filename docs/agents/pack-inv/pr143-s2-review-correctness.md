@@ -268,3 +268,129 @@ M1 and the FED placeholder, the PR is merge-ready. Every other finding is LOW or
   purchase rows now quote s.7(1), p.37.
 - Neither change was in my L2–L5 list, so I did not review them. The person who checks the rows should still confirm
   that the "as amended up to 30th June, 2026" serial rates held from 2026-01-01.
+
+---
+
+## Re-check 2
+
+**Verdict: MERGE.** One condition: write the go-live gate row and the backlog line for SRO 648 (R2-2) before the merge
+or with it. Adding I-64 before the freeze (R2-1) is recommended, but it does not block the merge.
+
+**What was read**
+- BE `origin/pack/pack-inv-s2` at head `53466dd99`:
+  - the delta `cea23ec48..53466dd99`, limited to the pack-inv paths (the rest is the `origin/develop` merge of #142);
+  - `PK/2026.6/excise-codes.csv` (34 rows), `MANIFEST.txt` and `tax-class-codes.csv` row 15;
+  - `TaxReference.kt`, `TaxReferenceTypes.kt`, `PkTaxReleaseTest.kt`, `TaxClassReleaseTest.kt`;
+  - `reference-pack-checksums.txt`;
+  - `s2-report.md` (FED rows, SRO 648 decision).
+- In the workspace:
+  - `fed-first-schedule-extract.md`;
+  - the official FED Act PDF, read myself with PDFKit for pp 70–87. Its SHA-256 `d43c2ce8…` equals the
+    `reference-sources/fbr/README.md` line;
+  - the SRO 1222/1223(I)/2021 PDF.
+- No Gradle was run.
+
+### 1. FED rows
+
+**Spot check against the PDF.** I checked all 34 rows, more than the 10 asked for: column (3), the description, the
+basis and the unit, and I read the column (4) rate from each row's `source`.
+
+| Row | PDF | Pack | OK |
+|---|---|---|---|
+| I-3 | p70: 2106.9010, "Fifty per cent ad val." | AD_VALOREM | yes |
+| I-4, I-5, I-6 | p70: 2201.1020 / 2202.1010 / "Respective headings", "[Twenty] per cent of retail price" | RETAIL_PRICE | yes |
+| I-7 | p71: 24.01, "[Three hundred and ninety rupees] per kilogram" | SPECIFIC KGM | yes |
+| I-7a | p71: "Respective heading", "Rupees [ten] thousand per kg" (FA 2026 changed the figure only) | SPECIFIC KGM, 2026-01-01 | yes |
+| I-8a, I-8c, I-8d | p71–72: "Rupees sixteen thousand five hundred per kg" ×2, "Rupees one thousand and two hundred per kg" | SPECIFIC KGM; 8a from 2026-07-01 (its whole column (4) was substituted by FA 2026) | yes |
+| I-12, I-13 | p72: 24.02 "Sixty [five] percent of retail price"; 25.23 "[four] rupees per kilogram" | RETAIL_PRICE; SPECIFIC KGM | yes |
+| I-41 | p74: 3302.1010, "Fifty per cent ad valorem" | AD_VALOREM | yes |
+| I-55, I-55C, I-55D, I-56 | p74–76: 87.03 with bands (a)–(d) and the "[2027]" EV expression from FA 2026; 8704.2190/8704.3190 at 30 % and 10 %; filter rod "Rupees [eighty thousand] per kg" | AD_VALOREM ×3 (55 from 2026-07-01); SPECIFIC KGM | yes |
+| I-59 to I-63 | p77–78: 20 % of retail price; "Rupees two thousand per fan"; 20 % ad val.; 5 % ad val.; 5 % ad val. on four headings (63 substituted by FA 2026) | RETAIL_PRICE; SPECIFIC H87; AD_VALOREM ×3; 59 and 63 from 2026-07-01 | yes |
+| I-65 | p78: 2710.1942 / .1240 / .1250, "Rs. 80 per liter" ×3, with the Form-L proviso; Second Schedule S.5 (p87) lists the same three goods (FA 2026) | SPECIFIC LTR, `sales_tax_mode` true, from 2026-07-01, proviso in the notes | yes |
+| IA-1 | p80: Table 1A (FA 2026), 87.03, 8704.2190, 8704.3190, "86% ad val" / "92% ad val." | AD_VALOREM, from 2026-07-01 | yes |
+| II-1 to II-15 (10 rows) | p81–85: 16 % of the charges (II-1, 2, 2a, 4, 8, 13, 14, 15); II-6 "[nineteen and half] per cent of charges" with the provincial exclusion in column (2); II-11 "Ten per cent of the charges" | AD_VALOREM, mode not set | yes |
+| Table II Note | p85: S.Nos. 1, 2, 2A, 5, 8, 11, 13 are not levied where the province levies sales tax | In the notes of II-1, 2, 2a, 8, 11 and 13 (II-5 is left out) | yes |
+| III-2 | p86: "Rupees fifteen per kg" | SPECIFIC KGM | yes |
+
+**Completeness.** I counted every live serial in the PDF:
+- Table I: 36 live serials. 22 ship and 14 are left out.
+- Table 1A: 1, which ships.
+- Table II: 13. 10 ship and 3 are left out.
+- Table III: 1, which ships.
+
+Nothing is missing and nothing is invented. I recomputed the SHA-256 of all 15 data files, and every one equals its
+manifest line.
+
+**Sales tax mode.**
+- `true` only for I-65. This is right: the Second Schedule on p87 lists only S.5, which is I-65's three goods.
+- Every other goods row says `false`.
+- Services are not set (null). The load refuses a service with a mode and goods without one.
+- This fits s.7(1), where services come in only by Board notification.
+
+**FA 2026 start dates.**
+- The rule is applied consistently: a row whose held column carries an FA 2026 footnote starts 2026-07-01, with the
+  notes saying it is a pack choice. That covers I-8a, I-55, I-59, I-63, I-65 and IA-1.
+- I-7a starts 2026-01-01 because only the figure changed, and figures are not held here.
+
+**Omissions.**
+
+| Left out | Reason | Justified? |
+|---|---|---|
+| I-8, I-8b, II-5 | "whichever is higher" or two charging methods; `ExciseBasis` has no such value | **Yes** |
+| I-9, I-10 | per thousand cigarettes | **Yes for now.** No BASE unit, and Define rule 11/N1 forbids a new BASE unit before S3. Cigarettes are the largest FED item, so this needs a backlog line (R2-3) |
+| I-31 to I-37 | per MMBTu, per hundred m³, per hundred metric tonnes | **Yes** (no BASE unit; N1) |
+| II-3 | per ticket, by route, class and IATA area | **Yes** (several sub-rates and per-ticket amounts) |
+| II-6A | 75 paisa per call, on top of S.6 | **Yes** |
+| I-55A, I-55B | column (3) on p75 is split from its rows | **Acceptable.** Read in serial order, 55A = "Respective Heading" and 55B = 87.03, but leaving them out is the cautious reading |
+| **I-64** | "per DOC (head)" is given as not a BASE unit | **Not justified** (R2-1). "Rs.10 Per DOC" is a charge per piece, exactly like I-60 "per fan", which ships as H87 |
+
+### 2. SRO 648 decision
+
+- **The note is accurate.**
+  - Row 15's `source` says "SRO 648(I)/2013 exclusion Table not verified (known to exist; amended by SRO 1223(I)/2021,
+    rows 14 steel and 15 edible oil)".
+  - The SRO 1223(I)/2021 PDF confirms this. It was issued under the proviso to s.3(1A), it amends SRO 648(I)/2013 of
+    9 July 2013, and it adds "14. Supplies by steel sector" and "15. Supplies by edible oil sector" after S. No. 13.
+  - The `notes` say "the SRO 648(I)/2013 exclusions are a go-live gate".
+- **The test pins it.** `TaxClassReleaseTest.thirdScheduleFurtherTaxStaysAdditionalAndNamesTheUnverifiedSro648Table`
+  asserts that the THIRD_SCHEDULE UNREGISTERED_BUYER ADDITIONAL line is exactly `PK-ST-FURTHER` and that its `source`
+  contains `SRO_648_NOTE`. The PK pin then freezes the bytes. Dropping or editing the line fails both.
+- **My M1** is closed by the coordinator's decision. The risk is accepted, with a go-live gate.
+  - The 2013 press snippet (my M1) says the SRO's Table covers Third Schedule items.
+  - So the gate is what protects customers, and it is not written yet (R2-2).
+
+### 3. Pins
+
+- The PK manifest has its PLACEHOLDER line removed, and `excise-codes.csv` and `tax-class-codes.csv` are re-hashed.
+  Both match the bytes.
+- The PK pin line is `5419c009…` / `a59231ac…`, with no "changes until" comment. The other five pin lines and data are
+  unchanged since `cea23ec48`, and BASE is untouched.
+- The pin values rest on the report's green run at `8d339e765`. Head differs from it only in `s2-report.md`.
+
+### Findings
+
+**R2-1 (LOW). I-64 (Day Old Chick, "Rs.10 Per DOC", p78) is left out for a reason that does not hold.**
+- **Where:** `PkTaxReleaseTest.fedRowsThatCouldNotBeReadUnambiguouslyAreNotListed` and `s2-report.md` ("per DOC (head)").
+- **Why it does not hold:** a charge per chick is per piece, so H87, the same unit I-60 uses for "per fan".
+- **Fix before the freeze (preferred):**
+  - add `I-64,Respective Heading,Day Old Chick (DOC),I,SPECIFIC,H87,false,2026-01-01,…`, citing p78 (FA 2025, so it
+    starts 2026-01-01);
+  - drop it from the left-out list and re-hash;
+  - re-pin PK.
+- **Otherwise:** a backlog line for the next PK release.
+
+**R2-2 (LOW, merge condition). The two SRO 648 records are not written yet.**
+- The SRO 648 decision relies on a go-live gate row in `docs/operations/hosting-and-go-live-requirements.md` and a line
+  in `docs/backlog.md`.
+- Neither text exists on `origin/develop` or on the branch (grep for "SRO 648" finds nothing there).
+- **Fix:** write both (the texts are in `s2-report.md` "SRO 648 decision") before #143 merges or in the same merge.
+  Consider adding to the gate row that a 2013 press report (Business Recorder) places Third Schedule items in the
+  SRO's Table. That makes row 15 the first thing to re-check.
+
+**R2-3 (INFO). Backlog lines for the left-out FED rows.**
+- **Units:** cigarettes I-9 and I-10 (per thousand: Rec 20 `T3` once a BASE release may add units after S3), and gas
+  I-31 to I-37.
+- **Bases:** a "higher of" basis for I-8, I-8b and II-5.
+- **Reading:** I-55A and I-55B.
+- The report lists these as "a later release adds them". Make sure the line names the unit (`T3`) and that it waits
+  for S3/N1.

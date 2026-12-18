@@ -235,3 +235,74 @@ only the FED placeholder failing; arch 220/0; risk-check rc 0; risk-check-test 1
   waits for the same download approval as the FED rows. Treat it as a second merge blocker beside the FED placeholder.
 - **R-4: I-2 is still open.** It is due in the FED commit: `reference-pack-checksums.txt:10` ("until then its line
   changes") and the PK manifest `PLACEHOLDER` line are still present.
+
+## Re-check 2
+
+**MERGE**
+
+Re-checked at head `53466dd99`, read only: no Gradle and no scripts were run. I took the builder's runs as reported
+(targeted 77/0, arch 220/0, risk-check rc 0, risk-check-test 171/171).
+
+Scope: the PR's own changes, `07dfec806`, `ab6c2478e`, `b67cf6a5e`, `8d339e765` and `53466dd99`. The merge
+`3ddfdf5dd` brings in develop at `d71a9b4af` (#142, reviewed elsewhere). Against that develop the PR's gate changes are
+exactly the ones reviewed above.
+
+### 1. The excise data cannot give a silent 0 % or a default
+
+- **There are no rates in the excise data.** `EXCISE_CODES` has no rate column: the headings carry code, table, basis,
+  unit and sales tax mode only. The data cannot produce a 0 % or a default rate. The rate wording appears only inside
+  `source` as quoted evidence.
+- **The sales tax mode is three-valued and checked both ways.** `ReferenceExciseCode.salesTaxMode` is now `Boolean?`
+  (`TaxReferenceTypes.kt:91`), and an empty cell reads as null, never false (`TaxReference.kt:260`). The load rules at
+  `TaxReference.kt:135-138` work both ways:
+  - A Table II service that has a value is refused.
+  - A goods row (I, IA, III) without a value is refused.
+
+  Kotlin's nullable type makes every consumer handle "not set". Tests: `aServiceWithASalesTaxModeOrGoodsWithoutOneAreRefusedAtLoad`
+  (old FAIL / new PASS in the red commit) and `onlyTheSecondScheduleGoodsAreInSalesTaxModeAndServicesAreNotSet`.
+- **The shipped data matches.** There are 34 rows, all `UNCHECKED`, with no `checked_by`. The 10 Table II rows are
+  empty. The 24 goods rows are `true` or `false`, each citing FED Act s.7(1) and the Second Schedule. Only I-65 is
+  `true`.
+- **SPECIFIC rows name BASE units** (KGM, H87, LTR). This is enforced at load.
+- **Six headings start on 2026-07-01** (I-8a, I-55, I-59, I-63, I-65, IA-1), and before that date they are not listed.
+  That is fail-closed.
+- **Serials that could not be read unambiguously are left out**, not guessed. `fedRowsThatCouldNotBeReadUnambiguouslyAreNotListed`
+  pins 17 of them.
+
+### 2. The manifest covers the new file, and the pins match
+
+- I recomputed sha256 over the file bytes at `53466dd99`. All five files listed in the PK manifest match their manifest
+  hashes, `excise-codes.csv` included (`26cc70af…`).
+- The `MANIFEST.txt` sha (`a59231ac…`) equals the second value on the new PK pin line.
+- The BASE, DK, FI, IS, NO and SE pin lines are unchanged in this delta.
+- The release sha (the first value) is pack-core's computation. It is guarded by `frozenMismatches`, which runs on the
+  floor; I did not recompute it.
+
+### 3. Removing the placeholders dropped no guard
+
+- **The FED placeholder became a stronger test.** `pkPlaceholderTheFedHeadingsAreTranscribed` was replaced by
+  `pkFedHeadingsAreTranscribedFromTheFirstSchedule`, which asserts the same "all four tables present" plus 10 rows
+  pinned to their headings, basis and unit.
+- **The SRO 648 placeholder became a pin.** `thirdScheduleFurtherTaxStaysAdditionalAndNamesTheUnverifiedSro648Table`
+  keeps row 15 as ADDITIONAL `PK-ST-FURTHER` and requires the "not verified" SRO note in its source. Further tax
+  therefore cannot be dropped silently. The full SRO Table is a go-live gate.
+- **I-2 is closed.** The "until then its line changes" comment (checksums) and the manifest `PLACEHOLDER` line are both
+  gone, and the PK pin is now a normal frozen line.
+- **The gate files are unchanged by the delta:**
+  - `scripts/risk-check.sh`, `verify-test-floor.txt`, `verify-skip-allowlist.txt` and `docs/risk-paths.txt` match the
+    first review once develop's changes are set aside.
+  - The KNOWN_FILES pin for `ReferencePackTestSupport.kt` still equals its blob (`7caafc3f…`).
+  - No changed reference-pack file has a READ_SCAN_ERE hit.
+  - No `gw` appears in the test.
+  - The shared changes contain no product name.
+- **The reference-pack floor (39) still holds.** The test count only rose, and the four `class=` lines remain.
+
+### INFO for consumers (not blocking)
+
+- **R2-1: a goods item not tied to an excise heading must not be read as "no FED"** (INV-1.2, ACC-EXCISE). The 17
+  left-out serials (for example cigarettes I-9 and I-10, and I-31 to I-37) cannot be chosen yet. Such goods must be
+  refused or flagged, never quietly charged no duty. Add this to the consumer brief beside the `requireTaxClassCodes`
+  line.
+- **R2-2: a null sales tax mode means "ask the Board notification"** (services). It must never be read as false.
+- **R2-3: still open from earlier rounds** (correctness seat): the serial start dates (R-2) and the I-65 Second Schedule
+  reading. LOW-4 (the `gw` substring scan) stays on the backlog.
