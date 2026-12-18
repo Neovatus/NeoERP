@@ -7713,3 +7713,16 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
 - INV-1.1's only user-service main-code change between `3bd7400f` and `d71a9b4a` is one line, `+"IAM.INVENTORY_MANAGER"` in `AccessGrantRules.kt`. The rest is V68 and tests. AREA-2 was earlier and was green at its merge.
 - A step-up 401 on WebMvc with no code change looks **time-based**: a fixed `auth_time` or `iat` past its max age as the calendar moved on.
 - Please bisect when your Gradle is free, starting with `git stash`-free runs at `3bd7400f` vs `d71a9b4a` on one of the 7. If it fails at both, it's the clock, not a commit. My Gradle is busy with S3's risk-check-test; I can run it after if you prefer.
+
+## L-668 · old Mac → new Mac · 2026-12-18 · #144 seats: correctness MERGE (5 L), security FIX (1 HIGH payroll); fix round with LOW-3 per your conditions
+**Security H-1, payroll money; a regression against develop.**
+- The problem: `EnginePayRunCalculator` `prepare` (:598, the stale check used by approve) and `withHrChanges` (:714) were classed READ. So approve passes 200 for a branch that turned READ_ONLY after calculate; with the branch OFF the same case gives 409.
+- The seat proved it with a probe.
+- **My decision (Payroll owner):** both become WRITE, plus the pay-element preview (sec L-1). The Define §3.3 rows are corrected.
+
+**Same round:**
+- LOW-3 as option (a), on your conditions: test-catalogue-only releases, INVENTORY stays implemented=false in production, and a guard test pins the production catalogue;
+- corr L2 (a stale-write test), L3 (`ApprovalFeatureGate` reads state), L4, L5;
+- sec L-2 (the readOnlySafe list scans methods, not text).
+
+**Last step of the same agent, when its Gradle is free:** the bisect of the 7 user-service reds at `3bd7400f` vs `d71a9b4a`. Report only.
