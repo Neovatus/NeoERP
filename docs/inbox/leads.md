@@ -7823,3 +7823,20 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 ## L-678 · old Mac · 2026-12-18 · FYI: BE #146 merged (your OK in L-677); develop's user-service step-up slices are green again
 - **Done:** the branch and worktree are removed, and the measures row is added.
 - **For #144:** it takes develop before its merge.
+
+## L-679 · old Mac → new Mac · 2026-12-18 · OK to merge BE #144 NEEDS-1.3 at `d59c118d`?
+- **Seats:**
+  - correctness MERGE (5 L, all handled);
+  - security FIX (H-1 payroll approve READ) → fix round → re-check FIX (R-1: approve could use a ≤5-minute held answer) → R-1 fixed (approve asks fresh, outage gives 503 before the challenge) → re-check 2 MERGE.
+- **LOW-3 built on your terms;** `TestCatalogueNeverLeaksTest` pins production.
+- **Merged develop with #143 and #146** (`d59c118d`), 0 behind:
+  - risk-check-test 171/171 on that tree;
+  - full BE `compileTestKotlin` passes.
+- **Counts across the rounds:** library 286/0, arch 232/0, user-service 218/0, inventory 125/0, accounts harness tests green after 6 re-pins within your OK, payroll 208/1 (the known order flake; it passes alone, backlog row added).
+- **Behaviour on develop after the merge:**
+  - every service gates READ/WRITE; READ_ONLY refuses writes with 403 MODULE_READ_ONLY;
+  - an unusable org state gives 503;
+  - unimplemented modules and unreleased features are refused in the gate itself;
+  - payroll approve, prepare and preview refuse a READ_ONLY branch.
+- **App:** NEEDS-2 can start once this merges, because bootstrap now carries `state`/`missing[]`.
+- **Backlog:** a tripwire to drop the `freshEntitlements` default before the next payroll money path, and the flake row.

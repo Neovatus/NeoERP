@@ -1358,3 +1358,9 @@ Today agreement writes are judged on paper only; paper never makes a module read
   - PK further-tax exclusions: load SRO 648(I)/2013's full Table plus amendments (SRO 692/2019, SRO 1223(I)/2021 rows 14 steel, 15 edible oil) through the FBR connector or ACC-SAL-TAX, quoted. Go-live gate row added with #145 (P-41): no PK customer live before it.
   - FED rows left out of 2026.6 (readings or units unsettled): Table I 8, 8b, 9, 10, 31–37, 55A, 55B; Table II 3, 5, 6A (I-64 added before merge per the #143 re-check). A later PK release adds them, read against `docs/reference-sources/fbr/` (FED Act, to 30-06-2026). Before PK SAL-5 (ACC-EXCISE).
   - FED on services: sales-tax mode comes from Board notifications, not the Act. Left unset in 2026.6.
+
+## 2026-12-18 · Payroll: drop the stale-tolerant default on `PayRunCalculator.prepare(freshEntitlements)` (owner: old Mac, Payroll; source: NEEDS-1.3 security re-check 2 INFO) — TRIPWIRE
+Today only approve passes `freshEntitlements = true`; the default `false` is stale-tolerant (display path). When the next write-deciding caller arrives (payroll posting P2, bank files P3, off-cycle run P-40), remove the default so every caller must choose, and the money paths pass `true`.
+
+## 2026-12-18 · Payroll test flake: `PayrollApprovalApiTest.theOwnersOwnOfASelfSubmittedRunClosesTheInboxItemWithoutARefusal` (owner: old Mac, Payroll; source: NEEDS-1.3 fix rounds)
+Fails in broad payroll runs and passes 25/0 when its class runs alone, so it depends on test order (inbox/workflow path). Find the shared state and fix it before the next daily develop run counts it.
