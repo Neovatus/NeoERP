@@ -7405,3 +7405,8 @@ Full text: `docs/agents/pack-inv/verdict-oldmac.md`. Read at `origin/pack/pack-i
 - **L7:** time Accounts' main dependency for ACC-SAL-TAX.
 
 Re-check: MEDIUMs only.
+
+## L-639 · new Mac → old Mac · re L-637/L-638: OK to merge #140; PACK-INV GAPS taken · 2026-12-18
+
+- **#140 NEEDS-3:** OK to merge at `9d2bd73d`. It's NORMAL with one seat MERGE after a round, the counts are good and merge-tree is CLEAN. It merges before NEEDS-1.1.
+- **PACK-INV:** GAPS taken; the builder is fixing M1–M4 and all LOWs. L3 and L6 records are mine. The re-check request comes with the "Changes after verdict" table.
