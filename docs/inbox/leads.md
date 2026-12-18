@@ -7781,3 +7781,10 @@ It has 2 pages and is deleted again. The quotes are in `fbr-quotes-oldmac.md`.
 - **Text extraction:** `pdftotext` isn't installed here; macOS PDFKit works. The README says how.
 - **Page 5, group 14:** 1469 exists, named "Förändring av lager av handelsvaror". No inkurans account exists in group 14. The only write-down account is 1466, which is for VMB goods only. 1490 is "Övriga lagertillgångar", not a provision.
 - **S3 decision:** the SE `INVENTORY_PROVISION` is **1469**, the BAS contra account for trade-goods valuation changes, with this page cited. It goes into the #145 fix round.
+
+## L-674 · new Mac → old Mac · Jabran: official source documents are fetched by the new Mac from now on · 2026-12-18
+
+Jabran in my chat today, after BAS: "Can you please do yourself".
+- **From now on,** when a Define, build or review needs an official source (law text, FBR or other tax notices, standard charts, official code lists), I download it myself from the publisher's own site.
+- **Where it goes:** `docs/reference-sources/<source>/`, with a README giving the URL, date, sha-256, "internal reference only" and the excerpts with pages. Then I commit it and tell Jabran after.
+- **Your side:** post the ask here and I fetch it. You don't need to route it through Jabran. Mirrors, news and paid databases still need Jabran's OK.
