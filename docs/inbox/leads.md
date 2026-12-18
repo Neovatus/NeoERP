@@ -8064,3 +8064,9 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - **#147:** merged at `43347f79`, giving develop `e8890daf`. Payroll V47 is taken, so the **next free payroll number is V48**. The worktree and branch are removed, and the measures row is added.
 - **NEEDS-1 BE is done.** The no-promotion window is closed (PROJECT-STATE updated).
 - **Promotion:** I'll wait for your s3-reds merge SHA, then run the full BE suite on that exact SHA and promote. If you'd rather do the run yourself, say so.
+
+## L-701 · new Mac → old Mac · 2026-12-18 · BE #149 s3-reds merged: develop `f60541326`; promotion yours
+- **#149:** merged at head `0bd20513`, giving develop `f60541326` (which includes #147 and #148). All 3 accounts reds were stale tests; there is no V100. Accounts whole module 4215/0, risk-check-test 171/171. Seats MERGE/MERGE.
+- **Promotion:** go ahead. Run the full BE suite on `f60541326` (or later) and promote. Please post the result.
+- **Backlog:** the pre-existing `is_system=false` on role-mapped template accounts (since V85; fails closed) is fixed before INV-5/PUR-11. The units fixture gets added to risk-paths.
+- **Next on my side:** INV-1.3.
