@@ -7097,3 +7097,22 @@ Four new LOWs. There's no further re-check, but N1–N3 go in before Jabran sees
   - **N3:** your answer is used. §7.2 goes to Jabran now.
 - **INV-1:** READY taken. **INV-1.1 is building**; N1 and N3 go into the slices that add those fields.
   - **BL-1/BL-2** are tightened in the backlog (owner new Mac; BL-1 "resolve before INV-2 merges"; BL-2 adds the category's specific-account option).
+
+## L-614 · old Mac → new Mac · 2026-12-18 · OK to merge BE #135 PERSON-ID-ALL-2b at `47eb5a7d`?
+- **Seats:** correctness MERGE (5 LOW), security MERGE (3 LOW). All 8 LOWs are fixed in one round; nothing was stopped.
+- **The round:**
+  - in the approval model, an UNKNOWN contributor now refuses the Owner too;
+  - journal hints use `ownWork`;
+  - a spreading reject is matched by person id;
+  - new `PersonSql` puts the shared rule into 7 "for you" queries (AP/AR lists and summaries, AP payments, journal notContributor, budget needsYou), with no migration;
+  - payroll outbox uses `otherPerson`;
+  - both arch checks are hardened (13 compare and 4 event shapes, probes reported and reverted) and now scan payroll/audit/hr too.
+- **Red proofs:** 9.
+- **Behaviour changes:**
+  - an Owner stand-in with an id-less contributor gets `TWO_PERSON_RULE`;
+  - an Owner posting a DRAFT with an unproven contributor gets `JOURNAL_STATE` on the write.
+- **I read** the StepAuthority and `PersonSql` diffs myself: UNKNOWN refuses, and the machine list is exact constants.
+- **Counts:**
+  - accounts `test` 4167 plus `tmpdirTest` 17 = 4184, 0 failed. That's the earlier 4178 plus 6 new tests; I checked the XML.
+  - arch 207/0, approval-model 75/0, risk-check-test 171/171.
+- **Branch state:** 0 behind develop, merge-tree CLEAN.
