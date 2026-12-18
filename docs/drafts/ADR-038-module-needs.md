@@ -1,9 +1,12 @@
 # ADR-038: What modules and add-ons need (system-wide)
 
-**Status: Proposed, round 2.** Written 2026-12-18 by the system architect seat; first draft committed `8cc68810`. The
-old Mac's cross-lead verdict (`docs/agents/adr-038/verdict-oldmac.md`) was GAPS (6 MEDIUM, 12 LOW, no re-ask); all are
-folded in below. The old Mac re-checks M1 to M6 only. Settles D-211 lead items (b) "read-only, one meaning", (c) "the
-full needs list" and (d) "the needs ADR". Decisions already taken are restated, never reopened.
+**Status: Accepted (D-212, Jabran 2026-12-18).** Cross-lead READY by the old Mac (L-612, re-check in
+`docs/agents/adr-038/verdict-oldmac.md`). Jabran accepted all three §3.3/§7.2 recommendations: **J-1 no** (Inventory
+works alone; only valuation, P6, needs FINANCE), **J-4 yes** (read-only for 90 days after a module ends, then a full
+export is handed over and the module goes off; the 90 days are checked per country against bookkeeping law before the
+build that adds it), **J-5 A** (a Super Admin override is refused while the dependent module carries a released statutory
+duty that is on; with BE #138 that is Pakistan only today). Written 2026-12-18 by the system architect seat; first draft
+`8cc68810`. Settles D-211 lead items (b), (c) and (d).
 
 ### Changes after verdict
 
@@ -433,7 +436,7 @@ Three questions; §7 puts them in plain words.
 | # | Question | Recommended | Why |
 |---|---|---|---|
 | J-1 | Does INVENTORY (the module) need FINANCE? | **No.** Only valuation needs it (P6) | A warehouse or stock-only company keeps quantities; no approved scope says Inventory needs Finance |
-| J-4 | Does a module that simply ends keep read access (§2.3), and for how long? | **Yes, read-only for a fixed window (proposed 90 days), then a full export is handed over and the module goes off**; personal data then follows the processor terms | Both sides, §2.3: records must stay reachable, but personal data must not stay open-ended (Art. 5(1)(e), 28(3)(g): Not verified). The window length is a commercial call and is checked against the official texts before it is final |
+| J-4 | Does a module that simply ends keep read access (§2.3), and for how long? | **Yes, read-only for a fixed window (proposed 90 days), then a full export is handed over and the module goes off**; personal data then follows the processor terms | Both sides, §2.3: records must stay reachable, but personal data must not stay open-ended (Art. 5(1)(e), 28(3)(g): verified). The window length is a commercial call and is checked against the official texts before it is final |
 | J-5 | May a Super Admin still override (HRMS removed, Payroll read-only) when the dependent module carries a legal duty in effect? | **A, refused**, with "in effect" meaning a statutory feature that is **released** and on. Once slice (5) marks the unbuilt duties not released, A blocks only where the duty is really performed (today Pakistan), which is what C would give | Effect of A today: all six Payroll duties are released (`cat/EntitlementCatalog.kt:156-163`) and forced on in their country (`EntitlementResolution.kt:388-389`), so there would be **no override for any Payroll company in PK, NO, SE, DK, FI or IS**; five of the six are not built (no service code names `STATUTORY_NO/SE/DK/FI/IS`; `catalog.md:119` "not authorised to build"). B, allowed: the override dialog says the duty now rests with the company, outside the system. C, refused only where the duty's feature is built and released. Switching Payroll off stays allowed under every option |
 
 **Deferred by the leads to each Define** (not Jabran's now; their needs go to Jabran at that Define if they narrow sales):
@@ -457,7 +460,7 @@ No running work is stopped for this (PRINCIPLES 13). All before the first agreem
 | **NEEDS-1** | BE | Catalogue: `needs` (required on modules), `optional`, closure, load checks, snapshot that pins (5)'s result; D1-D7 and the P-rows the verdict accepts. org: refusals at agreement (before `validate`), add-on, addendum, group change, every switch and the pre-checks; the Super Admin override with reason; resolver `READ_ONLY` and `NEED_OFF` for modules and areas (`EntitlementAreas.kt`); document-output rule moved; effective answer `state` and `missing[]` (contract `docs/api/org-entitlements-effective.md`). Library: operation class, read-only gate, `checkArea` on state, read-only-safe list. user-service: grant rule, unknown-state 503. Payroll: job classes and held inbox (old Mac reviews that diff; NEEDS-1 takes develop after #135 and (5)). Tests §1.10. Can be built in steps (catalogue, org, gate) inside one flow | **RISK**, two seats. **risk-paths:** the catalogue, org entitlement/agreement/facts/resolver, the library, user-service's org client and payroll-service are already RISK (`docs/risk-paths.txt:93`, `:113`, `:147-160`). NEEDS-1 adds, as #136 sec L4 did: `NeedsDeclarationTest`, `ReadOnlyModuleGateTest`, `ReadOnlySafeListTest`, `GateOperationClassArchitectureTest`, `OutboundWriteTest`, `DeclaredCrossModuleCallsTest`, the `EntitlementRuleArchitectureTest` extension (`architecture-tests/` is RISK already), the read-only-safe list's file, and org's delivery code for the override if it sits outside the globs |
 | **NEEDS-2 (App)** | App | Module grid: "Needs Finance" inline, refusal texts, Super Admin override dialog with reason, "Needs missing" badge and count; read-only banner and no write controls; `NeoOffCause` gains `NeedOff` and the module and area state (`core/common/.../core/model/NeoEntitlements.kt:8-58`; `designsystem/.../NeoFeatureOffNotice.kt:65-94`); four languages; App gate test | NORMAL (the App never enforces) |
 | **NEEDS-3 (data)** | BE scripts | Report of broken needs per environment; Trondheim Detalj: add the HRMS company row; go-live gate row in `docs/operations/hosting-and-go-live-requirements.md` | NORMAL, GATE-LITE (no migration; a data migration would be RISK) |
-| Later | BE | `DeclaredCrossModuleCallsTest` if feasible (L-9); per-module job, held-event and outbound-write checklist as each dependant is built; `COST_CENTRES` area with its first user; J-4 if yes | Per slice |
+| Later | BE | `DeclaredCrossModuleCallsTest` if feasible (L-9); per-module job, held-event and outbound-write checklist as each dependant is built; `COST_CENTRES` area with its first user; J-4 (accepted: 90 days) | Per slice |
 
 Order: NEEDS-3's report first (cheap, tells what NEEDS-1 will hit) and (5) after #135; then NEEDS-1; then NEEDS-2.
 Agreement migration: none is needed for real data (§1.11); dev and demo are fixed by seed.

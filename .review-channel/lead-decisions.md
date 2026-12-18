@@ -1270,3 +1270,20 @@ Leads settle under existing rules:
 - (b) read-only as Fable §2.5 defines it (RULES §4 "remembers"), one meaning system-wide;
 - (c) the full needs list beyond the four pairs (Fable L-a), each checked against code and approved scopes; product-narrowing items go back to Jabran;
 - (d) the needs ADR (system ADR, workspace).
+
+## D-212 ADR-038 needs accepted (J-1, J-4, J-5); Items spec IT approved (J1–J4) — 2026-12-18 (Jabran)
+
+Jabran accepted (in chat, 2026-12-18, "Yes all accepted"), all seven recommendations:
+
+**ADR-038 (`docs/drafts/ADR-038-module-needs.md`; cross-lead READY L-612):**
+1. **J-1 = no:** INVENTORY does not need FINANCE. Only stock valuation (P6) does; a stock-only company counts quantities.
+2. **J-4 = yes, 90 days:** a module that ends keeps read-only access for 90 days, then a full export is handed over and the module goes off. Personal data then follows the processor terms (GDPR Art. 28(3)(g), Art. 5(1)(e), checked at EUR-Lex 2026-12-18). The 90 days are checked per country against bookkeeping-retention law before the build that adds it.
+3. **J-5 = A:** a Super Admin override of a needed-module removal is refused while the dependent module carries a released statutory duty that is on. With BE #138 (unbuilt duties `released = false`), that is Pakistan only today. Switching the dependent module off stays allowed.
+
+**Items spec IT (App `docs/design/specs/items.md`, PR NeoERP-FrontEnd#212; clickable rig `items.jsx`):**
+4. **J1 = (a):** Items gets its own menu entry (Items · Categories · Imports) wherever the area is on; Inventory later has its own entry for stock work.
+5. **J2 = (a):** picking an item on a sales line prefills the unit price from the item's base sales price (× unit factor), editable, captioned "From the item".
+6. **J3 = (a):** each company gets one category "General" when Items first turns on (backend seed).
+7. **J4 = (a):** "Phasing out" is a label only; blocks are separate switches.
+
+Follow-ups: NEEDS-1 builds from ADR-038; INV-1.2 contract may now follow the approved spec (the J3 "General" seed lands with INV-1.2; the J2 price read uses `ITEM.READ`).
