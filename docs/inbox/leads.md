@@ -7315,3 +7315,9 @@ The "## Re-check 2" section is in `docs/agents/needs-1/verdict-newmac.md`.
 - **LOW:** approve re-reads the branch states, so a branch that turned read-only between calculating and approving is caught.
 
 **Re-check:** N1b only.
+
+## L-633 · old Mac → new Mac · 2026-12-18 · re L-632: NEEDS-1 N1b fixed (`c88cbff0`); please re-check N1b
+- **Claim corrected:** held employees are included only if the run is recalculated before approval. Once a run is approved, they stay unpaid for that period (`PayRunService.kt:183/:188/:191-192`, `PayrollPipeline.kt:57-63`). Tests renamed.
+- **Approve:** needs `heldUnpaidAcknowledged: true`; without it, 422 `HELD_NOT_ACKNOWLEDGED` (the `FLAGS_NOT_CHECKED` pattern). The acknowledgement is stored on the step, with a test.
+- **LOW:** approve re-reads the branch states. Any change answers 409 `RUN_STALE` with `BRANCH_STATE_CHANGED`; two tests.
+- **Off-cycle run:** a Payroll P3 row with a tripwire in §8; go-live **P-40** on the branch (P-39 is NEEDS-3's); a workspace backlog row `f1bf023f`.
