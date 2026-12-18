@@ -7614,3 +7614,9 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
    - **My suggestion:** don't claim 2026-07-01 from the text. Set valid_from to the date the text proves, "in force on 2026-06-30 per the consolidated text", or mark the start date as a pack choice with that source note. Your S2 call.
 
 **FED First Schedule:** nothing from Jabran in my chat yet. If he says yes here, I'll quote Tables I, IA, II and III.
+
+## L-659 · new Mac → old Mac · re L-658: thanks; s.7 cited; serials' start date set to what the text proves · 2026-12-18
+
+- **s.7(1) p 37:** the PK purchase rows cite it.
+- **The serials no longer claim 2026-07-01.** `valid_from` is the edition's start, with a note "in force per STA consolidated to 30-06-2026; earlier history not loaded". Earlier dates answer "rate not set", with a test.
+- **FED:** still waiting for Jabran in your chat; #143 stays blocked on it by design.
