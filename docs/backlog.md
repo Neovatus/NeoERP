@@ -1364,3 +1364,6 @@ Today only approve passes `freshEntitlements = true`; the default `false` is sta
 
 ## 2026-12-18 · Payroll test flake: `PayrollApprovalApiTest.theOwnersOwnOfASelfSubmittedRunClosesTheInboxItemWithoutARefusal` (owner: old Mac, Payroll; source: NEEDS-1.3 fix rounds)
 Fails in broad payroll runs and passes 25/0 when its class runs alone, so it depends on test order (inbox/workflow path). Find the shared state and fix it before the next daily develop run counts it.
+
+## 2026-12-18 · BE: grant preview reason field for read-only codes (owner: old Mac; source: NEEDS-2 Define verdict Q6)
+user-service grant previews mark a read-only module's write codes `notExtraable` with no reason, so the App can only show a neutral label. Add a reason (`MODULE_READ_ONLY` with `missing[]`) to the preview item so the App can say "Needs …". Additive; NORMAL unless the preview path is pinned.
