@@ -1352,3 +1352,4 @@ Owner: core/design-system. All start after #16 lands (same components).
 
 ## 2026-12-18 · Needs judge on agreement writes in use, before SALES or PURCHASING ships (owner: whoever builds SALES/PURCHASING; source: NEEDS-1.2 sec INFO-1) — TRIPWIRE
 Today agreement writes are judged on paper only; paper never makes a module read-only. SALES and PURCHASING need `FINANCE.RECEIVABLES` / `FINANCE.PAYABLES`, so an agreement's feature decisions will matter in use. Before either ships, run the in-use needs judge (J-5 included) on agreement writes as well.
+- **Gate "gw" substring scan (from #143 sec LOW-4, owner new Mac):** risk-check-test's scan for "gw" matches inside ordinary words (the statute word "alongwith" tripped it). Make it match whole tokens or paths only, with a test, so quoted law text never trips the gate. Small, gate file (two seats).

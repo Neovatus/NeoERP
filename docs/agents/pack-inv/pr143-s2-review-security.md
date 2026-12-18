@@ -172,3 +172,66 @@ belongs in its own RISK commit with two seats, not in this PR.
   are `download1.fbr.gov.pk`, `lovdata.no`, `riksdagen.se`, `skatteverket.se` and `vero.fi`. There are no secrets.
   `checked_by` and `checked_on` are empty, and every row is `UNCHECKED`; the accountant check at go-live is a release
   gate.
+
+## Re-check
+
+**MERGE-READY-EXCEPT-FED**
+
+Re-checked my findings at head `cea23ec48` (fix commits `aa513dc78` red, `04588a9b6` green, `55f4549d8` docs). I
+read the code, data, pin and test diffs from `d8afc9954`. I took the builder's runs as reported (73 targeted tests,
+only the FED placeholder failing; arch 220/0; risk-check rc 0; risk-check-test 171/171) and did not re-run them.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1 | **Closed** | See below |
+| LOW-1 | **Closed** | `TaxReference.kt:103-107` |
+| LOW-2 | **Closed** | `SaleTypeText.same` |
+| LOW-3 | **Closed** | `TaxReference.kt:143` |
+| LOW-4 | **Deferred, accepted** | Backlog line in the report |
+
+### M1: closed
+
+- **A new value marks "no tax by design".** `TaxRateRule.NONE` was added. The load rule at `TaxReference.kt:91` makes
+  "empty `tax_code`" and "rate rule NONE" go together both ways.
+- **PK EXEMPT is now explicit.** For an unregistered buyer it answers PRIMARY `PK-ST-EXEMPT` plus an ADDITIONAL line
+  with NONE.
+- **The other countries had the same ambiguity, and it is fixed.** Every empty-code row is now NONE: NO, SE, DK, FI and
+  IS purchase rows for ZERO and EXEMPT, and the PK purchase rows. The Nordic countries ship only DOMESTIC, so they
+  have no profile holes.
+- **A load rule closes the holes** (`TaxReference.kt:108-125`). For each (profile, side) a release maps, every class
+  needs a PRIMARY line on every date from its start to its end. It also needs an ADDITIONAL line where any class has
+  one. An empty answer can therefore only mean "not mapped".
+- **Refusal is built in.** `requireTaxClassCodes` (`ReferencePack.kt:116`) throws `TaxMappingMissingException`, and the
+  README and KDoc say "never 0 %, never DOMESTIC".
+- **Tests and pins.**
+  - The tests are `everyClassAnswersEveryProfileAndSideItsCountryMaps`, `noTaxByDesignIsAnExplicitNoneLine`,
+    `aMissingMappingIsRefusedNeverDomestic`, `aClassMissingFromAMappedProfileIsRefusedAtLoad` and
+    `aNoneLineAndAnEmptyCodeGoTogether`.
+  - The Accounts code-existence test skips NONE rows (`row.taxCode?.let`), which is correct.
+  - The BASE pin line is unchanged. The six country pins were re-pinned before the freeze, which is allowed.
+
+### LOWs
+
+- **LOW-1: closed.** `TaxReference.kt:103-107` refuses an ADDITIONAL line that has no PRIMARY line of its key on any of
+  its dates. The fixture test is `anAdditionalLineWithoutAPrimaryIsRefusedAtLoad`.
+- **LOW-2: closed.** `SaleTypeText.same` (trim, then `equals(ignoreCase = true)`) is used both for the pairwise
+  uniqueness check at load and by `saleType()` (`ReferencePack.kt:145`). The fixture "Goods İ" against "Goods i" is
+  refused.
+- **LOW-3: closed.** `TaxReference.kt:143` refuses an amount of zero or less. Fixture row `-60` is refused
+  (`PkTaxReleaseTest.kt:103,124`).
+- **LOW-4: deferred, accepted.** The `gw` substring scan is left unchanged; it is a backlog line in the report, as I
+  recommended, to go in its own RISK gate commit.
+
+### New INFO
+
+- **R-1: classes mapped per jurisdiction are skipped by the M1 load rule.** None ship in 2026.6. When PK SERVICES
+  arrives, add the same rule per jurisdiction at load, not only in the release tests. Until then such a class answers
+  empty, and the consumer refuses (fail-closed).
+- **R-2: the serial rows moved to 2026-01-01** (`5da1358aa`, L-658). This rests on two points: no Finance Act 2026
+  footnote on serials 44, 56 and 57, and no claimed commencement date. Dates before 2026-01-01 still answer "rate not
+  set". The correctness seat should confirm that no amendment between January and June 2026 changed these serials,
+  because a wrong start date here back-dates a rate.
+- **R-3: SRO 648(I)/2013, on further tax for Third Schedule goods, is pending.** The correctness seat raised it, and it
+  waits for the same download approval as the FED rows. Treat it as a second merge blocker beside the FED placeholder.
+- **R-4: I-2 is still open.** It is due in the FED commit: `reference-pack-checksums.txt:10` ("until then its line
+  changes") and the PK manifest `PLACEHOLDER` line are still present.

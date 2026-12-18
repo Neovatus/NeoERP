@@ -225,3 +225,46 @@ M1 and the FED placeholder, the PR is merge-ready. Every other finding is LOW or
 - **I5. The PK REDUCED purchase rows carry `ITEM_SCHEDULE_SERIAL`.**
   - The input tax is what the supplier charged at the serial rate, so this is coherent.
   - ACC-SAL-TAX should still confirm that it never computes input tax at a different rate from the supplier's invoice.
+
+---
+
+## Re-check
+
+**Verdict: MERGE-READY-EXCEPT-FED-AND-SRO.** L2–L5 are fixed. M1 stays open by the coordinator's choice. One new LOW
+(R1) asks for the SRO wait to be blocked the same way the FED wait is.
+
+**What was read**
+- BE `origin/pack/pack-inv-s2` at head `cea23ec48`.
+- `git diff d8afc9954..cea23ec48`:
+  - `ReferencePack.kt`, `TaxReference.kt`, `TaxReferenceTypes.kt`;
+  - `TaxClassReleaseTest.kt`, `PkTaxReleaseTest.kt`;
+  - the PK and Nordic `tax-class-codes.csv`, the README, `define.md`;
+  - `s2-report.md:131`.
+- I recomputed the SHA-256 of every data file, and all match their manifest lines.
+- BASE is still untouched (empty diff).
+
+| Item | Result | Evidence |
+|---|---|---|
+| L2: test 16 covers the serial rows | **Fixed** | New `scheduleSerialRateRows(country)` (`ReferencePack.kt`). `TaxClassReleaseTest.everyPkListRowCitesItsSectionOrSchedule` adds the serial rows, and asserts in its one assertion that some are present (`sources.any { it.first.startsWith("serial ") }`) |
+| L3: the EXEMPT row | **Fixed, and stronger than asked** | `PK/2026.6/tax-class-codes.csv:20-21`: EXEMPT UNREGISTERED_BUYER has PRIMARY `PK-ST-EXEMPT` plus an explicit ADDITIONAL line with no code and `rate_rule NONE`. That row cites s.13 and says that s.3(1A) does not reach it. Profiles are now complete by rule: the load check in `TaxReference.validate` refuses a class that misses a mapped (profile, side) or ADDITIONAL line. "No tax" is an explicit `NONE` line, and an empty code must go with `NONE`. `requireTaxClassCodes` throws `TaxMappingMissingException` and never falls back to DOMESTIC. The README states this. Tests: `everyClassAnswersEveryProfileAndSideItsCountryMaps`, `noTaxByDesignIsAnExplicitNoneLine`, `aMissingMappingIsRefusedNeverDomestic`, `aClassMissingFromAMappedProfileIsRefusedAtLoad`, `aNoneLineAndAnEmptyCodeGoTogether` |
+| L4: stale text | **Fixed** | `TaxReferenceTypes.kt:12-13` now reads "DOMESTIC and, for PK, UNREGISTERED_BUYER". `define.md:191` and `:204` carry "(superseded by the S2 build decisions in §5 …)" |
+| L5: the further-tax base | **Fixed** | `PK/2026.6/tax-class-codes.csv:15` `notes`: "4 % of the value of supply (s.3(1A) ""of the value""), not the retail price of the PRIMARY line (s.3(2)(a))". Its `source` already quotes s.3(1A) p.28. The README says "4 % of the value of supply" |
+| M1: SRO 648(I)/2013 | **Open, by choice** | Recorded only in `s2-report.md:131` ("Pending SRO quote"). The row, its notes and the tests do not say so (R1) |
+
+**R1 (LOW, new). The SRO wait has no mechanical guard.**
+- **The gap:**
+  - The FED wait fails a placeholder test. The SRO wait lives only in the report.
+  - `tax-class-codes.csv:15` has no "pending SRO quote" note. `PkTaxReleaseTest.furtherTaxIsAddedForAnUnregisteredBuyerOnEveryTaxedGoodsClass`
+    still asserts the THIRD_SCHEDULE line as settled.
+  - If the FED quotes land first, the placeholder goes green, and 2026.6 could freeze with the open row.
+- **Fix:** either:
+  - add a second placeholder test, for example `pkPlaceholderSro648IsQuoted`, that fails until the THIRD_SCHEDULE
+    further-tax row cites SRO 648(I)/2013 or is removed; or
+  - at the least, put "pending SRO 648(I)/2013 quote" in that row's `notes` and in the PR title or body beside the FED
+    block.
+
+**Outside the re-check scope (INFO).**
+- L-658 moved the serial rows to start on 2026-01-01 (`aSerialRateHoldsFromTheEditionStartAndNotBefore`). The PK
+  purchase rows now quote s.7(1), p.37.
+- Neither change was in my L2–L5 list, so I did not review them. The person who checks the rows should still confirm
+  that the "as amended up to 30th June, 2026" serial rates held from 2026-01-01.
