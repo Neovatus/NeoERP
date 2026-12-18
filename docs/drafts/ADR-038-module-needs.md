@@ -565,7 +565,7 @@ verified: that no vendor has an "or" prerequisite; any law on how long records m
 - Recommended: **(b).** A warehouse or a business that keeps books elsewhere can still count stock; the money side switches on when Accounts does.
 
 **Q2. When a customer stops a module, can they still look at its data, and for how long?**
-- Facts: today a stopped module shows nothing at all, but nothing is deleted. Customers must keep their records for years under bookkeeping law. HR and Payroll hold personal data, which data-protection law says must not be kept open without limit, and which we may have to delete or return when the service ends (the exact legal text is still to be checked).
+- Facts: today a stopped module shows nothing at all, but nothing is deleted. Customers must keep their records for years under bookkeeping law. HR and Payroll hold personal data, which data-protection law says must not be kept open without limit, and which we must delete or return, at the customer's choice, when the service ends (GDPR Art. 28(3)(g), checked at the official text).
 - Options: (a) as today: off means no access; (b) read-only with no end; (c) read-only for a fixed time, then a full export is handed over and the module is switched off.
 - Recommended: **(c), 90 days**, with the length checked against the law before it is final.
 
