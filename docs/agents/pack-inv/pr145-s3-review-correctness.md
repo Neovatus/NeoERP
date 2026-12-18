@@ -206,3 +206,118 @@ are skipped, and a non-digit number is in no range.
 3. Do the SE BAS 2026 read, add the SE row and V85-shape template account, re-hash the manifest, and drop the
    placeholder.
 4. Run the money invariants on the stack at the merge, after step 3.
+
+## Re-check 1
+
+**MERGE.** The fix round closes MEDIUM-1 and LOW-1 to LOW-5, and LOW-6 is acceptable as documented. The SE provision on
+1469 is right. What remains is small:
+
+- R1-1 is a textual conflict with develop (#143), resolved in the merge commit.
+- R1-2 and R1-3 are docs-only LOWs. The lead can do them at the merge, so no re-review is needed.
+
+The targeted run must be repeated on the merge result (workflow step 8). Then run the money invariants on the stack.
+
+- **Reviewed:** BE `origin/pack/pack-inv-s3` at `1ac001150`, against `7f2d9c816` (7 commits, 17 files).
+- **How:** read only, with no Gradle. I recomputed the 5 delta files' hashes and all match `MANIFEST.txt`. Merge
+  simulated with `git merge-tree` against `origin/develop` `88c6db292`.
+
+### 1. MEDIUM-1: closed
+
+- **Fix:** `Pack2026_6Inventory.kt:297` now also requires both of these:
+  - `a.template_ref = t.code || '@' || t.version || ':' || a.number`, which is the company's own chart version, in the
+    2026.5 form;
+  - `a.subtype = ?`, the published row's subtype, which `templateRole` returns.
+- **Effect:** an account the company added or imported (`template_ref` NULL) can no longer qualify.
+- **Regression test:** `Pack2026_6MigrationTest.anAccountTheCompanyAddedOrMappedElsewhereGetsNoRole`. The NO_ADDED
+  company renumbers the template's 2960 and adds its own 2960 "Accrued bonuses" with no `template_ref`. The report
+  shows red mapped it (`(2960, 2026-10-06)`) and green maps nothing. The same test covers the already-mapped guard
+  (NO_MAPPED keeps `DEFERRED_INCOME`).
+- **Still green:** tests 4 and 5 (NO 1498, DK 1490; PK, FI and IS left alone), so the `template_ref` format matches
+  what create-books writes.
+- **Docs:** they now say "the chart's own and untouched", in `chart-and-used-for.md` and the API § V99.
+
+### 2. LOWs
+
+| Finding | Status | Evidence |
+|---|---|---|
+| LOW-1 locks | Fixed | `:52` adds `accounts_setups`, `accounts` and `coa_template_accounts` in SHARE ROW EXCLUSIVE, as 2026.5. |
+| LOW-2 tripwire | Fixed | `PreparedLine` added to `Pack2026_6Test`. |
+| LOW-3 whole-chart check | Fixed, stronger than asked | `DimensionRulesMigrationTest` keeps the V98 checks, then migrates to the head. It asserts that the only column changes are `+item` on the accounts mapped to the three cost roles (at least one must change), and that the resolver equals the column on every account. |
+| LOW-4 rollback | Fixed | A rule-12 paragraph is in API § V99 and in `notes.md`, which was re-hashed. |
+| LOW-5 role countries | Fixed | V99 `roleCountries` (`:126-135`) checks set equality, and `PackLoaderDatabaseTest` compares the set too. |
+| LOW-6 NO 2026.1 books | Left, explained: **acceptable** | They fail closed (`ROLE_UNMAPPED`). V99 logs them (`leftAlone`, ids only). Their 1490 has `template_ref NO@2026.1:1490`, is an ASSET with control NONE, and can be mapped in one step in the role editor. 2026.1 is retired, and only dev books can sit on it (dev: no legacy constraints). A versioned mapping row would have no source. |
+
+Also new, and a good addition: `leftAlone` plus logging in V99 meet Define §7 rule 6's "listed". Its test,
+`v99ListsTheCompaniesItLeftAlone`, was red and then green.
+
+### 3. SE `INVENTORY_PROVISION` = 1469: the right account
+
+- **BAS source:** WS `docs/reference-sources/bas/README.md` quotes BAS 2026 p 5, group 14: "1469 Förändring av lager
+  av handelsvaror". The same quote lists 1466 "Nedskrivning av varor VMB" (VMB only) and 1490 "Övriga
+  lagertillgångar" (other inventory, not a provision).
+  - I could not render the PDF here (no `pdftoppm`), so I checked the README excerpt and the recorded SHA-256, not the
+    page itself.
+- **Define rule:** Define §4.4 item 2 says that if BAS lists 1469, 1469 is used as a BAS account with its BAS name and
+  BAS as the source. BAS lists it, so this follows the rule.
+- **Swedish practice:** a 14x9 "förändring av lager" account is where inventory write-downs (inkurans) are credited
+  against the stock.
+- **The added row:**
+  - It is copied from BASE 1490: ASSET, INVENTORY_PROVISION, CREDIT, control NONE, `branch`.
+  - It sits under SE header 14; V99 refuses the copy if the header is missing.
+  - It gets its own BAS names and source, KTYP T, and the SRU columns empty with a `none:` source.
+  - The balance-sheet layout already maps it: `BS_NORDIC_SE` maps `ASSET INVENTORY_PROVISION` to `CURRENT_ASSETS`
+    (`V13__a3_year_end.sql:300`).
+  - Tests: test 3 asserts SE 1469. `aNewSeCompanyGetsTheProvisionOn1469AndNo1490` proves that new SE books map it and
+    have no 1490.
+  - The count changes are honest: SE 274→275 (×2), posting accounts 207→208, and the `PlatformChartTemplatesTest`
+    re-pin.
+- **Scope note (INFO):** 1469 is BAS's account for *trade goods*. Write-downs of raw materials (1419) and finished goods
+  (1459) will also land on 1469 through the one role. That is acceptable for now. A per-category write-down account is
+  an INV-5 / ACC-ITEM-LINES question.
+
+**Missing SRU code: not a merge blocker, but a statutory gap that needs a record.**
+
+- **What happens now:** with no SRU, `SiePreflight.kt:101-110` warns `SIE_SRU_MISSING` and names 1469 as soon as it has
+  a balance. It warns; it does not block. So the INK2R SRU file would leave out 1469's credit balance, and the
+  inventory field (the 1460 interval is 7243) would be reported *gross* of the write-down.
+- **Why it can wait:** no SE customer is live, and existing SE books do not get 1469.
+- **R1-3 (LOW):** add the record. See R1-3 below.
+
+### 4. P-41: correct
+
+The P-41 row in `hosting-and-go-live-requirements.md:68`:
+
+- carries the S2 report's "SRO 648 decision" gate text, which the builder handed to the coordinator;
+- matches WS `docs/backlog.md:1358`. SRO 692(I)/2019 is the amendment the S2 correctness review found.
+  SRO 1223(I)/2021 rows 14 and 15 are in WS `docs/reference-sources/fbr/`;
+- uses a number that is unique on every `origin/*` ref (only this branch has P-41);
+- names the gate "Before any PK customer goes live", status Open.
+
+**INFO:** the S2 text also said that today row 15 charges 4 % further tax with no exclusion. One clause saying so would
+make the row self-explanatory.
+
+### 5. Against #143 (S2, merged at `88c6db292`)
+
+| # | Severity | Finding | Fix |
+|---|---|---|---|
+| R1-1 | Merge chore | `docs/risk-paths.txt` has a textual conflict. develop keeps the S1 parity line and adds S2's `TaxClassCodesDatabaseTest` line; S3 replaces the parity line with its three test lines. | In the merge commit: drop `SharedReferenceParityDatabaseTest`, and keep S2's `TaxClassCodesDatabaseTest` and S3's `PackLoaderDatabaseTest`, `ReferencePackLockstepTest` and `Pack2026_6MigrationTest`. |
+| R1-2 | LOW (docs) | `shared/reference-pack/README.md:63` still says "0. Before S3 merges, a new BASE release adds no role and no unit". That is the closed rule-11 exception, a leftover S3 did not update. | Replace it with: "A BASE release that adds or changes a role or a unit ships in the same PR as the Accounts migration that loads it by name (rule 11)." |
+| R1-3 | LOW | The SE 1469 SRU codes are only in `s3-report.md` "Left". There is no gate row and no backlog line. | Add a row to `hosting-and-go-live-requirements.md` (e.g. SE launch: "1469 INK2R/NE SRU codes quoted from the BAS SRU kopplingstabell before an SE company files INK2 with a 1469 balance; until then the SIE preflight warns `SIE_SRU_MISSING`"). Or add the codes now from the interval table if the lead reads it. |
+
+**No semantic conflict.** I checked these points:
+
+- S2 does not touch the BASE folder. BASE 2026.6 is still pinned `f799e9d9…`, as V99's `reference.csv` names.
+- S2 adds only country releases (DK, FI, IS, NO, PK, SE 2026.6) to `RELEASES.txt`. The lockstep test, `loadBaseRelease`
+  and `PackLoaderDatabaseTest` read BASE only.
+- `TaxClassCodesDatabaseTest` reads tax packs, which V99 does not touch.
+- `verify-test-floor.txt`, `risk-check.sh` and `ReferencePack.kt` auto-merge. The merged floor file holds both sets of
+  `class=` lines and no parity line.
+
+### INFO
+
+- **Existing SE books.** "Existing SE books get `INVENTORY_PROVISION` once they add 1469" (API § V99, `notes.md`)
+  reads as automatic. In fact the company adds 1469 through `POST /accounts` with a `likeAccountId` from group 14, then
+  maps the role in Used for. The copied subtype and control come from the account they choose to copy, and must be
+  control NONE for the role. One sentence saying this would help the App lead's user-guide line.
+- **The `leftAlone` log.** It exists only in the Flyway start-up log. Keep a copy of the stack's V99 log lines with the
+  merge record.
