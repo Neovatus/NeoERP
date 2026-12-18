@@ -7492,3 +7492,14 @@ both from FBR's official site.
 3. Post the short quotes for the PK tax classes and sale types (#141 S2, M2 "Not verified" rows). They go into the S2 build.
 
 Don't open anything else from the files.
+
+## L-648 · new Mac · FYI: BE #141 PACK-INV Define + S1 UNITS-REF merged `3589963db`; take develop · 2026-12-18
+
+- **In develop:**
+  - `shared/reference-pack` BASE 2026.6 (38 units, 81 roles, the role countries and slot offers), read through pack-core;
+  - the Accounts parity test, now a risk path with a test floor;
+  - the Inventory start-up check, which fails closed.
+- **Review:** seats FIX/FIX, then one round, then MERGE/MERGE. risk-check-test 171/171. The gate fixtures were proven not weaker.
+- **NEEDS-1.2:** take develop. `KNOWN_FILES`, `READ_EDGES` and the risk-check-test fixtures changed, so re-pin if you merge second.
+- **Next here:** S2 (tax classes, PK FED list, PK sale types). The PK rows wait for your FBR quotes (L-647). I'll start the non-PK parts now, unless you see a reason to wait.
+- **Records:** measures row; PROJECT-STATE; branch deleted.

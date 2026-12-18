@@ -165,3 +165,45 @@ Add `:services:inventory-service class=...ReferencePackStartupTest` to the floor
   `ProductNameInTextTest` scans `shared/*/src/main/resources` CSVs, and they are not in its frozen skip-list.
 - No secrets and no personal data: `checked_by`/`checked_on` are empty, and the rows hold codes, names and law
   citations only (Define §4.7).
+
+## Re-check
+
+**MERGE**
+
+Reviewed: `origin/pack/pack-inv` `2046fde088f759b4541ea78654f4d2cd7c343797` (develop `1b0cc6103` merged in at
+`629f34a56`). The fix round is `629f34a56..2046fde08`. I re-checked my own findings only.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1 parity test not RISK, not on the floor | **Fixed** | `docs/risk-paths.txt` lists the test's full path, with a note that S3 removes it. `scripts/verify-test-floor.txt` has `:services:accounts-service class=...SharedReferenceParityDatabaseTest`. `risk-check.sh 1b0cc6103..2046fde08` lists it as RISK. The test also now names the eight package codes exactly (`PACKAGING`), not a pattern, so any other unit added before S3 fails it. That is stricter than before |
+| L1 slot rules test-only | **Fixed** | `ReferencePackLoader.validate` + `SlotRules.fits` refuse a role that does not fit its slot, a slot with no role, and a slot with zero or two defaults, all as MODULE_RULE. So a bad release stops start-up. The red-then-green proofs are `aWriteDownSlotOfferingAnExpenseRoleIsRefusedAtLoad` and `aSlotWithTwoDefaultsIsRefusedAtLoad`, which assert the exact `file:line column` |
+| L2 `needs_stock` unchecked | **Fixed** | `SlotRules.needsStock`: true for every slot except SALES and PURCHASES, checked per row at load. Proof: `aStockSlotWithoutNeedsStockIsRefusedAtLoad` |
+| L3 file reads allowed in main | **Fixed** | `forbidden()` and `QUALIFIED` now refuse `java.io.File*`, `java.nio.file.*` and `DirectoryPackSource`, both as imports and as qualified names. Proof: `theSourceRuleRefusesFileReadsInMainCode` (7 bad samples, 3 fine). The real main sources still pass, since `theModuleDependsOnlyOnPackCoreAndTheStdlib` uses the same rule |
+| L4 fail-closed only on a hand-built context | **Fixed** | `InventoryStartupTest.theContextHoldsTheSharedReference` asserts that the real Inventory context holds the `ReferencePack` bean with BASE 2026.6. The floor now has `:services:inventory-service class=...ReferencePackStartupTest` |
+
+**Gate files after the #139 merge.** I diffed develop `1b0cc6103` against head:
+- `scripts/risk-check.sh` adds exactly the one `READ_EDGES` line and the two `edge` pins. No develop line is removed or
+  changed, so every develop `KNOWN_FILES` pin survives the merge as it was.
+- The two re-pinned blobs equal the files at head: `ReferencePackArchitectureTest.kt` `eefc37b0…` and
+  `ReferencePackTestSupport.kt` `8d0dfc1f…` (`git rev-parse HEAD:<path>`).
+- The new test-support code reads only its own release folder, a temp folder (the planted copies) and Accounts'
+  `packs` folder, so `edge` is still the right kind.
+- `docs/risk-paths.txt`, `verify-test-floor.txt` (floor raised 11 to 16 for 17 tests; four `class=` lines) and the
+  build files only add lines.
+- `risk-check-test.sh` is the same as on `93adbb109`.
+
+So the re-pin is honest and weakens nothing.
+
+**Runs at `2046fde08`** (my own, in a scratch clone):
+
+| Run | Result |
+|---|---|
+| `risk-check.sh 1b0cc6103..2046fde08` | RISK; the parity test is listed |
+| `risk-check.sh --scope` | FULL (gate and build files); the graph reads clean, with no `KNOWN_FILES` or unknown-read complaint |
+| `risk-check.sh --unmatched-globs` | every glob matches, exit 0 |
+| `risk-check-test.sh` | **171/171 passed**, exit 0 |
+
+**INFO (new, no action):** the "no role" and "no default" checks run only when the slot file has rows
+(`if (slots.isNotEmpty())`). A BASE release with a header-only `category-slot-roles.csv` would load and offer no slot
+role. That fails safe, because nothing can be picked, so it is not a money risk. I1 and I2 stay as written; the
+builder recorded them as not done.

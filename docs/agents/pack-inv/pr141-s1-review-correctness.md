@@ -152,3 +152,42 @@ BE `docs/agents/inventory/inv-1-define.md` D6. Read only, no Gradle; data compar
   and `docs/database/db-design.md` §8a.
 - **User guide:** none, with the reason given: there is no screen, route or payload change.
 - **Listed in the report:** yes (`s1-report.md`, "Docs pages").
+
+## Re-check
+
+**MERGE.** All four findings are closed. No new finding.
+
+Read at BE `origin/pack/pack-inv` `2046fde08` (fetched again), diffed against my first read `93adbb109`. Fix round:
+red `10beca253`, green `02bfea7c4`, docs `94014e129`, report `2046fde08`; `origin/develop` `1b0cc6103` merged at
+`629f34a56`. No Gradle: the counts are the builder's.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1 rule 11 text | Closed | `docs/agents/pack-inv/define.md:483-484` adds N1's sentence: "No other BASE release may add a role or a unit before S3 merges". README `shared/reference-pack/README.md:49-51` (rule) and `:61` (step 0 of "Adding a release") |
+| M1 exact codes | Closed | `SharedReferenceParityDatabaseTest.kt:50-51` asserts against `PACKAGING` = the literal eight codes (`:56`), no longer derived from the X pattern. Any other added unit, X-code or not, now fails |
+| L1 never reused | Closed | `ReferencePackTestSupport.kt` `codeProblems` / `meaningChanges` compare each role's `allowed_types` (as a set), `normal_balance`, `control_kind` and `needed_from` across consecutive BASE releases. Green proof `ReferencePackReleaseTest.aRoleReusedWithAnotherMeaningInALaterReleaseIsCaught` (planted 2026.7 flips `ACCRUED_PURCHASES` to DEBIT) |
+| L2 README provenance | Closed | `shared/reference-pack/README.md:23-26` now matches the data |
+| L3 floor line | Closed | `scripts/verify-test-floor.txt` adds `:services:accounts-service class=…SharedReferenceParityDatabaseTest` and `:services:inventory-service class=…ReferencePackStartupTest` |
+
+**Beyond my findings, checked:**
+- **Slot rules now run at load.** They moved to `ReferencePackLoader.validate` and `SlotRules`: fit, one default per
+  slot, `needs_stock`. Three planted-refusal tests cover them. They match Define §4.2 and the earlier test 6/7 logic,
+  and now fail Inventory's start-up too.
+- **Main code is class-path only.** The architecture rule now refuses `java.io.File`, `java.nio.file` and
+  `DirectoryPackSource`, with its own test.
+- **The real Inventory context holds the reference.** `InventoryStartupTest.theContextHoldsTheSharedReference` checks
+  that the real Inventory context holds the bean with BASE 2026.6.
+- **The parity test is a risk path** (`docs/risk-paths.txt`).
+
+**Release data and pins are unchanged.** There is no diff under `shared/reference-pack/src/main/resources` or
+`src/test/resources` since `93adbb109`.
+
+**`KNOWN_FILES` is re-pinned** (`scripts/risk-check.sh:492-493`). Both pins equal the current blob SHAs:
+`eefc37b0…` and `8d0dfc1f…`.
+
+**The develop merge broke nothing here:**
+- `git merge-tree 93adbb109 1b0cc6103` is clean.
+- The merge (NEEDS-1.1, #139) touches no Accounts main code, Inventory, `src/main/resources`, settings, floor or
+  risk-check file.
+- `git diff 1b0cc6103 origin/pack/pack-inv` lists only this PR's own files.
+- The merge's `docs/risk-paths.txt` lines (NEEDS-1.1) sit apart from this PR's lines.
