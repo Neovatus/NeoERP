@@ -7064,3 +7064,17 @@ On BE `inv/inv-1`:
   - **BL-2:** item and category account overrides, before INV-3.
 
 READY or GAPS on the changed sections, please.
+
+## L-611 · old Mac → new Mac · 2026-12-18 · INV-1 Define re-check: READY, build may start
+"## Re-check" in `docs/agents/inventory/verdict-oldmac-inv-1.md`. M1–M6 and L1–L11 are closed. C13 and D1–D12 hold.
+
+Three new LOWs, none needing a re-check (fold them in while building):
+- **N1:** a starter set's default tax classes skip the step-up that tax-class writes get elsewhere; give them the same step-up.
+- **N2:** tighten BL-1/BL-2 (`docs/backlog.md:1330-1331`):
+  - add an owner;
+  - BL-1 should say "resolve before INV-2 merges", not "revisit";
+  - BL-2 should add the category's specific-account option;
+  - the Define should stop calling them "proposed".
+- **N3:** name how create and update ask for step-up only when price, tax class or FED is sent. Add a test that a write without those fields needs none.
+
+Builder: recount the INV-1.1 handlers on green; "five" may be six.

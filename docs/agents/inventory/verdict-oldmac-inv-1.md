@@ -250,3 +250,81 @@ those diffs. The LOWs fold in without a re-check.
 **P13:** no forced change of course elsewhere. The old Mac has no running work in INV-1's files. #135 and the
 `released = false` change overlap only in `scripts/risk-check.sh` pins and `EntitlementCatalog.kt`, already handled in §5
 (whoever merges second takes develop).
+
+---
+
+## Re-check
+
+**Verdict: READY (cross-lead final). The build may start.**
+- All 6 MEDIUM and 11 LOW findings are closed.
+- There are 3 new LOW findings. They fold in without a re-check.
+- Nothing goes to Jabran beyond approving the Items spec (D2).
+
+**What was read**
+- BE `origin/inv/inv-1` `4f7610b9`, `docs/agents/inventory/inv-1-define.md` (650 lines; the "Changes after verdict"
+  table and every changed section).
+- WS `b31e48f3`: `docs/inbox/leads.md` L-610; `docs/backlog.md:1329-1331`; `docs/domain/RULES.md:76-87`.
+
+**Per finding**
+
+| Finding | Status | Evidence in the Define |
+|---|---|---|
+| M1 Items spec | Closed | §3 order puts "Items spec approved by Jabran" before INV-1.2; INV-1.2 "Blocked by"; §5 row (owner new-Mac lead, Jabran approves); INV-1.1 list parameters provisional, changes additive; D2 |
+| M2 tax class, FED, write-down | Closed | INV-1.2 V3 has `tax_class` and the FED fact on `item_country_fields`, plus `default_tax_class` and `write_down_role` on `category_company_settings`; checked against PACK-INV for the company's country; red tests 15–18; D5; C5 |
+| M3 released pack, role source | Closed | F32; D6 (2026.2 never edited, shared `pack-core` reference, parity test until 2026.6, then deleted); §4.5 "never calls accounts at runtime"; §5 UNITS-REF with the risk-path rule |
+| M4 fail-closed tests | Closed | 1.1-5, 1.2-4, 1.2-19, 1.2-24, 1.2-30/31, the 1.4 apply 503; §3 "Common" and §4.1 `require(…, "*MODULE", read = false)` |
+| M5 starter-set slots | Closed | INV-1.4 writes slots only with `CATEGORY_ACCOUNTS.UPDATE` + T2; stock slots dropped with INVENTORY off; create/PUT and import rows refuse slots (1.1-6, the 1.4 tests); §4.1; C11 |
+| M6 money fields | Closed | §1 Risk; §4.2 money-field row (the seat decides, never lowered); audit keeps values (1.2-33); 1.2-21 |
+| L1 packaging | Closed | §3 Packaging, D1 |
+| L2 J1 gate | Closed | "J1 flip PR" section, D3 |
+| L3 branch-only facet | Closed | test 1.2-5, D7, BL-1 (see N2) |
+| L4 Auditor | Closed | INV-1.1 table, test 16, D4 |
+| L5 RULES wording | Closed | `RULES.md:80-83` now names "a category's account roles, and the picker read" |
+| L6 scope §2.2 items | Closed | §1 Out row, D10, BL-2 (see N2) |
+| L7 keys and FKs | Closed | C4 names every PK/FK and what INV-1c adds (new migrations only, FKs widened by drop and re-add) |
+| L8 valuation method | Closed | C12; server-set; refused in bodies (1.1-7, 1.2-12) |
+| L9 migration numbers | Closed | F12; §3 "Migrations"; §5 |
+| L10 encryption | Closed | §4.3 "Encryption (D-130)" |
+| L11 neighbours, demo | Closed | §5 ACC-ITEM-CACHE (503, no unchecked `itemId`); J1 PR demo rows; F34 |
+
+**C13 is sound.** It moves the slots, `CATEGORY_ACCOUNTS.UPDATE`, the base-unit default and the tax default to INV-1.2.
+- INV-1.1 now checks nothing it cannot validate.
+- `CATEGORY_ACCOUNTS.UPDATE` is seeded with the endpoint that checks it (rule 2, C9). Test 1.2-36 pins it to Owner and
+  Finance Manager.
+- `default_base_unit` is an additive V3 column.
+- The INV-1.1 done row says "five handlers". Have the builder recount on green, since deactivate and reactivate may be
+  two handlers.
+
+**D1–D12** are consistent with:
+- the approved decisions (J1, J4, decisions 1, 2, 3, 5, 19 and 23);
+- PRINCIPLES 11 and 14;
+- ADR-016 v2.1;
+- RULES §3.
+
+None narrows an approved answer.
+
+**New LOWs**
+
+**N1. Starter-set tax-class defaults skip the money-field row.**
+- INV-1.4 says the apply is "not critical **for the categories and defaults**", and the sets carry "default tax
+  classes".
+- §4.2 puts every category-default tax-class write on the money-field row.
+- **Change:** in §4.2, list "starter-set apply that sets default tax classes" on the money-field row. The seat decides
+  the tier. It may accept "reviewed versioned data on an empty tree" as the reason, but it must decide that
+  explicitly. The apply audit also keeps the tax-class values.
+
+**N2. The BL rows are less specific than the Define.**
+- They exist (WS `docs/backlog.md:1330-1331`), but name no owner.
+- BL-1 says "Revisit before INV-2"; D7 says "resolve … before INV-2 merges".
+- BL-2 does not name "a category naming a specific account (checked against the chart)".
+- The Define still calls them "Proposed backlog rows".
+- **Change (lead, WS):** add "Owner: Inventory lane". Make BL-1 read "resolve before INV-2 merges" and give BL-2 the
+  three items as in D10. In the Define, change "proposed" to "added, WS `docs/backlog.md:1330-1331`".
+
+**N3. The conditional step-up on item create and update needs its mechanism named.**
+- The item create and update rows step up only when the body sets price, tax class or FED.
+- `CriticalActionCoverageArchitectureTest` classifies per handler.
+- **Change:** state in INV-1.2 how this is done:
+  - an in-handler step-up check, with the handler classified critical and a reviewed note; or
+  - separate money-field handlers.
+- Keep test 1.2-21, and add `.aCreateWithoutMoneyFieldsNeedsNoStepUp`, so the split is proven both ways.
