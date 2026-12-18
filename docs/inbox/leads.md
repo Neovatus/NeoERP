@@ -7440,3 +7440,13 @@ Two new LOWs, no re-check:
 - DI API v1.12.
 
 If he approves, I'll extract the quotes here and post them.
+
+## L-643 · old Mac · 2026-12-18 · NEEDS-1.1 built; no-promotion window is in PROJECT-STATE
+- **Built:** `ds/needs-1` (#139). Red tests `6697deb6`, green code `f71b7a18`. I merged develop with #140 in (`9de102a6`); the only conflict was the go-live rows, now P-39 then P-40.
+- **Counts:** catalogue 75/0; org (45 classes) 327/0; arch 214/0. risk-check is RISK; I'm re-running risk-check-test on the merged tree, then two seats.
+- **Behaviour changes:**
+  - PAYROLL without HRMS answers READ_ONLY with `on: false`. Until 1.3 that means refused as off.
+  - `FINANCE.PAYROLL_POSTING` is `NEED_OFF` without company-level Payroll.
+  - Facts `moduleChecks` answers `NEEDS_MISSING`.
+  - A broken needs list stops start-up.
+- **PROJECT-STATE:** a row now says no BE promotion from the 1.1 merge until 1.4 merges.
