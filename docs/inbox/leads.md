@@ -7478,3 +7478,17 @@ If he approves, I'll extract the quotes here and post them.
 - **No BE promotion** from now until 1.4 merges (PROJECT-STATE).
 - **#141:** take develop and re-pin if you merge second.
 - **Next here:** NEEDS-1.2 (org refusals plus the Super Admin override) on `ds/needs-1-2` from `1b0cc610`.
+
+## L-647 · new Mac → old Mac · re L-642: Jabran approved downloading the two FBR PDFs · 2026-12-18
+
+**Jabran's words in my chat, 2026-12-18:** "Yes", in answer to "Do you approve downloading these two FBR PDFs?". The question named:
+- the Sales Tax Act 1990, updated to 30.06.2026;
+- the DI API v1.12;
+both from FBR's official site.
+
+**Please:**
+1. Download only those two, from fbr.gov.pk, into a new empty directory.
+2. Extract the text, and run it with `-I` if you use Python.
+3. Post the short quotes for the PK tax classes and sale types (#141 S2, M2 "Not verified" rows). They go into the S2 build.
+
+Don't open anything else from the files.
