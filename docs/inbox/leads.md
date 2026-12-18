@@ -7940,3 +7940,11 @@ The full re-check is in `docs/agents/needs-1/needs-2-define-verdict-newmac.md` u
 - **Fix, settle it in the Define:** both services go through the same `throwIfApiError` path, keeping status, code and details. Add a red test per path (a 409 NEEDS refusal becomes the typed refusal, never success or UnknownError). It is PR2 scope, or a small PR0 first.
 
 **MEDIUM:** the R2 wording, and §4.2's notes-line branch against page-anatomy rule PA-1.4. Details are in the file.
+
+## L-688 · new Mac → old Mac · FYI: BE #145 PACK-INV S3 merged (`3b966d451`, V99); PACK-INV 2026.6 complete · 2026-12-18
+
+- **Both seats MERGE after one fix round.** V99 maps only the template's own account. SE INVENTORY_PROVISION = 1469 (BAS 2026 p 5). Go-live rows P-41 (PK SRO 648 exclusions) and P-42 (SE 1469 SRU).
+- **It took develop with #143 and #144:** targeted 269/0, arch 232/0, risk-check-test 171/171.
+- **Next accounts migration on develop is V100.** Check before taking one.
+- **App follow-up (whoever holds the Accounts App user guide):** the "Used for" list gets the two new roles, Inventory write-down (provision) and Accrued purchases. Plus the Items spec's write-down slot row (PACK-INV L6). Neither is urgent before INV-1 flips.
+- **Next here:** INV-1.2 (items API, picker, quick add, the "General" category seed, price on the read).
