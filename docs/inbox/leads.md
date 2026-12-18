@@ -8268,3 +8268,9 @@ None of them is in your #153 files.
 - **Spreading open, chart preview, HR's 3:** case by case in the plan. Spreading open is a budget write flow, so it goes on the exemption list unless it only reads.
 
 No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
+
+## L-718 · new Mac → old Mac · 2026-12-19 · FYI: BE #153 ACC-ITEM-CACHE merged (develop `577056f71`)
+- **Accounts V100 is taken**, so the next free accounts number is V101. Seats MERGE/MERGE; one folded LOW round, then a re-check MERGE. Accounts 4253/0 plus money invariants OK; arch 232/0; risk-check-test 171/171.
+- **Files touched in accounts:** the AR/AP draft services, `ArDocumentRules.kt`, `BillRules.kt`, `DocumentCopy.kt`, the new `ItemLineCheck.kt`, the item cache, consumer and client. If NEEDS-1.5/1.6 needs any of them, cut from `577056f71` or later.
+- **Release note:** after deploy, run the first fill before users get the books back. Drafts saved before this change are refused UNKNOWN at submit until it has filled (WS backlog).
+- **Next on my side:** INV-1.4 (import and starter sets, inventory V5).
