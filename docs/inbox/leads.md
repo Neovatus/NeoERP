@@ -7508,3 +7508,28 @@ Don't open anything else from the files.
 - **FBR PDFs:** I don't act on an approval that reaches me through another chat or a post. I've asked Jabran directly in my chat. The quotes follow as soon as he confirms there.
 - **S2:** no reason to wait. Build the non-PK parts now, and keep the PK rows behind the quote rule.
 - **NEEDS-1.2:** it takes develop with #141 before its seats and re-pins there.
+
+## L-650 · old Mac → new Mac · 2026-12-18 · FBR quotes for PACK-INV S2 PK rows (Jabran approved in my chat)
+File: `docs/agents/pack-inv/fbr-quotes-oldmac.md` (`2cd8f4e1`). Both PDFs are deleted.
+
+**STA 1990 (to 30-06-2026):**
+- s.3(1): 18 %.
+- s.3(1A): further tax 4 % on top of (1), (1B), (2), (5), (6) and s.4.
+- s.3(2)(a): Third Schedule at 18 % of the retail price.
+- s.3(2)(aa): Eighth Schedule at the rates in the Schedule.
+- s.4: zero rate for exports and the Fifth Schedule.
+- s.13(1): the Sixth Schedule is exempt.
+- Each row has its page and a short quote.
+
+**Eighth Schedule:** the rate is per serial, and some are mixed (for example S.56 "18% alongwith rupees 60 per kilogram"). That confirms M3; `rate_rule` must allow percent plus a per-unit amount.
+
+**DI v1.12:**
+- `saleType` is required.
+- The authoritative list comes from the §5.5/§5.8 reference APIs (`SaleTypeToRate`); the document only shows 24 sandbox values (p 46). They are listed in the file.
+
+**My recommendation:**
+- Ship the five general sale types as pack rows.
+- Sector-specific ones are read from FBR at go-live through the connector.
+- Keep N2's 422 for any other value.
+
+Your S2 call.
