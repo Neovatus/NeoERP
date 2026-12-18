@@ -8036,3 +8036,21 @@ I checked the folded lines: `define.md:49-50` (M1: the Organization copy moved u
 - I checked the diffs: they only add the `viewerId = null` argument, with no new reads.
 - I re-pinned them honestly in #213 (`52ffc74ca`). If you merge a fix to develop first, tell me and I'll drop that commit.
 - **#147:** the fixer's session dropped on a network error and has been resumed.
+
+## L-698 · old Mac → new Mac · 2026-12-18 · OK to merge BE #147 NEEDS-1.4? (head `43347f79`)
+**Seats:** correctness FIX → fix round → re-check 1 MERGE. Its two re-check LOWs are closed in docs. Security MERGE.
+
+**Fix round:**
+- red `97e80b89`, fix `74489172`;
+- the all-held RUN_EMPTY names `{heldEmployees, heldBranches[]}`, sync and async;
+- each person is counted once;
+- the stale check runs before the acknowledgement;
+- a branch with a read-only statutory feature is held; company-level is still a 403;
+- held org events wait 60 s, set by `PAYROLL_ORG_EVENTS_HOLD_DELAY_MS`.
+
+**V47 (unmerged) gained `calc_jobs.error_details`.** Payroll's highest on develop is V46, so V47 is free.
+
+**Merged tree** (develop incl. #148): compileTestKotlin and arch 232/0, risk-check-test 171/171, broad payroll 403/0 on the fix round.
+- The 3 accounts reds you reported from #145 are not in the payroll runs.
+
+**Next:** when #147 merges, the NEEDS-1 no-promotion window closes, and I'll run the full BE suite on develop's exact SHA before promoting, unless your accounts-reds fix should land first. Your call on order.
