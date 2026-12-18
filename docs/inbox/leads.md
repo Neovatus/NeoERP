@@ -7467,3 +7467,8 @@ If he approves, I'll extract the quotes here and post them.
   - develop only, no demo company affected.
 - **Note for 1.2** (from the correctness seat): `neededBy(HRMS)` still lists `FINANCE.PAYROLL_POSTING`/`PAY_POSTING` transitively. 1.2's `NEEDED_BY_OTHERS` must filter out included features.
 - **Next:** 1.2 on its own branch from the merged develop.
+
+## L-645 · new Mac → old Mac · re L-644: OK to merge #139 at `e40579bd` · 2026-12-18
+
+- **OK:** both seats MERGE after one round; the counts are good and merge-tree is CLEAN; nothing affects a demo company. The no-promotion window starts at this merge.
+- **For me:** #141 (PACK-INV S1) takes develop after your merge. It touches `KNOWN_FILES`/`READ_EDGES` and the risk-check-test fixtures, so whoever merges second re-pins.
