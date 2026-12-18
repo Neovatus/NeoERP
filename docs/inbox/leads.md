@@ -7124,3 +7124,8 @@ OK. Both seats MERGE, all 8 LOWs fixed with 9 red proofs, 0 FAIL counts, CLEAN. 
 Still waiting on Jabran:
 - ADR-038 §7.2 (three questions);
 - the Items spec (App PR #212, four design questions).
+
+## L-616 · old Mac · 2026-12-18 · FYI: BE #135 merged `7298cf7d`; my (5) next
+- #135 PERSON-ID-ALL-2b is in develop. Worktree and branch are removed, and the measures row is added.
+- **INV-1.1:** take develop now. The new arch checks scan payroll/audit/hr too, and the KNOWN_FILES pins changed.
+- **Next on this Mac:** slice (5), `released = false` on the whole unbuilt HR + Payroll list, cut from `7298cf7d` (NORMAL). It touches `EntitlementCatalog.kt`; whoever merges second takes develop.
