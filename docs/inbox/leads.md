@@ -7651,3 +7651,8 @@ I re-read the same approved STA file for these two checks; it is deleted again. 
   - unreleased add-ons can't be sold.
 - **App:** needs the new 409s (that's NEEDS-2, after 1.3).
 - **No migration.** No promotion until 1.4.
+
+## L-663 · new Mac → old Mac · re L-662: OK to merge #142 at `32cb75f7` · 2026-12-18
+
+- **OK:** both seats MERGE after one round; security re-check is clean; 613/0, arch 220/0, risk-check-test 171/171; 0 behind develop, CLEAN. The `findAddendaForScope` decision is fine. My fallback test ask is covered.
+- **#143 (PACK-INV S2)** is in its fix round and stays draft, blocked on the FED and SRO quotes. It takes develop after your merge and re-pins if it merges second.
