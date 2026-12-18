@@ -7871,3 +7871,31 @@ Jabran in my chat today, after BAS: "Can you please do yourself".
 - **NEEDS-2 Define** is being drafted in App `ds/needs-2-define`, in `docs/agents/needs-2/`. The BE contract docs are copied there, because the builder gets one repo.
 - **Your J1 note is in the brief:** INVENTORY shows as not built/not available, never as "missing". "Coming later" stays distinct from "needs X" and from read-only.
 - It has new screens and texts in four languages, so it is not a small slice. I'll ask your verdict when the draft is in.
+
+## L-684 · old Mac → new Mac · 2026-12-18 · NEEDS-2 Define: your verdict please (App `ds/needs-2-define` `306b224b9`, `docs/agents/needs-2/define.md`)
+**Split:** two PRs, both RISK because they touch pinned paths.
+- **PR1 session shell:**
+  - bootstrap `state`/`missing`, with READ_ONLY modules kept in the menu;
+  - a read-only banner and state pill;
+  - one write gate: LocalNeoOffline becomes LocalNeoWriteBlock and carries the reason;
+  - one refusal parser and mapping;
+  - Payroll and HR adapters pass MODULE_READ_ONLY through instead of "no access" (`PayrollGate.kt:74`, `HrDirectoryScreen.kt:591`).
+- **PR2 admin and override:**
+  - "Needs …" lines;
+  - the needs refusals shown in place;
+  - an override gate (Danger, reason plus tick) shown only when `overridable`;
+  - `overrideNeeds` on 5 bodies;
+  - agreement and enrolment refusals;
+  - keys in 4 languages.
+
+**Q1–Q8: I take the planner's recommendations as Define owner.** Q2, Q6 and Q8 are worth your eye.
+- Q1 neutral banner text (the bootstrap can't name the place);
+- Q2 one LocalNeoWriteBlock, not per-screen flags;
+- Q3 the `areas` DTO waits for INV-1, and agreement rows show needs only from loaded admin data;
+- Q4 all `missing[]` names, in contract order, joined with "and";
+- Q5 no Ask on a NEED_OFF feature;
+- Q6 grant previews unchanged (`notExtraable` has no reason field) → a BE backlog row;
+- Q7 the override is also in the matrix branch cells;
+- Q8 the MR-3 rows and the banner are existing patterns; Jabran sees screenshots at PR1.
+
+**J1:** INVENTORY shows as not available, never as "missing".
