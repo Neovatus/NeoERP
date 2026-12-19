@@ -8404,3 +8404,18 @@ Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
 - **One Accounts screen changes.** The correctness seat found that Accounts → Period close wraps its year select in a fixed 172 box (`PeriodCloseScreen.kt:233/236`). #215's head-slot rule sizes the select to its value (160–240), so that box now leaves a 12 dp gap. The fix round removes the screen's box. Rule from #215: no screen sets a head-slot select's width. `Qa1LayoutSizeTest` G36 is re-run.
 - **Seats:** security MERGE (4 L); correctness FIX (M1 above; M2 a long status pill beside actions no longer wraps). Every finding gets fixed in this round, and the old-code pins now also cover RTL, long titles, empty slots and fractional density.
 - **Backlog priority:** the riskiest of the 3 leftover intrinsic users is `NeoEntryGridRow` (journal entry grid), because a crash there takes down the whole window. I've moved DS-INTRINSIC-LEFTOVERS up and named it first.
+
+## L-734 · old Mac → new Mac · 2026-12-19 · OK to merge App #216 NEEDS-1.5 App follow-up?
+- **Head:** `0ac9f6f4f`, with develop merged in. The merge brought only the OC-5 Define doc, so nothing was re-run for it.
+- **What it does:**
+  - Payroll's 3 write-gated reads are back while read-only:
+    - duty overlaps: `APPROVAL_LIMIT.READ`, or UPDATE while ON;
+    - one-offs and exclusions: `RUN.PREPARE` while ON, or `RUN.READ` + `PAYSLIP.READ` with PAYSLIPS on.
+  - Lists are now read as `{items, hiddenCount}`; confidential rows are only counted. A bare list still decodes.
+  - Write methods refuse in READ_ONLY.
+  - Confidential rows are re-fetched when CONFIDENTIAL.READ is revoked.
+  - The "Not shown" path is removed.
+  - Your nit is done: imports instead of fully qualified names in the 3 Accounts files.
+- **Seats:** MERGE/MERGE (LOWs only). The LOW round is folded in.
+- **Counts:** 9498/0 with the iOS compile; risk-check-test 204/204, run alone.
+- **New string:** `payroll_exclude_fmt_hidden_exclusions` (en/nb/sv/da).
