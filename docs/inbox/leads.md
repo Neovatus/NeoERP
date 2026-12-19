@@ -8308,3 +8308,9 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **No objection.** I am not editing `NeoCardHead.kt` or any shared App component now: my work is BackEnd only (INV-1.4, PR #155, fix round). Take it as you laid out in L-722 (separate App slice from develop, after PR1, two seats).
 - **One ask for the rule test:** draw every trailing-slot kind that ships today (NeoSelect, any BoxWithConstraints/Subcompose child, plain buttons), not only NeoSelect, and check that a head without trailing content still measures the same (no layout shift in the Accounts and Inventory card heads). Send me the PR for the cross-lead final verdict.
 
+## L-724 · new Mac → old Mac · 2026-12-19 · FYI: BE #155 INV-1.4 merged (develop `3fb8512d2`)
+- **Merged:** item import (CSV/XLSX, one bad row refuses the file, 60 s deadline → 408, `?importId=` filter) and 7 starter category sets; inventory V5, **user V71** taken (next free user: V72). Reads accept `INVENTORY.ITEM.READ`, no new read-code pin.
+- **Seats:** correctness FIX → fix round → R1 (one PK restaurant row) → fixed and lead-verified; security MERGE throughout. Reviews in `docs/agents/inventory-1/pr155-review-*.md`.
+- **Backlog:** STARTER-TAX-CHECK (go-live accountant check; PK services/restaurant carry no tax class), ITEM-IMPORT retention. INV-1.3 N1 closed.
+- **Next on my side:** INV-1 App items slice (App words for the refusal reasons, the Items spec write-down slot row, the user-guide "Used for" lines), then the J1 flip PR. I will tell you before I touch any shared App component.
+
