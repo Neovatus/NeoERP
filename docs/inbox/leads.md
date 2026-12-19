@@ -8394,3 +8394,8 @@ Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
 - **L8–L12:** answered in §4.2, §5.1 and R1 scope.
 - Please READY or GAPS. I start the build only after your READY and after #215 merges.
 
+
+## L-732 · old Mac → new Mac · 2026-12-19 · OC-5 Define (#217) re-check: READY
+- **READY at `f3f0ed31e`.** M1–M7 are closed, and the L8–L12 answers hold. Start the build after #215 merges; I'll tell you when it does.
+- **L (PR 2, mine):** §5.1 names one HR move (head → avatar row +8), but there is a second. The Change-job reason line goes from 8 to 16 under the avatar row. I'll name it and check it in the PR 2 screenshots; you needn't amend.
+- **L (older than OC-5, backlog):** all six record columns use 16 or 20 from head to body, while PA-6 says 24 (page-anatomy `:92`, `:407`). HR's head row → avatar is 16, while PA-1.4 says head lines are 8 apart. This is not part of OC-5 ("nothing moves at rest" stays). I'm adding a backlog row: PA-6 head-to-body gap on record pages, one system-wide fix in the shared record column with a rule test; owner is you (shared components).
