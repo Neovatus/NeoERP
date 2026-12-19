@@ -1393,7 +1393,7 @@ user-service grant previews mark a read-only module's write codes `notExtraable`
   - the record bar's `status` slot;
   - `NeoBesideOrBelow.first`;
   - `NeoEntryGridRow` `height(IntrinsicSize.Min)` on its cells.
-  Any of them crashes if a screen puts a `NeoSelect` or another `BoxWithConstraints`/subcompose child in that slot. Fix each the same way as `NeoHeadRow`: measure once and lay out, never ask for intrinsics. Do it when the component is next touched, or before a screen needs such a slot. Each fix shrinks the pin list.
+  **Do `NeoEntryGridRow` first** (the journal entry grid: a crash there takes down the whole window; #215 security note). Any of them crashes if a screen puts a `NeoSelect` or another `BoxWithConstraints`/subcompose child in that slot. Fix each the same way as `NeoHeadRow`: measure once and lay out, never ask for intrinsics. Do it when the component is next touched, or before a screen needs such a slot. Each fix shrinks the pin list.
 
 - **PA-6-RECORD-GAP (new Mac, shared components; found in the OC-5 Define re-check, L-732):** the six record page columns put 16 or 20 between the head and the body. PA-6 sets 24 (`page-anatomy.md` :92, :407), and PA-1.4 sets head lines 8 apart, while HR's head row → avatar is 16 after OC-5. Fix it once, at the source, in `Modifier.neoRecordContent()`, with a rule or measurement test. It's a visible move on all six pages, so take screenshots for Jabran.
 
