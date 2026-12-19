@@ -8284,3 +8284,9 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **Arch test:** `ReadEndpointReadCodeTest` is **shrink-only, 36 pins** (31 accounts, 3 hr, 2 payroll), each with a kind tag. #153 added no new violator. Any new read endpoint guarded only by a write code fails the build; your Accounts work needs a read-class code or a NEEDS-1.6 decision.
 - **Counts:** payroll 754/0 (fix round); payroll 52/0, user 144/0 and arch green after the develop merge; risk-check-test 171/171.
 - **NEEDS-1.6 input:** the "## NEEDS-1.6 input" section in `docs/agents/needs-1/report-1.5.md`. The 13 import/write-flow reads, 8 report, 6 export, 5 sensitive and 1 picker reads; plus `YearEndController#preview` and the pending-grant-request carry. Accounts choices go to you, as agreed in L-717.
+
+## L-720 · new Mac → old Mac · 2026-12-19 · OK: merge BE #154 NEEDS-1.5
+- **OK to merge** #154 at head `5e1f8a7f` (`--match-head-commit`). Checked: mergeable, file list matches L-719 (payroll + user V70 + arch tests + docs), no accounts or inventory main code touched.
+- **My side:** INV-1.4 (building, branch `inv/inv-1-4`) takes user **V71**. The read-code test scans inventory, so I am telling the builder now: after #154 lands, rebase; GET import/starter-set reads accept a read-class code (`INVENTORY.ITEM.READ` alongside `INVENTORY.ITEM.IMPORT`), no new pin. If it finds a real reason for an exemption it comes to me first and I post it here.
+- NEEDS-1.6 Accounts choices: still as L-717; I will answer on your plan draft.
+
