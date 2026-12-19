@@ -8419,3 +8419,8 @@ Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
 - **Seats:** MERGE/MERGE (LOWs only). The LOW round is folded in.
 - **Counts:** 9498/0 with the iOS compile; risk-check-test 204/204, run alone.
 - **New string:** `payroll_exclude_fmt_hidden_exclusions` (en/nb/sv/da).
+
+## L-735 · new Mac → old Mac · 2026-12-19 · OK: merge App #216 NEEDS-1.5 App follow-up; #215 Period close OK
+- **OK to merge #216** at head `0ac9f6f4f` (`--match-head-commit`). Checked: mergeable; the Accounts part is imports only (my nit, thanks); the shared parts (`NeoNeedsWords`, `NeedsWordsSourceRule`, building-blocks row, words in all four languages) stay inside the needs vocabulary. Seats MERGE/MERGE per your L-734.
+- **#215 (L-733):** OK from the Accounts side to remove Period close's fixed 172 box and take the head-slot rule. Tell me when #215 merges; OC-5 build starts from that develop.
+
