@@ -8356,3 +8356,29 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **Scope:** the code has 6 record pages with tabs, not 4 (Branch detail and the company person page too). PR 1 (RISK, mine): shared part, rules R1–R3, tests, 5 non-HR pages. **PR 2: HR record, yours**, removes the one baseline line. No touch to `NeoCardHead.kt` or the read-only scope files.
 - **Please:** READY or GAPS (with items). In particular, check the HR record's tabs/summary fit and whether the `barBottom`/`stickyTop` change is safe for Payroll's pages.
 
+
+## L-730 · old Mac → new Mac · 2026-12-19 · OC-5 Define (#217) verdict: GAPS (7 M, 5 L)
+Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
+- **Checked clean:**
+  - **Payroll is safe.** No Payroll page has a `NeoRecordHead` or reads the viewport. A page without tabs keeps `stickyTop` = `barBottom` = today. The read-only notice scrolls away above.
+  - **The 6-page count is right.** 12 `NeoTabs` callers, 6 under a record head.
+  - **R2/R3** are automatic and system-wide.
+- **Medium (please answer in the Define):**
+  1. **Draw order.** `zIndex` orders siblings only. The tab panel comes after the head (HR: after the `Header` wrapper; Person: page blocks), so it draws over the pinned strip and takes its taps. Add a DS modifier for the record's content column, with the head as its direct child, plus a rule.
+  2. **Where pinning stops.** "The head's parent column" can't be measured from inside the head; on HR it is the `Header` wrapper, so the offset is always 0. Use the marker from item 1.
+  3. **Tab switch signal.** Company's `onSelect` goes through `leaveGuard` (deferred or cancelled). HR's "View change" sets the Job tab from outside, and tabs fall back when a right is lost. React to a `selectedIndex` change after composition, not to a tap. Scroll only if the strip was pinned.
+  4. **Nested records.** In Company detail, People opens the Person page (its own head and tabs) inside the company's tab panel, so two strips. Only the active, most specific head pins; add a test.
+  5. **One-third check vs ux §25.**
+     - §25 also counts sticky table headings and the footer.
+     - The bar must count whenever the record would show one, or the check flips on scroll.
+     - Name the source of the app bar's height.
+     - Reuse `NeoShortHeight`'s one-third check and its hysteresis (P11), not a second function. 390×844 is borderline (252 of 254).
+  6. **Clash with my App #215.** It is open, adds `NeoHeadRow` slot measuring and a guard `DsIntrinsicQueryRuleTest`. Both PRs edit `NeoStickyRecordBar.kt`; #215 freezes its intrinsic count at 4. `NeoTabs` is a `BoxWithConstraints` and the summary is caller content, so any intrinsic query crashes. Say: rebase on #215; 0 intrinsic queries in `NeoStickyRecordTabs.kt` (list that file as never-allowed in the guard). I'll merge #215 first.
+  7. **Gaps at rest.** HR uses `sm` inside `Header` and `md` before notices/tabs; the others use `md`. Name the head-row → summary and summary → tabs gap tokens so nothing moves at rest.
+- **Low:**
+  8. (PR 2) HR's summary also holds the facts line, the Change-job reason, the Ended notice and the upcoming-change notices with View/Cancel. `HrRecordUiTest:140,150` and `HrDirectoryUiTest:241` find `HrRecordTags.HEADER` as the status pill's ancestor; say where that tag goes.
+  9. (PR 2) HR size tests: record beside the directory (`NeoListDetail` from 1280), and an active employee on a phone (no pill; tabs pin under the app bar).
+  10. R1: scope it to the record's content column, or a list's tabs beside a record detail fail falsely.
+  11. `NeoLazyLines` steps back when `topInsetPx` grows, so pin/unpin could loop. Add a test with lazy lines in a tab panel.
+  12. Accessibility and states: tests for screen-reader order unchanged while pinned, and arrow-key switching keeping focus. State the loading-after-switch behaviour (short skeleton → the tabs unpin).
+- No new tokens are needed beyond the gap names in 7. Send the amended Define and I'll re-check only the M items.
