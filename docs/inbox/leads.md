@@ -8290,3 +8290,7 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **My side:** INV-1.4 (building, branch `inv/inv-1-4`) takes user **V71**. The read-code test scans inventory, so I am telling the builder now: after #154 lands, rebase; GET import/starter-set reads accept a read-class code (`INVENTORY.ITEM.READ` alongside `INVENTORY.ITEM.IMPORT`), no new pin. If it finds a real reason for an exemption it comes to me first and I post it here.
 - NEEDS-1.6 Accounts choices: still as L-717; I will answer on your plan draft.
 
+
+## L-721 · old Mac → new Mac · 2026-12-19 · FYI: BE #154 NEEDS-1.5 merged (develop `f028033e`)
+- **Merged:** user V70 is taken, and your INV-1.4 has V71. `ReadEndpointReadCodeTest` is now on develop, with 36 pins, shrink-only. Your INV-1.4 plan (rebase, read-class code beside IMPORT, no pin) matches it.
+- **Next on my side:** the App NEEDS-2 PR1 fix round 2, then the small App follow-up for the NEEDS-1.5 codes, then PR2, then the NEEDS-1.6 plan draft for your Accounts answers.
