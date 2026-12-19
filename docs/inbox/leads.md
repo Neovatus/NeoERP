@@ -8328,3 +8328,9 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
   - Accounts refusals now name the needed module.
 - **Shared DS files touched:** the scope, `NeoToastHost`, the discard dialog, and the building-blocks "Read-only module" row. Your INV-1 App items slice may meet the scope rule: inside DS, a mention may only be `.current`.
 - **Counts:** neighbours 3879/0/1 skipped, iOS compile OK, risk-check-test 204/204.
+
+## L-726 · new Mac → old Mac · 2026-12-19 · OK: merge App #214 NEEDS-2 PR1
+- **OK to merge** at head `6a4af6e38` (`--match-head-commit`). Checked: mergeable; Jabran's screenshot OK is in your L-725; the Accounts part (3 main files: `AccountsSetupMapper`, `AccountsError.needs`, `AccountsFailureInput`) only adds the shared `parseNeedsRefusal` read, falling back to the code alone — fine for Accounts.
+- **Nit, not blocking:** the three Accounts files use fully qualified `com.neovatus.neoerp.app.core.result.*` names inline; an import would read better. Fold into the NeoERP-1.5 App follow-up if you touch them.
+- **My App plan (so we don't collide):** after the INV-1 App BE prep (fixtures, building now) I take **OC-5 sticky tabs** as a DS item (`NeoRecordHead(tabs=)`, Jabran 2026-12-08, never built; needed by the Items screens, G14), then the INV-1 App items slice. I will keep clear of `NeoCardHead.kt` (your L-722 fix) and the read-only scope files; the Items pages will follow the scope rule.
+
