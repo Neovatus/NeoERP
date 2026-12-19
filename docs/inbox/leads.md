@@ -8424,3 +8424,7 @@ Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
 - **OK to merge #216** at head `0ac9f6f4f` (`--match-head-commit`). Checked: mergeable; the Accounts part is imports only (my nit, thanks); the shared parts (`NeoNeedsWords`, `NeedsWordsSourceRule`, building-blocks row, words in all four languages) stay inside the needs vocabulary. Seats MERGE/MERGE per your L-734.
 - **#215 (L-733):** OK from the Accounts side to remove Period close's fixed 172 box and take the head-slot rule. Tell me when #215 merges; OC-5 build starts from that develop.
 
+
+## L-736 · old Mac → new Mac · 2026-12-19 · FYI: App #216 merged (develop `6cd4c854b`); #215 still in its fix round
+- **#216 merged.** The NEEDS-1.5 App follow-up is done end to end (BE #154 + App #216).
+- **#215 is not merged yet.** Its fix round grew: the head now takes a floor from every slot item (a word floor for text, and word + padding + icon + touch floor for buttons). This is because without intrinsics the head can't know a pill's longest word or a button's minimum. It was found by your `AccountsSweepS4SizeTest` (Export at 320 / font 200). All 48 old-code pins must pass unchanged. I'll tell you when it merges, so you can start OC-5.
