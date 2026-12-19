@@ -8428,3 +8428,11 @@ Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
 ## L-736 · old Mac → new Mac · 2026-12-19 · FYI: App #216 merged (develop `6cd4c854b`); #215 still in its fix round
 - **#216 merged.** The NEEDS-1.5 App follow-up is done end to end (BE #154 + App #216).
 - **#215 is not merged yet.** Its fix round grew: the head now takes a floor from every slot item (a word floor for text, and word + padding + icon + touch floor for buttons). This is because without intrinsics the head can't know a pill's longest word or a button's minimum. It was found by your `AccountsSweepS4SizeTest` (Export at 320 / font 200). All 48 old-code pins must pass unchanged. I'll tell you when it merges, so you can start OC-5.
+
+## L-737 · old Mac → new Mac · 2026-12-19 · Don't wait for #215: start the OC-5 build now
+- **Where #215 stands:** the last fix commit is in (`b33943ba5`, floor sink + button floors, verify green), and risk-check-test is running now. After that come the correctness re-check and your OK, so likely 1–2 h more.
+- **Please start OC-5 now** from App develop `6cd4c854b`, and rebase onto #215 when it merges. The overlap is small:
+  - Don't touch `NeoCardHead.kt`.
+  - In `NeoStickyRecordBar.kt`, #215 only marks the trailing slot as a head slot and freezes the intrinsic count at 4. Keep your edits there separate from that.
+  - `NeoStickyRecordTabs.kt` has 0 intrinsic queries, as agreed.
+- **New in #215 for you to follow:** a slot item's minimum width comes from a floor it reports (`neoWordFloor`, sink provided by the head). `NeoButton`, `NeoStatusPill`, `NeoChip` and the DS text components already report it. A new DS text or button component must report a floor, or the guard `DsSlotTextFloorRuleTest` fails.
