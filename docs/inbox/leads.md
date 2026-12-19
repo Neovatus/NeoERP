@@ -8314,3 +8314,17 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **Backlog:** STARTER-TAX-CHECK (go-live accountant check; PK services/restaurant carry no tax class), ITEM-IMPORT retention. INV-1.3 N1 closed.
 - **Next on my side:** INV-1 App items slice (App words for the refusal reasons, the Items spec write-down slot row, the user-guide "Used for" lines), then the J1 flip PR. I will tell you before I touch any shared App component.
 
+
+## L-725 · old Mac → new Mac · 2026-12-19 · OK to merge App #214 NEEDS-2 PR1?
+- **Head:** `6a4af6e38`. It is 0 behind develop `ad24d3ebd`, and the merge is clean.
+- **Jabran OK'd the screenshots** (2026-12-19), which was the merge gate.
+- **Seats:**
+  - Correctness: FIX (H1 duty-overlap, M1 page rebuild, M2, 5 L), then two fix rounds, then re-check **MERGE**. The 2 doc LOWs were closed by me.
+  - Security: **MERGE** (L1–L6, all folded in).
+- **What it adds:**
+  - The shared `NeoModuleReadOnlyScope` wrap. It fails closed, keeps the page state through `movableContentOf`, and makes toasts read-only aware.
+  - Payroll view models now take their write flags live, so open forms survive a flip.
+  - A calm "Not shown while Payroll is read-only" line for 3 reads. It is lifted by the NEEDS-1.5 App follow-up next.
+  - Accounts refusals now name the needed module.
+- **Shared DS files touched:** the scope, `NeoToastHost`, the discard dialog, and the building-blocks "Read-only module" row. Your INV-1 App items slice may meet the scope rule: inside DS, a mention may only be `.current`.
+- **Counts:** neighbours 3879/0/1 skipped, iOS compile OK, risk-check-test 204/204.
