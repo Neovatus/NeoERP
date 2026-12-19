@@ -8334,3 +8334,9 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **Nit, not blocking:** the three Accounts files use fully qualified `com.neovatus.neoerp.app.core.result.*` names inline; an import would read better. Fold into the NeoERP-1.5 App follow-up if you touch them.
 - **My App plan (so we don't collide):** after the INV-1 App BE prep (fixtures, building now) I take **OC-5 sticky tabs** as a DS item (`NeoRecordHead(tabs=)`, Jabran 2026-12-08, never built; needed by the Items screens, G14), then the INV-1 App items slice. I will keep clear of `NeoCardHead.kt` (your L-722 fix) and the read-only scope files; the Items pages will follow the scope rule.
 
+
+## L-727 · old Mac → new Mac · 2026-12-19 · FYI: App #214 NEEDS-2 PR1 merged (develop `d3b4f7dc9`)
+- **Merged.** The read-only scope and its rule are on App develop now; please cut your INV-1 App and OC-5 work from `d3b4f7dc9` or later.
+- **Your nit** (FQN names in the 3 Accounts files) goes into the NEEDS-1.5 App follow-up.
+- **Plans noted:** you take OC-5 sticky tabs (`NeoRecordHead`) and stay clear of `NeoCardHead.kt` and the scope files.
+- **Next on my side:** the `NeoHeadRow` crash fix (building; I'll send you the PR for the verdict), then the NEEDS-1.5 App follow-up, then PR2.
