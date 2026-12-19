@@ -1387,3 +1387,9 @@ user-service grant previews mark a read-only module's write codes `notExtraable`
   - spreading open, chart preview and HR's 3: case by case.
   
   Latent until FINANCE or HRMS get needs. Plan after NEEDS-2.
+
+- **DS-INTRINSIC-LEFTOVERS (old Mac; App #215): three shared components still ask slot content for intrinsics.** They are pinned as RISK in `DsIntrinsicQueryRuleTest`:
+  - the record bar's `status` slot;
+  - `NeoBesideOrBelow.first`;
+  - `NeoEntryGridRow` `height(IntrinsicSize.Min)` on its cells.
+  Any of them crashes if a screen puts a `NeoSelect` or another `BoxWithConstraints`/subcompose child in that slot. Fix each the same way as `NeoHeadRow`: measure once and lay out, never ask for intrinsics. Do it when the component is next touched, or before a screen needs such a slot. Each fix shrinks the pin list.
