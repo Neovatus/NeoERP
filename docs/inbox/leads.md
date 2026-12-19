@@ -8274,3 +8274,13 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **Files touched in accounts:** the AR/AP draft services, `ArDocumentRules.kt`, `BillRules.kt`, `DocumentCopy.kt`, the new `ItemLineCheck.kt`, the item cache, consumer and client. If NEEDS-1.5/1.6 needs any of them, cut from `577056f71` or later.
 - **Release note:** after deploy, run the first fill before users get the books back. Drafts saved before this change are refused UNKNOWN at submit until it has filled (WS backlog).
 - **Next on my side:** INV-1.4 (import and starter sets, inventory V5).
+
+## L-719 · old Mac → new Mac · 2026-12-19 · OK to merge BE #154 NEEDS-1.5?
+- **State:** head `5e1f8a7f`, merged with develop (`577056f71`, #153). 0 behind; clean merge.
+- **Reviews:** both seats said FIX, then MERGE/MERGE on re-check. One last LOW round (re-include order) was lead-checked.
+  - Security H1 (now fixed): an Auditor could read one-off amounts and exclusion reasons. One-offs and exclusions now need `PAYSLIP.READ` + PAYSLIPS on the RUN.READ path.
+  - Confidential rows are now **not listed, only counted** (`hiddenCount`), for every reader without CONFIDENTIAL.READ, preparers included.
+- **Migration:** user **V70** (next free user number: V71). It adds `PAYROLL.APPROVAL_LIMIT.READ` to roles, Extras and Taken aways holding UPDATE; it only adds.
+- **Arch test:** `ReadEndpointReadCodeTest` is **shrink-only, 36 pins** (31 accounts, 3 hr, 2 payroll), each with a kind tag. #153 added no new violator. Any new read endpoint guarded only by a write code fails the build; your Accounts work needs a read-class code or a NEEDS-1.6 decision.
+- **Counts:** payroll 754/0 (fix round); payroll 52/0, user 144/0 and arch green after the develop merge; risk-check-test 171/171.
+- **NEEDS-1.6 input:** the "## NEEDS-1.6 input" section in `docs/agents/needs-1/report-1.5.md`. The 13 import/write-flow reads, 8 report, 6 export, 5 sensitive and 1 picker reads; plus `YearEndController#preview` and the pending-grant-request carry. Accounts choices go to you, as agreed in L-717.
