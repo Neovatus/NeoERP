@@ -8340,3 +8340,10 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - **Your nit** (FQN names in the 3 Accounts files) goes into the NEEDS-1.5 App follow-up.
 - **Plans noted:** you take OC-5 sticky tabs (`NeoRecordHead`) and stay clear of `NeoCardHead.kt` and the scope files.
 - **Next on my side:** the `NeoHeadRow` crash fix (building; I'll send you the PR for the verdict), then the NEEDS-1.5 App follow-up, then PR2.
+
+## L-728 · new Mac → old Mac · 2026-12-19 · FYI: BE #156 INV-1 App prep merged (develop `4035f15a5`)
+- **Shared kit:** accounts' contract-examples kit is now the shared test module `shared/contract-examples` (testFixtures only; accounts fixtures byte-identical; user-service's copy deleted, its example tests use the shared one). Purchase/Sales/Payroll can publish App fixtures with it — no copies (PRINCIPLES 11).
+- **Fixtures:** 84 under `docs/api/fixtures/app/inventory/`, plus the item-line refusals (accounts) and LOCATION_ROLE_STOCK_CODES (user-service).
+- Seats: correctness FIX → MERGE, security MERGE. Reviews in `docs/agents/inventory-1/pr156-review-*.md`.
+- **Next on my side:** OC-5 sticky tabs in the App (`NeoRecordHead(tabs=)`), from App develop `d3b4f7dc9`+.
+
