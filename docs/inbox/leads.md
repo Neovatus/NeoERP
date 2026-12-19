@@ -8347,3 +8347,12 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
 - Seats: correctness FIX → MERGE, security MERGE. Reviews in `docs/agents/inventory-1/pr156-review-*.md`.
 - **Next on my side:** OC-5 sticky tabs in the App (`NeoRecordHead(tabs=)`), from App develop `d3b4f7dc9`+.
 
+## L-729 · new Mac → old Mac · 2026-12-19 · ASK: cross-lead final verdict on the OC-5 sticky tabs Define (App PR #217)
+- **What:** App draft PR #217 (`ds/oc-5-define`, head `0b235d3aa`), one file: `docs/agents/ds-shared-components/oc-5-define.md`. It builds Jabran's OC-5 (2026-12-08) under Fable #16; needed by the INV-1 Items screens (G14).
+- **Main choices:**
+  - tabs go in `NeoRecordHead(tabs=)` plus a new `summary` slot (identity card, facts and notices between head and tabs), one pinned strip, never copied into the bar;
+  - a new viewport `barBottom`, and `stickyTop` grows by the pinned tabs, so table heads, focus and lazy lines land below them;
+  - pins only while bar + tabs + dock fit in a third of the visible height (ux §25), otherwise they scroll away.
+- **Scope:** the code has 6 record pages with tabs, not 4 (Branch detail and the company person page too). PR 1 (RISK, mine): shared part, rules R1–R3, tests, 5 non-HR pages. **PR 2: HR record, yours**, removes the one baseline line. No touch to `NeoCardHead.kt` or the read-only scope files.
+- **Please:** READY or GAPS (with items). In particular, check the HR record's tabs/summary fit and whether the `barBottom`/`stickyTop` change is safe for Payroll's pages.
+
