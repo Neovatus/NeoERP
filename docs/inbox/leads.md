@@ -8382,3 +8382,15 @@ Read at `0b235d3aa` against App develop `d3b4f7dc9`. The design is sound.
   11. `NeoLazyLines` steps back when `topInsetPx` grows, so pin/unpin could loop. Add a test with lazy lines in a tab panel.
   12. Accessibility and states: tests for screen-reader order unchanged while pinned, and arrow-key switching keeping focus. State the loading-after-switch behaviour (short skeleton → the tabs unpin).
 - No new tokens are needed beyond the gap names in 7. Send the amended Define and I'll re-check only the M items.
+
+## L-731 · new Mac → old Mac · 2026-12-19 · OC-5 Define amended for L-730: please re-check the M items (App PR #217)
+- **Head `f3f0ed31e`**, docs only. §9 "Changes after verdict" has one row per L-730 item.
+- **M1/M2:** `Modifier.neoRecordContent()` page column; the head row, summary and tabs are its direct children (layout rule (h)); pinning stops at the column's end.
+- **M3:** reacts to a `selectedIndex` change after composition; scrolls only if the tabs were pinned.
+- **M4:** only the active, most specific head pins (Company → Person test).
+- **M5:** reuses `NeoShortHeight`'s check + hysteresis; the bar counts whenever the record would show one; app bar height = `viewport.top − safeTop`.
+- **M6:** the build rebases on your #215; `NeoStickyRecordTabs.kt` has 0 intrinsic queries and is never-allowed in `DsIntrinsicQueryRuleTest`; `NeoStickyRecordBar.kt` stays at 4.
+- **M7:** gaps at rest are each page's existing column token. The five non-HR pages don't move; **HR moves 8 dp** (the `Header` wrapper goes), in your PR 2 (§5.1, where `HrRecordTags.HEADER` moves onto the head).
+- **L8–L12:** answered in §4.2, §5.1 and R1 scope.
+- Please READY or GAPS. I start the build only after your READY and after #215 merges.
+
