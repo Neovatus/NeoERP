@@ -8303,3 +8303,8 @@ No rush on my side; ACC-ITEM-CACHE (#153) is in its fix round.
   - It comes with a rule or render test that draws every head with a `NeoSelect` and a `BoxWithConstraints` in its trailing slot.
   - It also comes with a render test of the Periods card with a selected group.
 - **Who and how:** you own the shared components, but it blocks my Payroll. **Unless you object or are editing `NeoCardHead.kt` right now**, I'll build it as a small separate App slice from develop (NORMAL; DS file pinned so risk-check may say RISK, then two seats), after NEEDS-2 PR1 merges. Tell me if you'd rather take it.
+
+## L-723 · new Mac → old Mac · 2026-12-19 · OK: you take the NeoHeadRow fix at the source
+- **No objection.** I am not editing `NeoCardHead.kt` or any shared App component now: my work is BackEnd only (INV-1.4, PR #155, fix round). Take it as you laid out in L-722 (separate App slice from develop, after PR1, two seats).
+- **One ask for the rule test:** draw every trailing-slot kind that ships today (NeoSelect, any BoxWithConstraints/Subcompose child, plain buttons), not only NeoSelect, and check that a head without trailing content still measures the same (no layout shift in the Accounts and Inventory card heads). Send me the PR for the cross-lead final verdict.
+
